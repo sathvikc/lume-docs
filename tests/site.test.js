@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp,mkdir,writeFile,readFile,rm,symlink,readdir } from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import { build,check } from '../src/index.js';
+async function fixture(t){
+    const root=await mkdtemp(path.join(os.tmpdir(),'lume-docs-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    await mkdir(path.join(root,'docs','guide'),{recursive:true});
+    const set=(f,s)=>writeFile(path.join(root,'docs',f),s);
+    await set('index.md','# Home & hello\n\n[Read](guide/setup.md#run)\n\n<script>alert(1)</script>\n\n\`<script>\`\n\n| A | B |\n| - | - |\n| 1 | 2 |');
+    await set('guide/setup.md','# Setup\n\n## Run\n\n[Home](../index.md)\n\n## Run\n');
+    return {root,set};
+}
+test('builds deterministic static pages, links, headings and inert content at subpath',async t=>{
+    const {root}=await fixture(t), cfg={base:'/project/',siteUrl:'https://example.invalid/project/'};
+    assert.equal((await check(cfg,root)).pages,2);
+    assert.deepEqual((await readdir(root)).sort(),['docs']);
+    await build(cfg,root);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    const home=await read('index.html'), guide=await read('guide/setup/index.html');
+    assert.match(home,/Home &amp; hello/);assert.match(home,/<table>/);assert.doesNotMatch(home,/<script>/);assert.match(home,/&#x3C;script>/);
+    assert.match(home,/href="\/project\/guide\/setup\/#user-content-run"/);
+    assert.match(home,/href="https:\/\/example.invalid\/project\/"/);assert.match(guide,/id="user-content-run-1"/);
+    assert.match(home,/aria-current="page"/);assert.match(home,/rel="stylesheet"/);assert.doesNotMatch(home,/<\/title>,/);
+    await build(cfg,root);assert.equal(await read('index.html'),home);
+});
+test('rejects unsafe URLs, missing anchors, and leaves last valid build intact',async t=>{
+    const {root,set}=await fixture(t);await build({},root);
+    const old=await readFile(path.join(root,'dist-docs/index.html'));
+    for(const link of ['https:example.invalid','https:/example.invalid','//example.invalid','javascript:alert%281%29','guide/setup.md#nope','guide%2fsetup.md','missing.md','https:///bad']){
+      await set('index.md','# Test\n\n[x]('+link+')');
+      await assert.rejects(build({},root),/Broken or unsafe URL/);
+      assert.deepEqual(await readFile(path.join(root,'dist-docs/index.html')),old);
+    }
+});
+test('refuses collisions, overlap, symlink and unowned output',async t=>{
+    const {root,set}=await fixture(t);
+    await assert.rejects(check({outDir:'docs'},root),/separate/);
+    await assert.rejects(check({source:'../x'},root),/Invalid project path/);
+    await set('README.md','# Collision');await assert.rejects(check({},root),/collision/);
+    await rm(path.join(root,'docs/README.md'));await symlink('/etc/passwd',path.join(root,'docs/private.txt'));await assert.rejects(check({},root),/Symlink/);
+    await rm(path.join(root,'docs/private.txt'));await mkdir(path.join(root,'dist-docs'));await writeFile(path.join(root,'dist-docs/preserve'),'safe');
+    await assert.rejects(build({},root),/Refusing/);assert.equal(await readFile(path.join(root,'dist-docs/preserve'),'utf8'),'safe');
+});
+
+test('GFM footnote ref and return links target generated anchors',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','# Home\n\nA note[^n]\n\n[^n]: Explanation');
+    await build({},root);
+    const html=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    assert.match(html,/href="\/#user-content-user-content-fn-n"/);
+    assert.match(html,/id="user-content-user-content-fn-n"/);
+    assert.match(html,/href="\/#user-content-user-content-fnref-n"/);
+});

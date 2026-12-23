@@ -1,0 +1,107 @@
+import { activeBoundaries, evaluate } from './registration.js';
+import { SafeString, escapeHtml } from './utils.js';
+import { isThenable, joinAsync, observeUnused } from './async.js';
+
+/**
+ * Render a component or already serialized HTML. Use h or Fragment for text.
+ * @param {function|string|SafeString|Promise|Array} component
+ * @param {object} [props]
+ * @returns {string|Promise<string>}
+ */
+export function renderToString(component, props = {}) {
+    if (component instanceof SafeString) {
+        return component.toString();
+    }
+    // A buffered render called inside a streaming component owns no markers.
+    if (activeBoundaries !== null) {
+        return evaluate(null, renderToString, component, props);
+    }
+    if (typeof component === 'function') {
+        return renderToString(component(props));
+    }
+    if (isThenable(component)) {
+        return Promise.resolve(component).then(renderToString);
+    }
+    if (Array.isArray(component)) {
+        try {
+            return renderArray(component, renderToString);
+        } catch (error) {
+            observeUnused(component);
+            throw error;
+        }
+    }
+    return String(component);
+}
+
+/**
+ * Join trusted HTML results in input order. Empty lists return '' immediately.
+ * @param {Array} items
+ * @param {function} renderFn
+ * @returns {string|Promise<string>}
+ */
+export function renderArray(items, renderFn) {
+    if (!Array.isArray(items)) {
+        return '';
+    }
+    let out = '';
+    for (let i = 0, length = items.length; i < length; i++) {
+        if (!(i in items)) continue;
+        const result = renderFn(items[i]);
+        if (isThenable(result)) {
+            return joinAsync(items, i, result, renderFn).then(rest => out + rest);
+        }
+        out += String(result);
+    }
+    return out;
+}
+
+/**
+ * Serialize state into a JSON script tag. Read its textContent with JSON.parse.
+ * @param {any} state - JSON-serializable state
+ * @param {object} [options]
+ * @param {string} [options.id='__lume_state__']
+ * @returns {SafeString}
+ */
+export function serializeState(state, { id = '__lume_state__' } = {}) {
+    const serialized = JSON.stringify(state === undefined ? null : state);
+    if (serialized === undefined) {
+        throw new TypeError('serializeState requires a JSON-serializable value');
+    }
+    const json = serialized
+        .replace(/</g, '\\u003c')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+    return new SafeString(`<script type="application/json" id="${escapeHtml(String(id))}">${json}</script>`);
+}
+
+/**
+ * Create a document from trusted HTML slots. Only lang is attribute-escaped.
+ * @param {object} [options]
+ * @param {string|SafeString|Promise} [options.head]
+ * @param {string|SafeString|Promise} [options.body]
+ * @param {string|SafeString|Promise} [options.scripts]
+ * @param {string} [options.lang='en']
+ * @returns {string|Promise<string>}
+ */
+export function renderDocument({ head = '', body = '', scripts = '', lang = 'en' } = {}) {
+    const slots = [head, body, scripts];
+    if (slots.some(isThenable)) {
+        return Promise.all(slots).then(parts => documentHtml(lang, parts));
+    }
+    return documentHtml(lang, slots);
+}
+
+function documentHtml(lang, [head, body, scripts]) {
+    return `<!DOCTYPE html>
+<html lang="${escapeHtml(String(lang))}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    ${head}
+  </head>
+  <body>
+    ${body}
+    ${scripts}
+  </body>
+</html>`;
+}
