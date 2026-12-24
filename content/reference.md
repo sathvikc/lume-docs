@@ -1,66 +1,56 @@
-# Configuration
+---
+title: Configuration reference
+description: Understand the supported site and collection options.
+---
 
-## Paths
+Lume Docs loads the default export from the trusted `lume.config.mjs` in the project root. The file is executable JavaScript: use only code you trust.
 
-Choose a source directory and output directory in `lume.config.mjs`. For a project hosted under a subpath, set `base` to a path such as `/my-project/`.
+Most sites need just a title and source directory:
 
-## Search discovery
+```js
+export default {
+  title: 'My package',
+  source: 'docs',
+  base: '/',
+  outDir: 'dist-docs'
+};
+```
 
-For a public site, set `siteUrl` to the full production URL including
-`base` (for example `https://example.com/my-project/`). All document and
-redirect canonical links then use that production URL. Add `sitemap: true`
-to produce `sitemap.xml` at the deployment base. It lists only indexable
-Markdown pages; search, redirects, assets and `noindex` collections are
-excluded. A sitemap is a discovery hint, not an indexing guarantee or
-an access control. Submit its public URL after deployment if you wish.
+[Download this config](/_downloads/site/sample-config.mjs/source.txt). It also enables the small default title search.
 
-## Links
+## Site options
 
-Use relative Markdown links. Missing pages and headings fail the build. Arbitrary raw HTML is not rendered. Plain-text Markdown disclosures are supported.
+| Option | Default | Purpose |
+| --- | --- | --- |
+| `title` | Documentation | Site name and browser titles. |
+| `source` | `'docs'` | Relative Markdown source directory. |
+| `outDir` | `'dist-docs'` | Generator-owned direct child of the project. |
+| `base` | `'/'` | Public directory-style URL prefix. |
+| `entry` | `'/'` | Local route opened by site branding and preview. |
+| `siteUrl` | unset | Actual absolute production URL ending at the base. |
+| `sitemap` | false | Emit sitemap when `siteUrl` is supplied. |
+| `frontmatter` | false | Enable supported YAML metadata on pages. |
+| `search` | false | `true` for title/heading, `'body'` for optional prose lookup. |
+| `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
+| `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
+| `theme` | built-in | Branding, CSS, navigation links and page regions. |
+| `redirects` | empty | Checked local aliases to existing routes and sections. |
+| `legacySpa` | false | Opt-in resolver for a previous client-side routing scheme. |
+| `downloads` | empty | Explicit public UTF-8 source downloads. |
+| `githubSource` | unset | Exact imported GitHub source and known local link mapping. |
+| `unavailableLinks` | empty | Explicit pinned exceptions for audited missing historical links. |
+| `collections` | unset | Separate versioned or ordinary site-wide content trees. |
 
-## Existing GitHub documentation
+Paths must be relative to the project. Sources and output must be separate and symlinks are rejected. A configured entry must resolve to a real page. Read [navigation and routes](guide/navigation.md) for detailed rules.
 
-Keep the repository-relative Markdown paths in the source directory. Set
-`githubSource.repository` to `owner/repo` and `githubSource.commit` to the full
-commit SHA. List branch names to translate in `githubSource.refs`. Links to
-included pages stay local, and each page links to its original source.
-List intentionally omitted files in `githubSource.externalFiles` to link
-them at that exact commit. Missing links still fail the build.
+## Collections
 
-## Existing routes
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
-Set `entry` to the starting route (default `/`). An explicit
-`navigation` array of sections can specify each source file, route and
-navigation title. Use `headingIds: 'github'` only when preserving old
-heading bookmarks on pages without client scripts. The default prefixed
-IDs are safer for pages with custom scripts. Local `redirects` map old
-directory-style paths to existing routes or headings, with a script-free
-fallback.
+For details and a working configuration see [documentation versions](guide/versions.md).
 
-Enable `legacySpa: true` only when migrating old client-side routes such
-as `#/docs/old#heading` or `?_r=/docs/old`. The root and custom 404 page
-use the built routes and redirects to resolve them. An unrecognized URL
-stays on the fallback page, and ordinary documents are unchanged except
-for a possible root-page script. Without JavaScript, readers can follow
-the fallback links to the documentation entry. On a static host, serve
-the generated `404.html` at missing paths to support old deep links.
+## Customize without changing the content
 
-## Documentation versions
+The optional [theme settings](guide/theme.md) control branding, header and page links, CSS, footer, outline and pager. A [landing page](examples/index.md#landing-page) uses Markdown metadata rather than a custom HTML renderer.
 
-Use `collections` to build separate pinned source snapshots into one
-site. Each collection needs a distinct label, source directory and entry
-route. Each can set its own navigation and GitHub source, and can opt out of
-search engine indexing with `noindex`. The version picker links to the
-equivalent source file in another version; if absent it opens that
-version's introduction. Relative links remain within the current version.
-
-## Theme
-
-The default theme needs no configuration. Add a `theme` object for brand
-text, logo, header links, announcement and footer; use a project CSS file to
-change colors or layout tokens. Site theme settings apply to each collection
-unless overridden; collection CSS layers after shared CSS. See the
-[project README](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs#customize-the-site)
-for examples and the full token list.
-
-[Back to overview](index.md)
+The generator also exports [two JavaScript build functions and a config helper](reference/api.md). The config options here are shared with the CLI.

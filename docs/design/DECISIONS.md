@@ -481,3 +481,27 @@ still failed. Do not represent this as full text or fuzzy search. See the
 ## 0.21.0 — optional prose lookup without a separate engine
 
 The actual source-derived body-query gaps justified evaluating a bounded, explicit mode rather than switching the default to a general search engine. The existing ranking remains the exact-title/heading baseline. For `search: 'body'`, only already-sanitized visible prose blocks are added to existing result rows, escaped as structured data. Matching requires all whitespace-separated normalized literal terms in one block. Preserve existing results first; order new body-only results by shortest matching block, then original order. The opt-in client is separate so the existing title client and ordinary generated output remain byte-identical. Both modes use the same static links, collection boundaries and output limits. No network fetch, new dependency, WASM, hosted index or CSP relaxation. This does repeat a small amount of DOM filtering code, deliberately keeping the previously verified default asset unchanged; no independent search engine framework. Reconsider a mature optional index for larger corpora or typo/fuzzy support when measured demand and browser verification warrant it. Do not infer real user satisfaction from the known-answer benchmark.
+
+
+## Self-hosted product documentation (0.21.0)
+
+The repository's own site is now the primary documentation surface, built by
+the same public CLI as consumer sites. The existing `content/` source, root
+homepage, installation route and configuration route are preserved and
+expanded with ordered guides, reference pages and worked examples. The site
+uses the existing landing metadata, theme CSS, page links, opt-in body
+search, explicit source downloads and a small reviewed counter frame. No
+generator runtime changes or package version increment were needed.
+
+The public source intentionally excludes internal design notes and benchmark
+inputs. Those records remain in the repository for maintainers. The config
+defaults to local root preview; an explicit `LUME_DOCS_BASE` tests project
+subpaths, and an actual chosen `LUME_DOCS_SITE_URL` opts into canonical URLs
+and a sitemap. No production URL, deployment or package publication is
+inferred. The historical adoption and search fixtures retain their own
+pinned inputs.
+
+See the self-site regression tests and repository README for local build
+and preview instructions. Browser rendering is only a verified result if
+an actual browser is available; static output checks alone do not establish
+visual or assistive-technology behavior.

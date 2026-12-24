@@ -1,0 +1,32 @@
+---
+title: Release notes
+description: What has changed on the current development branch.
+---
+
+These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
+
+## 0.21.0
+
+- Optional body search indexes sanitized prose with title/heading priority, no additional network requests and a static no-JavaScript link list.
+- The simpler title search remains unchanged. Body search adds transfer size and does not provide typo correction or semantic search.
+- This documentation site uses the generator itself and opts into body search.
+
+## 0.20.x
+
+- Validated per-page edit, feedback and related-resource links via `theme.pageLinks`.
+- Exact title and heading matches receive priority in local search.
+- A separate current-release Lume.js 2.8 smoke fixture preserves older benchmark inputs.
+
+## 0.18–0.19
+
+- Opt-in reviewed runnable examples and inert source downloads.
+- Read-only source inventory reports migration and compatibility issues without executing a config.
+- Selected external MkDocs and Docusaurus sources tested; MDX remains unsupported.
+
+## Earlier milestones
+
+- Version collections, route and heading compatibility, checked redirects and legacy SPA migration.
+- Light/dark theme controls, nested navigation, landing-page layouts and local title search.
+- Watched preview with last-good output recovery, optional canonical URLs and sitemap.
+
+For complete engineering decisions and reproducible evidence, consult the [decision history](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/DECISIONS.md) and [adoption checks](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/ADOPTERS.md). These records remain outside the site content and search index.

@@ -399,7 +399,7 @@ runs in `inspect` or the browser. [Why this extension is small](docs/design/DECI
 
 ## Status
 
-The site builds its own three guides with `npm run build`. The Lume.js migration example exercises ten documentation versions, including old bookmarks. Full-text search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+The product documentation site is generated from [content/](content/) with its own [configuration](lume.config.mjs) and [theme](site/theme.css). Run `npm ci`, `npm run check`, `npm run build` and `npm run preview` from this checkout, or `npm run preview -- --watch` for editing. Set `LUME_DOCS_BASE=/lume-docs/` consistently when building and previewing to test a project subpath. The site opts into local body search and shows one reviewed counter example. Its source and generated output are separate from the historical migration fixtures. General plugin lifecycles, automatic browser reload and full theme replacement are not implemented. See [the research blueprint](docs/design/BLUEPRINT.md) for historical product decisions.
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).
 

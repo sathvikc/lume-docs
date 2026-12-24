@@ -22,7 +22,8 @@
   "scripts": {
     "test": "node --test",
     "build": "node src/cli.js build",
-    "check": "node src/cli.js check"
+    "check": "node src/cli.js check",
+    "preview": "node src/cli.js preview"
   },
   "dependencies": {
     "rehype-sanitize": "6.0.0",
