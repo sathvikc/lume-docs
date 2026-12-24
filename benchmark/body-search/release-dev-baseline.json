@@ -1,0 +1,510 @@
+{
+  "mode": "baseline",
+  "corpus": "release",
+  "base": "/",
+  "split": "dev",
+  "inventory": {
+    "/docs/1.0/": {
+      "rows": 135,
+      "bytes": 17883,
+      "gzipBytes": 3388,
+      "augmented": {
+        "bytes": 17883,
+        "gzipBytes": 3388
+      }
+    },
+    "/docs/2.0/": {
+      "rows": 349,
+      "bytes": 43255,
+      "gzipBytes": 7491,
+      "augmented": {
+        "bytes": 43255,
+        "gzipBytes": 7491
+      }
+    },
+    "/docs/2.1/": {
+      "rows": 349,
+      "bytes": 43255,
+      "gzipBytes": 7491,
+      "augmented": {
+        "bytes": 43255,
+        "gzipBytes": 7491
+      }
+    },
+    "/docs/2.2/": {
+      "rows": 415,
+      "bytes": 51362,
+      "gzipBytes": 8550,
+      "augmented": {
+        "bytes": 51362,
+        "gzipBytes": 8550
+      }
+    },
+    "/docs/2.3/": {
+      "rows": 450,
+      "bytes": 56318,
+      "gzipBytes": 9376,
+      "augmented": {
+        "bytes": 56318,
+        "gzipBytes": 9376
+      }
+    },
+    "/docs/2.4/": {
+      "rows": 452,
+      "bytes": 56824,
+      "gzipBytes": 9494,
+      "augmented": {
+        "bytes": 56824,
+        "gzipBytes": 9494
+      }
+    },
+    "/docs/2.5/": {
+      "rows": 341,
+      "bytes": 40749,
+      "gzipBytes": 7249,
+      "augmented": {
+        "bytes": 40749,
+        "gzipBytes": 7249
+      }
+    },
+    "/docs/2.6/": {
+      "rows": 354,
+      "bytes": 42383,
+      "gzipBytes": 7523,
+      "augmented": {
+        "bytes": 42383,
+        "gzipBytes": 7523
+      }
+    },
+    "/docs/2.7/": {
+      "rows": 356,
+      "bytes": 42707,
+      "gzipBytes": 7579,
+      "augmented": {
+        "bytes": 42707,
+        "gzipBytes": 7579
+      }
+    },
+    "/docs/": {
+      "rows": 360,
+      "bytes": 41842,
+      "gzipBytes": 7665,
+      "augmented": {
+        "bytes": 41842,
+        "gzipBytes": 7665
+      }
+    }
+  },
+  "script": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 403,
+  "result": [
+    {
+      "id": "d01",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "withPlugins()",
+      "targets": [
+        [
+          "api/addons/withPlugins/"
+        ]
+      ],
+      "count": 8,
+      "rank": 1,
+      "first": [
+        {
+          "title": "withPlugins()",
+          "heading": "",
+          "relative": "api/addons/withPlugins/",
+          "hash": ""
+        },
+        {
+          "title": "withPlugins()",
+          "heading": "Returns",
+          "relative": "api/addons/withPlugins/",
+          "hash": "#returns"
+        },
+        {
+          "title": "withPlugins()",
+          "heading": "Example",
+          "relative": "api/addons/withPlugins/",
+          "hash": "#example"
+        },
+        {
+          "title": "withPlugins()",
+          "heading": "Hooks",
+          "relative": "api/addons/withPlugins/",
+          "hash": "#hooks"
+        },
+        {
+          "title": "withPlugins()",
+          "heading": "Things to know",
+          "relative": "api/addons/withPlugins/",
+          "hash": "#things-to-know"
+        }
+      ],
+      "queryMedianMs": 7.58912700000019
+    },
+    {
+      "id": "d02",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "garbage collected",
+      "targets": [
+        [
+          "api/addons/bindLive/",
+          "What it does"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.23339099999975588
+    },
+    {
+      "id": "d03",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "reverse order",
+      "targets": [
+        [
+          "guides/cleanup-and-dispose/",
+          "An array"
+        ],
+        [
+          "guides/cleanup-and-dispose/",
+          "createCleanupGroup()"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.19141799999988507
+    },
+    {
+      "id": "d04",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "localStorage",
+      "targets": [
+        [
+          "api/addons/persist/"
+        ],
+        [
+          "guides/security/"
+        ],
+        [
+          "tutorials/build-todo-app/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.19806800000014846
+    },
+    {
+      "id": "d05",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "prototype constructor dropped",
+      "targets": [
+        [
+          "guides/security/",
+          "Prototype pollution"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.19735700000001088
+    },
+    {
+      "id": "d06",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "empty number input",
+      "targets": [
+        [
+          "guides/two-way-binding/",
+          "Numbers"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.2066610000001674
+    },
+    {
+      "id": "d07",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "modifier key click",
+      "targets": [
+        [
+          "guides/routing/",
+          "Paths with the History API"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.21818800000028205
+    },
+    {
+      "id": "d08",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "store outside DOM",
+      "targets": [
+        [
+          "api/addons/bindLive/",
+          "Example"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.1997310000001562
+    },
+    {
+      "id": "d09",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "no storage warning",
+      "targets": [
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.20877399999972113
+    },
+    {
+      "id": "d10",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "circular references",
+      "targets": [
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.19816799999989598
+    },
+    {
+      "id": "d11",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "classToggle()",
+      "targets": [
+        [
+          "api/handlers/classToggle/"
+        ]
+      ],
+      "count": 3,
+      "rank": 1,
+      "first": [
+        {
+          "title": "classToggle()",
+          "heading": "",
+          "relative": "api/handlers/classToggle/",
+          "hash": ""
+        },
+        {
+          "title": "classToggle()",
+          "heading": "Showing and hiding with CSS",
+          "relative": "api/handlers/classToggle/",
+          "hash": "#showing-and-hiding-with-css"
+        },
+        {
+          "title": "classToggle()",
+          "heading": "See also",
+          "relative": "api/handlers/classToggle/",
+          "hash": "#see-also"
+        }
+      ],
+      "queryMedianMs": 3.1041000000000167
+    },
+    {
+      "id": "d12",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "heading",
+      "q": "Radio buttons",
+      "targets": [
+        [
+          "guides/two-way-binding/",
+          "Radio buttons"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Two-way binding",
+          "heading": "Radio buttons",
+          "relative": "guides/two-way-binding/",
+          "hash": "#radio-buttons"
+        }
+      ],
+      "queryMedianMs": 2.0888020000002143
+    },
+    {
+      "id": "d13",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "source side effect free",
+      "targets": [
+        [
+          "guides/installation/",
+          "From npm"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03162800000018251
+    },
+    {
+      "id": "d14",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/1.0/",
+      "kind": "api",
+      "q": "isReactive()",
+      "targets": [
+        [
+          "api/core/isReactive/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.020860999999968044
+    },
+    {
+      "id": "d15",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/1.0/",
+      "kind": "negative",
+      "q": "bindLive",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.036073999999644
+    },
+    {
+      "id": "d16",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "negative",
+      "q": "zebra moon adapter",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.09113699999988967
+    },
+    {
+      "id": "d17",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "typo",
+      "q": "bindLvie",
+      "targets": [
+        [
+          "api/addons/bindLive/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04971500000010565
+    },
+    {
+      "id": "d18",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "Node workers",
+      "targets": [
+        [
+          "guides/universal-core/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04499699999996665
+    },
+    {
+      "id": "d19",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "when keys change",
+      "targets": [
+        [
+          "api/core/effect/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.02788200000031793
+    },
+    {
+      "id": "d24",
+      "split": "dev",
+      "corpus": "release",
+      "scope": "/docs/2.7/",
+      "kind": "negative",
+      "q": "zebra moon adapter",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04560899999978574
+    }
+  ]
+}

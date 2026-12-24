@@ -1,0 +1,110 @@
+{
+  "mode": "baseline",
+  "corpus": "ssr",
+  "base": "/lume-ssr/",
+  "split": "dev",
+  "inventory": {
+    "/": {
+      "rows": 67,
+      "bytes": 10216,
+      "gzipBytes": 1980,
+      "augmented": {
+        "bytes": 10216,
+        "gzipBytes": 1980
+      }
+    }
+  },
+  "script": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 6,
+  "result": [
+    {
+      "id": "d20",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "client disconnect",
+      "targets": [
+        [
+          "docs/extending/",
+          "Server integration"
+        ],
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ],
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.018798000000003867
+    },
+    {
+      "id": "d21",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "ambient global namespace",
+      "targets": [
+        [
+          "docs/api-reference/",
+          "Classic pragma"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.011306999999987966
+    },
+    {
+      "id": "d22",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "globally before validation",
+      "targets": [
+        [
+          "docs/api-reference/",
+          "use(plugin) / unuse(name)"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.019329999999968095
+    },
+    {
+      "id": "d23",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "heading",
+      "q": "Native Fetch servers",
+      "targets": [
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Runtime portability",
+          "heading": "Native Fetch servers",
+          "relative": "docs/portability/",
+          "hash": "#user-content-native-fetch-servers"
+        }
+      ],
+      "queryMedianMs": 0.12320499999998447
+    }
+  ]
+}
