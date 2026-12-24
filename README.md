@@ -226,6 +226,20 @@ Collection directories may not overlap; routes must stay under their own
 entry. Assets are copied into each collection's own `_assets/` directory.
 Set `noindex` for versions you do not want indexed by search engines.
 
+For a site-wide page such as a release catalogue, add an ordinary collection
+with `versioned: false`. It uses the same Markdown renderer and route checks,
+but neither appears in the documentation version chooser nor shows the
+chooser on its own pages. Ordinary collections are versioned by default.
+Use `theme.links` to expose the landing page in the header.
+
+```js
+{ label: 'Site pages', source: 'content/versions', entry: '/versions/',
+  versioned: false, search: false }
+```
+
+This is independent of indexing and search: the catalogue can appear in the
+sitemap even though it does not represent a documentation version.
+
 For an audited historical broken link, set an explicit
 `unavailableLinks: [{ file: 'docs/README.md', href: 'missing.md' }]` in its
 pinned `githubSource` collection. Lume Docs displays the link text with a

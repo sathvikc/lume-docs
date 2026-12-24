@@ -932,3 +932,41 @@ test('legacy SPA preview serves safe generated fallback only to valid local requ
         const response=await fetch(origin+route);assert.equal(response.status,404);assert.doesNotMatch(await response.text(),/PRIVATE_SENTINEL|<script>/);
     }
 });
+
+test('site-wide collection stays outside the docs version chooser',async t=>{
+    const {root}=await fixture(t);
+    await mkdir(path.join(root,'older'));await mkdir(path.join(root,'landing'));
+    await writeFile(path.join(root,'older/index.md'),'# Old');
+    await writeFile(path.join(root,'landing/index.md'),'# Documentation versions\n\n[Current](/docs/) and [Older](/docs/1.0/)');
+    const latest={label:'Current',source:'docs',entry:'/docs/'};
+    const old={label:'Older',source:'older',entry:'/docs/1.0/',noindex:true};
+    const landing={label:'Site pages',source:'landing',entry:'/versions/',versioned:false,search:false};
+    for(const base of ['/','/pkg/']){
+        const cfg={entry:'/docs/',base,siteUrl:'https://docs.example.invalid'+base,sitemap:true,search:true,
+            theme:{links:[{text:'Versions',href:'/versions/'}]},collections:[latest,old,landing]};
+        await build(cfg,root);
+        const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+        const intro=await read('docs/index.html'), older=await read('docs/1.0/index.html'), catalogue=await read('versions/index.html');
+        for(const doc of [intro,older]){
+            const picker=doc.match(/<nav aria-label="Documentation versions"[^>]*>(.*?)<\/nav>/s)?.[1];
+            assert.ok(picker);assert.match(picker,/Current/);assert.match(picker,/Older/);
+            assert.doesNotMatch(picker,/Site pages|versions\//);
+            assert.ok(doc.includes('href="'+base+'versions/"'));
+        }
+        assert.doesNotMatch(catalogue,/aria-label="Documentation versions"|class="search-link"|<script>/);
+        assert.ok(catalogue.includes('href="'+base+'docs/"'));
+        assert.ok(catalogue.includes('href="'+base+'docs/1.0/"'));
+        const sitemap=await read('sitemap.xml');
+        assert.ok(sitemap.includes('https://docs.example.invalid'+base+'versions/'));
+        assert.ok(!sitemap.includes('https://docs.example.invalid'+base+'docs/1.0/'));
+        const manifest=JSON.parse(await read('manifest.json'));
+        assert.ok(manifest.some(page=>page.route==='/versions/'));
+        await assert.rejects(read('versions/_search/index.html'),{code:'ENOENT'});
+        await assert.rejects(check({...cfg,collections:[latest,old,{...landing,versioned:'false'}]},root),/Each collection/);
+        await assert.rejects(check({...cfg,collections:[latest,old,{...landing,entry:'/DOCS/'}]},root),/entries must be distinct/);
+        await writeFile(path.join(root,'landing/index.md'),'# Documentation versions\n\n[Current](/docs/)');
+        await build({...cfg,collections:[latest,landing]},root);
+        await writeFile(path.join(root,'landing/index.md'),'# Documentation versions\n\n[Current](/docs/) and [Older](/docs/1.0/)');
+        assert.doesNotMatch(await read('docs/index.html'),/aria-label="Documentation versions"/);
+    }
+});

@@ -98,7 +98,8 @@ already installed for the original Lume.js site build.
 | --- | --- |
 | All 403 docs pages, ten pinned versions, manifest order, noindex and version selector | Implemented in combined fixture |
 | 46 legacy directory redirects | Implemented |
-| Home and versions catalogue pages | Not migrated |
+| Home | Not migrated |
+| Versions catalogue | Opt-in combined fixture, see below |
 | Legacy SPA hash/query/404 fallbacks for docs and explicit aliases | Implemented in combined fixture (requires browser JavaScript) |
 | Split changelog | Not migrated |
 | 11 live examples, pinned JS/CDN imports, metrics, llms files | Not migrated; separate source-only example catalog below |
@@ -167,3 +168,40 @@ all canonical links and serves each sitemap-listed page through the
 packed CLI's loopback preview. The original sitemap has 16 further routes
 outside this docs-only importer; the result does not claim full-site parity.
 No site is deployed and no crawler is contacted.
+
+
+## Version catalogue
+
+Run the same pinned ten-version importer with the optional site-wide landing
+collection:
+
+```sh
+node examples/lume-js-docs/import-versions.mjs ../lume-js ../original-site ../catalogue-docs /lume-js/
+```
+
+The additional `/versions/` page is generated Markdown, not copied source
+content or a client widget. Its ten rows use the same pinned version paths,
+release refs and release dates (Git commit dates) as the original site's
+version table. The source-manifest remains unchanged: the generated page
+has separate provenance in `versions-catalogue.json`, with hashes of the
+three original site-builder source files, source commit and generated Markdown.
+Every documentation version links to the catalogue in the header, but the
+catalogue is not included in the version chooser. There is no chooser on the
+catalogue itself and no search index for it.
+
+Install the packed CLI in a separate consumer, then compare against the
+original site's rendered version table and verify all 403 original source
+hashes, the 404 generated content routes, 48 sitemap entries (47 current
+docs plus the catalogue), and actual JavaScript-disabled browser navigation:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-versions.mjs ../lume-js ../original-site /absolute/path/to/installed/lume-docs/src/cli.js
+```
+
+The verifier expects the original pinned build under `/lume-js/`. A reference
+render of its pinned `versionsPage()` template with the pinned release set
+also suffices for this table comparison. It does not compare site chrome,
+claim original-site deployment, or migrate the remaining 15 non-doc sitemap
+routes, including the split changelog and runnable demos.

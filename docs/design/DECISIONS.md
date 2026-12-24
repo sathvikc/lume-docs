@@ -279,3 +279,23 @@ requests too. Otherwise the same bookmark could land on different sections
 depending on how it reached the site. Keep the previous incoming-fragment
 behavior for sites without this option. No new script or dependency is
 needed on reading pages.
+
+
+## 0.14.0: site-wide pages alongside versioned docs
+
+The pinned Lume.js migration has a public version landing page that is not
+another version. Adding it as an ordinary collection originally would put
+a misleading eleventh entry into the chooser on every docs page and a
+docs-version chooser on the catalogue itself. Instead, collections can
+explicitly set `versioned: false` and retain all existing graph, route,
+theme, search, source ownership and sitemap checks. Default chooser behavior
+is unchanged; with fewer than two participating versions the chooser is
+omitted. No additional browser script, data model for release versions,
+dependency or special catalogue renderer is introduced.
+
+The optional `import-versions.mjs` fixture reproduces the original version
+table as ordinary GFM Markdown, preserving the pinned commit dates,
+documentation routes and release links. It leaves the ten-version source
+manifest byte-for-byte untouched. Generated catalogue provenance is
+separate. This is one real non-doc route migrated, not a full-site migration:
+the split changelog and 14 other sitemap routes remain outside this fixture.

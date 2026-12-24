@@ -85,7 +85,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         if(item?.sitemap!==undefined)throw Error('sitemap belongs in the site config, not a collection');
         if(item?.legacySpa!==undefined)throw Error('legacySpa belongs in the site config, not a collection');
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
-            (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
+            (item.noindex!==undefined&&typeof item.noindex!=='boolean')||(item.versioned!==undefined&&typeof item.versioned!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const source=await canonicalIfPresent(await safePath(root,item.source));
         if(sourceRoots.some(other=>contains(other,source)||contains(source,other)))throw Error('Collection source directories must not overlap');
         sourceRoots.push(source);labels.add(item.label);
@@ -94,7 +94,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
             githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
-        collections.push({...collection,label:item.label,noindex:item.noindex??false,assetPrefix:collection.entry+'_assets/'});
+        collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
     }
     const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects,legacySpa:config.legacySpa});
     if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
@@ -143,7 +143,8 @@ function layout(c,page,pages,collections,legacyScript) {
     const byFile=new Map(pages.map(p=>[p.file,p]));
     const groupLink=g=>`<li class="nav-group"><details${g.open||current>=g.start&&current<g.end?' open':''}><summary>${esc(g.title)}</summary><ul>${g.children.map(item=>item.children?groupLink(item):navLink(byFile.get(item.file))).join('')}</ul></details></li>`;
     const navigation=c.navigation.length?c.navigation.map(groupLink).join(''):pages.map(navLink).join('');
-    const versions=collections.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${collections.map(group=>{
+    const versionGroups=collections.filter(group=>group.c.versioned!==false);
+    const versions=c.versioned!==false&&versionGroups.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
         const label=group.c.label+(equivalent?'':' (introduction)');
