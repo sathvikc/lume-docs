@@ -9,3 +9,11 @@
 The initial generator uses the upstream renderDocument and escapeHtml helpers directly. The minimal closure excludes JSX, external plugin registration, streaming and optional accessibility diagnostics; the generator's own layouts use escaped template strings. The four upstream modules are byte-identical to the packed artifact, not a fork. No plugin feature is included in this release.
 
 - Build ownership is checked again before replacement, with a per-project lock and backup recovery on conflicts. Preview checks ownership and returns a constant 404 response rather than reading an unverified error file. Finished output is readable by static hosting processes; staging remains private until complete. These are safeguards for cooperative local development, not a security boundary against adversarial filesystem races.
+
+## 0.2.0: adopt real existing documentation
+
+The Lume-SSR documentation uses links to the development branch alongside relative links to files outside the docs corpus. Rewriting the source Markdown would create a second version of the documentation and could alter code blocks. Instead, the optional `githubSource` configuration maps links from explicitly listed source refs to local documents, and delegates explicitly listed excluded files to immutable commit URLs. Unrecognized local destinations still fail validation. The importer copies six pinned files unchanged and records their checksums, and the generator adds a source link to each page. This is a narrow adoption feature, not a generic network fetcher, source plugin API or dependency on GitHub during generation. Omitted external files are not copied; callers verify the allowlist against their checkout. The importer verifies file existence without reading the omitted files.
+
+We kept predictable route-sorted navigation and the existing theme rather than introducing a navigation DSL before real use. Versioned docs collections, custom themes and search remain separate milestones.
+
+The real API reference exposed a mobile layout overflow (60 px at 320 px width), and Axe reported an unreachable horizontally scrollable code block. The theme now wraps long API names while preserving scrollable code, and generated code/table regions accept keyboard focus with a visible outline.

@@ -7,7 +7,7 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.1.0.tgz
+npm install -D /path/to/lume-docs-0.2.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -33,8 +33,31 @@ Use `index.md` or `README.md` as the homepage and directory index. Other Markdow
 
 `lume-docs check` validates without writing output. The generator rejects unsafe links, symlinks and overlapping paths, and only replaces builds that it previously marked as its own. Builds are exclusive per project. If an interrupted build leaves a lock, confirm no build is running before removing `.lume-build-lock/`. If a conflicting output appears during replacement, the previous site is preserved in a recovery directory named in the error. These checks protect ordinary project changes, not a hostile process modifying files during a build. Config is trusted executable JavaScript. Markdown HTML is disabled; fenced code is text. External links are not downloaded.
 
+## Import existing GitHub docs
+
+If your Markdown files are copied unchanged from a GitHub repository, set
+`githubSource` to map existing branch links to the local pages or to the exact
+pinned source. Keep the original repository-relative file layout inside
+`source`.
+
+```js
+githubSource: {
+  repository: 'owner/project',
+  commit: '0123456789012345678901234567890123456789',
+  refs: ['main'],
+  externalFiles: ['SECURITY.md', 'examples/demo.js']
+}
+```
+
+Use the real full commit SHA. `refs` lists explicit branch or tag names to
+translate. Included documents stay local; excluded files must be listed in
+`externalFiles` to resolve against GitHub. A misspelled document or local
+heading still fails the build. Each page has a pinned source link. See the
+[Lume-SSR example](examples/lume-ssr-docs/README.md) for a complete real
+documentation import.
+
 ## Status
 
-0.1.0 is the first implementation. The site builds its own three guides with `npm run build`. Search, versioned sources, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+0.2.0 adds pinned source links for existing GitHub documentation. The first release, 0.1.0, established the Markdown generator. The site builds its own three guides with `npm run build`. Search, versioned sources, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).

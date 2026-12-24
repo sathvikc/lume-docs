@@ -36,7 +36,7 @@ async function preview(c,port){
     }).listen(port,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:'+port+c.base));
 }
 try{
-    if(command==='--version')console.log('0.1.0');
+    if(command==='--version')console.log('0.2.0');
     else if(command==='init')await init();
     else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');}
     else if(command==='preview')await preview(await normalizeConfig(await config(),cwd),Number(process.argv[3]??4173));

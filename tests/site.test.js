@@ -22,7 +22,7 @@ test('builds deterministic static pages, links, headings and inert content at su
     await build(cfg,root);
     const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
     const home=await read('index.html'), guide=await read('guide/setup/index.html');
-    assert.match(home,/Home &amp; hello/);assert.match(home,/<table>/);assert.doesNotMatch(home,/<script>/);assert.match(home,/&#x3C;script>/);
+    assert.match(home,/Home &amp; hello/);assert.match(home,/<table tabindex="0">/);assert.doesNotMatch(home,/<script>/);assert.match(home,/&#x3C;script>/);
     assert.match(home,/href="\/project\/guide\/setup\/#user-content-run"/);
     assert.match(home,/href="https:\/\/example.invalid\/project\/"/);assert.match(guide,/id="user-content-run-1"/);
     assert.match(home,/aria-current="page"/);assert.match(home,/rel="stylesheet"/);assert.doesNotMatch(home,/<\/title>,/);
@@ -120,4 +120,34 @@ test('replacement rollback restores the site or preserves backup on conflict',as
     assert.equal(await readFile(path.join(out,'preserve'),'utf8'),'unrelated');
     const backup=(await readdir(root)).find(f=>f.startsWith('.lume-old-'));
     assert.deepEqual(await readFile(path.join(root,backup,'site/index.html')),original);
+});
+
+test('pinned GitHub source links resolve locally or to explicit external files',async t=>{
+    const {root,set}=await fixture(t);
+    const githubSource={repository:'owner/project',commit:'a'.repeat(40),refs:['feature/docs'],externalFiles:['SECURITY.md','examples/demo.js']};
+    const original='https://github.com/owner/project/blob/feature/docs/';
+    const pinned='https://github.com/owner/project/blob/'+githubSource.commit+'/';
+    const c={base:'/demo/',githubSource};
+    await set('index.md','# Home\n\n[Guide]('+original+'guide/setup.md#run)\n\n[Security](SECURITY.md)\n\n[Example]('+original+'examples/demo.js#L12)\n\n[Other branch](https://github.com/owner/project/blob/main/README.md)\n\n![Logo](guide/logo.png)\n\n[Text](guide/file.txt)');
+    // Synthetic image bytes are copied, not interpreted by the generator.
+    await writeFile(path.join(root,'docs/guide/logo.png'),Buffer.from([1,2,3]));
+    await writeFile(path.join(root,'docs/guide/file.txt'),'example');
+    await build(c,root);
+    const html=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    assert.match(html,/href="\/demo\/guide\/setup\/#user-content-run"/);
+    assert.ok(html.includes('href="'+pinned+'SECURITY.md"'));
+    assert.ok(html.includes('href="'+pinned+'examples/demo.js#L12"'));
+    assert.ok(html.includes('href="'+pinned+'index.md"'));
+    assert.ok(html.includes('href="https://github.com/owner/project/blob/main/README.md"'));
+    assert.ok(html.includes('src="/demo/guide/logo.png"'));
+    assert.ok(html.includes('href="/demo/guide/file.txt"'));
+    assert.deepEqual(await readFile(path.join(root,'dist-docs/guide/logo.png')),Buffer.from([1,2,3]));
+    await set('index.md','# Home\n\n[Unknown]('+original+'typo.md)');
+    await assert.rejects(check(c,root),/Broken or unsafe URL/);
+    await set('index.md','# Home\n\n[Bad anchor]('+original+'guide/setup.md#nope)');
+    await assert.rejects(check(c,root),/Broken or unsafe URL/);
+    await set('index.md','# Home\n\n[Encoded slash]('+original+'guide%2fsetup.md)');
+    await assert.rejects(check(c,root),/Broken or unsafe URL/);
+    await assert.rejects(check({githubSource:{...githubSource,commit:'main'}},root),/full commit SHA/);
+    await assert.rejects(check({githubSource:{...githubSource,externalFiles:['../secret']}},root),/safe paths/);
 });

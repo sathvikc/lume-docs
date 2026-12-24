@@ -12,6 +12,7 @@ import { visit } from 'unist-util-visit';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { escapeHtml } from '../vendor/ssr/src/core/utils.js';
 import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
+import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -52,7 +53,7 @@ export async function normalizeConfig(config={}, cwd=process.cwd()) {
         if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash||u.pathname!==base)throw new Error('siteUrl must be an HTTP(S) URL ending at base');
         siteUrl=u.href;
     }
-    return {root,source,outDir,base,title,siteUrl};
+    return {root,source,outDir,base,title,siteUrl,githubSource:normalizeGithubSource(config.githubSource)};
 }
 async function inventory(root, dir=root) {
     const found=[];
@@ -84,7 +85,7 @@ function layout(c,page,pages) {
     const html = stringify.stringify(page.tree);
     return renderDocument({
         head: `<title>${esc(page.title+' | '+c.title)}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#content">Skip to content</a><header><a href="${esc(c.base)}">${esc(c.title)}</a></header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="content"><article><h1>${esc(page.title)}</h1>${html}</article><nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+pages[current-1].title):''}${current<pages.length-1?link(pages[current+1],pages[current+1].title+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
+        body: `<a class="skip" href="#content">Skip to content</a><header><a href="${esc(c.base)}">${esc(c.title)}</a></header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="content"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+pages[current-1].title):''}${current<pages.length-1?link(pages[current+1],pages[current+1].title+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
     });
 }
 async function prepare(config,cwd) {
@@ -100,6 +101,8 @@ async function prepare(config,cwd) {
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set();
             visit(tree,'element',(node,index,parent)=>{
+                // Scrollable code blocks and tables must be reachable by keyboard.
+                if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(/^h[1-6]$/.test(node.tagName)){
@@ -120,18 +123,25 @@ async function prepare(config,cwd) {
         const prop=image?'src':'href', value=node.properties[prop];
         const fail=()=>{throw new Error('Broken or unsafe URL in '+page.file+': '+String(value));};
         if(typeof value!=='string'||!value||/[\\\u0000-\u0020]/.test(value)||value.startsWith('//'))fail();
+        let pathname,fragment;
         if(/^[a-z][a-z\d+.-]*:/i.test(value)){
             if(image)fail();
             let u;try{u=new URL(value);}catch{fail();}
-            if((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'){node.properties[prop]=u.href;return;}fail();
+            if(!((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'))fail();
+            try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
+            if(!pathname){node.properties[prop]=u.href;return;}
+        } else {
+            let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail();}
+            if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname))fail();
+            // A path outside the corpus is not a local navigation target.
+            try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
         }
-        let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail();}
-        if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname))fail();
-        let pathname,fragment;try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
         const dest=sourceMap.get(pathname)||routes.get(pathname);
         if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,pathname);return;}
         if(dest){const id=fragment?'user-content-'+fragment:'';if(id&&!dest.ids.has(id))fail();node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
-        if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,pathname);return;}fail();
+        if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,pathname);return;}
+        if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
+        fail();
     });
     return {c,pages,assets};
 }
