@@ -1,4 +1,4 @@
-import { readFile, readdir, lstat, realpath, mkdir, writeFile, copyFile, mkdtemp, rename, rm } from 'node:fs/promises';
+import { readFile, readdir, lstat, realpath, mkdir, writeFile, copyFile, mkdtemp, rm, chmod, rmdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unified } from 'unified';
@@ -11,6 +11,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit } from 'unist-util-visit';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { escapeHtml } from '../vendor/ssr/src/core/utils.js';
+import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -18,7 +19,6 @@ const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const contains = (a,b) => {const rel = path.relative(a,b);return rel === '' || (!rel.startsWith('..'+path.sep) && rel !== '..' && !path.isAbsolute(rel));};
 const exists = async p => {try{return await lstat(p);}catch(e){if(e.code==='ENOENT')return null;throw e;}};
-const marker = '.lume-docs-output';
 const imageTypes = /\.(png|jpe?g|gif|webp|avif|ico)$/i;
 
 export const defineConfig = config => config;
@@ -140,22 +140,36 @@ export async function check(config={},cwd=process.cwd()) {
     return {pages:pages.length,assets:assets.size};
 }
 export async function build(config={},cwd=process.cwd()) {
-    const {c,pages,assets}=await prepare(config,cwd);
-    const old=await exists(c.outDir);
-    if(old&&(!old.isDirectory()||old.isSymbolicLink()||(await exists(path.join(c.outDir,marker)))?.isFile()!==true||await readFile(path.join(c.outDir,marker),'utf8')!=='lume-docs\n'))throw new Error('Refusing to replace a directory not created by Lume Docs: '+c.outDir);
-    const stage=await mkdtemp(path.join(c.root,'.lume-stage-'));
-    const write=async(f,data)=>{const dest=path.join(stage,f);await mkdir(path.dirname(dest),{recursive:true});await writeFile(dest,data);};
-    let backup;
-    try{
+    const c = await normalizeConfig(config,cwd);
+    const lock = path.join(c.root,'.lume-build-lock');
+    try { await mkdir(lock); }
+    catch(e) {
+        if(e.code==='EEXIST') throw new Error('Another build is running; if interrupted, check that no build is running before removing '+lock);
+        throw e;
+    }
+    let stage;
+    try {
+        const old = await ownedOutput(c.outDir);
+        const {pages,assets} = await prepare(config,cwd);
+        stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
+        const write = async(f,data) => {
+            const dest = path.join(stage,f);
+            await mkdir(path.dirname(dest),{recursive:true});
+            await writeFile(dest,data);
+        };
         for(const page of pages)await write(page.route.slice(1)+'index.html',await layout(c,page,pages));
         for(const [f] of assets){const dest=path.join(stage,f.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(c.source,f.slice(1)),dest);}
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
         await write('manifest.json',JSON.stringify(pages.map(({route,title,headings})=>({route,title,headings})),null,2)+'\n');
-        await write('.nojekyll','');await write(marker,'lume-docs\n');
+        await write('.nojekyll','');await write(marker,markerText);
         await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(c.base)}">Back to documentation</a></main>`}));
-        if(old){backup=await mkdtemp(path.join(c.root,'.lume-old-'));await rename(c.outDir,path.join(backup,'site'));}
-        try{await rename(stage,c.outDir);}catch(e){if(backup)await rename(path.join(backup,'site'),c.outDir);throw e;}
-        if(backup)await rm(backup,{recursive:true,force:true});
-    }finally{await rm(stage,{recursive:true,force:true});}
-    return {pages:pages.length,assets:assets.size,outDir:c.outDir};
+        // Staging remains private until the static site is complete.
+        await chmod(stage,0o755);
+        await replaceOutput(c.root,c.outDir,stage,old);
+        stage=undefined;
+        return {pages:pages.length,assets:assets.size,outDir:c.outDir};
+    } finally {
+        try { if(stage) await rm(stage,{recursive:true,force:true}); }
+        finally { await rmdir(lock); }
+    }
 }

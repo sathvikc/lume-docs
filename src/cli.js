@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build,check,normalizeConfig } from './index.js';
+import { ownedOutput } from './output.js';
 const cwd=process.cwd();
 const command=process.argv[2];
 const help='Usage: lume-docs init | build | check | preview [port]';
@@ -18,11 +19,11 @@ async function init(){
 async function preview(c,port){
     if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
     const root=await realpath(c.outDir);
-    if(root!==c.outDir||(await lstat(path.join(root,'.lume-docs-output'))).isSymbolicLink())throw new Error('Invalid build output');
+    if(root!==c.outDir||!await ownedOutput(root))throw new Error('Invalid build output');
     const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
     createServer(async(req,res)=>{
         try{
-            if(!['GET','HEAD'].includes(req.method))throw Error();
+            if(!['GET','HEAD'].includes(req.method)||!await ownedOutput(root))throw Error();
             const p=req.url.split('?')[0];if(!p.startsWith(c.base)||/%2f|%5c/i.test(p))throw Error();
             let rel=decodeURIComponent(p.slice(c.base.length));
             if(rel.split('/').some(s=>s.startsWith('.')||s.includes('\\')||s.includes('\0')))throw Error();
@@ -31,7 +32,7 @@ async function preview(c,port){
             if((await lstat(full)).isDirectory())full=path.join(full,'index.html');
             if(await realpath(full)!==full||!(await lstat(full)).isFile())throw Error();
             const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
-        }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8'});res.end(req.method==='HEAD'?undefined:await readFile(path.join(root,'404.html')).catch(()=>Buffer.from('Not found')));}
+        }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>');}
     }).listen(port,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:'+port+c.base));
 }
 try{

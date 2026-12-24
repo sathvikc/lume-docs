@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp,mkdir,writeFile,readFile,rm,symlink,readdir } from 'node:fs/promises';
+import { mkdtemp,mkdir,writeFile,readFile,rm,symlink,readdir,stat,rename } from 'node:fs/promises';
 import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { build,check } from '../src/index.js';
 async function fixture(t){
@@ -40,7 +42,7 @@ test('refuses collisions, overlap, symlink and unowned output',async t=>{
     await assert.rejects(check({outDir:'docs'},root),/separate/);
     await assert.rejects(check({source:'../x'},root),/Invalid project path/);
     await set('README.md','# Collision');await assert.rejects(check({},root),/collision/);
-    await rm(path.join(root,'docs/README.md'));await symlink('/etc/passwd',path.join(root,'docs/private.txt'));await assert.rejects(check({},root),/Symlink/);
+    await rm(path.join(root,'docs/README.md'));await writeFile(path.join(root,'sentinel.txt'),'synthetic private data');await symlink(path.join(root,'sentinel.txt'),path.join(root,'docs/private.txt'));await assert.rejects(check({},root),/Symlink/);
     await rm(path.join(root,'docs/private.txt'));await mkdir(path.join(root,'dist-docs'));await writeFile(path.join(root,'dist-docs/preserve'),'safe');
     await assert.rejects(build({},root),/Refusing/);assert.equal(await readFile(path.join(root,'dist-docs/preserve'),'utf8'),'safe');
 });
@@ -53,4 +55,69 @@ test('GFM footnote ref and return links target generated anchors',async t=>{
     assert.match(html,/href="\/#user-content-user-content-fn-n"/);
     assert.match(html,/id="user-content-user-content-fn-n"/);
     assert.match(html,/href="\/#user-content-user-content-fnref-n"/);
+});
+
+test('output ownership, permission and exclusive builds',async t=>{
+    const {root}=await fixture(t), out=path.join(root,'dist-docs'), marker=path.join(out,'.lume-docs-output');
+    const results=await Promise.allSettled([build({},root),build({},root)]);
+    assert.equal(results.filter(r=>r.status==='fulfilled').length,1);
+    assert.match(results.find(r=>r.status==='rejected').reason.message,/Another build/);
+    if(process.platform!=='win32')assert.equal((await stat(out)).mode&0o777,0o755);
+    const old=await readFile(path.join(out,'index.html'));
+    await writeFile(marker,'wrong');
+    await assert.rejects(build({},root),/Refusing/);
+    assert.deepEqual(await readFile(path.join(out,'index.html')),old);
+    await rm(marker);await writeFile(path.join(root,'sentinel.txt'),'lume-docs\n');
+    await symlink(path.join(root,'sentinel.txt'),marker);
+    await assert.rejects(build({},root),/Refusing/);
+    await rename(out,path.join(root,'saved'));
+    await symlink(path.join(root,'saved'),out);
+    await assert.rejects(build({},root),/Symlink/);
+    assert.deepEqual(await readFile(path.join(root,'saved/index.html')),old);
+    assert.equal(await readFile(path.join(root,'sentinel.txt'),'utf8'),'lume-docs\n');
+});
+
+test('preview never serves symlinked 404 or invalid ownership',async t=>{
+    const {root}=await fixture(t);
+    await build({},root);
+    const sentinel=path.join(root,'sentinel.txt'), out=path.join(root,'dist-docs');
+    await writeFile(sentinel,'DO_NOT_EXPOSE_SYNTHETIC_SENTINEL');
+    const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+    const child=spawn(process.execPath,[cli,'preview','4197'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>{child.kill();});
+    await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('exit',reject);});
+    await rm(path.join(out,'404.html')); await symlink(sentinel,path.join(out,'404.html'));
+    for(const route of ['/missing/','/404.html']){
+        const r=await fetch('http://127.0.0.1:4197'+route);
+        assert.equal(r.status,404); assert.doesNotMatch(await r.text(),/DO_NOT_EXPOSE/);
+    }
+    await writeFile(path.join(out,'.lume-docs-output'),'wrong');
+    assert.equal((await fetch('http://127.0.0.1:4197/')).status,404);
+});
+
+test('replacement rollback restores the site or preserves backup on conflict',async t=>{
+    const {root}=await fixture(t), out=path.join(root,'dist-docs');
+    const {ownedOutput,replaceOutput}=await import('../src/output.js');
+    await build({},root);
+    const original=await readFile(path.join(out,'index.html'));
+    const stage=await mkdtemp(path.join(root,'.test-stage-'));
+    // A failed final move with no conflicting output restores the old site.
+    await assert.rejects(replaceOutput(root,out,stage,await ownedOutput(out),async(a,b)=>{
+        if(a===stage)throw Error('Synthetic move failure');
+        return rename(a,b);
+    }),/Synthetic move failure/);
+    assert.deepEqual(await readFile(path.join(out,'index.html')),original);
+    // A competing output appears at the final move. Never overwrite it,
+    // nor delete the last good site when automatic rollback cannot proceed.
+    await assert.rejects(replaceOutput(root,out,stage,await ownedOutput(out),async(a,b)=>{
+        if(a===stage){
+            await mkdir(out);
+            await writeFile(path.join(out,'preserve'),'unrelated');
+            throw Error('Synthetic output conflict');
+        }
+        return rename(a,b);
+    }),/previous site preserved at/);
+    assert.equal(await readFile(path.join(out,'preserve'),'utf8'),'unrelated');
+    const backup=(await readdir(root)).find(f=>f.startsWith('.lume-old-'));
+    assert.deepEqual(await readFile(path.join(root,backup,'site/index.html')),original);
 });

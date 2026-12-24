@@ -7,3 +7,5 @@
 - Defer search, manifest overrides, versioning, plugins, dev watcher and theme customization until real adopter use.
 
 The initial generator uses the upstream renderDocument and escapeHtml helpers directly. The minimal closure excludes JSX, external plugin registration, streaming and optional accessibility diagnostics; the generator's own layouts use escaped template strings. The four upstream modules are byte-identical to the packed artifact, not a fork. No plugin feature is included in this release.
+
+- Build ownership is checked again before replacement, with a per-project lock and backup recovery on conflicts. Preview checks ownership and returns a constant 404 response rather than reading an unverified error file. Finished output is readable by static hosting processes; staging remains private until complete. These are safeguards for cooperative local development, not a security boundary against adversarial filesystem races.
