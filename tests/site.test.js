@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp,mkdir,writeFile,readFile,rm,symlink,readdir,stat,rename } from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { get } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { build,check } from '../src/index.js';
@@ -271,4 +272,72 @@ test('collection theme inherits defaults and layers CSS in the documented order'
     const styles=html=>[...html.matchAll(/href="\/_lume\/(custom-[a-f0-9]+\.css)"/g)].map(m=>m[1]);
     assert.equal(styles(latest).length,1);assert.equal(styles(older).length,2);assert.equal(styles(older)[0],styles(latest)[0]);
     assert.equal(await readFile(path.join(root,'dist-docs/_lume',styles(older)[1]),'utf8'),'body{color:blue}');
+});
+
+test('watched preview builds initially, updates safely, keeps last good output and applies repaired edits',async t=>{
+    const {root,set}=await fixture(t);
+    const conf=path.join(root,'lume.config.mjs');
+    await writeFile(conf,"export default {base:'/project/',theme:{css:'theme.css'}}");
+    await writeFile(path.join(root,'theme.css'),'body{color:green}');
+    const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+    const child=spawn(process.execPath,[cli,'preview','--watch','4198'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>child.kill());
+    let logs=''; child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+    async function until(predicate){
+        const end=Date.now()+12000;
+        while(Date.now()<end){if(await predicate())return;await new Promise(r=>setTimeout(r,100));}
+        assert.fail('Timed out: '+logs);
+    }
+    await until(()=>logs.includes('Preview: http://127.0.0.1:4198/project/'));
+    const page=async()=>{const r=await fetch('http://127.0.0.1:4198/project/');assert.equal(r.status,200);return r.text();};
+    const initial=await page();assert.match(initial,/Home &amp; hello/);
+    const prod=await readFile(path.join(root,'dist-docs/index.html'),'utf8');assert.equal(initial,prod);
+    await set('index.md','# Updated\n\n[Guide](guide/setup.md)');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===2);
+    assert.match(await page(),/Updated/);
+    const good=await page();
+    await set('index.md','# Invalid\n\n[Missing](missing.md)');
+    await until(()=>logs.includes('Preview rebuild failed'));
+    assert.equal(await page(),good);
+    await set('index.md','# Repaired');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===3);
+    assert.match(await page(),/Repaired/);
+    await writeFile(path.join(root,'theme.css'),'body{color:blue}');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===4);
+    const updated=await page();assert.notEqual(updated,good);
+    const css=updated.match(/href="([^"]+custom-[^"]+\.css)"/)[1];
+    assert.equal(await (await fetch('http://127.0.0.1:4198'+css)).text(),'body{color:blue}');
+    const status=await new Promise((resolve,reject)=>get('http://127.0.0.1:4198/project/',{headers:{Host:'untrusted.example.invalid'}},r=>{r.resume();resolve(r.statusCode);}).on('error',reject));
+    assert.equal(status,404);
+    await writeFile(conf,"export default {base:'/other/'}");
+    await until(()=>logs.includes('Configuration changed'));
+    assert.match(await page(),/Repaired/);
+    assert.equal((await fetch('http://127.0.0.1:4198/other/')).status,404);
+});
+
+test('cross-site authoring samples reveal supported subset and explicit unsupported formats',async t=>{
+    const root=await mkdtemp(path.join(os.tmpdir(),'lume-formats-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    for(const base of ['/','/sample/']){
+        const source=path.join(root,'docs');await mkdir(source,{recursive:true});
+        const put=(name,data)=>writeFile(path.join(source,name),data);
+        // Original, minimal analogues of documented source conventions.
+        await put('index.md','# Handbook\n\n[Guide](guide.md#topic)\n\n| Name | State |\n| --- | --- |\n| Test | Ready |');
+        await put('guide.md','# Guide\n\n## Topic\n\n> [!NOTE]\n> Note text\n\n:::tip\nTip text\n:::\n\n```js\nconsole.log(1);\n```');
+        const cfg={base,navigation:[{title:'Guide',pages:[{file:'index.md',route:'/',title:'Handbook'},{file:'guide.md',route:'/guide/',title:'Guide'}]}]};
+        assert.equal((await build(cfg,root)).pages,2);
+        const home=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+        const guide=await readFile(path.join(root,'dist-docs/guide/index.html'),'utf8');
+        assert.match(home,/<table/);assert.ok(home.includes(base+'guide/#user-content-topic'));
+        assert.match(guide,/\[!NOTE\]/);assert.match(guide,/:::tip/); // unconverted framework directives
+        for(const filename of ['component.mdx','page.mdoc','page.adoc','page.rst','page.markdown','page.html','openapi.json']){
+            await put(filename,'fixture');
+            await assert.rejects(check(cfg,root),/Unsupported content file/);
+            await rm(path.join(source,filename));
+        }
+        await put('guide.md','---\ntitle: Metadata guide\n---\n\n## Topic');
+        await build(cfg,root);
+        const meta=await readFile(path.join(root,'dist-docs/guide/index.html'),'utf8');
+        assert.match(meta,/title: Metadata guide/); // not interpreted as metadata
+    }
 });

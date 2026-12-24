@@ -90,3 +90,16 @@ cannot disappear accidentally. CSS layering is ordered, collection
 settings replace site settings except CSS. Layout replacement and semantic
 extension slots remain separate milestones requiring real users and
 explicit trust/validation contracts.
+
+## 0.6.0: local editing and compatibility
+
+Add an explicit `preview --watch` switch rather than a second generator or
+production live-reload script. It reuses the validated build and owned output
+replacement; successful edits become visible after a browser refresh. Broken
+edits retain the last good output. Poll source and configured theme asset
+metadata serially, avoid node_modules and output scans, and require a restart
+when config changes. No draft/publication workflow is implied. Keep loopback
+binding, validate Host, disable preview caching, and preserve static reader
+HTML. A future separate authoring portal can build from private draft worktrees.
+See [COMPATIBILITY.md](COMPATIBILITY.md) for other documentation systems,
+formats, capability tests, and editor roadmap.

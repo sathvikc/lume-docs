@@ -7,13 +7,15 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.5.0.tgz
+npm install -D /path/to/lume-docs-0.6.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
 ```
 
-Open the printed local URL. Edit Markdown in `docs/`; rebuild to see changes.
+Open the printed local URL. For editing, run `npx lume-docs preview --watch` instead; it builds once and rebuilds when content or configured theme assets change. Refresh the browser after the terminal reports a successful rebuild. Broken links or invalid files leave the last valid site available, with an error in the terminal; correcting the file triggers another build. If you change configuration (or its imported modules), restart preview. Both modes listen only on loopback; an optional port can appear before or after `--watch`. The watch mode writes the same owned output as `build`; it does not publish anything or treat pages as drafts. Do not deploy that directory while editing unpublished material. For a draft branch, keep its worktree and output separate from the published checkout.
+
+See [cross-site compatibility and future authoring](docs/design/COMPATIBILITY.md) for the planned format and editing support.
 
 ## Configure
 
