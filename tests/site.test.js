@@ -230,3 +230,43 @@ test('historical missing links require pinned exact exceptions and stale excepti
     await assert.rejects(check({githubSource,unavailableLinks},root),/Unused unavailable link/);
     await assert.rejects(check({githubSource,unavailableLinks:[{file:'index.md',href:'javascript:alert(1)'}]},root),/relative link/);
 });
+
+test('theme customizes without changing safe text, route/base, defaults or output ownership',async t=>{
+    const {root}=await fixture(t);
+    await writeFile(path.join(root,'brand.css'),':root{--accent:#6b21a8}');
+    await writeFile(path.join(root,'logo.png'),Buffer.from('synthetic logo'));
+    const theme={brand:'Brand <script>',logo:'logo.png',css:'brand.css',links:[{text:'Guide <x>',href:'/guide/setup/'},{text:'Repo',href:'https://example.invalid/'}],announcement:'Notice <b>',footer:'Footer & team',toc:false,pager:false};
+    const cfg={base:'/project/',theme};
+    await check(cfg,root);await build(cfg,root);
+    const out=path.join(root,'dist-docs'),html=await readFile(path.join(out,'index.html'),'utf8');
+    assert.match(html,/Brand &lt;script&gt;/);assert.match(html,/Guide &lt;x&gt;/);
+    assert.match(html,/href="\/project\/guide\/setup\/"/);assert.match(html,/Notice &lt;b&gt;/);
+    assert.match(html,/Footer &amp; team/);assert.doesNotMatch(html,/aria-label="On this page"|aria-label="Page navigation"/);
+    assert.match(html,/aria-label="Documentation"/);assert.match(html,/class="skip"/);
+    const css=html.match(/href="\/project\/(_lume)\/(custom-[a-f0-9]+\.css)"/)[2];
+    assert.equal(await readFile(path.join(out,'_lume',css),'utf8'),':root{--accent:#6b21a8}');
+    for(const bad of [{css:'../brand.css'},{logo:'brand.css'},{links:[{text:'bad',href:'javascript:alert(1)'}]},{links:[{text:'bad',href:'/missing/'}]},{toc:'false'},{missing:true}]){
+        await assert.rejects(check({theme:bad},root));await assert.rejects(build({theme:bad},root));
+        assert.equal(await readFile(path.join(out,'index.html'),'utf8'),html);
+    }
+    await symlink(path.join(root,'brand.css'),path.join(root,'linked.css'));
+    await assert.rejects(check({theme:{css:'linked.css'}},root),/Symlink/);
+});
+
+test('collection theme inherits defaults and layers CSS in the documented order',async t=>{
+    const {root}=await fixture(t);
+    await mkdir(path.join(root,'older'));await writeFile(path.join(root,'older/index.md'),'# Older');
+    await writeFile(path.join(root,'base.css'),'body{color:purple}');await writeFile(path.join(root,'older.css'),'body{color:blue}');
+    const cfg={theme:{brand:'Common',footer:'Shared',css:'base.css'},collections:[
+        {label:'Latest',source:'docs',entry:'/docs/'},
+        {label:'Older',source:'older',entry:'/older/',theme:{brand:'Older docs',footer:'',css:'older.css',toc:false}}
+    ]};
+    await build(cfg,root);
+    const read=f=>readFile(path.join(root,'dist-docs',f,'index.html'),'utf8');
+    const latest=await read('docs'),older=await read('older');
+    assert.match(latest,/>Common<\/a>/);assert.match(latest,/>Shared<\/footer>/);
+    assert.match(older,/>Older docs<\/a>/);assert.doesNotMatch(older,/site-footer|On this page/);
+    const styles=html=>[...html.matchAll(/href="\/_lume\/(custom-[a-f0-9]+\.css)"/g)].map(m=>m[1]);
+    assert.equal(styles(latest).length,1);assert.equal(styles(older).length,2);assert.equal(styles(older)[0],styles(latest)[0]);
+    assert.equal(await readFile(path.join(root,'dist-docs/_lume',styles(older)[1]),'utf8'),'body{color:blue}');
+});

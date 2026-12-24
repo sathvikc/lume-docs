@@ -36,4 +36,13 @@ search engine indexing with `noindex`. The version picker links to the
 equivalent source file in another version; if absent it opens that
 version's introduction. Relative links remain within the current version.
 
+## Theme
+
+The default theme needs no configuration. Add a `theme` object for brand
+text, logo, header links, announcement and footer; use a project CSS file to
+change colors or layout tokens. Site theme settings apply to each collection
+unless overridden; collection CSS layers after shared CSS. See the
+[project README](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs#customize-the-site)
+for examples and the full token list.
+
 [Back to overview](index.md)

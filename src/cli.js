@@ -36,7 +36,7 @@ async function preview(c,port){
     }).listen(port,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:'+port+c.base.slice(0,-1)+c.entry));
 }
 try{
-    if(command==='--version')console.log('0.4.0');
+    if(command==='--version')console.log('0.5.0');
     else if(command==='init')await init();
     else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');}
     else if(command==='preview')await preview(await normalizeConfig(await config(),cwd),Number(process.argv[3]??4173));

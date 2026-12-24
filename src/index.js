@@ -15,6 +15,7 @@ import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
 import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
+import { mergeTheme, prepareTheme } from './theme.js';
 import { createHash } from 'node:crypto';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
@@ -58,7 +59,8 @@ async function normalizeSingle(config={}, cwd=process.cwd()) {
     }
     const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
-    return {root,source,outDir,base,title,siteUrl,githubSource,...options};
+    const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
+    return {root,source,outDir,base,title,siteUrl,githubSource,theme,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -73,7 +75,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks},cwd);
+            githubSource:item.githubSource,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
         if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
             throw Error('Collection source directories must not overlap');
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
@@ -123,9 +125,13 @@ function layout(c,page,pages,collections) {
     // The article fragment is the only unsescaped value: it came from
     // the sanitized Markdown AST, not directly from source text.
     const html = stringify.stringify(page.tree);
+    const theme=c.theme;
+    const themeLinks=theme.links.length?`<nav class="header-links" aria-label="Site links"><ul>${theme.links.map(({text,url})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}">${esc(text)}</a></li>`).join('')}</ul></nav>`:'';
+    const brand=theme.brand??c.title;
+    const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
-        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${esc(c.title)}</a>${versions}</header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
+        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${theme.toc?'':' no-toc'}"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}</main>${theme.toc?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -223,11 +229,18 @@ async function prepare(config,cwd) {
         for(const asset of group.assets.values())belongs(asset.route);
         collections.push(group);
     }
+    const themeAssets=new Map();
+    for(const {c:collection} of collections){
+        for(const {url} of collection.theme.links)if(url.startsWith('/')&&!allRoutes.has(url))throw Error('Theme link does not target a page: '+url);
+        for(const asset of [...collection.theme.css,...(collection.theme.logo?[collection.theme.logo]:[])]){
+            if(!themeAssets.has(asset.route)){reserve(asset.route.slice(1));themeAssets.set(asset.route,asset);}
+        }
+    }
     const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes));
     const redirects=resolveRedirects(c,allRoutes,reserve);
     const pages=collections.flatMap(group=>group.pages);
     const assets=collections.flatMap(group=>[...group.assets.values()]);
-    return {c,pages,assets,redirects,collections,unavailableLinks};
+    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets};
 }
 // Only redirect pages use a script, to preserve an incoming old fragment.
 // Restrict CSP to that exact script; the meta refresh and link work without it.
@@ -256,7 +269,7 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects,collections,unavailableLinks} = await prepare(config,cwd);
+        const {pages,assets,redirects,collections,unavailableLinks,themeAssets} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
@@ -265,6 +278,7 @@ export async function build(config={},cwd=process.cwd()) {
         };
         for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections));
         for(const asset of assets){const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
+        for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings})=>({route,title,headings,...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){

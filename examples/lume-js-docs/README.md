@@ -32,7 +32,7 @@ cd ../lume-docs
 node examples/lume-js-docs/import-all.mjs ../lume-js ../original-site ../all-docs /lume-js/
 npm pack
 cd ../all-docs
-npm install -D ../lume-docs/lume-docs-0.4.0.tgz
+npm install -D ../lume-docs/lume-docs-0.5.0.tgz
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview

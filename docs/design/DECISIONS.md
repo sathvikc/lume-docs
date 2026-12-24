@@ -70,3 +70,23 @@ existing CSP-hashed legacy redirect behavior otherwise remain unchanged.
 
 This completes the docs-route and version-selector substrate, not
 homepage, live examples, split changelog, SPA fallback or search parity.
+
+## 0.5.0: customize a working default
+
+[Starlight](https://starlight.astro.build/guides/overriding-components/) offers
+CSS/config before component overrides; [VitePress](https://vitepress.dev/guide/extending-default-theme)
+offers CSS variables and slots; [Docusaurus](https://docusaurus.io/docs/swizzling)
+notes that replacing internal components can require manual upgrade work.
+Start with a small theme object for common branding and visibility, public
+CSS tokens for visual freedom, and additive collection CSS. Do not make
+maintainers fork a layout or learn a framework to change colors.
+
+The theme is trusted author configuration, but text is still escaped,
+local header links must resolve against the existing graph, and raster
+logos/CSS are checked project files copied with content hashes. CSS is
+not a sandbox and does not auto-import assets. Docs content remains
+sanitized, no arbitrary HTML slots are introduced, and main navigation
+cannot disappear accidentally. CSS layering is ordered, collection
+settings replace site settings except CSS. Layout replacement and semantic
+extension slots remain separate milestones requiring real users and
+explicit trust/validation contracts.

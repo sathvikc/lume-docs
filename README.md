@@ -7,7 +7,7 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.4.0.tgz
+npm install -D /path/to/lume-docs-0.5.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -124,8 +124,63 @@ pinned `githubSource` collection. Lume Docs displays the link text with a
 The default is still to fail on broken links. Unused exceptions also fail,
 so an updated source cannot silently retain stale waivers.
 
+## Customize the site
+
+Nothing is required. The default theme includes navigation, an outline,
+previous/next links and light/dark colors. Change only what you need:
+
+```js
+theme: {
+  brand: 'My library',
+  logo: 'branding/logo.png',
+  css: 'branding/theme.css',
+  links: [{ text: 'Guide', href: '/guide/' }, { text: 'GitHub', href: 'https://github.com/owner/repo' }],
+  announcement: 'Version 2 is available.',
+  footer: 'Built by our team.'
+}
+```
+
+Local link paths refer to existing page routes without the deployment base;
+links are checked and rewritten for root or subpath hosting. Logo is an
+optional raster image; visible brand text is its accessible label. All text
+is escaped. Use `toc: false`, `pager: false` or `sourceLink: false` to hide
+those regions. The main documentation navigation stays available.
+Use `logo: false`, `links: []` or empty announcement/footer text to clear
+inherited values in a collection.
+
+Put CSS in your project (outside the generated directory). It loads after
+the built-in stylesheet; file paths are checked, and each stylesheet is
+copied as a content-addressed static asset. CSS is trusted site-author
+code, not reader-supplied Markdown. It can affect accessibility; test
+custom colors in both themes. CSS dependencies are not bundled: avoid
+remote imports, or reference existing published assets using URLs relative
+to the served `/_lume/` directory. For example:
+
+```css
+:root {
+  --accent: #6b21a8;
+  --lume-font: system-ui, sans-serif;
+  --lume-content-width: 900px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #e9a8ff; }
+}
+```
+
+Public color tokens: `--bg`, `--text`, `--muted`, `--line`, `--accent`,
+`--panel`. Layout tokens: `--lume-font`, `--lume-font-size`,
+`--lume-site-width`, `--lume-content-width`, `--lume-sidebar-width`,
+`--lume-toc-width`, `--lume-gap`. Mobile and tablet layouts adapt
+automatically. More advanced CSS can style the semantic header, nav,
+article, aside and footer.
+
+For version collections, set site-wide `theme` once and add a collection's
+own `theme` only for its differences. Individual values replace the site
+defaults, while collection CSS layers after site CSS. Set CSS to a path
+or ordered array of paths. No client JavaScript is added.
+
 ## Status
 
-0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+0.5.0 adds theme customization with shared and per-collection defaults. 0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).
