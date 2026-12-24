@@ -5,10 +5,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build,check,normalizeConfig } from './index.js';
 import { ownedOutput } from './output.js';
+import { inspectSource, printInspection } from './inspect.js';
 import { watchPreview } from './watch-preview.js';
 const cwd=process.cwd();
 const command=process.argv[2];
-const help='Usage: lume-docs init | build | check | preview [port] [--watch]';
+const help='Usage: lume-docs init | build | check | inspect [source] [--json] | preview [port] [--watch]';
 async function config(){try{await lstat(path.join(cwd,'lume.config.mjs'));}catch(e){if(e.code==='ENOENT')return {};throw e;}return (await import(pathToFileURL(path.join(cwd,'lume.config.mjs')))).default;}
 async function init(){
     const entries=[['lume.config.mjs',"export default { title: 'My project', source: 'docs', base: '/' };\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
@@ -55,6 +56,12 @@ try{
     if(command==='--version')console.log(JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
     else if(command==='init')await init();
     else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');}
+    else if(command==='inspect'){
+        const args=process.argv.slice(3),sources=args.filter(arg=>arg!=='--json');
+        if(sources.length>1||sources.some(arg=>arg.startsWith('-'))||args.filter(arg=>arg==='--json').length>1)throw Error(help);
+        const report=await inspectSource(sources[0],cwd);
+        console.log(args.includes('--json')?JSON.stringify(report,null,2):printInspection(report));
+    }
     else if(command==='preview'){
         const args=process.argv.slice(3),watch=args.includes('--watch'),ports=args.filter(arg=>arg!=='--watch');
         if(ports.length>1||args.filter(arg=>arg==='--watch').length>1)throw Error(help);

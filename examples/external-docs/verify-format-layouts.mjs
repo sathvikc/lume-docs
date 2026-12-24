@@ -62,6 +62,12 @@ function run(root, command, failure) {
     assert.equal(r.status, 0, r.stderr);
     return r.stdout.trim();
 }
+function inspect(root){
+    const r=spawnSync(process.execPath,[cli,'inspect','--json'],{cwd:root,encoding:'utf8',timeout:30000});
+    assert.ifError(r.error);assert.equal(r.status,0,r.stderr);
+    return JSON.parse(r.stdout);
+}
+const findingCount=(report,code)=>report.files.flatMap(file=>file.findings).filter(f=>f.code===code).length;
 async function config(root, settings) {
     await put(root, 'lume.config.mjs', `export default ${JSON.stringify(settings)};\n`);
 }
@@ -167,11 +173,23 @@ try {
         await put(mkRoot, `docs/${file}`, text);
         adapted.push({file, title, original: text, ...adaptMkdocs(file, text)});
     }
+    let rawInventory,adaptedInventory;
     for (const base of ['/', '/test/']) {
         await config(mkRoot, settings(base));
         for (const {file, original} of adapted) await put(mkRoot, `docs/${file}`, original);
+        const raw=inspect(mkRoot);
+        assert.equal(raw.counts.markdown,3);assert.equal(raw.counts['unscanned-markdown'],0);
+        assert.equal(findingCount(raw,'missing-source-reference'),29);
+        if(rawInventory)assert.deepEqual(raw,rawInventory);else rawInventory=raw;
+        for(const {file,original} of adapted)assert.equal(await readFile(path.join(mkRoot,'docs',file),'utf8'),original);
+        console.log('raw MkDocs inventory',base,raw.counts,'file-like target findings',findingCount(raw,'missing-source-reference'));
         console.log('unadapted MkDocs', base, run(mkRoot, 'check', /Broken or unsafe URL/));
         for (const {file, text} of adapted) await put(mkRoot, `docs/${file}`, text);
+        const after=inspect(mkRoot);
+        assert.equal(after.counts.markdown,3);assert.equal(findingCount(after,'missing-source-reference'),0);
+        if(adaptedInventory)assert.deepEqual(after,adaptedInventory);else adaptedInventory=after;
+        for(const {file,text} of adapted)assert.equal(await readFile(path.join(mkRoot,'docs',file),'utf8'),text);
+        console.log('adapted MkDocs inventory',base,after.counts,'file-like target findings',findingCount(after,'missing-source-reference'));
         run(mkRoot, 'check'); run(mkRoot, 'build');
         const manifest = JSON.parse(await readFile(path.join(mkRoot, 'dist-docs/manifest.json'), 'utf8'));
         assert.equal(manifest.length, 3);
@@ -199,6 +217,10 @@ try {
         await put(project, `docs/${file}`, content);
         for (const base of ['/', '/test/']) {
             await config(project, {base});
+            const report=inspect(project);assert.equal(report.counts['unsupported-document'],1);
+            assert.deepEqual(report.files.find(x=>x.path===file),{path:file,kind:'unsupported-document',findings:[]});
+            assert.equal(await readFile(path.join(project,'docs',file),'utf8'),content);
+            console.log('Docusaurus inventory',base,file,'unsupported-document, not parsed');
             console.log('actual Docusaurus', base, run(project, 'check', new RegExp(`Unsupported content file: ${file.replace('.', '\\.')}($|\\n)`)));
         }
     }

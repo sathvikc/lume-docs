@@ -2,7 +2,7 @@ import { parseDocument, isMap, isScalar, isSeq, isAlias, visit } from 'yaml';
 
 // Metadata is opt-in because a leading Markdown thematic break can otherwise
 // be misidentified. Only plain text fields cross into the renderer.
-export function readFrontmatter(input,file){
+export function readFrontmatter(input,file,inspectFields){
     const open=/^(?:\uFEFF)?---[ \t]*\r?\n/.exec(input);
     if(!open)return {body:input};
     const rest=input.slice(open[0].length);
@@ -57,5 +57,9 @@ export function readFrontmatter(input,file){
     }
     // Never accidentally publish a source that explicitly marks itself draft.
     if(document.has('draft')&&document.get('draft')!==false)fail('draft content is not supported; keep drafts outside the publishing source');
+    if(inspectFields){
+        const recognized=new Set(['title','description','draft',...(result.home?['layout','hero','features']:[])]);
+        inspectFields((document.contents?.items??[]).map(pair=>pair.key?.value).filter(key=>!recognized.has(key)));
+    }
     return result;
 }

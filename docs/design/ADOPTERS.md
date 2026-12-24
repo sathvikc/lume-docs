@@ -143,3 +143,29 @@ files. No new core features or dependency changes
 were needed. The [updated compatibility roadmap](COMPATIBILITY.md) prioritizes
 an import inventory and precise diagnostics before more format processors;
 it also separates optional local/Git editing from the static generator.
+
+## 0.19.0: source inventory for selected MkDocs and Docusaurus pages
+
+The same pinned source objects and licenses from the preceding experiment
+are used by `examples/external-docs/verify-format-layouts.mjs`. Against an
+installed 0.19.0 package, `inspect --json` classifies the three unadapted
+MkDocs `.md` files as Markdown candidates and reports 29 file-like reference
+findings to targets outside that *selected* subset. It does not claim 29
+broken links in the complete upstream site. After the explicit adaptation,
+those selected files have zero missing-source-reference findings. The report
+is identical at `/` and `/test/` because configuration is never read. The
+verifier checks the source text before and after inspection. The adapted
+three-page build/check and watched preview still work; both actual
+Docusaurus `.mdx` files are classified as unsupported documents without
+parsing their bodies, and the configured build check still rejects them.
+This verifies a migration preflight, not automated conversion or complete
+loss detection. No external text or graphics are committed.
+
+The ordinary three-page package documentation fixture built to eight files
+at each of `/` and `/test/`; all eight files were byte-identical to the
+installed 0.18.0 package's corresponding output. The source test suite
+includes selected-folder isolation, no config execution, deterministic JSON,
+unsupported suffixes, invalid metadata/UTF-8, size limits, case-sensitive
+references, fenced examples, hidden entries, explicit traversal and symlink
+refusal. These are targeted checks, not a browser or entire upstream site
+migration test.

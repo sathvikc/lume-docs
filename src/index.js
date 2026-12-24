@@ -1,4 +1,4 @@
-import { readFile, readdir, lstat, realpath, mkdir, writeFile, copyFile, mkdtemp, rm, chmod, rmdir } from 'node:fs/promises';
+import { readFile, realpath, mkdir, writeFile, copyFile, mkdtemp, rm, chmod, rmdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { unified } from 'unified';
@@ -22,29 +22,15 @@ import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch } from './search.js';
 import { prepareDownloads } from './downloads.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
+import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
 import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
-const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const contains = (a,b) => {const rel = path.relative(a,b);return rel === '' || (!rel.startsWith('..'+path.sep) && rel !== '..' && !path.isAbsolute(rel));};
-const exists = async p => {try{return await lstat(p);}catch(e){if(e.code==='ENOENT')return null;throw e;}};
 const canonicalIfPresent=async p=>{try{return await realpath(p);}catch(e){if(e.code==='ENOENT')return p;throw e;}};
-const imageTypes = /\.(png|jpe?g|gif|webp|avif|ico)$/i;
-
 export const defineConfig = config => config;
-
-async function safePath(root, name) {
-    if (typeof name !== 'string' || path.isAbsolute(name) || name.includes('\\') || !name.split('/').every(safeSegment)) throw new Error('Invalid project path: '+name);
-    let current = root;
-    for (const part of name.split('/')) {
-        current = path.join(current,part);
-        const info = await exists(current);
-        if (info?.isSymbolicLink()) throw new Error('Symlink is not allowed: '+name);
-    }
-    return current;
-}
 
 async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const root = await realpath(cwd);
@@ -100,18 +86,6 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects,legacySpa:config.legacySpa});
     if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
     return {...collections[0],...site,collections};
-}
-async function inventory(root, dir=root) {
-    const found=[];
-    for(const ent of (await readdir(dir,{withFileTypes:true})).sort((a,b)=>compare(a.name,b.name))) {
-        if(ent.name.startsWith('.'))continue;
-        if(!safeSegment(ent.name))throw new Error('Unsupported filename: '+ent.name);
-        const f=path.join(dir,ent.name);
-        if(ent.isSymbolicLink())throw new Error('Symlink is not allowed: '+f);
-        if(ent.isDirectory())found.push(...await inventory(root,f));
-        else if(ent.isFile())found.push(path.relative(root,f).split(path.sep).join('/'));
-    }
-    return found;
 }
 const textOf = n => n.type==='text'?n.value:(n.children??[]).map(textOf).join('');
 const routeOf = f => {
@@ -211,20 +185,13 @@ async function collect(c,reserve) {
             tree.children.unshift(...homeNodes(metadata.home));
             const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
-        } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
+        } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
     }
     if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root':'Entry route not found: '+c.entry);
     if(c.pageOptions.size!==0&&c.pageOptions.size!==pages.length)throw Error('Navigation includes unavailable Markdown files');
     pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
     return {c,pages,assets,sourceMap,routes};
-}
-// URL resolution silently clamps excess parent segments at the origin.
-// Check the source-relative path first, including URL-encoded dot segments.
-function climbsAboveSource(file,value){
-    const raw=value.split(/[?#]/,1)[0].replace(/%2e/ig,'.');
-    const relative=raw.startsWith('/')?path.posix.normalize(raw.slice(1)):path.posix.join(path.posix.dirname(file),raw);
-    return relative==='..'||relative.startsWith('../');
 }
 function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     const origin='https://docs.invalid';

@@ -406,3 +406,16 @@ The next useful design is a read-only import inventory and explicit loss
 report before adding adapters or CMS-style editing. See the executable
 [adopter evidence](ADOPTERS.md) and [priorities](COMPATIBILITY.md). This is a
 report and verifier change, not a new release or version bump.
+
+## 0.19.0: inspect a source before configuration
+
+The real adopter exercise exposed missing local assets, links outside the
+selected subset and unsupported MDX. Add `inspect [source] [--json]` before
+any trusted-config import instead of turning `check` into a permissive build.
+It shares the source inventory and safe-path rules, Markdown/GFM parsing,
+restricted disclosure and frontmatter validation. Recognized formats are not
+certificates of compatibility; unsupported bodies and nonlocal targets are
+never opened, and potentially lost constructs are explicitly review hints.
+The report does not evaluate arbitrary generator configuration or predict
+route/anchor equivalence. `check` keeps its strict behavior and generated
+output is unchanged. No new dependency or parser adapter.

@@ -55,3 +55,14 @@ test('inspect refuses traversal and symlinks like build, never reads target',asy
     assert.match(run('inspect').stderr,/Symlink is not allowed/);assert.equal(run('inspect','--json').status,1);assert.equal(run('inspect','--json').stdout,'');
     assert.match(run('inspect','../docs').stderr,/Invalid project path/);await symlink(path.join(root,'docs'),path.join(root,'linked'));assert.match(run('inspect','linked').stderr,/Symlink is not allowed/);
 });
+test('known reference labels, conditional landing metadata and ignored entries',async t=>{
+    const {root,put,run}=await setup(t);
+    await put('docs/index.md','---\nlayout: home\nhero:\n  text: Hello\nfeatures: []\ndraft: false\n---\n# Home\n\n[script][s]\n\n![svg][image]\n\n[wrong case](Guide.md)\n\n[s]: tool.js\n[image]: figure.svg\n');
+    await put('docs/tool.js','throw Error()');await put('docs/figure.svg','<svg/>');await put('docs/guide.md','# Guide');
+    await symlink(path.join(root,'outside.md'),path.join(root,'docs/.ignored'));
+    const report=JSON.parse(run('inspect','--json').stdout), findings=report.files.find(f=>f.path==='index.md').findings;
+    assert.equal(report.ignored.hidden,1);assert.equal(findings.filter(f=>f.code==='ignored-metadata').length,0);
+    assert.deepEqual(findings.map(f=>[f.code,f.line]),[['frontmatter-candidate',1],['unsupported-reference',10],['unsupported-image',12],['missing-source-reference',14]]);
+    assert.match(findings[1].message,/"tool.js"/);assert.match(findings[3].message,/"Guide.md"/);
+    await put('docs/bad name.md','# Unsupported');assert.match(run('inspect').stderr,/Unsupported filename/);
+});
