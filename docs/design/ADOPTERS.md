@@ -209,3 +209,25 @@ version change was necessary.
 ## 0.21.0 — optional prose search
 
 The separate v2.8.0 release fixture and pinned six-page SSR corpus were used for 48 frozen, manually judged developer queries. Current title/heading lookup missed many task phrases although the source contained relevant prose. An optional literal body-block matcher improves this sample while keeping the title/heading matches ahead of body matches. On the confirmation split, judged first-result and top-five coverage goes from 3/21 to 16/21 with no existing top-five loss; all three negative controls remain empty. Development top-five goes from 4/21 to 18/21. These are manually specified known-answer destinations, not observed user preferences or exhaustive relevance judgments. The earlier 36-query search benchmark is untouched, and the newer release fixture is separate. Body search is not default, excludes fenced code, does not implement typo tolerance, and enlarges the search page. Browser rendering, keyboard behavior and latency remain unverified. Reproduction and raw outcomes: `benchmark/body-search/README.md` in the repository.
+
+
+## 0.22.0: GitHub-style alerts in two more real documentation projects
+
+[GitHub's alert syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) defines five named blockquote markers. [Microsoft's Markdown reference](https://github.com/MicrosoftDocs/Contribute/blob/main/Contribute/content/markdown-reference.md) uses the same vocabulary; [Coder's documentation](https://github.com/coder/coder/blob/f9b64ee6a824bb7fd7d986f081e340ba7df1e52b/docs/.style/style-guide/formatting.md) also uses it. Actual article source made the migration gap concrete: 0.21.0 renders the marker literally inside ordinary quotes.
+
+| Pinned original sources | Verified at both / and /test/ |
+| --- | --- |
+| [Coder f9b64ee](https://github.com/coder/coder/tree/f9b64ee6a824bb7fd7d986f081e340ba7df1e52b/docs), [AGPL v3](https://github.com/coder/coder/blob/f9b64ee6a824bb7fd7d986f081e340ba7df1e52b/LICENSE). Feature stages and IdP sync. | 2 articles, 6 converted notes, 31 headings, 32 code blocks; 24 out-of-scope link targets adapted including five image links. |
+| [PowerShell-Docs 7fc681d](https://github.com/MicrosoftDocs/PowerShell-Docs/tree/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/reference), [CC BY 4.0 prose](https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/LICENSE.md), [MIT code](https://github.com/MicrosoftDocs/PowerShell-Docs/blob/7fc681d1cd5cfb1a3129621e5be5d53fcee80f66/LICENSE-CODE.md). Installing a PowerShell Module and Start-Process. | 2 articles, 4 converted notes/important alerts, 2 list-nested alert markers left literal, 54 headings, 40 code blocks, 25 adapted out-of-scope link targets. |
+
+Run the reproducible pinned-source verifier from this checkout after `npm ci`:
+
+```sh
+LUME_BASELINE_CLI=/path/to/installed-0.21.0/src/cli.js \
+LUME_INSTALLED_CLI=/path/to/installed-0.22.0/src/cli.js \
+node examples/external-docs/verify-alerts.mjs
+```
+
+The script records all seven source and license Git blob SHAs and optionally reads an already downloaded tree from `LUME_UPSTREAM_ROOT` using the owner/repo/path layout. No upstream prose, images or executables are committed; downloads stay in a temporary project. All four original source files retain their alert bodies and code. Only parsed link destinations are adapted: selected local paths remain checked and out-of-scope destinations become explicit upstream links. Five original Coder inline image references become links to their source rather than embedded copies, and 14 raw markup nodes are present in that selected source (not full source-to-upstream visual parity). No upstream configuration, plugins or code are executed. External URLs are not independently fetched by the verifier.
+
+At each mount, disabled 0.22.0 output is byte-identical to all nine generated files of the installed 0.21.0 package for each project. With callouts enabled, ten top-level alerts are replaced by generated labeled asides; replacing only these wrappers with their original quote markup reproduces the complete baseline page byte-for-byte, and the manifest remains identical. Two real list-nested PowerShell alert markers intentionally remain literal. Real loopback GET responses match built files, HEAD returns the appropriate MIME type and 404 remains correct; served CSS includes only the explicit opt-in feature. No browser visual or mobile/device claim. Synthetic tests cover the other fixed markers, escaped and nested literals, code, collection override, broken or traversal links, unsafe URL and raw markup. This is a safe, intentionally small Markdown dialect, not general directive or MDX support.

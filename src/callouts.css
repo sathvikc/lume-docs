@@ -1,0 +1,6 @@
+
+/* Optional GitHub-style Markdown alerts. The visible label conveys meaning
+   without color; native text, links, lists and code work without scripts. */
+.lume-callout{background:var(--panel);border-inline-start:.25rem solid var(--accent);padding:.75rem 1rem;margin:1.25rem 0;border-radius:.25rem;min-width:0;overflow-wrap:anywhere}
+.lume-callout>p:first-child{margin-top:0;color:var(--text)}
+.lume-callout>:last-child{margin-bottom:0}

@@ -46,3 +46,8 @@ Before expanding a format, test two distinct projects with pinned licensed sourc
 - **Later, team/admin:** borrow WordPress's familiar page/media/revision workflows (its [REST API](https://developer.wordpress.org/rest-api/reference/), [revisions](https://developer.wordpress.org/rest-api/reference/post-revisions/) and [authentication](https://developer.wordpress.org/rest-api/using-the-rest-api/authentication/) illustrate the separate concerns). A hosted admin would require real authenticated roles, session/CSRF protection, upload limits, file/route containment, revision conflicts, audit history and isolated preview builds. Publishing must use a reviewed commit and explicit approval. A normal read-only docs deployment gets none of the editor or its credentials.
 
 Neither Decap nor WordPress integration has been installed or implemented here. No admin service, external login or credential access is required by Lume Docs 0.18.0.
+
+
+## Follow-up at 0.22.0
+
+One narrower dialect is now implemented: opt-in GitHub-style alert blockquotes ([writing guide](../../content/guide/writing.md#optional-callouts)). Real Coder and Microsoft PowerShell sources establish the use case; the [verified adoption results](ADOPTERS.md#0220-github-style-alerts-in-two-more-real-documentation-projects) include an actual unsupported nested case. No general admonition grammar, new document extension, MDX/Markdoc execution, RST/AsciiDoc conversion or admin portal is implied. The earlier table describes the 0.19.0 state; other format and authoring decisions remain deferred.

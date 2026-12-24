@@ -13,6 +13,7 @@ export default defineConfig({
   base,
   ...(siteUrl ? { siteUrl, sitemap: true } : {}),
   frontmatter: true,
+  callouts: true,
   search: 'body',
   downloads: ['site/counter.mjs', 'site/sample-config.mjs'],
   theme: {

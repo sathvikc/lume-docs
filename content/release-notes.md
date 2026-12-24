@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.22.0
+
+- Opt-in `callouts: true` turns GitHub-style notes, tips and warnings into accessible labeled blocks without executing any content. Existing blockquotes remain unchanged unless enabled. See [writing pages](guide/writing.md#optional-callouts).
+
 ## 0.21.0
 
 - Shorter onboarding and focused reference pages; no runtime or configuration changes.

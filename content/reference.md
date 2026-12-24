@@ -30,6 +30,7 @@ export default {
 | `siteUrl` | unset | Actual absolute production URL ending at the base. |
 | `sitemap` | false | Emit sitemap when `siteUrl` is supplied. |
 | `frontmatter` | false | Enable supported YAML metadata on pages. |
+| `callouts` | false | Enable five GitHub-style alert markers. |
 | `search` | false | `true` for title/heading, `'body'` for optional prose lookup. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
 | `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
@@ -45,7 +46,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 

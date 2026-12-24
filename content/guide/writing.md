@@ -11,6 +11,20 @@ Use ASCII letters, digits, underscores, hyphens and periods in file names. A pag
 
 Markdown and GFM work: headings, lists, tables, task lists, fenced code, footnotes and local images. Code displays as text, never executes.
 
+## Optional callouts
+
+Set `callouts: true` in your site config to turn GitHub-style alert blockquotes into readable, labeled notes:
+
+```markdown
+> [!TIP]
+> Keep the first example small.
+```
+
+> [!TIP]
+> Keep the first example small.
+
+Use `NOTE`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION` on its own marker line at the start of a top-level blockquote. Links, lists and fenced code inside remain normal checked Markdown. Unknown, nested, escaped and same-line markers stay literal. The default is off; custom CSS can style `.lume-callout` and its type class (for example `.lume-callout-tip`). Reading requires no script.
+
 ## Write useful titles and headings
 
 The first H1 becomes the page title; later headings form the outline. Metadata can override the title and navigation can set its own label.

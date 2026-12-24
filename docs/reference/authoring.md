@@ -20,6 +20,17 @@ Open the printed local URL. For editing, run `npx lume-docs preview --watch` ins
 
 For documentation imported from other generators, add `frontmatter: true` to the site config (or a collection). Put `---` on the first line and close the YAML block with another `---` line. Both delimiters allow trailing spaces or tabs. The block supplies plain text `title` and `description`. The title becomes the visible heading, tab title and default navigation label. An explicit navigation label still wins. Existing Markdown behavior is unchanged unless enabled. Each collection inherits the site setting when omitted or null. Use `frontmatter: false` to turn it off for a collection. The generator ignores unknown keys and rejects malformed YAML, explicit tags, aliases and drafts. Routes, ordering and draft workflow remain explicit and separate. See [real adopter checks](../../docs/design/ADOPTERS.md).
 
+## Optional callouts
+
+Use `callouts: true` in trusted configuration (or override it with a boolean on a collection). The default is false.
+
+```markdown
+> [!NOTE]
+> Use the default configuration first.
+```
+
+Only the fixed uppercase NOTE, TIP, IMPORTANT, WARNING and CAUTION markers on their own first line of a top-level blockquote are supported. The generated `aside role="note"` has a visible text label, not a live alert role or an extra complementary landmark. Ordinary Markdown inside passes through the same sanitizer and link validation as the rest of the page. Code examples, literal/escaped text, nested quotes, unknown alert types and other generator dialects are not interpreted. CSS hooks are `.lume-callout` and the corresponding lowercase type (for example, `.lume-callout-warning`); no icon library or JavaScript is required. The optional small stylesheet is appended only when a collection or site enables the feature. This is not a general directive, MDX or raw HTML parser.
+
 ## Optional landing pages
 
 Enable `frontmatter: true` and set `layout: home` on a Markdown page (including a collection's entry page). The normal header, version chooser, search link, and browsable documentation stay available. The landing page has a wider content area instead of the article sidebars and pager.

@@ -6,7 +6,7 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeSlug from 'rehype-slug';
-import rehypeSanitize from 'rehype-sanitize';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import rehypeStringify from 'rehype-stringify';
 import { visit } from 'unist-util-visit';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
@@ -15,6 +15,7 @@ import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
 import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
+import {calloutClasses,convertCallouts} from './callouts.js';
 import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from './theme.js';
 import { createHash } from 'node:crypto';
@@ -25,12 +26,21 @@ import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
 import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
 import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
 
-const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
+const parserFor=schema=>unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize,schema);
+const parser=parserFor();
+const calloutParser=parserFor({
+    ...defaultSchema,tagNames:[...defaultSchema.tagNames,'aside'],
+    attributes:{...defaultSchema.attributes,aside:[['className',...calloutClasses],['role','note']]}
+});
 const stringify = unified().use(rehypeStringify);
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const contains = (a,b) => {const rel = path.relative(a,b);return rel === '' || (!rel.startsWith('..'+path.sep) && rel !== '..' && !path.isAbsolute(rel));};
 const canonicalIfPresent=async p=>{try{return await realpath(p);}catch(e){if(e.code==='ENOENT')return p;throw e;}};
 export const defineConfig = config => config;
+const normalizeCallouts=value=>{
+    if(value!==undefined&&typeof value!=='boolean')throw Error('callouts must be true or false');
+    return value??false;
+};
 
 async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const root = await realpath(cwd);
@@ -50,11 +60,12 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
     if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body')throw Error('search must be true, false or body');
+    const callouts=normalizeCallouts(config.callouts);
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,search:config.search??false,...options};
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -63,7 +74,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search};
     const labels=new Set(), collections=[], sourceRoots=[];
     const root=await realpath(cwd);
     // Resolve every source before reading any declared download. A collection
@@ -79,7 +90,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     }
     for(const item of config.collections){
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
     }
@@ -153,12 +164,14 @@ async function collect(c,reserve) {
             if(option?.trustedDemo&&route==='/')throw Error('trustedDemo cannot be the root route');
             const input=await readFile(path.join(c.source,file),'utf8');
             const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
-            const markdown=parser.parse(metadata.body);
+            const markdownParser=c.callouts?calloutParser:parser;
+            const markdown=markdownParser.parse(metadata.body);
             // The existing Lume.js manifest also generates a GitHub reading
             // footer. Omit only the exact terminal marked paragraph.
             const tail=markdown.children.slice(-4);
             if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
-            const tree=await parser.run(markdown);
+            if(c.callouts)convertCallouts(markdown,metadata.body);
+            const tree=await markdownParser.run(markdown);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
             visit(tree,'element',(node,index,parent)=>{
@@ -330,7 +343,9 @@ export async function build(config={},cwd=process.cwd()) {
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
         if(searches.some(s=>!s.body))await write('_lume/search.js',await readFile(fileURLToPath(new URL('./search-client.js',import.meta.url))));
         if(searches.some(s=>s.body))await write('_lume/search-body.js',await readFile(fileURLToPath(new URL('./search-body-client.js',import.meta.url))));
-        await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
+        const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
+        const extraCss=(c.collections??[c]).some(collection=>collection.callouts)?await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))):null;
+        await write('_lume/site.css',extraCss?Buffer.concat([stylesheet,extraCss]):stylesheet);
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){
             await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
