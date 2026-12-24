@@ -103,3 +103,18 @@ binding, validate Host, disable preview caching, and preserve static reader
 HTML. A future separate authoring portal can build from private draft worktrees.
 See [COMPATIBILITY.md](COMPATIBILITY.md) for other documentation systems,
 formats, capability tests, and editor roadmap.
+
+## 0.7: authored page metadata
+
+Real Starlight and VitePress sources use YAML title/description. Use the maintained
+pinned YAML parser, not regex key extraction. Interpret only the leading block,
+only when `frontmatter: true` is configured, and only plain nonempty scalar title
+and description. Preserve ordinary heading-based output by default. Keep matching
+H1 anchors, demote a differing body H1 rather than discard it, and keep manifest
+description and escaped HTML metadata consistent. Ignore other YAML keys but
+fail on explicit draft values other than false: accidental public disclosure is
+worse than a helpful unsupported-format error. Reject duplicate keys, explicit
+tags, anchors/aliases, non-mappings and oversized metadata rather than expanding
+untrusted YAML. No custom templates, HTML, JS, route or sidebar metadata is executed.
+Real-project links and unsupported structures must be accounted for by the adopter,
+not silently bypassed in the core link graph.

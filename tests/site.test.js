@@ -407,3 +407,30 @@ test('watch snapshot rejects symlinked source and theme ancestors without inspec
     await until(()=>logs.match(/Preview rebuilt/g)?.length===2);
     assert.match(await page(),/Local restored/);
 });
+
+test('opt-in frontmatter supplies escaped page title and description without changing defaults',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','---\ntitle: "Brand <script>"\ndescription: \'A "quoted" <desc>\'\nsidebar: { order: 1 }\n---\n\n# Different heading\n\n[Read](guide/setup.md#run)');
+    await set('guide/setup.md','---\ndescription: >-\n  Guide description\n  continued\n---\n\n# Setup\n\n## Run');
+    const cfg={frontmatter:true,base:'/site/'};
+    await build(cfg,root);
+    const home=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    const guide=await readFile(path.join(root,'dist-docs/guide/setup/index.html'),'utf8');
+    assert.match(home,/<h1>Brand &lt;script&gt;<\/h1>/);
+    assert.match(home,/<h2 id="user-content-different-heading">Different heading<\/h2>/);
+    assert.match(home,/name="description" content="A &quot;quoted&quot; &lt;desc&gt;"/);
+    assert.match(home,/href="\/site\/guide\/setup\/#user-content-run"/);
+    assert.doesNotMatch(home,/sidebar:|<script>/);
+    assert.match(guide,/<h1>Setup<\/h1>/);
+    assert.match(guide,/name="description" content="Guide description continued"/);
+    const manifest=JSON.parse(await readFile(path.join(root,'dist-docs/manifest.json'),'utf8'));
+    assert.equal(manifest[0].title,'Brand <script>');assert.equal(manifest[0].description,'A "quoted" <desc>');
+    for(const bad of ['title: [x]','title: x\ntitle: y','title: &a x\ndescription: *a','title: !foo x','draft: true','draft: "false"']){
+        await set('index.md','---\n'+bad+'\n---\n\n# Body');
+        await assert.rejects(check(cfg,root),/Invalid frontmatter/);
+    }
+    await set('index.md','---\n# ordinary rule\n\nParagraph');
+    await assert.rejects(check(cfg,root),/missing closing/);
+    await build({},root);
+    assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/ordinary rule/);
+});

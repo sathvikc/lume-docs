@@ -17,6 +17,7 @@ import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
 import { mergeTheme, prepareTheme } from './theme.js';
 import { createHash } from 'node:crypto';
+import { readFrontmatter } from './frontmatter.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -59,8 +60,10 @@ async function normalizeSingle(config={}, cwd=process.cwd()) {
     }
     const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
+    if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
+    const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,githubSource,theme,...options};
+    return {root,source,outDir,base,title,siteUrl,githubSource,theme,frontmatter,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -69,13 +72,13 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds};
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter};
     const labels=new Set(), collections=[];
     for(const item of config.collections){
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
+            githubSource:item.githubSource,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
         if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
             throw Error('Collection source directories must not overlap');
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
@@ -130,7 +133,7 @@ function layout(c,page,pages,collections) {
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
-        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
+        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
         body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${theme.toc?'':' no-toc'}"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}</main>${theme.toc?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
@@ -142,7 +145,9 @@ async function collect(c,reserve) {
             const option=c.pageOptions.get(file);
             if(c.pageOptions.size&&!option)throw Error('Markdown file missing from navigation: '+file);
             const route=option?.route??(c.label?c.entry.slice(0,-1)+routeOf(file):routeOf(file));reserve(route.slice(1)+'index.html');
-            const markdown=parser.parse(await readFile(path.join(c.source,file),'utf8'));
+            const input=await readFile(path.join(c.source,file),'utf8');
+            const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
+            const markdown=parser.parse(metadata.body);
             // The existing Lume.js manifest also generates a GitHub reading
             // footer. Omit only the exact terminal marked paragraph.
             const tail=markdown.children.slice(-4);
@@ -161,11 +166,12 @@ async function collect(c,reserve) {
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
-                    if(node.tagName==='h1'&&first){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
-                    else{if(node.tagName==='h1')node.tagName='h2';headings.push({id,text:textOf(node)});}
+                    if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
+                    else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}
                 }
             });
-            const page={file,route,title,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
+            title=metadata.title??title;
+            const page={file,route,title,description:metadata.description,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
@@ -280,7 +286,7 @@ export async function build(config={},cwd=process.cwd()) {
         for(const asset of assets){const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
-        await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings})=>({route,title,headings,...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
+        await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){
             await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
             for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(target));
