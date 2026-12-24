@@ -10,11 +10,11 @@ import {snapshots} from './import.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-export async function importWithVersions(checkout,originalSite,destination,base='/'){
-    const config=await importAll(checkout,originalSite,destination,base);
+export async function importWithVersions(checkout,originalSite,destination,base='/',{selectedVersions=versions,siteCommit=snapshots.next.commit}={}){
+    const config=await importAll(checkout,originalSite,destination,base,selectedVersions);
     try{
         const git=(...args)=>execFileSync('git',['-C',checkout,...args],{maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
-        const rows=versions.map((v,i)=>{
+        const rows=selectedVersions.map((v,i)=>{
             const isNext=v.id==='next', isLatest=v.id==='latest';
             const minor=v.ref.slice(1).split('.').slice(0,2).join('.');
             const date=isNext?'Unreleased':git('log','-1','--format=%cs',v.commit).toString().trim();
@@ -35,10 +35,10 @@ export async function importWithVersions(checkout,originalSite,destination,base=
         await mkdir(path.join(destination,source));
         await writeFile(path.join(destination,source,'index.md'),markdown,{flag:'wx'});
         const provenanceFiles=['site/build.js','site/lib/versions.js','site/templates/pages.js'].map(file=>({
-            path:file,sha256:hash(git('show',snapshots.next.commit+':'+file))
+            path:file,sha256:hash(git('show',siteCommit+':'+file))
         }));
         await writeFile(path.join(destination,'versions-catalogue.json'),JSON.stringify({
-            repository:'sathvikc/lume-js',commit:snapshots.next.commit,
+            repository:'sathvikc/lume-js',commit:siteCommit,
             sources:provenanceFiles,rows,generatedMarkdown:{path:source+'/index.md',sha256:hash(markdown)}
         },null,2)+'\n',{flag:'wx'});
         config.collections.push({label:'Site pages',source,entry:'/versions/',versioned:false,search:false,

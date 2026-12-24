@@ -23,13 +23,13 @@ export const versions=[
 ];
 const safeSource=file=>/^docs\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_-]+\.md$/.test(file)&&!file.split('/').some(s=>s==='.'||s==='..'||s.startsWith('.'));
 
-export async function importAll(checkout,originalSite,destination,base='/'){
+export async function importAll(checkout,originalSite,destination,base='/',selectedVersions=versions){
     const git=(...args)=>execFileSync('git',['-C',checkout,...args],{maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
     const config={title:'Lume.js',base,entry:'/docs/',headingIds:'github',legacySpa:true,collections:[],redirects:{}};
     await mkdir(destination);
     try{
         const provenance=[];
-        for(const v of versions){
+        for(const v of selectedVersions){
             if(git('rev-parse',v.commit+'^{commit}').toString().trim()!==v.commit)throw Error('Pinned commit unavailable: '+v.commit);
             const upstream=JSON.parse(await readFile(path.join(originalSite,v.prefix,'search.json'),'utf8'));
             const paths=new Set(git('ls-tree','-r','--name-only',v.commit).toString().trim().split('\n'));

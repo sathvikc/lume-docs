@@ -1,12 +1,12 @@
-# Try the current Lume.js documentation
+# Try the pinned Lume.js documentation
 
 The combined fixture imports the original Lume.js site's 403 documentation
 pages across ten pinned source versions. It preserves the latest
 `/docs/`, unreleased `/docs/next/` and eight older major/minor paths, along
 with all 46 legacy directory redirects.
 
-- Latest release v2.7.0: [7c25ae3](https://github.com/sathvikc/lume-js/tree/7c25ae37a895cc199c3c706bbf8f6b71e7eb627e)
-- Current main: [d03d08b](https://github.com/sathvikc/lume-js/tree/d03d08b05336e83635b9eafefc8f39daddde182f)
+- Historical fixture latest release v2.7.0: [7c25ae3](https://github.com/sathvikc/lume-js/tree/7c25ae37a895cc199c3c706bbf8f6b71e7eb627e)
+- Historical fixture main: [d03d08b](https://github.com/sathvikc/lume-js/tree/d03d08b05336e83635b9eafefc8f39daddde182f)
 - Older releases: 2.6.2, 2.5.0, 2.4.0, 2.3.1, 2.2.1, 2.1.0, 2.0.1 and 1.0.0.
   Exact commits are listed in [import-all.mjs](import-all.mjs).
 
@@ -15,6 +15,52 @@ that contains a docs README, with main separate when HEAD is not the
 latest tag. This recipe pins the actual resulting version set instead of
 silently changing it if a new tag is added. It is a complete docs-route
 fixture, **not a replacement for the full website**.
+
+
+## Separate released-site smoke test: v2.8.0
+
+The historical fixture above is deliberately unchanged. The newer release
+v2.8.0 and main both pointed to
+[`d1cb63c`](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd)
+at the release check on December 24, 2026. The original site publishes v2.8.0
+at `/docs/`, v2.7.0 at `/docs/2.7/` and eight older version lines. There is
+no separate unreleased version at that commit. The catalogue and changelog
+also come from the v2.8.0 commit.
+
+Use a separate new checkout and output directory:
+
+```sh
+# From the Lume Docs checkout, after npm ci
+git clone --no-tags https://github.com/sathvikc/lume-js ../lume-js-release28
+cd ../lume-js-release28
+git checkout --detach d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd
+git fetch --no-tags origin \
+  refs/tags/v2.8.0:refs/tags/v2.8.0 refs/tags/v2.7.0:refs/tags/v2.7.0 \
+  refs/tags/v2.6.2:refs/tags/v2.6.2 refs/tags/v2.5.0:refs/tags/v2.5.0 \
+  refs/tags/v2.4.0:refs/tags/v2.4.0 refs/tags/v2.3.1:refs/tags/v2.3.1 \
+  refs/tags/v2.2.1:refs/tags/v2.2.1 refs/tags/v2.1.0:refs/tags/v2.1.0 \
+  refs/tags/v2.0.1:refs/tags/v2.0.1 refs/tags/v1.0.0:refs/tags/v1.0.0
+npm ci
+npm run build
+node site/build.js --base /lume-js/ --out ../original-release28
+cd ../lume-docs
+node examples/lume-js-docs/import-release-28.mjs ../lume-js-release28 ../original-release28 ../release28-docs /lume-js/
+tarball=$(npm pack --silent)
+cd ../release28-docs
+npm install -D "../lume-docs/$tarball"
+npx lume-docs check
+npx lume-docs build
+cd ../lume-docs
+node examples/lume-js-docs/verify-release-28.mjs ../lume-js-release28 ../original-release28 ../release28-docs/node_modules/lume-docs/src/cli.js
+```
+
+The static verifier builds fresh fixtures at both deployment paths and checks
+source hashes, actual upstream heading IDs, code blocks, version links, local
+link targets, redirects and release-specific documentation content. It uses
+the parser already installed at the original Lume.js checkout and requires no
+browser. It does not test browser layout, interactive demos, a new search
+corpus or the full original site's home page. See the
+[release adoption evidence](../../docs/design/ADOPTERS.md#0201--separate-lumejs-28-release-smoke).
 
 ## Build
 

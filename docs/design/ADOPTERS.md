@@ -169,3 +169,38 @@ unsupported suffixes, invalid metadata/UTF-8, size limits, case-sensitive
 references, fenced examples, hidden entries, explicit traversal and symlink
 refusal. These are targeted checks, not a browser or entire upstream site
 migration test.
+
+## 0.20.1 — separate Lume.js 2.8 release smoke
+
+Lume.js v2.8.0 was released at
+[`d1cb63c`](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd).
+The release tag and main were the same commit when checked on December 24,
+2026. Both the [npm publication](https://github.com/sathvikc/lume-js/actions/runs/51478318490)
+and [Pages deployment](https://github.com/sathvikc/lume-js/actions/runs/51478318671)
+completed. The upstream build generated 403 documentation pages across ten
+released versions, with v2.8.0 at `/docs/` and v2.7.0 at `/docs/2.7/`;
+there is no separate next version at that snapshot.
+
+The [separate importer and static verifier](../../examples/lume-js-docs/README.md#separate-released-site-smoke-test-v280)
+reuse the original importer, version catalogue and split changelog. The
+historical v2.7.0/d03d08b fixture and its search benchmark remain pinned.
+Running the historical importer before and after the example changes
+produced byte-identical source files, configuration and manifests.
+The newer fixture copies the released Markdown bytes, not regenerated text.
+
+At both the domain root and `/lume-js/`, the installed CLI checked and built
+406 pages (403 source docs, version catalogue, two changelog pages).
+The static verifier compared all source hashes, 2,630 code blocks,
+3,561 original heading IDs, 4,030 version-switch links, 3,996 unique local
+URLs, 1,428 upstream article links to docs/changelog, 46 exact upstream
+redirects and 26 release-note entries. The three documented missing v1.0.0
+links remain explicit. It checked installation's v2.8.0 pin and readable
+versus minified CDN guidance, the v2.7.0 pin in historical docs, the new
+`bindLive()` cleanup and `on()` listener wording, both tutorials' full
+CDN URLs (the source uses `@2`), and the 2.8.0 changelog anchor.
+
+This is a released docs-route smoke test, not a full site migration.
+No interactive demo, home page, search ranking, browser layout, visual
+accessibility or link availability outside the generated site was tested.
+The browser executable was unavailable. No runtime, dependency or package
+version change was necessary.

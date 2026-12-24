@@ -68,11 +68,11 @@ export async function splitReleaseNotes(source){
     return {pages,releases:grouped.flatMap(g=>g.releases.map(r=>({version:r.version,date:r.date,route:g.route,id:r.heading.id,group:g.key})))};
 }
 
-export async function importWithChangelog(checkout,originalSite,destination,base='/'){
-    const config=await importWithVersions(checkout,originalSite,destination,base);
+export async function importWithChangelog(checkout,originalSite,destination,base='/',options){
+    const config=await importWithVersions(checkout,originalSite,destination,base,options);
     try{
         const git=(...args)=>execFileSync('git',['-C',checkout,...args],{maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
-        const commit=snapshots.next.commit, original=git('show',commit+':CHANGELOG.md');
+        const commit=options?.siteCommit??snapshots.next.commit, original=git('show',commit+':CHANGELOG.md');
         const {pages,releases}=await splitReleaseNotes(original.toString('utf8'));
         const source='content/changelog';
         await mkdir(path.join(destination,source));
