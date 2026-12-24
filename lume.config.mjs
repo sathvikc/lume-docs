@@ -20,8 +20,8 @@ export default defineConfig({
     css: 'site/theme.css',
     links: [
       { text: 'Guide', href: '/guide/install/' },
-      { text: 'Reference', href: '/reference/' },
       { text: 'Examples', href: '/examples/' },
+      { text: 'Reference', href: '/reference/' },
       { text: 'GitHub', href: repo }
     ],
     footer: 'Lume Docs · MIT licensed · Generated with Lume Docs',
@@ -39,16 +39,16 @@ export default defineConfig({
       { file: 'guide/writing.md', title: 'Writing pages' },
       { file: 'guide/preview.md', title: 'Preview and publish' }
     ] },
-    { title: 'Configure', pages: [
+    { title: 'Examples', pages: [
+      { file: 'examples/index.md', title: 'Examples' },
+      { file: 'examples/counter.md', title: 'Counter demo', trustedDemo: counter }
+    ] },
+    { title: 'Guides', pages: [
       { file: 'reference.md', title: 'Configuration' },
       { file: 'guide/navigation.md', title: 'Navigation and routes' },
       { file: 'guide/theme.md', title: 'Themes and page links' },
       { file: 'guide/search.md', title: 'Search' },
-      { file: 'guide/versions.md', title: 'Documentation versions' }
-    ] },
-    { title: 'Extend and migrate', pages: [
-      { file: 'examples/index.md', title: 'Examples' },
-      { file: 'examples/counter.md', title: 'Trusted counter', trustedDemo: counter },
+      { file: 'guide/versions.md', title: 'Documentation versions' },
       { file: 'guide/migration.md', title: 'Migrate existing docs' }
     ] },
     { title: 'Reference', pages: [

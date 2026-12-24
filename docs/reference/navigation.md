@@ -1,0 +1,74 @@
+# Navigation and versioning details
+
+[Reference index](README.md) · [Quick start](../../content/guide/install.md)
+
+## Keep existing routes
+
+For an existing site, choose ordered navigation sections, with each Markdown file listed once:
+
+```js
+entry: '/docs/',
+headingIds: 'github',
+navigation: [{
+  title: 'Getting started',
+  pages: [
+    { file: 'docs/README.md', route: '/docs/', title: 'Introduction' },
+    { file: 'docs/install.md', route: '/docs/install/', title: 'Install' }
+  ]
+}],
+redirects: { '/old-install/': '/docs/install/' }
+```
+
+Groups can contain pages or more groups (up to eight group levels). A page only needs its Markdown filename when its generated route and page title are fine. For example:
+
+```js
+navigation: [{
+  title: 'Reference',
+  pages: [
+    { file: 'reference/index.md' },
+    { title: 'Default Theme', pages: [{ file: 'reference/sidebar.md' }] }
+  ]
+}]
+```
+
+The current page's groups open automatically. Set `open: true` on a group to start it open on other pages as well. Pager order follows the nested list from top to bottom. Navigation still lists each page exactly once.
+
+Routes and redirect targets must be local directory-style paths, and redirects cannot overwrite pages or point to missing sections. The default heading IDs use the sanitizer's prefix. Choose `github` only to preserve existing heading fragments on script-free documentation pages; arbitrary HTML and other IDs are still sanitized. If you have a custom script, keep the default mode to avoid heading names conflicting with browser globals.
+
+When splitting a long imported document, repeated headings may restart their suffixes. A navigation page in `github` mode can explicitly preserve an old public fragment with `headingOverrides: { added: 'added-8' }`. Use the ID that would be generated for that page as the key, and the old ID as the value. IDs in this mapping must be nonempty ASCII letters, digits, `_` or `-`; reserved footnote IDs, missing keys and duplicate resulting IDs fail. The heading text remains unchanged. Links use the final preserved ID. The option does not authorize raw HTML or change the default sanitizer mode.
+
+If you are migrating a single-page documentation site, add `legacySpa: true` at the site level. The homepage and generated `404.html` resolve old `#/path#heading` bookmarks and `?_r=/path` fallbacks using the actual page routes and explicit `redirects` above. An explicit two-segment redirect such as `/docs/old/` also handles a stale child URL like `/docs/old/removed/`. The exact route wins if it still exists. A configured redirect fragment wins over an incoming bookmark fragment, including on direct directory redirects with this option enabled. Otherwise the bookmark is kept. Unknown routes stay on the fallback page. The earlier path's query string is not forwarded.
+
+The option defaults to false. It does not add JavaScript to other document pages or make a fallback a searchable or sitemap-listed document. If no homepage exists, a small fallback homepage offers a link to `entry`; do not also reserve `/` as a redirect. With JavaScript disabled, the original homepage or the fallback entry link still works, but the browser cannot resolve hash routes. For missing paths on a static host, configure its custom `404.html` behavior to serve the file at the requested URL. The loopback preview does this automatically for valid local requests. No arbitrary URL targets, encoded path separators, malformed encodings or traversal are accepted.
+
+Native Markdown disclosures support the exact paired `<details>` / `<summary>Plain text</summary>` block with Markdown children and `</details>`; arbitrary HTML, attributes and nested raw disclosures are not enabled. A terminal marked Lume.js navigation footer is omitted when the navigation manifest supplies reading order.
+
+See the [real Lume.js migration example](../../examples/lume-js-docs/README.md). It builds all ten pinned documentation versions; it is not yet a full website replacement.
+
+## Build multiple documentation versions
+
+Use one collection per independent source snapshot. A build produces one site and one set of redirects. Each collection has its own directory, entry route, navigation and optional pinned GitHub source.
+
+```js
+export default {
+  title: 'My library',
+  entry: '/docs/',
+  collections: [
+    { label: '2.0 (latest)', source: 'content/latest', entry: '/docs/' },
+    { label: '1.0', source: 'content/v1', entry: '/docs/1.0/', noindex: true }
+  ]
+};
+```
+
+When no explicit navigation is supplied, each collection's Markdown routes are relative to its entry. Use the manifest format above for existing paths. Relative links stay in the current collection; a link starting with a site route may point to another collection. The version chooser follows the same source pathname in another version, or labels its introduction as the fallback if that page does not exist. No browser JavaScript is needed. Collection directories may not overlap; routes must stay under their own entry. Assets are copied into each collection's own `_assets/` directory. Set `noindex` for versions you do not want indexed by search engines.
+
+For a site-wide page such as a release catalogue, add an ordinary collection with `versioned: false`. It uses the same Markdown renderer and route checks, but neither appears in the documentation version chooser nor shows the chooser on its own pages. Ordinary collections are versioned by default. Use `theme.links` to expose the landing page in the header.
+
+```js
+{ label: 'Site pages', source: 'content/versions', entry: '/versions/',
+  versioned: false, search: false }
+```
+
+This is independent of indexing and search: the catalogue can appear in the sitemap even though it does not represent a documentation version.
+
+For an audited historical broken link, set an explicit `unavailableLinks: [{ file: 'docs/README.md', href: 'missing.md' }]` in its pinned `githubSource` collection. Lume Docs displays the link text with a "not available in this version" note and reports the exact source commit. The default is still to fail on broken links. Unused exceptions also fail, so an updated source cannot silently retain stale waivers.

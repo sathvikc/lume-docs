@@ -7,6 +7,7 @@ These are development milestones on the evolution branch. They are not a claim t
 
 ## 0.21.0
 
+- Shorter onboarding and focused reference pages; no runtime or configuration changes.
 - Optional body search indexes sanitized prose with title/heading priority, no additional network requests and a static no-JavaScript link list.
 - The simpler title search remains unchanged. Body search adds transfer size and does not provide typo correction or semantic search.
 - This documentation site uses the generator itself and opts into body search.

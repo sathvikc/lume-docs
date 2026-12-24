@@ -14,8 +14,8 @@ import starter from '../site/sample-config.mjs';
 const checkout=fileURLToPath(new URL('../',import.meta.url));
 const expected=[
   '/', '/guide/install/', '/guide/writing/', '/guide/preview/',
-  '/reference/', '/guide/navigation/', '/guide/theme/', '/guide/search/',
-  '/guide/versions/', '/examples/', '/examples/counter/', '/guide/migration/',
+  '/examples/', '/examples/counter/', '/reference/', '/guide/navigation/',
+  '/guide/theme/', '/guide/search/', '/guide/versions/', '/guide/migration/',
   '/reference/cli/', '/reference/api/', '/reference/security/', '/faq/', '/release-notes/'
 ];
 async function files(dir){

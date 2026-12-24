@@ -3,7 +3,7 @@ title: Themes and page links
 description: Customize the look and navigation without replacing the renderer.
 ---
 
-The built-in theme is intended to work without customization. Set only the properties you need.
+The default theme works without configuration. Set only what you need.
 
 ## Branding and page regions
 
@@ -21,7 +21,7 @@ theme: {
 }
 ```
 
-A logo is a local raster file and visible brand text provides its label. CSS paths must be inside the project and outside the generated output. Set `toc: false`, `pager: false` or `sourceLink: false` to hide those regions. Main documentation navigation remains available. Header links are checked existing routes or absolute HTTP(S) URLs.
+Use a local raster logo, labeled by the visible brand. Keep CSS inside the project, outside output. Hide optional regions with `toc: false`, `pager: false` or `sourceLink: false`. Navigation stays available. Header links must be valid routes or HTTP(S) URLs.
 
 ## Color and layout tokens
 
@@ -50,7 +50,7 @@ Your CSS loads after the built-in CSS. Use public tokens instead of rebuilding t
 | | `--lume-gap` |
 | | `--lume-home-width` |
 
-Keep contrast, focus outlines, long code blocks and small-screen layouts usable in both color schemes. Custom CSS runs as site-author code and may affect accessibility. Generated styles are content-addressed assets, not a CSS bundler; avoid remote imports.
+Test contrast, keyboard focus and small screens in both color schemes. CSS is trusted author code, not bundled; avoid remote imports.
 
 This site uses those same tokens and semantic classes. See the [actual theme source](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/site/theme.css).
 
@@ -76,12 +76,14 @@ theme: {
 }
 ```
 
-Use the real branch that accepts contributions. The function receives a frozen object containing `file`, `route`, `title` and the collection label, when present. Local routes must exist; links must not contain credentials or unsafe schemes. Return an empty array to omit the region.
+Use the real contribution branch. The frozen argument contains `file`, `route`, `title` and `collection` (when present). Return valid links or an empty array.
 
-The function runs once per Markdown page during check and build, and can return a promise. An error stops output replacement. It never runs in the browser or in `inspect`. Use only trusted deterministic code.
+The function runs once per Markdown page during check and build, may return a promise, and must be trusted deterministic code. Errors stop replacement. It never runs in the browser or `inspect`.
 
 ## Collection-specific themes
 
 Site theme values are inherited. A collection can override individual fields; collection CSS loads after shared CSS. Use `logo: false`, `links: []`, or empty announcement/footer text to clear inherited values.
 
-General plugin lifecycles, arbitrary theme renderer replacement and visual admin editing are not implemented. Lume Docs favors explicit, small extension points that can be validated.
+Custom renderers, general plugins and visual admin editing are not implemented.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/theme.md).

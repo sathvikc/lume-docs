@@ -12,9 +12,9 @@ npx lume-docs inspect docs
 npx lume-docs inspect docs --json
 ```
 
-Choose the actual source path, relative to your project. The command reports Markdown candidates, supported asset suffixes, unsupported files and possible metadata/HTML/directive/link issues. It does not execute a config module, parse unsupported formats or fetch links.
+Use the actual source path, relative to the project. The report flags unsupported files, metadata, HTML, directives and links. It never executes config or fetches URLs.
 
-The result is a review aid, not a complete compatibility check. Use `check` after adapting files and writing your configuration.
+Adapt the files and config, then run `check`. A clean inventory alone does not prove compatibility.
 
 ## Supported formats
 
@@ -26,7 +26,7 @@ The result is a review aid, not a complete compatibility check. Use `check` afte
 | MDX, reStructuredText, AsciiDoc, notebooks | Not parsed. Convert the relevant source deliberately. |
 | Framework-specific plugins and components | Not interpreted. Replace with portable Markdown or use a separately reviewed integration. |
 
-Arbitrary raw Markdown HTML is disabled. The exact paired native details/summary pattern with plain-text summary and Markdown children is supported. Do not assume HTML, styles or scripts from another generator will preserve their behavior.
+Raw HTML is disabled except a plain-text `details`/`summary` disclosure with Markdown children. Do not expect another generator's HTML, styles or scripts to work unchanged.
 
 ## Import from a pinned GitHub source
 
@@ -41,18 +41,20 @@ githubSource: {
 }
 ```
 
-Replace the example commit with the real full commit SHA. Local included links remain local; explicitly omitted files can link out to their pinned source. A `localRoutes` mapping can link an omitted source file to a real generated local page instead. Do not list the same file in both options. Local target routes and fragments must exist.
+Use the real full commit SHA. Included links stay local. Omitted files can link to the pinned source or a checked local route via `localRoutes`, not both.
 
-For audited broken historical links, use an explicit `unavailableLinks` entry in that pinned configuration. The build displays a note instead of a dead link. An unused exception is an error. This is not a general ignore-broken-links setting.
+For audited historical missing links, use `unavailableLinks` with a pinned source. A visible unavailable note replaces the broken link; unused exceptions fail.
 
 ## Preserve public URLs
 
-Use [explicit navigation routes and checked redirects](navigation.md). Use `headingIds: 'github'` only when retaining old heading bookmarks on pages without custom scripts. In safe mode, sanitized heading IDs are prefixed. GitHub heading mode supports explicit `headingOverrides` for genuine split-page migrations, with checked original and resulting ID uniqueness.
+Use [navigation and redirects](navigation.md) to keep URLs. Choose `headingIds: 'github'` only for old bookmarks on script-free pages. `headingOverrides` preserves old IDs when splitting a document; keys and results are checked.
 
 For a previously hash-routed site, opt into `legacySpa` and set up the host's custom 404 file. Unknown routes stay on the fallback. Ordinary Markdown and no-JavaScript browsing remain available.
 
 ## Check the result, not only the source
 
-Build at the intended base, verify navigation and assets, and compare original code blocks and public bookmarks. Do not silently discard features you cannot reproduce.
+Build at the intended base. Compare navigation, assets, code blocks and bookmarks against the original. Document anything lost.
 
 The repository includes [Lume-SSR and Lume.js adoption examples](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/examples). Selected Starlight/VitePress/MkDocs imports and MDX rejection are documented in the repository's design research; they do not imply drop-in replacement for those frameworks.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/migration.md).

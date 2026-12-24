@@ -505,3 +505,13 @@ See the self-site regression tests and repository README for local build
 and preview instructions. Browser rendering is only a verified result if
 an actual browser is available; static output checks alone do not establish
 visual or assistive-technology behavior.
+
+## Documentation structure, December 24, 2026
+
+**Decision:** Follow Lume.js at [d1cb63c7](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd): example first, concise overview, one task per guide, separate engineering evidence, one-line Markdown paragraphs and a single authoritative AGENTS.md. Move the long README contracts to focused detailed reference pages; make examples visible early in the actual self-site navigation. Pack the public Markdown and detailed reference with the unchanged generator.
+
+**Reasoning:** A first-time maintainer needs a working install and a clear idea of the result before choosing advanced options. The old README was effectively a second manual; the self-hosted site supplies the shorter task-based guides already.
+
+**Alternatives:** Keeping the whole manual at the entry point makes basic setup harder to find. Deleting its detailed contracts loses useful constraints and examples. Duplicating imported corpora would alter the validation evidence.
+
+**Tradeoff:** Advanced readers follow one extra link from the concise guide. The package contains more Markdown but no additional runtime code or dependencies; the original guide routes and heading bookmarks remain. Historical sources and benchmark inputs remain unchanged. This is a documentation-only revision of 0.21.0, not a version increment or publication.

@@ -5,15 +5,15 @@ description: Author portable Markdown, add metadata, and link pages and assets.
 
 ## Markdown files
 
-Each `.md` file becomes a page. Name the root homepage `index.md` or `README.md`; either name also works as a directory index. Do not put both in the same directory.
+Each `.md` file becomes a page. Use `index.md` or `README.md` as a directory index, not both.
 
 Use ASCII letters, digits, underscores, hyphens and periods in file names. A page named `guide/usage.md` normally builds at `/guide/usage/`. Routes can also be [set explicitly](navigation.md).
 
-Ordinary Markdown and GitHub Flavored Markdown work: paragraphs, headings, lists, tables, task lists, fenced code, footnotes and local images. Code examples are displayed as text, never executed.
+Markdown and GFM work: headings, lists, tables, task lists, fenced code, footnotes and local images. Code displays as text, never executes.
 
 ## Write useful titles and headings
 
-A first Markdown H1 supplies the page title. Lume Docs renders the page title once and uses the remaining headings for its outline. A metadata title can override the default; an explicit navigation label can be different.
+The first H1 becomes the page title; later headings form the outline. Metadata can override the title and navigation can set its own label.
 
 ## Optional page metadata
 
@@ -26,7 +26,7 @@ description: Learn the basic API.
 ---
 ```
 
-The rest is Markdown. Only documented fields are interpreted; unknown top-level keys are ignored. Invalid YAML, explicit tags, aliases and draft pages are rejected. Keep drafts outside the published source.
+Write Markdown below the closing delimiter. Unknown keys are ignored; invalid YAML, explicit tags, aliases and draft pages fail. Keep drafts outside published sources.
 
 A page with `layout: home` can add a hero, buttons and feature cards. The [landing-page recipe](../examples/index.md#landing-page) shows the same approach used here.
 
@@ -38,7 +38,7 @@ A page with `layout: home` can add a hero, buttons and feature cards. The [landi
 [Overview](../index.md)
 ```
 
-The renderer checks destinations and heading fragments, then rewrites links for your deployment base. Use normal Markdown heading slugs when authoring source; the default generated HTML prefix is `user-content-`. For imported public anchors, read [migration](migration.md).
+Links and heading fragments are checked and rewritten for the deployment base. Use ordinary heading slugs; generated IDs are prefixed with `user-content-` by default. See [migration](migration.md) for old bookmarks.
 
 Broken or unsafe links stop the build. External links are preserved, not fetched or validated for availability.
 
@@ -50,4 +50,6 @@ For source code outside the Markdown tree, use [explicit inert downloads](../exa
 
 ## A readable default
 
-The default page includes a navigation list, section outline and previous/next links. Tables and code blocks can scroll and receive keyboard focus. The site is designed to read without JavaScript; optional search filtering and reviewed demos are separate.
+The default page has navigation, an outline, previous/next links and keyboard-focusable scrollable tables/code. Reading needs no JavaScript.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md).

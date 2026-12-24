@@ -1,0 +1,50 @@
+# Authoring and preview details
+
+[Reference index](README.md) · [Quick start](../../content/guide/install.md)
+
+## Try it
+
+This package is not published yet. Run the first two commands in this checkout. Then switch to the project where you want to write docs.
+
+```sh
+npm ci
+tarball="$PWD/$(npm pack --silent)"
+cd /path/to/your-project
+npm install -D "$tarball"
+npx lume-docs init
+npx lume-docs build
+npx lume-docs preview
+```
+
+Open the printed local URL. For editing, run `npx lume-docs preview --watch` instead; it builds once and rebuilds when content or configured theme assets change. Refresh the browser after the terminal reports a successful rebuild. Broken links or invalid files leave the last valid site available, with an error in the terminal; correcting the file triggers another build. When another build temporarily holds the output lock, watch retries automatically with an increasing delay capped at four seconds; invalid content is retried only after a new edit. The watcher refuses to traverse symlinked source or asset ancestors. Like the build checks, this is not protection against a hostile local process replacing files between checks. If you change configuration (or its imported modules), restart preview. Both modes listen only on loopback; an optional port can appear before or after `--watch`. The watch mode writes the same owned output as `build`; it does not publish anything or treat pages as drafts. Do not deploy that directory while editing unpublished material. For a draft branch, keep its worktree and output separate from the published checkout.
+
+For documentation imported from other generators, add `frontmatter: true` to the site config (or a collection). Put `---` on the first line and close the YAML block with another `---` line. Both delimiters allow trailing spaces or tabs. The block supplies plain text `title` and `description`. The title becomes the visible heading, tab title and default navigation label. An explicit navigation label still wins. Existing Markdown behavior is unchanged unless enabled. Each collection inherits the site setting when omitted or null. Use `frontmatter: false` to turn it off for a collection. The generator ignores unknown keys and rejects malformed YAML, explicit tags, aliases and drafts. Routes, ordering and draft workflow remain explicit and separate. See [real adopter checks](../../docs/design/ADOPTERS.md).
+
+## Optional landing pages
+
+Enable `frontmatter: true` and set `layout: home` on a Markdown page (including a collection's entry page). The normal header, version chooser, search link, and browsable documentation stay available. The landing page has a wider content area instead of the article sidebars and pager.
+
+```yaml
+---
+layout: home
+title: My package
+description: Build something useful.
+hero:
+  tagline: A small tool for everyday tasks.
+  actions:
+    - text: Get started
+      link: guide/setup.md
+    - text: GitHub
+      link: https://github.com/example/project
+features:
+  - title: Quick setup
+    details: Start with the defaults.
+    link: guide/setup.md
+  - title: Flexible
+    details: Customize when you need to.
+---
+```
+
+Add normal Markdown below the closing delimiter. The hero title uses `title` (or `hero.text` if no title is supplied); without either, the usual Markdown title rules apply. Actions and cards are optional, up to 24 each. Links use the regular checked Markdown-source or output routes, including fragments, and support HTTP(S) and mailto links. No raw HTML, custom component, hero image, icon, or client JavaScript is required or interpreted. The shared CSS theme can override `--lume-home-width` and the semantic landing classes. Without `layout: home`, pages retain the normal documentation layout.
+
+See [real adopter checks](../../docs/design/ADOPTERS.md) for selected documentation from Starlight, VitePress, MkDocs and Docusaurus, and [format and authoring priorities](../../docs/design/COMPATIBILITY.md) for what works now, what is missing and how a separate optional editor could work. Markdown is the default; other source formats and a WordPress-style portal are not implemented.

@@ -3,6 +3,8 @@ title: Worked examples
 description: Small recipes you can copy into your own documentation project.
 ---
 
+Try a working example first: [counter](counter.md) has a live increment/reset demo and the exact source. Use the recipes below to add a landing page or download to your own site.
+
 ## Smallest configuration
 
 [Download the sample config](/_downloads/site/sample-config.mjs/source.txt).
@@ -55,3 +57,5 @@ Files must be plain UTF-8 text up to 2 MiB. The resulting URL serves inert text 
 The [counter](counter.md) demonstrates a reviewed, local opt-in demo on an ordinary documentation page. The same page has a source download and is useful with JavaScript disabled.
 
 Lume Docs does not install or bundle arbitrary examples, nor run code from Markdown by default.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/examples.md).

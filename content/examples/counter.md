@@ -30,3 +30,5 @@ All four strings are required; their combined JSON representation is limited to 
 The generated iframe uses an opaque origin and a hashed inline script with restrictive policies. It is designed for small examples that require no external requests, storage or special browser permissions. It is not a safe way to execute hostile code: self-navigation, messages to the parent and excessive CPU use remain possible.
 
 Only configure your own reviewed code. Do not put uploads, unreviewed snippets or remote HTML into a trusted demo. The Markdown and source download remain useful even when JavaScript is off. Read [safety and limitations](../reference/security.md) before enabling demos.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/examples.md).

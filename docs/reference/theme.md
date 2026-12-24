@@ -1,0 +1,63 @@
+# Theme customization details
+
+[Reference index](README.md) · [Quick start](../../content/guide/install.md)
+
+## Customize the site
+
+Nothing is required. The default theme includes navigation, an outline, previous/next links and light/dark colors. Change only what you need:
+
+```js
+theme: {
+  brand: 'My library',
+  logo: 'branding/logo.png',
+  css: 'branding/theme.css',
+  links: [{ text: 'Guide', href: '/guide/' }, { text: 'GitHub', href: 'https://github.com/owner/repo' }],
+  announcement: 'Version 2 is available.',
+  footer: 'Built by our team.'
+}
+```
+
+Local link paths refer to existing page routes without the deployment base; links are checked and rewritten for root or subpath hosting. Logo is an optional raster image; visible brand text is its accessible label. All text is escaped. Use `toc: false`, `pager: false` or `sourceLink: false` to hide those regions. The main documentation navigation stays available. Use `logo: false`, `links: []` or empty announcement/footer text to clear inherited values in a collection.
+
+Put CSS in your project (outside the generated directory). It loads after the built-in stylesheet; file paths are checked, and each stylesheet is copied as a content-addressed static asset. CSS is trusted site-author code, not reader-supplied Markdown. It can affect accessibility; test custom colors in both themes. CSS dependencies are not bundled: avoid remote imports, or reference existing published assets using URLs relative to the served `/_lume/` directory. For example:
+
+```css
+:root {
+  --accent: #6b21a8;
+  --lume-font: system-ui, sans-serif;
+  --lume-content-width: 900px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #e9a8ff; }
+}
+```
+
+Public color tokens: `--bg`, `--text`, `--muted`, `--line`, `--accent`, `--panel`. Layout tokens: `--lume-font`, `--lume-font-size`, `--lume-site-width`, `--lume-content-width`, `--lume-sidebar-width`, `--lume-toc-width`, `--lume-gap`. Mobile and tablet layouts adapt automatically. More advanced CSS can style the semantic header, nav, article, aside and footer.
+
+For version collections, set site-wide `theme` once and add a collection's own `theme` only for its differences. Individual values replace the site defaults, while collection CSS layers after site CSS. Set CSS to a path or ordered array of paths. No client JavaScript is added.
+
+### Add an edit or feedback link to each page
+
+Use `theme.links` for the same header links everywhere. Use `theme.pageLinks` when a link depends on the page. For example, point edits at your docs directory on the branch that accepts contributions and include the published route in an issue title.
+
+```js
+// lume.config.mjs
+const repo = 'https://github.com/owner/project';
+
+export default {
+  theme: {
+    pageLinks({ file, route }) {
+      return [
+        { text: 'Edit this page', href: repo + '/edit/main/docs/' + file },
+        { text: 'Report a problem', href: repo + '/issues/new?title=' + encodeURIComponent(route) }
+      ];
+    }
+  }
+};
+```
+
+The function gets a frozen object with the source-relative `file` (such as `guide/setup.md`), final `route` (such as `/start/`, without the deployment base), page `title` and `collection` label (`undefined` for single-source sites). Treat the title as author-supplied text. Return an array of links or `[]` to omit the region. For example, set `theme: { pageLinks: () => [] }` on an archived collection to keep just its pinned source link.
+
+Links appear in order after the article and any source link, before the pager. Style the list with `.page-links`. As in the header, labels are escaped, and destinations must be absolute HTTP(S) URLs without credentials or existing page routes such as `/guide/` without a query or fragment. Lume adds the base to local routes. It does not fetch external links.
+
+Use only trusted config modules. The function has Node privileges. Keep it deterministic and free of side effects. After site validation, `check` and `build` each call it once per Markdown page (including home layouts), in collection and reading order, awaiting each result. Watch rebuilds do the same. An error stops the run before output replacement. The function never runs in `inspect` or the browser. [Why this extension is small](../../docs/design/DECISIONS.md#0200--links-at-the-end-of-an-article).

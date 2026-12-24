@@ -1,3 +1,68 @@
-# Lume Docs
+# AGENTS.md: how to work on Lume Docs
 
-Read README and docs/design/BLUEPRINT.md. Keep the CLI and library small, Markdown safe by default, static output portable and accessible without JavaScript. Use the tests and packed consumer before claiming a release. Keep changes in the authorized evolution branch; do not merge, tag, publish or deploy. Record consequential decisions in docs/design.
+Instructions for every human and coding agent changing this repository. Edit only this file; `CLAUDE.md` imports it.
+
+## What this is
+
+Lume Docs turns ordinary Markdown into portable static HTML, CSS and assets. Readers don't need a frontend framework or JavaScript. Optional search, versioning, themes and reviewed demos are explicit choices, not mandatory setup.
+
+Before designing a change, read:
+
+1. [Decision history](docs/design/DECISIONS.md): why the existing contracts work this way. Amend decisions rather than rewriting history.
+2. [Blueprint](docs/design/BLUEPRINT.md): original direction and proposed features; this is historical, not a list of implemented features.
+3. [Adoption evidence](docs/design/ADOPTERS.md) and [compatibility limits](docs/design/COMPATIBILITY.md): what was actually checked.
+
+## Commands
+
+```sh
+npm ci                       # pinned dependencies
+npm test                     # generator and self-site tests
+npm run check                # validate current content without writing output
+npm run build                # build the self-hosted site
+npm run preview              # open the URL printed in the terminal
+npm run preview -- --watch   # watch Markdown and configured assets
+npm pack --ignore-scripts    # test the actual installed package separately
+```
+
+Test the self-site at both `/` and `/lume-docs/` (set `LUME_DOCS_BASE` for check, build and preview). Node 20 or later is supported.
+
+## Hard constraints
+
+- Ordinary Markdown and standard static files first. No mandatory frontend framework, hosted service or browser hydration.
+- Keep unsafe input out of generated output. Sanitize Markdown, check local links and paths, reject unsupported documents, and never execute arbitrary Markdown. Config, CSS and reviewed local demos are trusted author code.
+- Preserve public routes, heading bookmarks, version boundaries and original code examples. Do not silently fix historical source or benchmark inputs.
+- Validate before replacing only generator-owned output. Never overwrite an unrelated directory or treat local safeguards as an adversarial filesystem sandbox.
+- Keep defaults easy and opt-in features explicit. Do not invent new general plugin or renderer APIs before a real use case justifies them.
+
+## Directory map
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Generator, CLI, Markdown, validation, output and default theme |
+| `content/` | Public user documentation; the actual product site |
+| `site/` | Own site theme and reviewed example source |
+| `docs/reference/` | Detailed user-facing contracts and edge cases |
+| `docs/design/` | Decisions, adoption checks and research history |
+| `examples/`, `benchmark/` | Pinned adopter recipes and reproducible evidence |
+| `tests/` | Unit and end-to-end static/package behavior |
+
+Generated output, dependencies and downloaded fixtures stay out of commits.
+
+## Writing
+
+- Start with what the reader can do and the smallest working example. Give the command, an expected result and a next step before explaining every option.
+- Use plain language, short paragraphs, useful headings and meaningful link text. One paragraph or list item is one line; only break lines for actual structure (such as code or tables).
+- One job per guide. Keep the README an overview, not a full reference. Put option contracts and failure cases near the relevant guide or under `docs/reference/`; keep benchmarks and design evidence separate.
+- Show the default path first, then optional features. Explain when a feature is a poor fit and do not promise behavior not measured or implemented.
+- Keep examples runnable, links checked and navigation complete. Preserve older source/anchors and include the actual script or commands used to reproduce output. Actual screenshots or browser claims require a real browser run, not a mock.
+- Update the user documentation with any public behavior change. Write user-visible release notes as a short bullet: what changed, whom it affects, and migration steps if needed. Put internals and detailed measurements in the decision or benchmark record.
+
+## Quality gates
+
+Run `npm test`, `npm run check` and both site bases. For package or CLI changes, install the packed artifact in a separate project and test the public entry points. For importer or routing changes, run the relevant pinned adopter checks against unchanged sources. Use real browser and accessibility tests when available; distinguish their absence from a pass.
+
+## Commits and releases
+
+Use Conventional Commits (for example, `docs: simplify getting started`). Make one logical change per commit. Describe user impact and the reason; keep tool/model signatures out of commits and code. Record consequential decisions with decision, reasoning, alternatives and tradeoff.
+
+Work only on the authorized development branch. Increment meaningful 0.x milestones according to the maintainer's standing direction; no automatic 1.0.0 and no version bump for routine documentation edits. Do not push to main, open PRs, merge, tag, publish or deploy.

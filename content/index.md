@@ -1,9 +1,9 @@
 ---
 layout: home
 title: Documentation from Markdown
-description: Lume Docs turns a folder of Markdown into a static documentation site you can host anywhere.
+description: Turn your Markdown into a static documentation site, with navigation and search.
 hero:
-  tagline: Write the docs. Build ordinary HTML. Host it wherever you want. Lume Docs gives you navigation, themes, and local search without a frontend framework.
+  tagline: Write Markdown. Build a site. Host it anywhere.
   actions:
     - text: Get started
       link: guide/install.md
@@ -13,28 +13,19 @@ hero:
       link: https://github.com/sathvikc/lume-docs
 features:
   - title: Markdown first
-    details: Write ordinary Markdown and GFM with optional page metadata. Keep your content portable.
+    details: Write ordinary Markdown with optional metadata.
     link: guide/writing.md
-  - title: Build once, host anywhere
-    details: Serve HTML, CSS and local assets at a root URL or a project subpath. Reading needs no JavaScript.
+  - title: Static output
+    details: Navigation and reading work without JavaScript.
     link: guide/preview.md
-  - title: Keep versions separate
-    details: Build independent documentation snapshots with a version picker and validated local links.
-    link: guide/versions.md
-  - title: A useful default theme
-    details: Start with a complete reading layout, then change branding, colors and page links as needed.
-    link: guide/theme.md
-  - title: Find the right page
-    details: Optional local title search or body-text filtering, with no external search service.
-    link: guide/search.md
-  - title: Migrate deliberately
-    details: Inspect an existing source tree and find links that need attention before publishing.
-    link: guide/migration.md
+  - title: Make it yours
+    details: Add a theme, local search or versioned docs as needed.
+    link: reference.md
 ---
 
 ## A documentation site in three commands
 
-Once Lume Docs is installed in a project:
+Once Lume Docs is installed in a new project:
 
 ```sh
 npx lume-docs init
@@ -42,12 +33,14 @@ npx lume-docs build
 npx lume-docs preview
 ```
 
-Open the local URL printed by the last command. Use the [installation guide](guide/install.md) to create a project with the current packed version: Lume Docs 0.21.0 is not published to a package registry yet.
+`init` creates `docs/index.md` and a config. The build creates `dist-docs/index.html`; preview prints a local URL. Open it and start editing Markdown.
+
+This development package is not published yet. [Quick start](guide/install.md) shows how to install it from this checkout.
 
 ## Who is it for?
 
-Independent library maintainers, open-source teams and anyone who wants a clear technical guide without running a documentation server. The generator is a Node.js build tool; the generated site is a collection of static files. This very website is built using Lume Docs from its own Markdown source.
+Use Lume Docs for package manuals, open-source projects and versioned documentation. The generated site works on a static host. This very site is built with Lume Docs.
 
-You control the source, theme and hosting. There is no mandatory account, database or browser runtime. Advanced options stay optional; ordinary Markdown is the starting point.
+Use a different tool if you need MDX components, an admin portal or a hosted search service. [Supported features and limitations](reference/security.md) explains what works today.
 
-[Browse the configuration](reference.md) · [Read what is supported](reference/security.md) · [Release notes](release-notes.md)
+[Configuration](reference.md) · [Examples](examples/index.md) · [Release notes](release-notes.md)

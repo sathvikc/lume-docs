@@ -55,3 +55,5 @@ When importing a repository's existing docs, record the exact commit for each re
 A missing link in historical docs still fails by default. For an audited unavailable link, use the explicit pinned exception described in [migration](migration.md). Older versions can set `noindex: true` and remain readable; it is not access control.
 
 The [real Lume.js adoption examples](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/examples/lume-js-docs) build independently pinned versions. The current-release smoke fixture and older reproducible benchmark are intentionally separate.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/navigation.md).

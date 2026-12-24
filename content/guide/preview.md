@@ -9,9 +9,9 @@ description: Edit locally, validate a build, and publish the generated files.
 npx lume-docs preview --watch
 ```
 
-Watch mode builds once, serves the output on loopback and rebuilds on source or configured asset changes. Refresh the browser after a successful rebuild. It is not a hot-reload server.
+Watch builds and serves the site locally, then rebuilds when Markdown or configured assets change. Refresh the browser after each successful rebuild.
 
-If an edit makes a link invalid or metadata malformed, the last good output remains available; the terminal shows the error. Correct the input and watch rebuilds. Restart preview when changing the configuration or its imported modules.
+If a file is invalid, the last good build stays available. Fix the error shown in the terminal. Restart preview after changing config or its imports.
 
 To use a different port:
 
@@ -37,9 +37,9 @@ Choose a base matching the URL where the generated files will be served:
 | A domain's root | `base: '/'` |
 | A project URL ending in /my-package/ | `base: '/my-package/'` |
 
-The build itself still writes `dist-docs/` directly; do not add another copy of the base folder inside it. Links and assets receive the prefix automatically.
+The build adds the prefix to links and assets. Do not put another base directory inside `dist-docs/`.
 
-For public search discovery you may set `siteUrl` to the full production URL ending in that base and enable `sitemap: true`. The generator will emit canonical links and a sitemap. Do not set a fictitious production URL just to create a sitemap.
+For canonical URLs and a sitemap, set `siteUrl` to your real production URL ending in that base and `sitemap: true`.
 
 ## Publish with a static host
 
@@ -49,7 +49,7 @@ For public search discovery you may set `siteUrl` to the full production URL end
 4. Configure the host's custom 404 behavior if you use legacy SPA compatibility or want the generated fallback page.
 5. Confirm the published paths and assets. Submit the sitemap manually if you enabled it.
 
-Lume Docs does not deploy the site, create credentials or configure a host. Do not serve a draft branch or watched build as a production release.
+Lume Docs does not deploy or configure hosts. Never publish a draft or watched build.
 
 ## Build this website
 
@@ -69,4 +69,6 @@ LUME_DOCS_BASE=/lume-docs/ npm run build
 LUME_DOCS_BASE=/lume-docs/ npm run preview
 ```
 
-Use the same base for both commands. For an actual deployment, the checkout config accepts `LUME_DOCS_SITE_URL` as well; set it only to the chosen real URL. These environment variable names belong to this repository's config, not to every Lume Docs installation.
+Use the same base for build and preview. This checkout config also accepts `LUME_DOCS_SITE_URL` for a real deployment; these are not built-in Lume Docs environment variables.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/configuration.md).

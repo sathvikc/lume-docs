@@ -1,0 +1,13 @@
+# Detailed reference
+
+Start with the [quick start](../../content/guide/install.md) and [configuration guide](../../content/reference.md). These pages cover the stricter contracts and edge cases when you need them.
+
+- [Authoring and preview details](authoring.md)
+- [Configuration and publishing details](configuration.md)
+- [Migration details](migration.md)
+- [Navigation and versioning details](navigation.md)
+- [Theme customization details](theme.md)
+- [Search and current status details](search.md)
+- [Example publishing details](examples.md)
+
+For decisions, measurements and adoption evidence, see [design/](../design/ADOPTERS.md). These are not onboarding guides.

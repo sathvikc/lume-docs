@@ -1,0 +1,35 @@
+# Migration details
+
+[Reference index](README.md) · [Quick start](../../content/guide/install.md)
+
+## Inspect a source before migrating
+
+```sh
+npx lume-docs inspect                  # docs/ in the current project
+npx lume-docs inspect website/docs     # select another relative source folder
+npx lume-docs inspect docs --json      # deterministic inventory for scripts
+```
+
+This read-only report is useful before writing a Lume config. It never loads `lume.config.mjs`, another generator's config, includes or executable source, and never fetches a link or writes files. Select each collection separately. It uses the same safe relative paths, supported suffixes, hidden-entry skip and symlink refusal as the build. An unsupported filename, symlink or unreadable source is an error; findings themselves do not set a nonzero exit status.
+
+- **Markdown candidate:** `.md` (case-insensitive). The report flags possible leading YAML metadata, invalid or ignored top-level keys in that mode, possible directive/import markers outside code examples, and raw HTML that is not rendered. These are review hints, not a dialect parser.
+- **Asset:** a recognized raster, PDF or text suffix. Content is not decoded.
+- **Unsupported document/file:** other suffixes, including MDX, other Markdown suffixes, reStructuredText, AsciiDoc and notebooks. Their bodies are not parsed.
+- **Unscanned Markdown:** invalid UTF-8, possible malformed/draft metadata, parser failure, or exceeded scan limits (2 MiB per file, 64 MiB total). The inventory refuses more than 20,000 nonhidden entries. Hidden and special entries are counted where encountered, not traversed.
+
+File-like Markdown references are compared with files actually selected. Missing source targets, unsafe URL forms and unsupported images are flagged. The report provides paths and one-based source lines for findings. Code-fence bodies and inline code are not searched. Directives/HTML hidden in other syntax, nested metadata, generated routes, heading/anchor fidelity, site configuration, plugins, and the meaning of a rendered page are not validated. No findings does not mean a successful import. Use `check` after adapting files and configuring Lume; review the actual resulting site before publishing. See the [compatibility evidence and boundaries](../../docs/design/COMPATIBILITY.md).
+
+## Import existing GitHub docs
+
+If your Markdown files are copied unchanged from a GitHub repository, set `githubSource` to map existing branch links to the local pages or to the exact pinned source. Keep the original repository-relative file layout inside `source`.
+
+```js
+githubSource: {
+  repository: 'owner/project',
+  commit: '0123456789012345678901234567890123456789',
+  refs: ['main'],
+  externalFiles: ['SECURITY.md', 'examples/demo.js']
+}
+```
+
+Use the real full commit SHA. `refs` lists explicit branch or tag names to translate. Included documents stay local; excluded files must be listed in `externalFiles` to resolve against GitHub. An imported file may instead be mapped to an existing local page by `localRoutes`, for example `localRoutes: { 'CHANGELOG.md': '/changelog/' }`. This opt-in mapping changes both relative source links and links to the matching pinned GitHub file. List a file in either `externalFiles` or `localRoutes`, not both. Mapped files must be omitted from the collection; their targets and any link fragments must exist. This is useful for shared content alongside pinned docs. A misspelled document or local heading still fails the build. Each page has a pinned source link. See the [Lume-SSR example](../../examples/lume-ssr-docs/README.md) for a complete real documentation import.

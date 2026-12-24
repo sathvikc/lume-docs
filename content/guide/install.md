@@ -3,13 +3,13 @@ title: Quick start
 description: Install the current development package and build your first documentation site.
 ---
 
+Start with a new folder and create a documentation site from one Markdown file. The result is ordinary HTML and CSS.
+
 ## Requirements
 
-- Node.js 20 or later, with npm.
-- A project with a writable folder for Markdown and a separate build output.
-- No frontend framework or web server is required to build.
+Node.js 20 or later and npm. Use a writable project folder; no frontend framework or web server is required.
 
-Lume Docs 0.21.0 is currently an unpublished development package. Use a tarball from the checkout instead of depending on an unverified registry release.
+The current development package is not published. Install an exact local tarball.
 
 ## Install from the checkout
 
@@ -62,7 +62,7 @@ npx lume-docs build
 npx lume-docs preview
 ```
 
-Open the URL printed by preview (loopback port 4173 by default). The generated site is in `dist-docs/`.
+Open the printed URL (normally `http://127.0.0.1:4173/`). You should see “My package” with a Usage heading and the default navigation. The output is in `dist-docs/`; press Ctrl-C to stop preview.
 
 ## What's next?
 
@@ -70,3 +70,5 @@ Open the URL printed by preview (loopback port 4173 by default). The generated s
 - Organize a larger site with [navigation](navigation.md).
 - Keep editing locally with [watched preview](preview.md).
 - If you already have a documentation site, start with [migration](migration.md) rather than overwriting it with `init`.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md).
