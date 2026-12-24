@@ -63,3 +63,7 @@ Markdown/GFM should remain the only required input format. A separate, deliberat
 | MDX | Continue to refuse by default. Only separately reviewed static conversion of trusted projects, with explicit component substitutions, can fit the same checks. | [MDX compiles Markdown and JSX to JavaScript](https://mdxjs.com/docs/using-mdx/); imported components and expressions are not data-only markup. A shared author preview must not evaluate arbitrary contributors' MDX. |
 
 Promotion from an example into an opt-in adapter needs a second independent real corpus, a common semantic document contract, explicit resolution/diagnostics and a demonstrated maintainer need. For now, do not add native extensions, a general plugin mechanism or runtime dependencies. Keep the future author portal separate: it could expose conversion reports and reviewed Markdown edits, but must not run foreign build configs or publish automatically. No portal functionality is implemented or implied by the conversion study.
+
+## Follow-up: optional authoring at 0.22.0
+
+The [authoring portal roadmap](AUTHORING_PORTAL.md) compares Git editors and CMS workflows, defines a private local draft/preview/apply flow, and sets gates for a future optional companion. No editor is implemented; the generator remains a standalone static CLI.
