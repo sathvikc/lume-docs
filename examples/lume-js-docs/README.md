@@ -301,3 +301,80 @@ navigation, actual source download and legacy links. It does not deploy
 the site or replicate its styling. The remaining eleven original routes
 need a deliberately isolated, trusted runnable-example strategy; any future
 interactive support must not execute arbitrary Markdown or source downloads.
+
+## Optional runnable-demo proof
+
+The ordinary documentation build deliberately leaves all eleven runnable
+example routes out. Its catalogue points to the original live demos and
+provides pinned, inert downloads. This separate proof runs two actual demos
+from the pinned Lume.js revision above without adding a script, dependency
+or configuration option to the documentation generator.
+
+After installing the pinned Lume.js development dependencies with its
+lockfile, run:
+
+```sh
+node examples/lume-js-docs/prove-runnable.mjs ../lume-js ../demo-proof
+```
+
+Serve the new proof directory with a local static server. Open
+`/examples/` (or the corresponding path at a subpath mount). It contains
+two wrapper pages, not a directly executable child file. Each page has a
+caption, pinned HTML and JavaScript source links, and a titled iframe. The
+links remain usable with JavaScript disabled. The proof directory must not
+already exist, including an ordinary documentation output directory;
+the recipe will not overwrite it. It records input and output SHA-256
+hashes in `demo-proof.json` and omits the pages from the ordinary sitemap.
+The normal build still has 408 pages and 52 original sitemap destinations.
+
+The build reads immutable Git objects, bundles only the explicitly allowed
+Lume.js source imports with upstream's locked esbuild 0.25.12, and includes
+the original MIT license. It rejects unexpected imports or source shapes.
+There is no arbitrary-code input, executable Markdown or new runtime
+dependency. The iframe has only `allow-scripts`, no same-origin access,
+and the exact bundled script hash is the only permitted script. Both
+documents use CSP to deny resource connections, forms, objects, workers
+and external assets. The direct URL is the same sandboxed wrapper, never
+an exported unsandboxed version of the demo.
+
+This is for fixed, inspected, trusted source, not a general-purpose hostile
+code sandbox. A frame can still attempt to navigate itself, send messages,
+or consume CPU; browser behavior is not a substitute for trust. In
+particular, a meta CSP cannot apply the CSP `sandbox` directive, so a host
+such as GitHub Pages that cannot set custom response headers cannot rely
+on it to sandbox a directly navigable executable file. The proof has no
+such route and makes no claim to isolate arbitrary uploaded code. See
+[HTML iframe sandboxing](https://html.spec.whatwg.org/dev/iframe-embed-object.html)
+and [CSP Level 3](https://www.w3.org/TR/CSP/).
+
+The eleven original catalogue entries were inspected at the pinned revision:
+
+| Example | Actual dependencies and behavior | Status |
+| --- | --- | --- |
+| Tic-tac-toe | State, computed, effects, repeat; in-memory game | Proven |
+| Template list | State and repeat; typed text, selection, removal | Proven |
+| Todo | Persist addon uses localStorage | Defer; opaque storage is intentionally unavailable |
+| Live swap | bindLive; simulated DOM swaps, not a live htmx request | Defer pending injected DOM review |
+| Form heavy | Forms, synthetic async validation | Defer pending form restrictions and clear sample-data UX |
+| Handler demo | Editable href and target-blank links | Defer pending navigation design |
+| Comprehensive | Counters, forms, timers, cleanup groups | Defer pending lifecycle and sample-data tests |
+| Batch | Thousands of updates, animation loop | Defer pending bounded run controls |
+| Repeat playground | Drag reorder, form, relative docs link | Defer pending navigation and form design |
+| Plugin demo | Plugin hooks and local history | Defer pending plugin-side-effect review |
+| Debug demo | Debug globals, console, input | Defer pending debug-scope review |
+
+The separate unlisted repeat-test is not an original catalogue route.
+Runtime proof verification requires the upstream installed Playwright Core
+and a locally available Chromium binary:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-runnable.mjs ../lume-js
+```
+
+The check serves exact generated output on loopback at root and subpath,
+tests both 320px and 1280px viewports, real game/list interactions,
+opaque origin, denied parent/storage/fetch/extra script/popup access,
+collision rejection, deterministic output and JS-off fallback. It
+does not contact external sites.

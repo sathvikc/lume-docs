@@ -349,3 +349,27 @@ parity: those eleven routes and the original running home counter still
 need a separate trusted execution design, along with remaining site
 chrome, search and supporting assets. The generator deliberately does
 not execute Markdown or turn source downloads into live HTML.
+
+## 0.17.0: a separate trusted-source interactive proof
+
+The eleven original live examples need more than safe Markdown rendering.
+Adopt the smallest bounded proof first: two real, immutable examples
+(tic-tac-toe and template-list) whose code does not require network,
+storage or navigation. An explicit recipe reads exact Git objects,
+bundles through the original development tool, and creates a new,
+separate, noindex static directory with source and output checksums.
+No generator hooks, runtime dependencies, active Markdown, or generic
+code-import surface are introduced.
+
+The only host pages are wrappers containing opaque-origin srcdoc iframes
+with allow-scripts and script hashes; do not expose unsandboxed child
+routes. CSP meta cannot sandbox a direct document; this matters on static
+hosts with no configurable response headers. The wrappers deny resource
+connections, storage access and privileged frame interactions but are not
+a hostile-code execution system: self-navigation, messages and CPU
+consumption remain possible. Trust is limited to the reviewed revision.
+JS-off source links still work. The ordinary site's 408 pages and 52
+original sitemap routes remain unchanged; the other nine examples and
+full live-site adoption are explicitly unproven. The separate proof
+should not be copied into the production output until route/collision,
+host behavior and the remaining demo needs are deliberately addressed.
