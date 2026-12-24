@@ -182,15 +182,18 @@ async function collect(c,reserve) {
             if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
             const tree=await parser.run(markdown);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
-            const headings=[], ids=new Set();
+            const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
             visit(tree,'element',(node,index,parent)=>{
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
                 // Migration mode preserves public heading fragments. Other
                 // sanitized IDs stay prefixed.
                 const heading=/^h[1-6]$/.test(node.tagName);
-                if(heading&&c.headingIds==='github'&&typeof node.properties.id==='string')
+                if(heading&&c.headingIds==='github'&&typeof node.properties.id==='string'){
                     node.properties.id=node.properties.id.replace(/^user-content-/,'');
+                    const original=node.properties.id;
+                    if(overrides.has(original)){node.properties.id=overrides.get(original);overrides.delete(original);}
+                }
                 // The generated footnote label is also a heading in GitHub mode.
                 if(c.headingIds==='github'&&node.properties.dataFootnoteRef)
                     node.properties.ariaDescribedBy=node.properties.ariaDescribedBy.map(id=>id.replace(/^user-content-/,''));
@@ -201,6 +204,7 @@ async function collect(c,reserve) {
                     else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}
                 }
             });
+            if(overrides.size)throw Error('Unused headingOverrides in '+file+': '+[...overrides.keys()].join(', '));
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
             const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
@@ -223,6 +227,9 @@ function climbsAboveSource(file,value){
 function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     const origin='https://docs.invalid';
     const used=new Set();
+    for(const [file,route] of c.githubSource?.localRoutes??[]){
+        if(sourceMap.has('/'+file)||assets.has('/'+file)||!allRoutes.has(route))throw Error('Invalid githubSource localRoutes target: '+file+' → '+route);
+    }
     for(const page of pages)visit(page.tree,'element',node=>{
         const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
         const prop=image?'src':'href', value=node.properties[prop];
@@ -257,7 +264,8 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
             if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname))fail();
             try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
         }
-        const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined);
+        const sourceRoute=c.githubSource?.localRoutes.get(pathname.slice(1));
+        const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined)||allRoutes.get(sourceRoute);
         if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
         if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable();return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
         if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}

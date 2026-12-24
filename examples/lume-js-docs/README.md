@@ -101,7 +101,7 @@ already installed for the original Lume.js site build.
 | Home | Not migrated |
 | Versions catalogue | Opt-in combined fixture, see below |
 | Legacy SPA hash/query/404 fallbacks for docs and explicit aliases | Implemented in combined fixture (requires browser JavaScript) |
-| Split changelog | Not migrated |
+| Split changelog | Opt-in combined fixture, see below |
 | 11 live examples, pinned JS/CDN imports, metrics, llms files | Not migrated; separate source-only example catalog below |
 | Per-version title/heading search and sitemap | Opt-in; see verifier below |
 | Syntax highlighting, copy buttons and custom site chrome | Not migrated |
@@ -205,3 +205,47 @@ render of its pinned `versionsPage()` template with the pinned release set
 also suffices for this table comparison. It does not compare site chrome,
 claim original-site deployment, or migrate the remaining 15 non-doc sitemap
 routes, including the split changelog and runnable demos.
+
+
+## Split changelog
+
+To add the two release-notes pages to the version catalogue fixture:
+
+```sh
+node examples/lume-js-docs/import-changelog.mjs ../lume-js ../original-site ../release-docs /lume-js/
+```
+
+The source is the exact pinned working-tree `CHANGELOG.md` at
+`d03d08b05336e83635b9eafefc8f39daddde182f`, not the latest live release.
+Like the original site, the current page contains stable 2.x releases and
+Unreleased; 2.0 pre-releases and 1.x/0.x use `/changelog/older/`. Both
+pages contain the full 26-release index, with old public fragments intact.
+The two generated pages use Markdown and ordinary links; no JavaScript is
+needed. Repeated section IDs on the older page retain their suffixes from
+the unsplit original source. The original 403 docs files and ten-version
+source manifest remain byte-identical. Explicit `githubSource.localRoutes`
+map the 13 documented changelog links to the shared page, as the pinned
+original builder did. All other omitted-source links still resolve to
+their individual pinned commits. Separate `changelog-source.json` records
+source and output hashes, release-index destinations and preserved IDs.
+
+The verifier compares the actual original site's two generated changelog
+pages, not a copy of the migration algorithm. It tests both deployed base
+paths, exact source bytes, all release section IDs and text, historical
+links, sitemap membership, and actual JavaScript-disabled browser navigation:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-changelog.mjs ../lume-js ../original-site /absolute/path/to/installed/lume-docs/src/cli.js
+```
+
+The optional combined fixture builds 406 Markdown pages and 50 sitemap
+entries (47 current docs, the version catalogue and two changelog pages).
+The three existing historical link exceptions remain unchanged. This is a
+content, link and fragment migration, not pixel parity with the original
+site's drawer. The remaining 13 original non-doc sitemap routes (home,
+example catalogue, eleven runnable demos) and other full-site features still
+need work. No site is deployed. Existing old bookmarks that name the
+original split page and heading are retained; this does not invent a new
+fragment router for pre-split or incorrect page paths.

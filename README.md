@@ -120,8 +120,14 @@ githubSource: {
 
 Use the real full commit SHA. `refs` lists explicit branch or tag names to
 translate. Included documents stay local; excluded files must be listed in
-`externalFiles` to resolve against GitHub. A misspelled document or local
-heading still fails the build. Each page has a pinned source link. See the
+`externalFiles` to resolve against GitHub. An imported file may instead be
+mapped to an existing local page by `localRoutes`, for example
+`localRoutes: { 'CHANGELOG.md': '/changelog/' }`. This opt-in mapping
+changes both relative source links and links to the matching pinned GitHub
+file. List a file in either `externalFiles` or `localRoutes`, not both.
+Mapped files must be omitted from the collection; their targets and any
+link fragments must exist. This is useful for shared content alongside
+pinned docs. A misspelled document or local heading still fails the build. Each page has a pinned source link. See the
 [Lume-SSR example](examples/lume-ssr-docs/README.md) for a complete real
 documentation import.
 
@@ -167,6 +173,15 @@ heading IDs use the sanitizer's prefix. Choose `github` only to preserve
 existing heading fragments on script-free documentation pages; arbitrary
 HTML and other IDs are still sanitized. If you have a custom script, keep
 the default mode to avoid heading names conflicting with browser globals.
+
+When splitting a long imported document, repeated headings may restart their
+suffixes. A navigation page in `github` mode can explicitly preserve an old
+public fragment with `headingOverrides: { added: 'added-8' }`. Use the ID
+that would be generated for that page as the key, and the old ID as the
+value. IDs in this mapping must be nonempty ASCII letters, digits, `_` or
+`-`; reserved footnote IDs, missing keys and duplicate resulting IDs fail.
+The heading text remains unchanged. Links use the final preserved ID. The
+option does not authorize raw HTML or change the default sanitizer mode.
 
 If you are migrating a single-page documentation site, add `legacySpa: true`
 at the site level. The homepage and generated `404.html` resolve old

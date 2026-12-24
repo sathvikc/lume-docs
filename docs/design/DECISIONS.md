@@ -299,3 +299,31 @@ documentation routes and release links. It leaves the ten-version source
 manifest byte-for-byte untouched. Generated catalogue provenance is
 separate. This is one real non-doc route migrated, not a full-site migration:
 the split changelog and 14 other sitemap routes remain outside this fixture.
+
+
+## 0.15.0: shared release notes and split heading IDs
+
+The pinned original Lume.js builder produces `/changelog/` and
+`/changelog/older/` by splitting one rendered Markdown file, and all 13
+references to the changelog in its versioned docs point to the shared
+working-tree page. Independently rendering split Markdown resets repeated
+heading suffixes, breaking bookmarks to older `Added`, `Fixed` and similar
+sections. Preserve the existing heading text and allow explicit page-level
+`headingOverrides` only in GitHub heading mode. Validate that every existing
+heading named by the mapping is used once and that resulting IDs remain
+unique; footnote IDs are reserved. This is a small migration option, not
+untrusted raw HTML, a general AST callback, or a new format.
+
+Allow `githubSource.localRoutes` to map an omitted file to an existing
+validated local route instead of its pinned external URL. Do not let it
+shadow copied content or an explicitly pinned external path. Resolve links
+and fragments using the same site graph. Historical source bytes remain
+unchanged; their only link behavior difference is explicitly matching the
+original shared changelog route when this optional migration is enabled.
+
+The combined importer adds two non-versioned, indexable Markdown pages
+from the pinned working-tree changelog (including the Unreleased section),
+not a moving live tag. It records source and generated hashes, a full release
+index on both pages, and uses the existing renderer. No new dependency or
+script is necessary; no generic release-management plugin is introduced.
+The original-site build supplies independent content and navigation evidence.

@@ -3,6 +3,15 @@ const filePath = s => typeof s==='string' && s.split('/').every(segment);
 export const routePath = s => typeof s==='string' && s.startsWith('/') && s.endsWith('/') &&
     (s==='/'||s.slice(1,-1).split('/').every(segment));
 const nonempty = s => typeof s==='string' && s.trim().length>0;
+const headingId = s => typeof s==='string' && /^[A-Za-z0-9_-]+$/.test(s) && !s.startsWith('user-content-') && s!=='footnote-label';
+
+function headingOverrides(value,mode){
+    if(value===undefined)return new Map();
+    if(mode!=='github'||!value||typeof value!=='object'||Array.isArray(value))throw Error('headingOverrides requires github headingIds and a mapping');
+    const entries=Object.entries(value);
+    if(!entries.length||entries.some(([from,to])=>!headingId(from)||!headingId(to)||from===to))throw Error('Invalid headingOverrides mapping');
+    return new Map(entries);
+}
 
 export function normalizeSiteOptions(config) {
     const entry=config.entry??'/';
@@ -17,7 +26,7 @@ export function normalizeSiteOptions(config) {
         const active=new Set();
         function group(section,depth){
             if(depth>8)throw Error('Navigation groups may be at most eight levels deep');
-            if(!section||!nonempty(section.title)||!Array.isArray(section.pages)||!section.pages.length||section.file!==undefined||section.route!==undefined||
+            if(!section||!nonempty(section.title)||!Array.isArray(section.pages)||!section.pages.length||section.file!==undefined||section.route!==undefined||section.headingOverrides!==undefined||
                 (section.open!==undefined&&typeof section.open!=='boolean'))throw Error('Invalid navigation section');
             if(active.has(section))throw Error('Cyclic navigation group');
             active.add(section);
@@ -26,7 +35,7 @@ export function normalizeSiteOptions(config) {
                 if(page&&page.pages!==undefined)return group(page,depth+1);
                 if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||
                     (page.route!==undefined&&!routePath(page.route))||(page.title!==undefined&&!nonempty(page.title))||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
-                pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size});
+                pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size,headingOverrides:headingOverrides(page.headingOverrides,headingIds)});
                 return {file:page.file};
             });
             active.delete(section);

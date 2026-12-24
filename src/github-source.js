@@ -1,5 +1,7 @@
 // Optional mapping from a selected Markdown corpus to its pinned GitHub source.
 // Only explicitly listed omitted paths may resolve outside the generated site.
+import {routePath} from './site-options.js';
+
 const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const safePath = p => typeof p==='string' && p.split('/').every(safeSegment);
 
@@ -10,8 +12,13 @@ export function normalizeGithubSource(value) {
     const refs=value.refs??[], externalFiles=value.externalFiles??[];
     if(!Array.isArray(refs)||!refs.every(safePath)||!Array.isArray(externalFiles)||!externalFiles.every(safePath))
         throw new Error('githubSource refs and externalFiles must be safe paths');
+    const localRoutes=value.localRoutes===undefined?{}:value.localRoutes;
+    if(!localRoutes||typeof localRoutes!=='object'||Array.isArray(localRoutes))throw Error('githubSource localRoutes requires a path-to-route mapping');
+    const routeEntries=Object.entries(localRoutes);
+    if(routeEntries.some(([file,route])=>!safePath(file)||!routePath(route)||externalFiles.includes(file)))
+        throw Error('githubSource localRoutes must map distinct omitted files to local routes');
     const base='https://github.com/'+value.repository+'/blob/';
-    return {base,commit:value.commit, refs:[...new Set([value.commit,...refs])].sort((a,b)=>b.length-a.length), externalFiles:new Set(externalFiles)};
+    return {base,commit:value.commit, refs:[...new Set([value.commit,...refs])].sort((a,b)=>b.length-a.length), externalFiles:new Set(externalFiles),localRoutes:new Map(routeEntries)};
 }
 
 export function sourceUrl(source,file,fragment='') {
