@@ -103,3 +103,20 @@ hash-restricted script, but the meta refresh and link remain usable with
 script disabled. This does not implement the old SPA's hash-route or
 `?_r=` fallback. No live deployment is safe until the remaining routes and
 behavior are covered.
+
+## Example catalog
+
+`node import-examples.mjs /path/to/lume-js /path/to/new-project /lume-js/`
+imports the documented eleven example entries from pinned main commit
+`d03d08b05336e83635b9eafefc8f39daddde182f`. It writes Markdown catalog pages
+with links to the original live demo and exact pinned HTML, JavaScript and shared
+CSS source downloads. A source manifest records every copied file's SHA-256.
+The old `repeat-test` fixture is not a public demo and is not copied.
+The current live demo links are not version-pinned. No script runs inside the
+catalog, and no remote assets are embedded. These downloads need the original
+checkout or tooling to run.
+
+With an installed Lume Docs CLI, `cd /path/to/new-project` and run
+`lume-docs build`, then `lume-docs preview`. The catalog occupies
+`/examples/` under the configured base. It is a standalone adoption check,
+not an in-place replacement of the existing versioned Lume.js website.

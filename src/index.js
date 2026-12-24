@@ -19,6 +19,7 @@ import { mergeTheme, prepareTheme } from './theme.js';
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch } from './search.js';
+import { prepareDownloads } from './downloads.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -65,14 +66,15 @@ async function normalizeSingle(config={}, cwd=process.cwd()) {
     if(config.search!==undefined&&typeof config.search!=='boolean')throw Error('search must be true or false');
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,githubSource,theme,frontmatter,search:config.search??false,...options};
+    const downloads=await prepareDownloads(config.downloads,{root,outDir,source,entry:options.entry,safePath,contains});
+    return {root,source,outDir,base,title,siteUrl,githubSource,theme,downloads,frontmatter,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
 export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(config.collections===undefined)return normalizeSingle(config,cwd);
     if(!Array.isArray(config.collections)||config.collections.length<2||
-        config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
+        config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
     const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
     const labels=new Set(), collections=[];
@@ -80,7 +82,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
+            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
         if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
             throw Error('Collection source directories must not overlap');
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
@@ -157,6 +159,7 @@ function layout(c,page,pages,collections) {
 async function collect(c,reserve) {
     const files=await inventory(c.source);
     const pages=[],assets=new Map(),sourceMap=new Map(),routes=new Map();
+    for(const asset of c.downloads){reserve(asset.route.slice(1));assets.set(asset.route,asset);}
     for(const file of files) {
         if(file.toLowerCase().endsWith('.md')) {
             const option=c.pageOptions.get(file);
@@ -191,7 +194,7 @@ async function collect(c,reserve) {
             tree.children.unshift(...homeNodes(metadata.home));
             const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
-        } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));assets.set('/'+file,{source:path.join(c.source,file),route});}
+        } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
     }
     if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root':'Entry route not found: '+c.entry);
@@ -230,7 +233,7 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
         const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined);
         if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
         if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable();return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
-        if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
+        if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}
         if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
         unavailable();
     });
@@ -308,7 +311,7 @@ export async function build(config={},cwd=process.cwd()) {
             await writeFile(dest,data);
         };
         for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections));
-        for(const asset of assets){const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
+        for(const asset of assets){if(asset.download){await write(asset.route.slice(1),asset.bytes);continue;}const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
         if(searches.length)await write('_lume/search.js',await readFile(fileURLToPath(new URL('./search-client.js',import.meta.url))));

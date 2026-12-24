@@ -64,3 +64,23 @@ prose into this repository, execute Starlight's MDX, import graphics or
 claim a full homepage migration. The same optional `LUME_BROWSER_TOOLS`
 and `CHROMIUM` variables enable JS-free browser navigation between the
 two collections, including at 320 and 1280 pixels in both color modes.
+
+## 0.11.0 example source downloads
+
+Lume.js main commit `d03d08b05336e83635b9eafefc8f39daddde182f`
+lists eleven public demos. The importer checks this list against the pinned
+catalog declaration and excludes the test fixture. It copies the original HTML
+and JS for each demo and their shared CSS (23 exact files). The generated
+catalog has 12 documentation pages. The files are **not** executable output;
+the existing live demos are explicit outbound links and may reflect newer code.
+We did not visit or execute those live pages as part of this migration test.
+
+`verify-examples.mjs` uses the installed CLI. It validated all 23 SHA-256
+hashes at each mount, plain-text and nosniff headers, 404s at active-file
+paths, all 88 demo page navigations (11 × 2 mounts × 2 screen widths × JS on/off),
+keyboard download and original filename/bytes, the catalog search link,
+no remote asset requests, no embedded script or iframe, and a separate local
+Python cookbook pattern. Browser coverage was Chromium at 320/1280 CSS pixels;
+physical mobile Safari and external hosting MIME behavior were not tested.
+No playground, demo bundler, third-party code copy, or automatic import of
+arbitrary public folders was added.

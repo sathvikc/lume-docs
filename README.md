@@ -248,3 +248,38 @@ Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished pac
 ### Local search
 
 Set `search: true` to add a Search link and a searchable list of page titles and section headings. For versioned collections, searches stay within the current collection. A collection can override the site setting with `search: false`. Search needs no server, extra package or network request beyond the generated static page and its small script. Readers without JavaScript can still browse every indexed link. The search page asks crawlers not to index it; public reading pages remain script-free. It is a literal case-insensitive, normalized substring lookup (all whitespace-separated terms must match), not full-text, fuzzy or semantic search. Clear restores the complete list. A collection with over 20,000 entries or 4 MiB of generated link markup fails the build rather than silently omitting entries. Split the collection or disable search for large sites. The search output is public, just like the docs it links to; do not include private material in a public source.
+
+## Source downloads and examples
+
+Write an ordinary Markdown page for an example catalog. To let readers download
+the files used by an example, list the files in your config:
+
+```js
+export default {
+  downloads: ['examples/hello.py']
+}
+```
+
+Then link to the file from Markdown:
+
+```md
+[Download Python example](/_downloads/examples/hello.py/source.txt)
+```
+
+The link works with or without JavaScript and saves the file as `hello.py`.
+The output URL ends in `source.txt` so the server can serve the exact bytes as
+plain text rather than execute the original file. Use a static host configured
+to serve `.txt` as `text/plain` (preferably with `X-Content-Type-Options: nosniff`).
+The local preview server already does this.
+
+Only explicitly listed UTF-8 text files up to 2 MiB are copied. Keep them outside
+the Markdown source and generated output; directories, symlinks, hidden paths
+and ambiguous links are rejected. List only files you intend to make public.
+The list is empty by default. Watch mode rebuilds when a listed file changes.
+For versioned sites, declare downloads on the relevant collection and include
+its entry route in your links (for example, `/next/_downloads/...`).
+
+Use regular Markdown navigation and headings for your catalog. Link to a
+separately hosted runnable demo if you have one; Lume Docs does not execute,
+embed or bundle example code. Source downloads are not self-contained runnable
+packages. See [the Lume.js catalog importer](examples/lume-js-docs/README.md).

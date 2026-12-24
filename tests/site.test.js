@@ -278,7 +278,8 @@ test('collection theme inherits defaults and layers CSS in the documented order'
 test('watched preview builds initially, updates safely, keeps last good output and applies repaired edits',async t=>{
     const {root,set}=await fixture(t);
     const conf=path.join(root,'lume.config.mjs');
-    await writeFile(conf,"export default {base:'/project/',search:true,theme:{css:'theme.css'}}");
+    await writeFile(conf,"export default {base:'/project/',search:true,theme:{css:'theme.css'},downloads:['sample.py']}");
+    await writeFile(path.join(root,'sample.py'),'print(1)');
     await writeFile(path.join(root,'theme.css'),'body{color:green}');
     const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
     const child=spawn(process.execPath,[cli,'preview','--watch','4198'],{cwd:root,stdio:['ignore','pipe','pipe']});
@@ -321,6 +322,18 @@ test('watched preview builds initially, updates safely, keeps last good output a
     const updated=await page();assert.notEqual(updated,good);
     const css=updated.match(/href="([^"]+custom-[^"]+\.css)"/)[1];
     assert.equal(await (await fetch('http://127.0.0.1:4198'+css)).text(),'body{color:blue}');
+    await writeFile(path.join(root,'sample.py'),'print(2)');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===5);
+    const download=await fetch('http://127.0.0.1:4198/project/_downloads/sample.py/source.txt');
+    assert.equal(download.headers.get('content-type'),'text/plain');assert.equal(download.headers.get('x-content-type-options'),'nosniff');
+    assert.equal(await download.text(),'print(2)');
+    await rm(path.join(root,'sample.py'));
+    await until(()=>logs.match(/Preview rebuild failed/g)?.length===2);
+    assert.equal(await (await fetch('http://127.0.0.1:4198/project/_downloads/sample.py/source.txt')).text(),'print(2)');
+    await writeFile(path.join(root,'sample.py'),'print(3)');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===6);
+    assert.equal(await (await fetch('http://127.0.0.1:4198/project/_downloads/sample.py/source.txt')).text(),'print(3)');
+
     const status=await new Promise((resolve,reject)=>get('http://127.0.0.1:4198/project/',{headers:{Host:'untrusted.example.invalid'}},r=>{r.resume();resolve(r.statusCode);}).on('error',reject));
     assert.equal(status,404);
     await writeFile(conf,"export default {base:'/other/'}");
@@ -549,4 +562,60 @@ features:
     await set('index.md','---\nlayout: home\ntitle: Home\nfeatures: true\n---\n');
     await assert.rejects(check({frontmatter:true},root),/Invalid frontmatter/);
     await build({},root);assert.doesNotMatch(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/home-layout/);
+});
+
+test('explicit downloads are byte-identical inert text with original filenames and no default exposure',async t=>{
+    const {root,set}=await fixture(t);
+    await mkdir(path.join(root,'examples'));
+    const source=path.join(root,'examples','demo.html');
+    const bytes=Buffer.from('<script>document.body.textContent="ran"</script>\r\n');
+    await writeFile(source,bytes);
+    await set('index.md','# Home\n\n[Demo](/_downloads/examples/demo.html/source.txt)');
+    await assert.rejects(check({},root),/Broken or unsafe URL/);
+    for(const base of ['/','/manual/']){
+        const cfg={base,downloads:['examples/demo.html'],search:true};
+        assert.equal((await check(cfg,root)).assets,1);
+        await build(cfg,root);
+        const read=f=>readFile(path.join(root,'dist-docs',f));
+        assert.deepEqual(await read('_downloads/examples/demo.html/source.txt'),bytes);
+        const home=(await read('index.html')).toString();
+        assert.ok(home.includes('href="'+base+'_downloads/examples/demo.html/source.txt" download="demo.html"'));
+        assert.doesNotMatch(home,/<script>|<iframe/);
+        assert.equal(JSON.parse(await read('manifest.json')).length,2);
+        assert.doesNotMatch((await read('_search/index.html')).toString(),/source.txt/);
+        assert.ok((await stat(path.join(root,'dist-docs/_downloads/examples/demo.html'))).isDirectory());
+    }
+    const cfg={downloads:['examples/demo.html']};
+    const before=await readFile(path.join(root,'dist-docs/_downloads/examples/demo.html/source.txt'));
+    for(const invalid of [['../demo.html'],['examples'],['examples/demo.html','examples/demo.html'],['docs/index.md'],['dist-docs/index.html']])
+        await assert.rejects(build({downloads:invalid},root));
+    const link=path.join(root,'examples','bad.txt');await symlink(source,link);
+    await assert.rejects(check({downloads:['examples/bad.txt']},root),/Symlink/);
+    await writeFile(source,Buffer.from([0xff]));await assert.rejects(build(cfg,root),/UTF-8/);
+    await writeFile(source,Buffer.alloc(2*1024*1024+1,65));await assert.rejects(build(cfg,root),/2 MiB/);
+    assert.deepEqual(await readFile(path.join(root,'dist-docs/_downloads/examples/demo.html/source.txt')),before);
+});
+
+test('downloads respect collection scopes, route collisions and opt-in landing links',async t=>{
+    const {root,set}=await fixture(t);
+    await mkdir(path.join(root,'another'));await mkdir(path.join(root,'samples'));
+    await writeFile(path.join(root,'samples','hello.py'),'print("hello")\n');
+    await set('index.md','---\nlayout: home\ntitle: Manual\nhero:\n  actions:\n    - text: Download Python\n      link: /_downloads/samples/hello.py/source.txt\n---\n\n[Current guide](guide/setup.md)');
+    await writeFile(path.join(root,'another','index.md'),'# Next\n\n[Python](/next/_downloads/samples/hello.py/source.txt)');
+    const cfg={base:'/pkg/',frontmatter:true,search:true,collections:[
+        {label:'Stable',source:'docs',entry:'/',downloads:['samples/hello.py']},
+        {label:'Next',source:'another',entry:'/next/',downloads:['samples/hello.py']}
+    ]};
+    await build(cfg,root);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    assert.match(await read('index.html'),/href="\/pkg\/_downloads\/samples\/hello.py\/source.txt" download="hello.py"/);
+    assert.match(await read('next/index.html'),/href="\/pkg\/next\/_downloads\/samples\/hello.py\/source.txt" download="hello.py"/);
+    assert.equal(await read('_downloads/samples/hello.py/source.txt'),await read('next/_downloads/samples/hello.py/source.txt'));
+    await writeFile(path.join(root,'another','index.md'),'# Next\n\n[Wrong version](/_downloads/samples/hello.py/source.txt)');
+    await assert.rejects(check(cfg,root),/Broken or unsafe URL/);
+    await set('index.md','# Home');
+    await mkdir(path.join(root,'docs','_downloads','samples','hello.py'),{recursive:true});
+    await writeFile(path.join(root,'docs','_downloads','samples','hello.py','source.txt'),'collision');
+    await assert.rejects(check({downloads:['samples/hello.py']},root),/collision/);
+    await assert.rejects(check(cfg,root),/Asset link collision/);
 });

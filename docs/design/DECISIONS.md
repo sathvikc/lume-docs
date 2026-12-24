@@ -165,3 +165,32 @@ Unsupported icons, images, VitePress components and Starlight MDX
 components are not executed. Plain Markdown remains a valid landing
 page. Search indexes the ordinary document title and Markdown headings,
 not generated card headings.
+
+### 0.11.0: example source downloads, not active demo hosting
+
+VitePress provides [imported code snippets](https://vitepress.dev/guide/markdown#import-code-snippets)
+and [public assets](https://vitepress.dev/guide/asset-handling); Starlight
+[renders imported text with its Code component](https://starlight.astro.build/components/code/).
+Docusaurus supports a [React-powered live code editor](https://docusaurus.io/docs/markdown-features/code-blocks).
+Lume.js already has eleven real demo applications and a separate catalog. We
+need a way to publish example source without requiring a framework or selecting
+a runtime for every adopter.
+
+Use ordinary Markdown for the catalog, regular links for separately hosted
+demos, and an explicit list of public text files for source downloads. Each
+file is copied byte-for-byte to a single-extension `source.txt` file inside
+a directory named for its original project-relative path. Native download
+links supply the basename to save. Keeping a fixed final extension also
+avoids multi-extension file handler ambiguity; correctly configured static
+servers must serve text as text. Never publish arbitrary runnable example HTML,
+JS or CSS at active URLs or build remote embeds. This deliberately does not
+provide a playground or a runnable application bundle. A future isolated
+preview would need a clear author trust and origin/CSP model, actual adopter
+evidence, and security tests. There is no new browser dependency, custom
+Markdown syntax or third-party runtime service.
+
+Download lookup keys and output locations cannot shadow ordinary documentation
+assets. Downloads are collection-local, included in watch fingerprints and
+staged with the rest of the site; the search index contains pages/headings, not
+source text. Configuration is trusted author input, not an automatic file
+discovery mechanism.

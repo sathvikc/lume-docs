@@ -38,7 +38,7 @@ export async function fingerprintPath(root,file,tree=false){
 export async function watchPreview(raw,c,startServer){
     raw=raw??{};
     const sources=(c.collections??[c]).map(group=>group.source);
-    const assets=new Set();
+    const assets=new Set((c.collections??[c]).flatMap(group=>group.downloads.map(asset=>asset.source)));
     for(const theme of [raw.theme,...(raw.collections??[]).map(group=>group.theme)]){
         if(!theme)continue;
         for(const name of [theme.logo,...(Array.isArray(theme.css)?theme.css:[theme.css])]){
