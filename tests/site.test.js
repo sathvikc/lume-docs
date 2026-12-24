@@ -7,6 +7,7 @@ import { get } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
 import { build,check } from '../src/index.js';
+import { fingerprintPath } from '../src/watch-preview.js';
 async function fixture(t){
     const root=await mkdtemp(path.join(os.tmpdir(),'lume-docs-'));
     t.after(()=>rm(root,{recursive:true,force:true}));
@@ -292,13 +293,21 @@ test('watched preview builds initially, updates safely, keeps last good output a
     const page=async()=>{const r=await fetch('http://127.0.0.1:4198/project/');assert.equal(r.status,200);return r.text();};
     const initial=await page();assert.match(initial,/Home &amp; hello/);
     const prod=await readFile(path.join(root,'dist-docs/index.html'),'utf8');assert.equal(initial,prod);
+    const lock=path.join(root,'.lume-build-lock');
+    await mkdir(lock);
     await set('index.md','# Updated\n\n[Guide](guide/setup.md)');
+    await until(()=>logs.includes('Preview rebuild waiting'));
+    assert.equal(await page(),initial);
+    await rm(lock,{recursive:true});
+    // The lock goes away without another content edit. The pending snapshot must rebuild.
     await until(()=>logs.match(/Preview rebuilt/g)?.length===2);
     assert.match(await page(),/Updated/);
     const good=await page();
     await set('index.md','# Invalid\n\n[Missing](missing.md)');
     await until(()=>logs.includes('Preview rebuild failed'));
     assert.equal(await page(),good);
+    await new Promise(r=>setTimeout(r,1200));
+    assert.equal(logs.match(/Preview rebuild failed/g)?.length,1);
     await set('index.md','# Repaired');
     await until(()=>logs.match(/Preview rebuilt/g)?.length===3);
     assert.match(await page(),/Repaired/);
@@ -340,4 +349,61 @@ test('cross-site authoring samples reveal supported subset and explicit unsuppor
         const meta=await readFile(path.join(root,'dist-docs/guide/index.html'),'utf8');
         assert.match(meta,/title: Metadata guide/); // not interpreted as metadata
     }
+});
+
+test('watch snapshot rejects symlinked source and theme ancestors without inspecting outside descendants',async t=>{
+    const dir=await mkdtemp(path.join(os.tmpdir(),'lume-watch-ancestor-'));
+    t.after(()=>rm(dir,{recursive:true,force:true}));
+    const root=path.join(dir,'project'), outside=path.join(dir,'outside');
+    const ancestor=path.join(root,'nested');
+    await mkdir(path.join(ancestor,'docs'),{recursive:true});
+    await mkdir(path.join(ancestor,'styles'),{recursive:true});
+    await writeFile(path.join(ancestor,'docs/index.md'),'# Safe local');
+    await writeFile(path.join(ancestor,'styles/theme.css'),'body{color:green}');
+    const source=path.join(ancestor,'docs'), css=path.join(ancestor,'styles/theme.css');
+    const cfg={source:'nested/docs',theme:{css:'nested/styles/theme.css'}};
+    await build(cfg,root);
+    const good=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    await writeFile(path.join(root,'lume.config.mjs'),'export default '+JSON.stringify(cfg));
+    const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+    const child=spawn(process.execPath,[cli,'preview','--watch','4199'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>child.kill());
+    let logs='';child.stdout.on('data',d=>logs+=d);child.stderr.on('data',d=>logs+=d);
+    async function until(p){
+        const end=Date.now()+12000;
+        while(Date.now()<end){if(p())return;await new Promise(r=>setTimeout(r,100));}
+        assert.fail('Timed out: '+logs);
+    }
+    await until(()=>logs.includes('Preview: http://127.0.0.1:4199/'));
+    const page=async()=>(await fetch('http://127.0.0.1:4199/')).text();
+    assert.equal(await page(),good);
+    const initial=await fingerprintPath(root,source,true);
+    await mkdir(path.join(outside,'docs'),{recursive:true});
+    await mkdir(path.join(outside,'styles'),{recursive:true});
+    const sentinel=path.join(outside,'docs','SYNTHETIC-OUTSIDE-SENTINEL.md');
+    await writeFile(sentinel,'# not part of this project');
+    await writeFile(path.join(outside,'styles/theme.css'),'body{color:red}');
+    await rename(ancestor,path.join(root,'saved'));
+    await symlink(outside,ancestor,'dir');
+    const blocked=await fingerprintPath(root,source,true);
+    const blockedTheme=await fingerprintPath(root,css);
+    assert.notDeepEqual(blocked,initial);
+    assert.deepEqual(blocked,blockedTheme); // stopped at the same first blocked ancestor
+    await until(()=>logs.includes('Preview rebuild failed'));
+    assert.equal(await page(),good);
+    assert.doesNotMatch(JSON.stringify(blocked),/SYNTHETIC-OUTSIDE-SENTINEL|outside/);
+    await writeFile(sentinel,'# outside changed');
+    await writeFile(path.join(outside,'styles/theme.css'),'body{color:orange}');
+    assert.deepEqual(await fingerprintPath(root,source,true),blocked);
+    assert.deepEqual(await fingerprintPath(root,css),blockedTheme);
+    await assert.rejects(build(cfg,root),/Symlink/);
+    assert.equal(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),good);
+    await new Promise(r=>setTimeout(r,1200));
+    assert.equal(logs.match(/Preview rebuild failed/g)?.length,1);
+    assert.equal(await page(),good);
+    await rm(ancestor);await rename(path.join(root,'saved'),ancestor);
+    assert.notDeepEqual(await fingerprintPath(root,source,true),blocked);
+    await writeFile(path.join(source,'index.md'),'# Local restored');
+    await until(()=>logs.match(/Preview rebuilt/g)?.length===2);
+    assert.match(await page(),/Local restored/);
 });

@@ -263,7 +263,7 @@ export async function build(config={},cwd=process.cwd()) {
     const lock = path.join(c.root,'.lume-build-lock');
     try { await mkdir(lock); }
     catch(e) {
-        if(e.code==='EEXIST') throw new Error('Another build is running; if interrupted, check that no build is running before removing '+lock);
+        if(e.code==='EEXIST') throw Object.assign(new Error('Another build is running; if interrupted, check that no build is running before removing '+lock),{code:'LUME_BUILD_BUSY'});
         throw e;
     }
     let stage;

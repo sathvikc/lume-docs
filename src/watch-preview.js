@@ -4,17 +4,36 @@ import { build } from './index.js';
 
 // Poll metadata rather than depend on the platform's recursive watch support.
 // Do not descend into symlinks or scan the repository, output, or node_modules.
-async function fingerprint(file,tree=false){
-    let stat;
-    try{stat=await lstat(file,{bigint:true});}
-    catch(e){if(e.code==='ENOENT'||e.code==='ENOTDIR')return ['missing',file];throw e;}
-    const status=[file,String(stat.ino),String(stat.size),String(stat.mtimeNs),String(stat.ctimeNs),String(stat.mode)];
-    if(tree&&stat.isDirectory()&&!stat.isSymbolicLink()){
-        for(const name of (await readdir(file)).sort()){
-            if(!name.startsWith('.'))status.push(await fingerprint(path.join(file,name),true));
-        }
+const statPath=async file=>{
+    try{return await lstat(file,{bigint:true});}
+    catch(e){if(e.code==='ENOENT'||e.code==='ENOTDIR')return null;throw e;}
+};
+const signature=(file,stat)=>stat
+    ?[file,String(stat.dev),String(stat.ino),String(stat.size),String(stat.mtimeNs),String(stat.ctimeNs),String(stat.mode)]
+    :['missing',file];
+// Validate all ancestors as well as the leaf before walking. Like build's
+// path checks this protects ordinary edits, not hostile concurrent replacement
+// between a stat and a directory read.
+export async function fingerprintPath(root,file,tree=false){
+    const relative=path.relative(root,file);
+    if(path.isAbsolute(relative)||relative==='..'||relative.startsWith('..'+path.sep))throw Error('Watch path outside project');
+    let current=root,stat=await statPath(current);
+    for(const part of relative.split(path.sep).filter(Boolean)){
+        if(!stat?.isDirectory()||stat.isSymbolicLink())return signature(current,stat);
+        current=path.join(current,part);stat=await statPath(current);
     }
-    return status;
+    async function walk(name,info){
+        const status=signature(name,info);
+        if(tree&&info?.isDirectory()&&!info.isSymbolicLink()){
+            for(const child of (await readdir(name)).sort()){
+                if(child.startsWith('.'))continue;
+                const next=path.join(name,child);
+                status.push(await walk(next,await statPath(next)));
+            }
+        }
+        return status;
+    }
+    return walk(current,stat);
 }
 export async function watchPreview(raw,c,startServer){
     raw=raw??{};
@@ -27,6 +46,7 @@ export async function watchPreview(raw,c,startServer){
         }
     }
     const conf=path.join(c.root,'lume.config.mjs');
+    const fingerprint=(file,tree=false)=>fingerprintPath(c.root,file,tree);
     const initialConfig=JSON.stringify(await fingerprint(conf));
     const snapshot=async()=>JSON.stringify(await Promise.all([
         ...sources.map(file=>fingerprint(file,true)),...[...assets].map(file=>fingerprint(file))
@@ -36,7 +56,7 @@ export async function watchPreview(raw,c,startServer){
     let previous=await snapshot();
     await report();
     const server=await startServer();
-    let timer,stopped=false,configWarned=false;
+    let timer,stopped=false,configWarned=false,retry=false,delay=500;
     const stop=()=>{stopped=true;clearTimeout(timer);server.close();};
     server.once('close',()=>{stopped=true;clearTimeout(timer);process.off('SIGINT',stop);process.off('SIGTERM',stop);});
     process.once('SIGINT',stop);process.once('SIGTERM',stop);
@@ -48,13 +68,21 @@ export async function watchPreview(raw,c,startServer){
             }
             configWarned=false;
             const current=await snapshot();
-            if(current!==previous){
-                previous=current;
-                try{await report();}
-                catch(error){console.error('Preview rebuild failed; keeping the last successful site: '+error.message);}
+            if(current!==previous){previous=current;retry=true;delay=500;}
+            if(retry){
+                try{await report();retry=false;delay=500;}
+                catch(error){
+                    if(error.code==='LUME_BUILD_BUSY'){
+                        if(delay===500)console.warn('Preview rebuild waiting for another build; will retry automatically.');
+                        delay=Math.min(delay*2,4000);
+                    }else{
+                        retry=false;delay=500;
+                        console.error('Preview rebuild failed: '+error.message);
+                    }
+                }
             }
         }catch(error){console.error('Preview could not scan sources: '+error.message);}
-        finally{if(!stopped)timer=setTimeout(poll,500);}
+        finally{if(!stopped)timer=setTimeout(poll,delay);}
     }
     timer=setTimeout(poll,500);
 }

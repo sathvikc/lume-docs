@@ -97,7 +97,7 @@ Add an explicit `preview --watch` switch rather than a second generator or
 production live-reload script. It reuses the validated build and owned output
 replacement; successful edits become visible after a browser refresh. Broken
 edits retain the last good output. Poll source and configured theme asset
-metadata serially, avoid node_modules and output scans, and require a restart
+metadata serially, check each path ancestor before traversal, retry build-lock conflicts with capped backoff, and avoid repeatedly attempting a rejected source snapshot. Avoid node_modules and output scans, and require a restart
 when config changes. No draft/publication workflow is implied. Keep loopback
 binding, validate Host, disable preview caching, and preserve static reader
 HTML. A future separate authoring portal can build from private draft worktrees.
