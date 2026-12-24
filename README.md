@@ -360,4 +360,4 @@ its entry route in your links (for example, `/next/_downloads/...`).
 Use regular Markdown navigation and headings for your catalog. Link to a
 separately hosted runnable demo if you have one; Lume Docs does not execute,
 embed or bundle example code. Source downloads are not self-contained runnable
-packages. See [the Lume.js catalog importer](examples/lume-js-docs/README.md).
+packages. See [the Lume.js catalog and integrated landing recipe](examples/lume-js-docs/README.md) for a pinned real-site example.

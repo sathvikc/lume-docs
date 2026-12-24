@@ -327,3 +327,25 @@ not a moving live tag. It records source and generated hashes, a full release
 index on both pages, and uses the existing renderer. No new dependency or
 script is necessary; no generic release-management plugin is introduced.
 The original-site build supplies independent content and navigation evidence.
+
+## 0.16.0: real static landing and catalogue adoption
+
+The two next missing public routes in the pinned Lume.js migration are
+the homepage and example catalogue. Existing opt-in home frontmatter,
+non-versioned collections, validated links, heading overrides and inert
+downloads are sufficient; no renderer change or new configuration is
+needed. The homepage preserves the actual pinned release's features,
+sizes, source snippets and documentation actions. The catalogue retains
+its eleven entries, including the original four grouped section IDs,
+and makes the separation between current public live demos and pinned
+source downloads explicit.
+
+The previous 403 files, changelog, version table and redirects are not
+rewritten. The optional complete reading-site fixture generates 408
+pages and 52 original sitemap destinations. No new scripts or runtime
+dependencies are introduced; the only active script on the root is the
+already enabled legacy bookmark resolver. Do not claim runnable-demo
+parity: those eleven routes and the original running home counter still
+need a separate trusted execution design, along with remaining site
+chrome, search and supporting assets. The generator deliberately does
+not execute Markdown or turn source downloads into live HTML.

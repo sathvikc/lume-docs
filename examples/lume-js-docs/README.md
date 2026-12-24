@@ -98,11 +98,12 @@ already installed for the original Lume.js site build.
 | --- | --- |
 | All 403 docs pages, ten pinned versions, manifest order, noindex and version selector | Implemented in combined fixture |
 | 46 legacy directory redirects | Implemented |
-| Home | Not migrated |
+| Home (static content and source only) | Opt-in combined landing fixture, see below |
 | Versions catalogue | Opt-in combined fixture, see below |
 | Legacy SPA hash/query/404 fallbacks for docs and explicit aliases | Implemented in combined fixture (requires browser JavaScript) |
 | Split changelog | Opt-in combined fixture, see below |
-| 11 live examples, pinned JS/CDN imports, metrics, llms files | Not migrated; separate source-only example catalog below |
+| Example catalogue and pinned source downloads | Opt-in combined landing fixture, see below |
+| 11 runnable demos, interactive home counter, llms files | Not migrated; links to the existing live site are explicit |
 | Per-version title/heading search and sitemap | Opt-in; see verifier below |
 | Syntax highlighting, copy buttons and custom site chrome | Not migrated |
 
@@ -249,3 +250,54 @@ example catalogue, eleven runnable demos) and other full-site features still
 need work. No site is deployed. Existing old bookmarks that name the
 original split page and heading are retained; this does not invent a new
 fragment router for pre-split or incorrect page paths.
+
+## Static home and integrated example catalogue
+
+To add the original landing routes on top of the split changelog:
+
+```sh
+node examples/lume-js-docs/import-landing.mjs ../lume-js ../original-site ../landing-docs /lume-js/
+```
+
+The same ten-version snapshot is kept. The homepage at `/` uses the
+existing Markdown landing layout. It preserves the original hero actions,
+four section fragments, six feature descriptions, installation snippets,
+home demo source, Node example and the five package-size rows. Sizes and
+browser versions come from the pinned v2.7.0 metrics file, not the current
+live release. The interactive counter is shown as fenced source only,
+not as a running component.
+
+The integrated `/examples/` lists the eleven original examples in their
+four groups, with their descriptions and API names. Its live-demo links
+are explicitly external to the current public site and are not pinned.
+Its 23 inert source downloads (HTML/JS for each entry plus shared CSS)
+are byte-identical to the pinned checkout. They are not standalone
+runnable HTML. No local executable demo is generated; the eleven original
+runnable example routes remain outside this migration. No remote assets
+or scripts are embedded.
+
+Both pages use `versioned: false`, so the ten documentation choices stay
+unchanged. The home and examples navigation links are shared with the
+documentation pages, and docs search is accessible from normal docs.
+The root page keeps the existing opt-in legacy route script, so old
+`#/examples` and docs bookmarks work; the new catalogue is script-free.
+Ordinary links, reading and downloads work without JavaScript.
+Separate `landing-source.json` records the exact pinned file and
+generated Markdown hashes.
+
+With the installed package, compare against the actual original pinned
+full build at both mounts:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-landing.mjs ../lume-js ../original-site /absolute/path/to/installed/lume-docs/src/cli.js
+```
+
+This optional combined recipe builds 408 reading pages with 52 of the 63
+original sitemap routes. It checks the original section and catalogue
+content, all 403 source files, pinned download bytes, native keyboard
+navigation, actual source download and legacy links. It does not deploy
+the site or replicate its styling. The remaining eleven original routes
+need a deliberately isolated, trusted runnable-example strategy; any future
+interactive support must not execute arbitrary Markdown or source downloads.
