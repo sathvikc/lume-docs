@@ -429,6 +429,10 @@ test('opt-in frontmatter supplies escaped page title and description without cha
         await set('index.md','---\n'+bad+'\n---\n\n# Body');
         await assert.rejects(check(cfg,root),/Invalid frontmatter/);
     }
+    await set('index.md','---\ntitle: '+'界'.repeat(5500)+'\n---\n\n# Body');
+    await assert.rejects(check(cfg,root),/metadata exceeds 16 KiB/);
+    await set('index.md','---\ntitle: '+'界'.repeat(5400)+'\n---\n\n# Body');
+    assert.equal((await check(cfg,root)).pages,2);
     await set('index.md','---\n# ordinary rule\n\nParagraph');
     await assert.rejects(check(cfg,root),/missing closing/);
     await build({},root);

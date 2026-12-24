@@ -10,7 +10,7 @@ export function readFrontmatter(input,file){
     const fail=reason=>{throw Error('Invalid frontmatter in '+file+': '+reason);};
     if(!close)fail('missing closing ---');
     const source=rest.slice(0,close.index);
-    if(source.length>16384)fail('metadata exceeds 16 KiB');
+    if(Buffer.byteLength(source,'utf8')>16384)fail('metadata exceeds 16 KiB');
     const document=parseDocument(source,{schema:'core',uniqueKeys:true});
     if(document.errors.length||document.warnings.length)fail('invalid YAML or unsupported tag');
     if(document.contents!==null&&!isMap(document.contents))fail('expected a YAML mapping');
