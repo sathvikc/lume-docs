@@ -28,6 +28,12 @@ Adapt the files and config, then run `check`. A clean inventory alone does not p
 
 Raw HTML is disabled except a plain-text `details`/`summary` disclosure with Markdown children. Do not expect another generator's HTML, styles or scripts to work unchanged.
 
+## Convert other source formats
+
+Keep the original files separate and convert reviewed pages to ordinary Markdown. Map headings and links, then check the result. Do not execute a foreign generator configuration or silently drop unsupported syntax.
+
+The [real reStructuredText migration study](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/ADOPTERS.md#0220-a-real-restructuredtext-migration-without-executing-sphinx) demonstrates four Requests documentation pages and an include-dependent page that is deliberately refused. This is optional preconversion, not native RST/AsciiDoc/MDX support.
+
 ## Import from a pinned GitHub source
 
 Keep included source files in the same repository-relative layout within your chosen source directory. Set an exact commit and explicit references:

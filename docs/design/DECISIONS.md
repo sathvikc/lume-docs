@@ -523,3 +523,13 @@ visual or assistive-technology behavior.
 - **Reason:** actual Coder and PowerShell documentation contains the markers. Four pinned articles pass the [before/after installed-package check](ADOPTERS.md#0220-github-style-alerts-in-two-more-real-documentation-projects), including 10 supported alerts and 2 intentionally literal list-nested markers. A dedicated opt-in stylesheet preserves the original disabled site bytes. Existing links, code, heading IDs, search and output ownership still use the ordinary validated pipeline.
 - **Alternatives rejected:** globally reinterpreting blockquotes would change older documentation, and running arbitrary extension processors, MDX or includes would introduce a different trust boundary. A fixed Markdown AST transformation, followed by the same sanitizer with only the generated aside and its class allowlist added, needs no parser dependency, HTML execution, frontend framework, remote request or administrative service. CSS remains independently customizable.
 - **Tradeoff:** nested alerts and other dialects are not automatically migrated, and an installed build succeeding is not proof of semantic/visual parity with an upstream site. Keep the optional editor separate, and require another pinned real corpus and explicit import-loss checks before supporting new formats.
+
+## 0.22.0: keep non-Markdown adoption outside the generator
+
+**Decision:** Keep Markdown/GFM as the one built-in source format. Provide a reproducible, explicitly scoped offline conversion and validation study for reStructuredText, rather than accepting `.rst` at discovery or executing a Sphinx project.
+
+**Reason:** The [real Requests source study](ADOPTERS.md#0220-a-real-restructuredtext-migration-without-executing-sphinx) successfully maps four pages while exposing meaningful losses: external symbol inventories, badges, toctree expansion and substitutions. An actual include-dependent document is refused. Standard link, code and heading checks still work on derived Markdown.
+
+**Alternatives:** Promoting Pandoc or a Sphinx/AsciiDoc interpreter into core would add a process/runtime dependency and invite unsafe assumptions about directives, references and includes. Renaming files or suppressing diagnostics would silently change document meaning. A mature optional parser may be considered only with a demonstrated second corpus and useful bounded contract.
+
+**Tradeoff:** Other formats require a deliberate author conversion and review step. No generator behavior, package runtime, dependency, default output for unchanged Markdown or version increment is necessary. Maintain separate conversion evidence; the future admin/editor can use it without evaluating foreign code or publishing.

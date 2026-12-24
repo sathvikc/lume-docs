@@ -33,3 +33,9 @@ githubSource: {
 ```
 
 Use the real full commit SHA. `refs` lists explicit branch or tag names to translate. Included documents stay local; excluded files must be listed in `externalFiles` to resolve against GitHub. An imported file may instead be mapped to an existing local page by `localRoutes`, for example `localRoutes: { 'CHANGELOG.md': '/changelog/' }`. This opt-in mapping changes both relative source links and links to the matching pinned GitHub file. List a file in either `externalFiles` or `localRoutes`, not both. Mapped files must be omitted from the collection; their targets and any link fragments must exist. This is useful for shared content alongside pinned docs. A misspelled document or local heading still fails the build. Each page has a pinned source link. See the [Lume-SSR example](../../examples/lume-ssr-docs/README.md) for a complete real documentation import.
+
+## When the source is not Markdown
+
+Convert reviewed source in a separate directory, rather than renaming files or running another project's build configuration. Inventory unsupported constructs before conversion; map headings and cross-links explicitly, and review the actual derived text, code blocks and assets before publication. Keep original source files and licenses separate from the generated Markdown.
+
+A [real Requests reStructuredText example](../../docs/design/ADOPTERS.md#0220-a-real-restructuredtext-migration-without-executing-sphinx) demonstrates this approach with a sandboxed external reader, an explicit mapping and the installed Lume Docs CLI. It is deliberately not a generic converter: its include-dependent page is refused, remote badges become links and Sphinx navigation/symbol inventories are not generated. No Python or Pandoc dependency is required for ordinary Lume Docs builds. AsciiDoc and MDX remain unsupported input.
