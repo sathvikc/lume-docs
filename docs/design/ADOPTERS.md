@@ -84,3 +84,62 @@ Python cookbook pattern. Browser coverage was Chromium at 320/1280 CSS pixels;
 physical mobile Safari and external hosting MIME behavior were not tested.
 No playground, demo bundler, third-party code copy, or automatic import of
 arbitrary public folders was added.
+
+## 0.18.0: MkDocs and Docusaurus layouts, and format boundaries
+
+An additional check covers two documentation projects beyond Lume.js,
+Starlight and VitePress. Source and license files are pinned and checked by
+Git blob SHA. It reads upstream code/configuration only as text, does not
+run it, does not include third-party content in this repository, and deletes
+its temporary test projects on completion.
+
+| Actual source | Inspected layout and license | Executed result |
+| --- | --- | --- |
+| [MkDocs at 2862536](https://github.com/mkdocs/mkdocs/tree/2862536793b3c67d9d83c33e0dd6d50a791928f8/docs) | [BSD 2-Clause license](https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/LICENSE), `mkdocs.yml`, grouped YAML nav, `literate-nav` README navigation, Markdown extensions, Python hook and API-doc plugins | Three actual Markdown pages, `getting-started.md`, `user-guide/writing-your-docs.md`, `user-guide/deploying-your-docs.md`. Exact unadapted subset fails at the omitted `user-guide/installation.md` link. Explicit nested navigation plus link adaptation succeeds at both mounts: 3 pages, 30 indexed headings, 43 code blocks, 2 adapted local targets and 20 adapted outbound destinations. Six original screenshots are explicit pinned source links instead of embedded images. |
+| [Docusaurus at b16da5f](https://github.com/facebook/docusaurus/tree/b16da5fee040d9bf62e1daedd79f1031c0a6690d/website/docs/guides/markdown-features) | [CC BY 4.0 docs license](https://github.com/facebook/docusaurus/blob/b16da5fee040d9bf62e1daedd79f1031c0a6690d/LICENSE-docs), [MIT code license](https://github.com/facebook/docusaurus/blob/b16da5fee040d9bf62e1daedd79f1031c0a6690d/LICENSE), `website/sidebars.ts`, nested categories, generated index, MDX frontmatter `id`/`slug` and imported React components | Two actual `.mdx` pages (`markdown-features-admonitions.mdx`, `markdown-features-react.mdx`), tested individually at both mounts. All 4 checks reject the unsupported file; no content execution, partial MDX conversion or parity claim. |
+
+MkDocs's intermediate import uses the existing explicit navigation and route
+options; it does not parse the upstream `mkdocs.yml` or execute any of its
+hooks/plugins. Only parsed link destinations are changed, plus six inline
+image references replaced by source links (not copied or downloaded as
+images). Out-of-scope documentation routes point to the upstream public site;
+external destinations were not visited or independently checked. The actual
+in-scope cross-page anchor is checked. Tests verify code counts, page titles,
+manifest, expected navigation, mounted internal routes and script-free
+reading page markup, not visual parity or every upstream feature. Existing
+Markdown source may include examples of special dialects *as code*, which
+does not establish support for their execution.
+
+In original synthetic fixtures, `.markdown`, `.mdx`, `.mdoc`, `.rst`,
+`.adoc`, `.html` and `.json` are each rejected at root and subpath (14
+negative tests); colon callouts and imports in `.md` remain literal, and a
+raw script is removed. `draft: true` with frontmatter enabled is rejected at
+both mounts. These are explicit current limits, not recommendations to
+rename files to `.md` and silently lose semantics.
+
+The installed 0.18.0 CLI also ran `preview --watch` on the three adapted
+actual MkDocs pages at root and `/test/`: initial loopback HTTP output,
+invalid edit retaining the exact previous HTML, corrected edit rebuilding
+with the new content. No browser rerun in this environment (Chromium's
+system wrapper had no underlying executable); no mobile visual check,
+original upstream site rebuild or real authoring portal test was performed.
+
+Reproduce from the checkout after `npm ci`:
+
+```sh
+# Set this to the CLI in an isolated installation of npm pack's tarball.
+LUME_INSTALLED_CLI=/absolute/project/node_modules/lume-docs/src/cli.js \
+  node examples/external-docs/verify-format-layouts.mjs
+```
+
+The script fetches only the pinned paths in its source table over public
+GitHub raw URLs, verifies their SHA-1 Git object IDs, and includes the three
+license texts in that verification. To rerun without external downloads,
+`LUME_UPSTREAM_ROOT` can point to an already retrieved matching tree using
+`owner/repo/path` layout; the same hash checks apply. If no CLI is set,
+verification uses the checkout source instead. Actual 0.18.0 checks used an
+isolated local tarball installed offline and the locally retrieved pinned
+files. No new core features or dependency changes
+were needed. The [updated compatibility roadmap](COMPATIBILITY.md) prioritizes
+an import inventory and precise diagnostics before more format processors;
+it also separates optional local/Git editing from the static generator.

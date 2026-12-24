@@ -58,7 +58,7 @@ required or interpreted. The shared CSS theme can override
 `--lume-home-width` and the semantic landing classes. Without
 `layout: home`, pages retain the normal documentation layout.
 
-See [cross-site compatibility and future authoring](docs/design/COMPATIBILITY.md) for the planned format and editing support.
+See [real adopter checks](docs/design/ADOPTERS.md) for selected documentation from Starlight, VitePress, MkDocs and Docusaurus, and [format and authoring priorities](docs/design/COMPATIBILITY.md) for what works now, what is missing and how a separate optional editor could work. Markdown is the default; other source formats and a WordPress-style portal are not implemented.
 
 ## Configure
 

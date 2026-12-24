@@ -392,3 +392,17 @@ messages or excessive CPU use from hostile code. No same-origin exception
 or new required dependency was added. Keep all nine incompatible/unreviewed
 examples deferred until a real adopter needs them, rather than relax this
 boundary. The ordinary import remains unchanged.
+
+### 0.18.0: adoption beyond the Lume family
+
+The installed CLI successfully adapts selected licensed MkDocs Markdown
+with explicit links and navigation, while actual Docusaurus MDX is rejected.
+That is useful evidence to preserve the plain-Markdown default and treat the
+next format feature as a compatibility/diagnostic problem, not as switching
+on every engine. Do not rename MDX files or enable arbitrary imports just to
+get a successful build. Keep the optional editor separate; the existing
+loopback watcher serves real HTML and does not implement draft permissions.
+The next useful design is a read-only import inventory and explicit loss
+report before adding adapters or CMS-style editing. See the executable
+[adopter evidence](ADOPTERS.md) and [priorities](COMPATIBILITY.md). This is a
+report and verifier change, not a new release or version bump.

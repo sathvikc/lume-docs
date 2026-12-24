@@ -103,7 +103,8 @@ already installed for the original Lume.js site build.
 | Legacy SPA hash/query/404 fallbacks for docs and explicit aliases | Implemented in combined fixture (requires browser JavaScript) |
 | Split changelog | Opt-in combined fixture, see below |
 | Example catalogue and pinned source downloads | Opt-in combined landing fixture, see below |
-| 11 runnable demos, interactive home counter, llms files | Not migrated; links to the existing live site are explicit |
+| Runnable demos | Optional integrated fixture: two of eleven pinned demos; nine still link to the original live site |
+| Interactive home counter and llms files | Not migrated |
 | Per-version title/heading search and sitemap | Opt-in; see verifier below |
 | Syntax highlighting, copy buttons and custom site chrome | Not migrated |
 
