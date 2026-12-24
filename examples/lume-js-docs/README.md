@@ -1,16 +1,20 @@
 # Try the current Lume.js documentation
 
-This fixture imports two independent 47-page sites from the public Lume.js
-repository. The released site keeps `/docs/` URLs; the current, unreleased
-main snapshot keeps `/docs/next/` URLs. Both import the exact Markdown and
-reading order from the corresponding Git commit's manifest.
+The combined fixture imports the original Lume.js site's 403 documentation
+pages across ten pinned source versions. It preserves the latest
+`/docs/`, unreleased `/docs/next/` and eight older major/minor paths, along
+with all 46 legacy directory redirects.
 
 - Latest release v2.7.0: [7c25ae3](https://github.com/sathvikc/lume-js/tree/7c25ae37a895cc199c3c706bbf8f6b71e7eb627e)
 - Current main: [d03d08b](https://github.com/sathvikc/lume-js/tree/d03d08b05336e83635b9eafefc8f39daddde182f)
+- Older releases: 2.6.2, 2.5.0, 2.4.0, 2.3.1, 2.2.1, 2.1.0, 2.0.1 and 1.0.0.
+  Exact commits are listed in [import-all.mjs](import-all.mjs).
 
-The original Lume.js builder at d03d08b produces 403 docs pages in ten
-versions, 11 examples and 46 legacy redirects. This is an adopter fixture
-for the latest and main docs, **not a replacement for the full website**.
+The original site chooses the newest stable patch from each minor line
+that contains a docs README, with main separate when HEAD is not the
+latest tag. This recipe pins the actual resulting version set instead of
+silently changing it if a new tag is added. It is a complete docs-route
+fixture, **not a replacement for the full website**.
 
 ## Build
 
@@ -25,18 +29,17 @@ npm ci
 npm run build
 node site/build.js --base /lume-js/ --out ../original-site
 cd ../lume-docs
-node examples/lume-js-docs/import.mjs ../lume-js ../original-site ../latest-docs latest /lume-js/
-node examples/lume-js-docs/import.mjs ../lume-js ../original-site ../next-docs next /lume-js/
+node examples/lume-js-docs/import-all.mjs ../lume-js ../original-site ../all-docs /lume-js/
 npm pack
-cd ../latest-docs
-npm install -D ../lume-docs/lume-docs-0.3.0.tgz
+cd ../all-docs
+npm install -D ../lume-docs/lume-docs-0.4.0.tgz
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview
 ```
 
 Adjust directory names to match your checkout. Use `/` for the domain root.
-Repeat the last four commands in `next-docs` for the main snapshot. The
+The
 importer creates new directories and records original source checksums in
 `source-manifest.json`. It does not modify the original Lume.js repository.
 
@@ -49,10 +52,22 @@ plain-text summaries and safe Markdown children, not arbitrary HTML.
 The marked generated GitHub navigation footer is suppressed in favor of
 the same manifest's previous/next controls.
 
-The current docs link to omitted changelog, agent guide and llms text
-files at the pinned original source. No personal files are copied. The
-selected source pages contain no images or frontmatter; safe raster and
-download fixtures remain covered by the generator tests.
+Every collection has its own immutable Git source, navigation and
+source-relative links. The version chooser preserves the current document
+when it exists in the selected version, or clearly links to that version's
+introduction. Main and older versions are marked noindex, as in the
+original site. Omitted linked files remain pinned GitHub links. No personal
+files are copied. The chosen pages contain no images or frontmatter;
+safe raster and download fixtures remain covered by tests.
+
+**Historical exceptions:** v1.0.0's docs README refers to
+`getting-started/installation.md`, `getting-started/quick-start.md` and
+`getting-started/core-concepts.md`, none of which exist in the v1.0.0 Git
+tree. The importer explicitly records only these three exceptions at
+commit `0efc4f4381602c0a60dce5e12380bc7c337c8530`. The labels remain visible
+with “not available in this version”; content from later releases is
+never substituted. Build and check report the missing links; unused
+exceptions fail.
 
 ## Verify
 
@@ -62,22 +77,22 @@ and Chromium executable:
 ```sh
 PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
 CHROMIUM=/absolute/path/to/chromium \
-node examples/lume-js-docs/verify.mjs ../lume-js ../original-site "$(pwd)/src/cli.js"
+node examples/lume-js-docs/verify-all.mjs ../lume-js ../original-site "$(pwd)/src/cli.js"
 ```
 
-Use an absolute installed CLI path to test the packed package. The verifier
-checks both snapshots at root and subpath, original route order, source
-bytes, code blocks, all original heading IDs, local links, keyboard and
-native disclosures, and legacy redirects.
+Use an absolute installed CLI path to test the packed package. The verifier checks every page at root and subpath, including route order,
+source bytes, code blocks, original heading IDs, all local link targets and
+version links. It also runs representative Chromium version selection,
+keyboard navigation and all legacy redirects. It uses the HTML parser
+already installed for the original Lume.js site build.
 
 ## Still needed for a full migration
 
 | Existing website feature | Status |
 | --- | --- |
-| Latest v2.7.0 documentation, manifest order and legacy directory redirects | Implemented in fixture |
-| Main documentation under /docs/next/ | Implemented in separate fixture |
-| Eight older minor lines (2.6.2, 2.5.0, 2.4.0, 2.3.1, 2.2.1, 2.1.0, 2.0.1, 1.0.0) | Need combined version sources, per-version fallback nav and version switching; 309 remaining docs pages |
-| Home/versions pages; version links to equivalent page or version intro | Not migrated |
+| All 403 docs pages, ten pinned versions, manifest order, noindex and version selector | Implemented in combined fixture |
+| 46 legacy directory redirects | Implemented |
+| Home and versions catalogue pages | Not migrated |
 | Split changelog, legacy SPA hash/query/404 fallbacks | Not migrated |
 | 11 live examples, pinned JS/CDN imports, downloads, metrics, llms files | Not migrated |
 | Per-version search index, sitemap, noindex on older/main pages | Not migrated |

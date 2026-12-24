@@ -7,7 +7,7 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.3.0.tgz
+npm install -D /path/to/lume-docs-0.4.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -88,11 +88,44 @@ enabled. A terminal marked Lume.js navigation footer is omitted when the
 navigation manifest supplies reading order.
 
 See the [real Lume.js migration example](examples/lume-js-docs/README.md).
-It builds the latest and main documentation separately; it is not yet a
-full versioned website replacement.
+It builds all ten pinned documentation versions; it is not yet a full website replacement.
+
+## Build multiple documentation versions
+
+Use one collection per independent source snapshot. A build produces one
+site and one set of redirects. Each collection has its own directory,
+entry route, navigation and optional pinned GitHub source.
+
+```js
+export default {
+  title: 'My library',
+  entry: '/docs/',
+  collections: [
+    { label: '2.0 (latest)', source: 'content/latest', entry: '/docs/' },
+    { label: '1.0', source: 'content/v1', entry: '/docs/1.0/', noindex: true }
+  ]
+};
+```
+
+When no explicit navigation is supplied, each collection's Markdown routes
+are relative to its entry. Use the manifest format above for existing paths.
+Relative links stay in the current collection; a link starting with a
+site route may point to another collection. The version chooser follows the
+same source pathname in another version, or labels its introduction as the
+fallback if that page does not exist. No browser JavaScript is needed.
+Collection directories may not overlap; routes must stay under their own
+entry. Assets are copied into each collection's own `_assets/` directory.
+Set `noindex` for versions you do not want indexed by search engines.
+
+For an audited historical broken link, set an explicit
+`unavailableLinks: [{ file: 'docs/README.md', href: 'missing.md' }]` in its
+pinned `githubSource` collection. Lume Docs displays the link text with a
+"not available in this version" note and reports the exact source commit.
+The default is still to fail on broken links. Unused exceptions also fail,
+so an updated source cannot silently retain stale waivers.
 
 ## Status
 
-0.3.0 adds explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, versioned sources, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).

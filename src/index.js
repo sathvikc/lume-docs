@@ -38,7 +38,7 @@ async function safePath(root, name) {
     return current;
 }
 
-export async function normalizeConfig(config={}, cwd=process.cwd()) {
+async function normalizeSingle(config={}, cwd=process.cwd()) {
     const root = await realpath(cwd);
     const source = await safePath(root,config.source ?? 'docs');
     const outDir = await safePath(root,config.outDir ?? 'dist-docs');
@@ -56,7 +56,33 @@ export async function normalizeConfig(config={}, cwd=process.cwd()) {
         if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash||u.pathname!==base)throw new Error('siteUrl must be an HTTP(S) URL ending at base');
         siteUrl=u.href;
     }
-    return {root,source,outDir,base,title,siteUrl,githubSource:normalizeGithubSource(config.githubSource),...normalizeSiteOptions(config)};
+    const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
+    if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
+    return {root,source,outDir,base,title,siteUrl,githubSource,...options};
+}
+// Collections share one output, but each has its own source namespace,
+// navigation and immutable provenance. A single source remains the default.
+export async function normalizeConfig(config={},cwd=process.cwd()) {
+    if(config.collections===undefined)return normalizeSingle(config,cwd);
+    if(!Array.isArray(config.collections)||config.collections.length<2||
+        config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
+        throw Error('collections requires at least two independent source configurations');
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds};
+    const labels=new Set(), collections=[];
+    for(const item of config.collections){
+        if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
+            (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
+        const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
+            githubSource:item.githubSource,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks},cwd);
+        if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
+            throw Error('Collection source directories must not overlap');
+        if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
+        labels.add(item.label);
+        collections.push({...collection,label:item.label,noindex:item.noindex??false,assetPrefix:collection.entry+'_assets/'});
+    }
+    const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects});
+    if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
+    return {...collections[0],...site,collections};
 }
 async function inventory(root, dir=root) {
     const found=[];
@@ -77,7 +103,7 @@ const routeOf = f => {
     return '/'+(root?root+'/':'');
 };
 const href = (base,route) => base.slice(0,-1)+route;
-function layout(c,page,pages) {
+function layout(c,page,pages,collections) {
     const esc = escapeHtml;
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
@@ -86,27 +112,30 @@ function layout(c,page,pages) {
         const items=pages.filter(p=>p.group===group);
         return `<li class="nav-group"><details${items.includes(page)?' open':''}><summary>${esc(items[0].section)}</summary><ul>${items.map(navLink).join('')}</ul></details></li>`;
     }).join(''):pages.map(navLink).join('');
+    const versions=collections.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${collections.map(group=>{
+        const equivalent=group.sourceMap.get('/'+page.file);
+        const target=equivalent?.route??group.c.entry;
+        const label=group.c.label+(equivalent?'':' (introduction)');
+        return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}>${esc(label)}</a></li>`;
+    }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
     const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
     // The article fragment is the only unsescaped value: it came from
     // the sanitized Markdown AST, not directly from source text.
     const html = stringify.stringify(page.tree);
     return renderDocument({
-        head: `<title>${esc(page.title+' | '+c.title)}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${esc(c.title)}</a></header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
+        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${esc(c.title)}</a>${versions}</header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
     });
 }
-async function prepare(config,cwd) {
-    const c=await normalizeConfig(config,cwd);
+async function collect(c,reserve) {
     const files=await inventory(c.source);
-    const pages=[],assets=new Map(),names=new Set(),sourceMap=new Map(),routes=new Map();
-    const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
-    reserve('_lume/site.css'); reserve(marker); reserve('.nojekyll');reserve('404.html');reserve('manifest.json');reserve('redirects.json');
+    const pages=[],assets=new Map(),sourceMap=new Map(),routes=new Map();
     for(const file of files) {
         if(file.toLowerCase().endsWith('.md')) {
             const option=c.pageOptions.get(file);
             if(c.pageOptions.size&&!option)throw Error('Markdown file missing from navigation: '+file);
-            const route=option?.route??routeOf(file);reserve(route.slice(1)+'index.html');
+            const route=option?.route??(c.label?c.entry.slice(0,-1)+routeOf(file):routeOf(file));reserve(route.slice(1)+'index.html');
             const markdown=parser.parse(await readFile(path.join(c.source,file),'utf8'));
             // The existing Lume.js manifest also generates a GitHub reading
             // footer. Omit only the exact terminal marked paragraph.
@@ -130,20 +159,30 @@ async function prepare(config,cwd) {
                     else{if(node.tagName==='h1')node.tagName='h2';headings.push({id,text:textOf(node)});}
                 }
             });
-            const page={file,route,title,tree,ids,headings,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
+            const page={file,route,title,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
-        } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {reserve(file);assets.set('/'+file,'/'+file);}
+        } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
     }
     if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root':'Entry route not found: '+c.entry);
     if(c.pageOptions.size!==0&&c.pageOptions.size!==pages.length)throw Error('Navigation includes unavailable Markdown files');
     pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
-    const redirects=resolveRedirects(c,routes,reserve);
+    return {c,pages,assets,sourceMap,routes};
+}
+function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     const origin='https://docs.invalid';
+    const used=new Set();
     for(const page of pages)visit(page.tree,'element',node=>{
         const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
         const prop=image?'src':'href', value=node.properties[prop];
-        const fail=()=>{throw new Error('Broken or unsafe URL in '+page.file+': '+String(value));};
+        const fail=()=>{throw new Error('Broken or unsafe URL in '+(c.label?c.label+' ':'')+page.file+': '+String(value));};
+        const unavailable=()=>{
+            const key=page.file+'\0'+value;
+            if(image||!c.unavailableLinks.has(key))fail();
+            used.add(key);
+            node.tagName='span';node.properties={className:['unavailable-link']};
+            node.children.push({type:'text',value:' (not available in this version)'});
+        };
         if(typeof value!=='string'||!value||/[\\\u0000-\u0020]/.test(value)||value.startsWith('//'))fail();
         let pathname,fragment;
         if(/^[a-z][a-z\d+.-]*:/i.test(value)){
@@ -158,14 +197,37 @@ async function prepare(config,cwd) {
             // A path outside the corpus is not a local navigation target.
             try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
         }
-        const dest=sourceMap.get(pathname)||routes.get(pathname);
-        if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,pathname);return;}
-        if(dest){const id=fragment?(c.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id))fail();node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
-        if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,pathname);return;}
+        const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined);
+        if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
+        if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable();return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
+        if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
         if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
-        fail();
+        unavailable();
     });
-    return {c,pages,assets,redirects};
+    for(const key of c.unavailableLinks.keys())if(!used.has(key))throw Error('Unused unavailable link: '+c.unavailableLinks.get(key).href);
+    return [...used].map(key=>({collection:c.label,commit:c.githubSource.commit,...c.unavailableLinks.get(key)}));
+}
+async function prepare(config,cwd) {
+    const c=await normalizeConfig(config,cwd);
+    const names=new Set(), allRoutes=new Map(), collections=[];
+    const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
+    for(const name of ['_lume/site.css',marker,'.nojekyll','404.html','manifest.json','redirects.json'])reserve(name);
+    for(const collection of c.collections??[c]){
+        const group=await collect(collection,reserve);
+        const belongs=route=>{
+            if(!c.collections)return;
+            const owner=[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()));
+            if(owner!==collection)throw Error('Route outside collection: '+route);
+        };
+        for(const [route,page] of group.routes){belongs(route);allRoutes.set(route,page);}
+        for(const asset of group.assets.values())belongs(asset.route);
+        collections.push(group);
+    }
+    const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes));
+    const redirects=resolveRedirects(c,allRoutes,reserve);
+    const pages=collections.flatMap(group=>group.pages);
+    const assets=collections.flatMap(group=>[...group.assets.values()]);
+    return {c,pages,assets,redirects,collections,unavailableLinks};
 }
 // Only redirect pages use a script, to preserve an incoming old fragment.
 // Restrict CSP to that exact script; the meta refresh and link work without it.
@@ -180,8 +242,8 @@ function redirectPage(target){
     });
 }
 export async function check(config={},cwd=process.cwd()) {
-    const {pages,assets}=await prepare(config,cwd);
-    return {pages:pages.length,assets:assets.size};
+    const {pages,assets,unavailableLinks}=await prepare(config,cwd);
+    return {pages:pages.length,assets:assets.length,...(unavailableLinks.length?{unavailableLinks}:{})};
 }
 export async function build(config={},cwd=process.cwd()) {
     const c = await normalizeConfig(config,cwd);
@@ -194,17 +256,17 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects} = await prepare(config,cwd);
+        const {pages,assets,redirects,collections,unavailableLinks} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
             await mkdir(path.dirname(dest),{recursive:true});
             await writeFile(dest,data);
         };
-        for(const page of pages)await write(page.route.slice(1)+'index.html',await layout(c,page,pages));
-        for(const [f] of assets){const dest=path.join(stage,f.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(c.source,f.slice(1)),dest);}
+        for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections));
+        for(const asset of assets){const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
-        await write('manifest.json',JSON.stringify(pages.map(({route,title,headings})=>({route,title,headings})),null,2)+'\n');
+        await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings})=>({route,title,headings,...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){
             await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
             for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(target));
@@ -215,7 +277,7 @@ export async function build(config={},cwd=process.cwd()) {
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);
         stage=undefined;
-        return {pages:pages.length,assets:assets.size,outDir:c.outDir};
+        return {pages:pages.length,assets:assets.length,outDir:c.outDir,...(unavailableLinks.length?{unavailableLinks}:{})};
     } finally {
         try { if(stage) await rm(stage,{recursive:true,force:true}); }
         finally { await rmdir(lock); }

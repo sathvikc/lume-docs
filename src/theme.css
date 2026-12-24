@@ -12,3 +12,5 @@ pre:focus-visible,table:focus-visible{outline:3px solid var(--accent);outline-of
 summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .pager a{min-width:0;overflow-wrap:anywhere}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.versions{font-size:1rem;font-weight:400;position:relative}.versions summary{cursor:pointer;color:var(--accent)}.versions ul{position:absolute;right:0;top:100%;background:var(--bg);border:1px solid var(--line);padding:.5rem 1rem;min-width:10rem;max-width:calc(100vw - 2rem);z-index:4}.versions li{padding:.35rem 0}

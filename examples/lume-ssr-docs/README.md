@@ -13,7 +13,7 @@ git clone --branch evolution/standalone-ssr https://github.com/sathvikc/lume-ssr
 node examples/lume-ssr-docs/import.mjs ../lume-ssr ../ssr-site /lume-ssr/
 npm pack
 cd ../ssr-site
-npm install -D ../lume-docs/lume-docs-0.3.0.tgz
+npm install -D ../lume-docs/lume-docs-0.4.0.tgz
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview

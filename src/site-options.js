@@ -26,7 +26,17 @@ export function normalizeSiteOptions(config) {
     for(const [from,to] of Object.entries(redirects)){
         if(!routePath(from)||typeof to!=='string'||!routePath(to.split('#')[0])||to.split('#').length>2)throw Error('Redirects must use local directory-style routes');
     }
-    return {entry,headingIds,pageOptions,redirects};
+    const unavailable=config.unavailableLinks??[];
+    if(!Array.isArray(unavailable))throw Error('unavailableLinks must be an explicit array');
+    const unavailableLinks=new Map();
+    for(const link of unavailable){
+        if(!link||!filePath(link.file)||typeof link.href!=='string'||!link.href||/^[a-z][a-z\d+.-]*:|^\/|[\\\u0000-\u0020]/i.test(link.href))
+            throw Error('unavailableLinks requires a source file and relative link');
+        const key=link.file+'\0'+link.href;
+        if(unavailableLinks.has(key))throw Error('Duplicate unavailable link: '+link.href);
+        unavailableLinks.set(key,{file:link.file,href:link.href});
+    }
+    return {entry,headingIds,pageOptions,redirects,unavailableLinks};
 }
 
 export function resolveRedirects(c,routes,reserve){

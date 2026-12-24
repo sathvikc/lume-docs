@@ -27,4 +27,13 @@ IDs are safer for pages with custom scripts. Local `redirects` map old
 directory-style paths to existing routes or headings, with a script-free
 fallback.
 
+## Documentation versions
+
+Use `collections` to build separate pinned source snapshots into one
+site. Each collection needs a distinct label, source directory and entry
+route. Each can set its own navigation and GitHub source, and can opt out of
+search engine indexing with `noindex`. The version picker links to the
+equivalent source file in another version; if absent it opens that
+version's introduction. Relative links remain within the current version.
+
 [Back to overview](index.md)

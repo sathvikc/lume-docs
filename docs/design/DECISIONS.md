@@ -47,3 +47,26 @@ and main fixtures are built separately; combined version sources and live
 examples are the next adoption gaps, not hidden behind fake links.
 
 The real hydrateState API page exposed a 32-pixel mobile overflow from long previous/next labels; wrapping pager links prevents it without changing code-block scrolling.
+
+## 0.4.0: combined version collections
+
+The original site's newest stable tag per minor line and separate main
+snapshot yield ten versions. One collection engine now renders every
+source snapshot into a single atomic output. Source directories cannot
+overlap, nested entry routes have distinct owners, and assets live under
+each collection's entry. Relative Markdown links resolve within the source
+version; only explicit site routes can cross version boundaries. A native
+version disclosure links to the equivalent source pathname in the other
+collection or explicitly labels that version's introduction when absent.
+Older and unreleased pages opt out of indexing. No client code is needed.
+
+The exact historical corpus revealed three genuinely absent
+v1.0.0 getting-started links in docs/README.md. Instead of copying newer
+documentation or silently producing a broken link, an exact
+`unavailableLinks` exception requires pinned source provenance, preserves
+the original label with a visible unavailable note, and reports the
+commit. An unused exception is an error. Strict link validation and the
+existing CSP-hashed legacy redirect behavior otherwise remain unchanged.
+
+This completes the docs-route and version-selector substrate, not
+homepage, live examples, split changelog, SPA fallback or search parity.

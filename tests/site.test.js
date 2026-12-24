@@ -180,3 +180,53 @@ test('restricted Markdown disclosures preserve code without enabling raw HTML',a
     assert.match(html,/&#x3C;script>alert\(1\)/);
     assert.doesNotMatch(html,/<script>|onclick=|Unsafe/);
 });
+
+test('version collections isolate links, assets, source provenance and fallback navigation',async t=>{
+    const {root}=await fixture(t);
+    await mkdir(path.join(root,'old'));
+    const latest={label:'2.0 (latest)',source:'docs',entry:'/docs/',githubSource:{repository:'owner/repo',commit:'a'.repeat(40)}};
+    const old={label:'1.0',source:'old',entry:'/docs/1.0/',noindex:true,githubSource:{repository:'owner/repo',commit:'b'.repeat(40)}};
+    await writeFile(path.join(root,'docs/index.md'),'# Latest\n\n[Guide](guide/setup.md#run)\n\n[Old](/docs/1.0/)\n\n[Download](file.txt)');
+    await writeFile(path.join(root,'old/index.md'),'# Old\n\n[Download](file.txt)');
+    await writeFile(path.join(root,'docs/file.txt'),'latest');
+    await writeFile(path.join(root,'old/file.txt'),'old');
+    // Same logical page source name in both collections, but only latest has guide.
+    const config={base:'/project/',entry:'/docs/',headingIds:'github',collections:[latest,old],redirects:{'/old/':'/docs/1.0/'}};
+    const result=await build(config,root);
+    assert.equal(result.pages,3);assert.equal(result.assets,2);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    const guide=await read('docs/guide/setup/index.html'), intro=await read('docs/index.html'), oldIntro=await read('docs/1.0/index.html');
+    assert.match(guide,/href="\/project\/docs\/1.0\/">1.0 \(introduction\)/);
+    assert.match(oldIntro,/href="\/project\/docs\/">2.0 \(latest\)/);
+    assert.match(intro,/href="\/project\/docs\/guide\/setup\/#run"/);
+    assert.match(intro,/href="\/project\/docs\/_assets\/file.txt"/);
+    assert.match(oldIntro,/href="\/project\/docs\/1.0\/_assets\/file.txt"/);
+    assert.match(oldIntro,/meta name="robots" content="noindex"/);
+    assert.doesNotMatch(intro,/name="robots"/);
+    assert.ok(oldIntro.includes('b'.repeat(40)+'/index.md'));
+    assert.equal(await read('docs/_assets/file.txt'),'latest');
+    assert.equal(await read('docs/1.0/_assets/file.txt'),'old');
+    await assert.rejects(check({...config,collections:[latest,{...old,source:'docs/guide'}]},root),/must not overlap/);
+    await assert.rejects(check({...config,collections:[latest,{...old,entry:'/DOCS/'}]},root),/entries must be distinct/);
+    await assert.rejects(check({...config,collections:[latest,{...old,navigation:[{title:'x',pages:[{file:'index.md',title:'x',route:'/outside/'}]}]}]},root),/Entry route not found|outside collection/);
+    const nav=[{title:'x',pages:[{file:'index.md',title:'x',route:'/docs/'},{file:'guide/setup.md',title:'y',route:'/docs/1.0/intruder/'}]}];
+    await assert.rejects(check({...config,collections:[{...latest,navigation:nav},old]},root),/outside collection/);
+    await symlink(path.join(root,'old'),path.join(root,'alias'));
+    await assert.rejects(check({...config,collections:[latest,{...old,source:'alias'}]},root),/Symlink/);
+});
+
+test('historical missing links require pinned exact exceptions and stale exceptions fail',async t=>{
+    const {root,set}=await fixture(t);
+    const githubSource={repository:'owner/repo',commit:'a'.repeat(40)};
+    const unavailableLinks=[{file:'index.md',href:'missing.md'}];
+    await set('index.md','# Home\n\n[Old guide](missing.md)');
+    await assert.rejects(check({},root),/Broken or unsafe URL/);
+    await assert.rejects(check({unavailableLinks},root),/pinned githubSource/);
+    const result=await build({githubSource,unavailableLinks},root);
+    assert.equal(result.unavailableLinks[0].commit,githubSource.commit);
+    const html=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    assert.match(html,/<span class="unavailable-link">Old guide \(not available in this version\)<\/span>/);
+    await set('missing.md','# Now available');
+    await assert.rejects(check({githubSource,unavailableLinks},root),/Unused unavailable link/);
+    await assert.rejects(check({githubSource,unavailableLinks:[{file:'index.md',href:'javascript:alert(1)'}]},root),/relative link/);
+});
