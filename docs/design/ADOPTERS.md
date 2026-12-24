@@ -204,3 +204,8 @@ No interactive demo, home page, search ranking, browser layout, visual
 accessibility or link availability outside the generated site was tested.
 The browser executable was unavailable. No runtime, dependency or package
 version change was necessary.
+
+
+## 0.21.0 — optional prose search
+
+The separate v2.8.0 release fixture and pinned six-page SSR corpus were used for 48 frozen, manually judged developer queries. Current title/heading lookup missed many task phrases although the source contained relevant prose. An optional literal body-block matcher improves this sample while keeping the title/heading matches ahead of body matches. On the confirmation split, judged first-result and top-five coverage goes from 3/21 to 16/21 with no existing top-five loss; all three negative controls remain empty. Development top-five goes from 4/21 to 18/21. These are manually specified known-answer destinations, not observed user preferences or exhaustive relevance judgments. The earlier 36-query search benchmark is untouched, and the newer release fixture is separate. Body search is not default, excludes fenced code, does not implement typo tolerance, and enlarges the search page. Browser rendering, keyboard behavior and latency remain unverified. Reproduction and raw outcomes: `benchmark/body-search/README.md` in the repository.

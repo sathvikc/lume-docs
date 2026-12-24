@@ -49,7 +49,7 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
-    if(config.search!==undefined&&typeof config.search!=='boolean')throw Error('search must be true or false');
+    if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body')throw Error('search must be true, false or body');
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
@@ -275,9 +275,10 @@ async function prepare(config,cwd) {
     for(const group of collections)if(group.c.search){
         const route=searchRoute(group.c);
         if(c.collections&&[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()))!==group.c)throw Error('Search route outside collection: '+route);
-        reserve(route.slice(1)+'index.html');searches.push({route,html:await renderSearch(group.c,group.pages)});
+        reserve(route.slice(1)+'index.html');searches.push({route,body:group.c.search==='body',html:await renderSearch(group.c,group.pages)});
     }
-    if(searches.length)reserve('_lume/search.js');
+    if(searches.some(s=>!s.body))reserve('_lume/search.js');
+    if(searches.some(s=>s.body))reserve('_lume/search-body.js');
     const redirects=resolveRedirects(c,allRoutes,reserve);
     const legacy=prepareLegacySpa(c,allRoutes,redirects,reserve);
     const pages=collections.flatMap(group=>group.pages);
@@ -327,7 +328,8 @@ export async function build(config={},cwd=process.cwd()) {
         for(const asset of assets){if(asset.download){await write(asset.route.slice(1),asset.bytes);continue;}const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
-        if(searches.length)await write('_lume/search.js',await readFile(fileURLToPath(new URL('./search-client.js',import.meta.url))));
+        if(searches.some(s=>!s.body))await write('_lume/search.js',await readFile(fileURLToPath(new URL('./search-client.js',import.meta.url))));
+        if(searches.some(s=>s.body))await write('_lume/search-body.js',await readFile(fileURLToPath(new URL('./search-body-client.js',import.meta.url))));
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){

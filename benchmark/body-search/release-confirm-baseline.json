@@ -1,0 +1,505 @@
+{
+  "mode": "baseline",
+  "corpus": "release",
+  "base": "/",
+  "split": "confirm",
+  "inventory": {
+    "/docs/1.0/": {
+      "rows": 135,
+      "bytes": 17883,
+      "gzipBytes": 3388,
+      "augmented": {
+        "bytes": 17883,
+        "gzipBytes": 3388
+      }
+    },
+    "/docs/2.0/": {
+      "rows": 349,
+      "bytes": 43255,
+      "gzipBytes": 7491,
+      "augmented": {
+        "bytes": 43255,
+        "gzipBytes": 7491
+      }
+    },
+    "/docs/2.1/": {
+      "rows": 349,
+      "bytes": 43255,
+      "gzipBytes": 7491,
+      "augmented": {
+        "bytes": 43255,
+        "gzipBytes": 7491
+      }
+    },
+    "/docs/2.2/": {
+      "rows": 415,
+      "bytes": 51362,
+      "gzipBytes": 8550,
+      "augmented": {
+        "bytes": 51362,
+        "gzipBytes": 8550
+      }
+    },
+    "/docs/2.3/": {
+      "rows": 450,
+      "bytes": 56318,
+      "gzipBytes": 9376,
+      "augmented": {
+        "bytes": 56318,
+        "gzipBytes": 9376
+      }
+    },
+    "/docs/2.4/": {
+      "rows": 452,
+      "bytes": 56824,
+      "gzipBytes": 9494,
+      "augmented": {
+        "bytes": 56824,
+        "gzipBytes": 9494
+      }
+    },
+    "/docs/2.5/": {
+      "rows": 341,
+      "bytes": 40749,
+      "gzipBytes": 7249,
+      "augmented": {
+        "bytes": 40749,
+        "gzipBytes": 7249
+      }
+    },
+    "/docs/2.6/": {
+      "rows": 354,
+      "bytes": 42383,
+      "gzipBytes": 7523,
+      "augmented": {
+        "bytes": 42383,
+        "gzipBytes": 7523
+      }
+    },
+    "/docs/2.7/": {
+      "rows": 356,
+      "bytes": 42707,
+      "gzipBytes": 7579,
+      "augmented": {
+        "bytes": 42707,
+        "gzipBytes": 7579
+      }
+    },
+    "/docs/": {
+      "rows": 360,
+      "bytes": 41842,
+      "gzipBytes": 7665,
+      "augmented": {
+        "bytes": 41842,
+        "gzipBytes": 7665
+      }
+    }
+  },
+  "script": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 403,
+  "result": [
+    {
+      "id": "h01",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "attribute removed old listener",
+      "targets": [
+        [
+          "api/addons/bindLive/",
+          "What it does"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05467199999975492
+    },
+    {
+      "id": "h02",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "detach listeners unbind",
+      "targets": [
+        [
+          "api/handlers/on/",
+          "Cleanup"
+        ],
+        [
+          "guides/cleanup-and-dispose/",
+          "Listeners from on()"
+        ],
+        [
+          "api/addons/bindLive/",
+          "Returns"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03178799999977855
+    },
+    {
+      "id": "h03",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "read after await",
+      "targets": [
+        [
+          "guides/core-concepts/",
+          "Effects"
+        ],
+        [
+          "api/core/effect/",
+          "Tracking reads"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.0921690000000126
+    },
+    {
+      "id": "h04",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "same derived value",
+      "targets": [
+        [
+          "guides/performance/",
+          "Derive expensive values once"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.029994999999871652
+    },
+    {
+      "id": "h05",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "code fn throws undefined",
+      "targets": [
+        [
+          "api/addons/computed/",
+          "How it updates"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05378099999961705
+    },
+    {
+      "id": "h06",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "frozen plugin object",
+      "targets": [
+        [
+          "api/addons/withPlugins/",
+          "Hooks"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04795200000035038
+    },
+    {
+      "id": "h07",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "same HTML file reloading",
+      "targets": [
+        [
+          "guides/routing/",
+          "Paths with the History API"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05613499999981286
+    },
+    {
+      "id": "h08",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "input ignored dollar",
+      "targets": [
+        [
+          "guides/two-way-binding/",
+          "Paths"
+        ],
+        [
+          "guides/security/",
+          "Prototype pollution"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05909900000006019
+    },
+    {
+      "id": "h09",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "writes one tick",
+      "targets": [
+        [
+          "guides/performance/",
+          "Batch related writes"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.051586999999926775
+    },
+    {
+      "id": "h10",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "modified array assigned",
+      "targets": [
+        [
+          "guides/lists/",
+          "Changing the list"
+        ],
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05085600000029444
+    },
+    {
+      "id": "h11",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "readable code min",
+      "targets": [
+        [
+          "guides/installation/",
+          "Using more than one entry point"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04108200000018769
+    },
+    {
+      "id": "h12",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "logged on every read",
+      "targets": [
+        [
+          "api/addons/debug/",
+          "createDebugPlugin()"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.049443999999766675
+    },
+    {
+      "id": "h13",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "boolAttr()",
+      "targets": [
+        [
+          "api/handlers/boolAttr/"
+        ]
+      ],
+      "count": 3,
+      "rank": 1,
+      "first": [
+        {
+          "title": "boolAttr()",
+          "heading": "",
+          "relative": "api/handlers/boolAttr/",
+          "hash": ""
+        },
+        {
+          "title": "boolAttr()",
+          "heading": "Built-in attributes",
+          "relative": "api/handlers/boolAttr/",
+          "hash": "#built-in-attributes"
+        },
+        {
+          "title": "boolAttr()",
+          "heading": "See also",
+          "relative": "api/handlers/boolAttr/",
+          "hash": "#see-also"
+        }
+      ],
+      "queryMedianMs": 2.697197999999844
+    },
+    {
+      "id": "h14",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "isReactive()",
+      "targets": [
+        [
+          "api/addons/isReactive/"
+        ]
+      ],
+      "count": 4,
+      "rank": 1,
+      "first": [
+        {
+          "title": "isReactive()",
+          "heading": "",
+          "relative": "api/addons/isReactive/",
+          "hash": ""
+        },
+        {
+          "title": "isReactive()",
+          "heading": "Example",
+          "relative": "api/addons/isReactive/",
+          "hash": "#example"
+        },
+        {
+          "title": "isReactive()",
+          "heading": "How it decides",
+          "relative": "api/addons/isReactive/",
+          "hash": "#how-it-decides"
+        },
+        {
+          "title": "isReactive()",
+          "heading": "See also",
+          "relative": "api/addons/isReactive/",
+          "hash": "#see-also"
+        }
+      ],
+      "queryMedianMs": 2.521604000000025
+    },
+    {
+      "id": "h15",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "heading",
+      "q": "Multiple selects",
+      "targets": [
+        [
+          "guides/forms/",
+          "Multiple selects"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Forms",
+          "heading": "Multiple selects",
+          "relative": "guides/forms/",
+          "hash": "#multiple-selects"
+        }
+      ],
+      "queryMedianMs": 1.2527949999998782
+    },
+    {
+      "id": "h16",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/2.7/",
+      "kind": "body",
+      "q": "other tabs storage",
+      "targets": [
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.0926990000002661
+    },
+    {
+      "id": "h17",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/1.0/",
+      "kind": "negative",
+      "q": "withPlugins",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.01813799999990806
+    },
+    {
+      "id": "h18",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "negative",
+      "q": "kubernetes gpu helm",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.20309599999973216
+    },
+    {
+      "id": "h19",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "typo",
+      "q": "hydarteState",
+      "targets": [
+        [
+          "api/addons/hydrateState/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.14647000000013577
+    }
+  ]
+}

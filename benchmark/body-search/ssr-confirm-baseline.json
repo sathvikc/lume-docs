@@ -1,0 +1,107 @@
+{
+  "mode": "baseline",
+  "corpus": "ssr",
+  "base": "/lume-ssr/",
+  "split": "confirm",
+  "inventory": {
+    "/": {
+      "rows": 67,
+      "bytes": 10216,
+      "gzipBytes": 1980,
+      "augmented": {
+        "bytes": 10216,
+        "gzipBytes": 1980
+      }
+    }
+  },
+  "script": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 6,
+  "result": [
+    {
+      "id": "h20",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "nonce unpredictable header",
+      "targets": [
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.01570300000000202
+    },
+    {
+      "id": "h21",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "inert cloned later",
+      "targets": [
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.017996999999979835
+    },
+    {
+      "id": "h22",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "ordinary functions layout",
+      "targets": [
+        [
+          "docs/extending/",
+          "Compose components"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.020531000000005406
+    },
+    {
+      "id": "h23",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "cancel arbitrary promises",
+      "targets": [
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.010736000000008517
+    },
+    {
+      "id": "h24",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "negative",
+      "q": "android camera barcode",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.012018000000011853
+    }
+  ]
+}

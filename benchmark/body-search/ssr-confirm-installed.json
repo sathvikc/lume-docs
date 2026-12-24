@@ -1,0 +1,135 @@
+{
+  "mode": "installed",
+  "corpus": "ssr",
+  "base": "/lume-ssr/",
+  "split": "confirm",
+  "inventory": {
+    "/": {
+      "rows": 67,
+      "bytes": 51713,
+      "gzipBytes": 16251,
+      "augmented": {
+        "bytes": 51713,
+        "gzipBytes": 16251
+      }
+    }
+  },
+  "script": {
+    "bytes": 2165,
+    "gzipBytes": 911
+  },
+  "uniquePages": 6,
+  "result": [
+    {
+      "id": "h20",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "nonce unpredictable header",
+      "targets": [
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "API reference",
+          "heading": "Stream policy",
+          "relative": "docs/api-reference/",
+          "hash": "#user-content-stream-policy"
+        }
+      ],
+      "queryMedianMs": 0.21531400000000644
+    },
+    {
+      "id": "h21",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "inert cloned later",
+      "targets": [
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "API reference",
+          "heading": "Stream policy",
+          "relative": "docs/api-reference/",
+          "hash": "#user-content-stream-policy"
+        }
+      ],
+      "queryMedianMs": 0.2679130000000214
+    },
+    {
+      "id": "h22",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "ordinary functions layout",
+      "targets": [
+        [
+          "docs/extending/",
+          "Compose components"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Plugins and server integrations",
+          "heading": "Compose components",
+          "relative": "docs/extending/",
+          "hash": "#user-content-compose-components"
+        }
+      ],
+      "queryMedianMs": 0.21270999999998708
+    },
+    {
+      "id": "h23",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "cancel arbitrary promises",
+      "targets": [
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Runtime portability",
+          "heading": "Native Fetch servers",
+          "relative": "docs/portability/",
+          "hash": "#user-content-native-fetch-servers"
+        }
+      ],
+      "queryMedianMs": 0.2212430000000154
+    },
+    {
+      "id": "h24",
+      "split": "confirm",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "negative",
+      "q": "android camera barcode",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.14248400000002448
+    }
+  ]
+}

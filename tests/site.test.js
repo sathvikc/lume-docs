@@ -1081,3 +1081,42 @@ test('installed search client prioritizes exact matching destination labels and 
     clear.click();assert.deepEqual(list.children,rows);assert.ok(rows.every(r=>!r.hidden));assert.equal(input.focused,true);
     assert.deepEqual(search(''),rows);assert.equal(status.textContent,'7 entries');
 });
+
+test('body search is separately opt-in, safe, section-scoped, and excludes fenced code',async t=>{
+    const {root,set}=await fixture(t);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    await set('index.md','# Home\n\nProse before headings.\n\n## Alpha\n\nContains `inlineName` and `" onmouseover="<script>alert(1)</script>`.\n\n```js\nfencedOnlySecret\n```\n\n## Beta\n\nSecond section phrase.');
+    await set('guide/setup.md','# Setup\n\nUnrelated prose.');
+    await mkdir(path.join(root,'old'));await writeFile(path.join(root,'old/index.md'),'# Old\n\noldCollectionToken');
+    const cfg={base:'/project/',entry:'/docs/',search:true,collections:[{label:'Current',source:'docs',entry:'/docs/'},{label:'Old',source:'old',entry:'/old/'}]};
+    await build(cfg,root);
+    const reading=await read('docs/index.html'),plain=await read('old/_search/index.html'),plainScript=await read('_lume/search.js');
+    await build({...cfg,collections:[{...cfg.collections[0],search:'body'},cfg.collections[1]]},root);
+    const body=await read('docs/_search/index.html');
+    assert.equal(await read('docs/index.html'),reading);
+    assert.equal(await read('old/_search/index.html'),plain);
+    assert.equal(await read('_lume/search.js'),plainScript);
+    assert.match(body,/src="\/project\/_lume\/search-body.js"/);
+    assert.match(body,/data-body="\[&quot;Prose before headings\.&quot;\]"/);
+    assert.match(body,/inlineName/);assert.match(body,/&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+    assert.doesNotMatch(body,/fencedOnlySecret|oldCollectionToken|<script>alert/);
+    assert.doesNotMatch(body,/connect-src/);
+    assert.match(body,/data-body="\[&quot;Second section phrase\.&quot;\]"><a href="\/project\/docs\/#user-content-beta"/);
+    const source=await read('_lume/search-body.js');
+    const row=(title,heading,blocks)=>({hidden:false,textContent:title+(heading?' › '+heading:''),querySelector(){return heading?{textContent:'› '+heading}:null;},getAttribute(){return JSON.stringify(blocks);}});
+    const rows=[row('Guide','',['find exact phrase']),row('Guide','Alpha',['find exact','phrase']),row('Exact phrase','',[]),row('Other','',['find exact phrase longer than other block'])];
+    const list={children:[...rows],append(...items){assert.equal(new Set(items).size,rows.length);this.children=[...items];}};
+    const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}},clear={addEventListener(_,fn){this.click=fn;}},status={},controls={hidden:true};
+    const document={getElementById:id=>({'search-controls':controls,'search-query':input,'search-status':status,'search-results':list,'search-clear':clear})[id]};
+    runInNewContext(source,{document});
+    input.value='phrase exact';input.filter();
+    assert.deepEqual(list.children.filter(r=>!r.hidden),[rows[2],rows[0],rows[3]]);
+    input.value='missing';input.filter();assert.equal(status.textContent,'No matching titles, headings or prose');
+    clear.click();assert.deepEqual(list.children,rows);assert.ok(rows.every(r=>!r.hidden));assert.ok(input.focused);
+});
+
+test('optional body markup is subject to the existing 4 MiB index limit',async()=>{
+    const {renderSearch}=await import('../src/search.js');
+    const page={title:'Large',route:'/',headings:[],ids:new Set(),tree:{type:'root',children:[{type:'element',tagName:'p',properties:{},children:[{type:'text',value:'<'.repeat(1100000)}]}]}};
+    await assert.throws(()=>renderSearch({search:'body',base:'/',title:'Test',theme:{css:[]},entry:'/'},[page]),/Search index exceeds 4 MiB/);
+});

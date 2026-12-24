@@ -1,0 +1,629 @@
+{
+  "mode": "installed",
+  "corpus": "release",
+  "base": "/project/",
+  "split": "confirm",
+  "inventory": {
+    "/docs/1.0/": {
+      "rows": 135,
+      "bytes": 48640,
+      "gzipBytes": 12283,
+      "augmented": {
+        "bytes": 48640,
+        "gzipBytes": 12283
+      }
+    },
+    "/docs/2.0/": {
+      "rows": 349,
+      "bytes": 133370,
+      "gzipBytes": 33548,
+      "augmented": {
+        "bytes": 133370,
+        "gzipBytes": 33548
+      }
+    },
+    "/docs/2.1/": {
+      "rows": 349,
+      "bytes": 134205,
+      "gzipBytes": 33836,
+      "augmented": {
+        "bytes": 134205,
+        "gzipBytes": 33836
+      }
+    },
+    "/docs/2.2/": {
+      "rows": 415,
+      "bytes": 156037,
+      "gzipBytes": 38584,
+      "augmented": {
+        "bytes": 156037,
+        "gzipBytes": 38584
+      }
+    },
+    "/docs/2.3/": {
+      "rows": 450,
+      "bytes": 182397,
+      "gzipBytes": 46668,
+      "augmented": {
+        "bytes": 182397,
+        "gzipBytes": 46668
+      }
+    },
+    "/docs/2.4/": {
+      "rows": 452,
+      "bytes": 188777,
+      "gzipBytes": 49705,
+      "augmented": {
+        "bytes": 188777,
+        "gzipBytes": 49705
+      }
+    },
+    "/docs/2.5/": {
+      "rows": 341,
+      "bytes": 198971,
+      "gzipBytes": 56869,
+      "augmented": {
+        "bytes": 198971,
+        "gzipBytes": 56869
+      }
+    },
+    "/docs/2.6/": {
+      "rows": 354,
+      "bytes": 216203,
+      "gzipBytes": 62118,
+      "augmented": {
+        "bytes": 216203,
+        "gzipBytes": 62118
+      }
+    },
+    "/docs/2.7/": {
+      "rows": 356,
+      "bytes": 219862,
+      "gzipBytes": 63233,
+      "augmented": {
+        "bytes": 219862,
+        "gzipBytes": 63233
+      }
+    },
+    "/docs/": {
+      "rows": 360,
+      "bytes": 228340,
+      "gzipBytes": 66114,
+      "augmented": {
+        "bytes": 228340,
+        "gzipBytes": 66114
+      }
+    }
+  },
+  "script": {
+    "bytes": 2165,
+    "gzipBytes": 911
+  },
+  "uniquePages": 403,
+  "result": [
+    {
+      "id": "h01",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "attribute removed old listener",
+      "targets": [
+        [
+          "api/addons/bindLive/",
+          "What it does"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "bindLive()",
+          "heading": "What it does",
+          "relative": "api/addons/bindLive/",
+          "hash": "#what-it-does"
+        }
+      ],
+      "queryMedianMs": 4.234440000000177
+    },
+    {
+      "id": "h02",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "detach listeners unbind",
+      "targets": [
+        [
+          "api/handlers/on/",
+          "Cleanup"
+        ],
+        [
+          "guides/cleanup-and-dispose/",
+          "Listeners from on()"
+        ],
+        [
+          "api/addons/bindLive/",
+          "Returns"
+        ]
+      ],
+      "count": 2,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Cleanup",
+          "heading": "Listeners from on()",
+          "relative": "guides/cleanup-and-dispose/",
+          "hash": "#listeners-from-on"
+        },
+        {
+          "title": "on()",
+          "heading": "Cleanup",
+          "relative": "api/handlers/on/",
+          "hash": "#cleanup"
+        }
+      ],
+      "queryMedianMs": 3.4166300000001684
+    },
+    {
+      "id": "h03",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "read after await",
+      "targets": [
+        [
+          "guides/core-concepts/",
+          "Effects"
+        ],
+        [
+          "api/core/effect/",
+          "Tracking reads"
+        ]
+      ],
+      "count": 4,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Core concepts",
+          "heading": "Effects",
+          "relative": "guides/core-concepts/",
+          "hash": "#effects"
+        },
+        {
+          "title": "Questions",
+          "heading": "Can an effect be async?",
+          "relative": "guides/faq/",
+          "hash": "#can-an-effect-be-async"
+        },
+        {
+          "title": "effect()",
+          "heading": "Tracking reads",
+          "relative": "api/core/effect/",
+          "hash": "#tracking-reads"
+        },
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "computed(): a derived value outside the store",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#computed-a-derived-value-outside-the-store"
+        }
+      ],
+      "queryMedianMs": 3.050449000000299
+    },
+    {
+      "id": "h04",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "same derived value",
+      "targets": [
+        [
+          "guides/performance/",
+          "Derive expensive values once"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Performance",
+          "heading": "Derive expensive values once",
+          "relative": "guides/performance/",
+          "hash": "#derive-expensive-values-once"
+        }
+      ],
+      "queryMedianMs": 2.3780769999998483
+    },
+    {
+      "id": "h05",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "code fn throws undefined",
+      "targets": [
+        [
+          "api/addons/computed/",
+          "How it updates"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.3410030000000006
+    },
+    {
+      "id": "h06",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "frozen plugin object",
+      "targets": [
+        [
+          "api/addons/withPlugins/",
+          "Hooks"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "withPlugins()",
+          "heading": "Hooks",
+          "relative": "api/addons/withPlugins/",
+          "hash": "#hooks"
+        }
+      ],
+      "queryMedianMs": 1.974079999999958
+    },
+    {
+      "id": "h07",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "same HTML file reloading",
+      "targets": [
+        [
+          "guides/routing/",
+          "Paths with the History API"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Routing",
+          "heading": "Paths with the History API",
+          "relative": "guides/routing/",
+          "hash": "#paths-with-the-history-api"
+        }
+      ],
+      "queryMedianMs": 2.070013999999901
+    },
+    {
+      "id": "h08",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "input ignored dollar",
+      "targets": [
+        [
+          "guides/two-way-binding/",
+          "Paths"
+        ],
+        [
+          "guides/security/",
+          "Prototype pollution"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.4304179999999178
+    },
+    {
+      "id": "h09",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "writes one tick",
+      "targets": [
+        [
+          "guides/performance/",
+          "Batch related writes"
+        ]
+      ],
+      "count": 3,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Performance",
+          "heading": "Batch related writes",
+          "relative": "guides/performance/",
+          "hash": "#batch-related-writes"
+        },
+        {
+          "title": "batch()",
+          "heading": "When you don't need it",
+          "relative": "api/core/batch/",
+          "hash": "#when-you-dont-need-it"
+        },
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "watch(): one key",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#watch-one-key"
+        }
+      ],
+      "queryMedianMs": 1.972266999999647
+    },
+    {
+      "id": "h10",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "modified array assigned",
+      "targets": [
+        [
+          "guides/lists/",
+          "Changing the list"
+        ],
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.5216439999999238
+    },
+    {
+      "id": "h11",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "readable code min",
+      "targets": [
+        [
+          "guides/installation/",
+          "Using more than one entry point"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Installation",
+          "heading": "Using more than one entry point",
+          "relative": "guides/installation/",
+          "hash": "#using-more-than-one-entry-point"
+        }
+      ],
+      "queryMedianMs": 2.075792999999976
+    },
+    {
+      "id": "h12",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "body",
+      "q": "logged on every read",
+      "targets": [
+        [
+          "api/addons/debug/",
+          "createDebugPlugin()"
+        ]
+      ],
+      "count": 1,
+      "rank": null,
+      "first": [
+        {
+          "title": "Design Decisions",
+          "heading": "Why computed() Has No Self-Mutation Guard (2026-10)",
+          "relative": "design/design-decisions/",
+          "hash": "#why-computed-has-no-self-mutation-guard-2026-10"
+        }
+      ],
+      "queryMedianMs": 2.0455369999999675
+    },
+    {
+      "id": "h13",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "boolAttr()",
+      "targets": [
+        [
+          "api/handlers/boolAttr/"
+        ]
+      ],
+      "count": 7,
+      "rank": 1,
+      "first": [
+        {
+          "title": "boolAttr()",
+          "heading": "",
+          "relative": "api/handlers/boolAttr/",
+          "hash": ""
+        },
+        {
+          "title": "boolAttr()",
+          "heading": "Built-in attributes",
+          "relative": "api/handlers/boolAttr/",
+          "hash": "#built-in-attributes"
+        },
+        {
+          "title": "boolAttr()",
+          "heading": "See also",
+          "relative": "api/handlers/boolAttr/",
+          "hash": "#see-also"
+        },
+        {
+          "title": "Lume.js documentation",
+          "heading": "Handlers API",
+          "relative": "",
+          "hash": "#handlers-api"
+        },
+        {
+          "title": "Upgrading from 1.x to 2.x",
+          "heading": "What 2.x adds",
+          "relative": "guides/migration/",
+          "hash": "#what-2x-adds"
+        }
+      ],
+      "queryMedianMs": 2.1117770000000746
+    },
+    {
+      "id": "h14",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "api",
+      "q": "isReactive()",
+      "targets": [
+        [
+          "api/addons/isReactive/"
+        ]
+      ],
+      "count": 7,
+      "rank": 1,
+      "first": [
+        {
+          "title": "isReactive()",
+          "heading": "",
+          "relative": "api/addons/isReactive/",
+          "hash": ""
+        },
+        {
+          "title": "isReactive()",
+          "heading": "Example",
+          "relative": "api/addons/isReactive/",
+          "hash": "#example"
+        },
+        {
+          "title": "isReactive()",
+          "heading": "How it decides",
+          "relative": "api/addons/isReactive/",
+          "hash": "#how-it-decides"
+        },
+        {
+          "title": "isReactive()",
+          "heading": "See also",
+          "relative": "api/addons/isReactive/",
+          "hash": "#see-also"
+        },
+        {
+          "title": "Lume.js documentation",
+          "heading": "Addons API",
+          "relative": "",
+          "hash": "#addons-api"
+        }
+      ],
+      "queryMedianMs": 2.4989199999999983
+    },
+    {
+      "id": "h15",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "heading",
+      "q": "Multiple selects",
+      "targets": [
+        [
+          "guides/forms/",
+          "Multiple selects"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Forms",
+          "heading": "Multiple selects",
+          "relative": "guides/forms/",
+          "hash": "#multiple-selects"
+        }
+      ],
+      "queryMedianMs": 2.1885230000002593
+    },
+    {
+      "id": "h16",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/2.7/",
+      "kind": "body",
+      "q": "other tabs storage",
+      "targets": [
+        [
+          "api/addons/persist/",
+          "Details"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "persist()",
+          "heading": "Details",
+          "relative": "api/addons/persist/",
+          "hash": "#details"
+        }
+      ],
+      "queryMedianMs": 2.4163440000002083
+    },
+    {
+      "id": "h17",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/1.0/",
+      "kind": "negative",
+      "q": "withPlugins",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.21088700000018434
+    },
+    {
+      "id": "h18",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "negative",
+      "q": "kubernetes gpu helm",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.2887540000001536
+    },
+    {
+      "id": "h19",
+      "split": "confirm",
+      "corpus": "release",
+      "scope": "/docs/",
+      "kind": "typo",
+      "q": "hydarteState",
+      "targets": [
+        [
+          "api/addons/hydrateState/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.2854189999998198
+    }
+  ]
+}

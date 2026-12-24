@@ -476,3 +476,8 @@ new dependencies. The confirmation top-one count improved 9 to 11 of
 16 positive tasks; top-five remained 12 of 16. The body-text queries
 still failed. Do not represent this as full text or fuzzy search. See the
 [search evidence](../../benchmark/search/README.md) in the checkout.
+
+
+## 0.21.0 — optional prose lookup without a separate engine
+
+The actual source-derived body-query gaps justified evaluating a bounded, explicit mode rather than switching the default to a general search engine. The existing ranking remains the exact-title/heading baseline. For `search: 'body'`, only already-sanitized visible prose blocks are added to existing result rows, escaped as structured data. Matching requires all whitespace-separated normalized literal terms in one block. Preserve existing results first; order new body-only results by shortest matching block, then original order. The opt-in client is separate so the existing title client and ordinary generated output remain byte-identical. Both modes use the same static links, collection boundaries and output limits. No network fetch, new dependency, WASM, hosted index or CSP relaxation. This does repeat a small amount of DOM filtering code, deliberately keeping the previously verified default asset unchanged; no independent search engine framework. Reconsider a mature optional index for larger corpora or typo/fuzzy support when measured demand and browser verification warrant it. Do not infer real user satisfaction from the known-answer benchmark.

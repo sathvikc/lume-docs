@@ -19,7 +19,7 @@ const findId=(doc,id)=>walk(doc,n=>attr(n,'id')===id);
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
 const sizes=b=>({bytes:Buffer.byteLength(b),gzipBytes:gzipSync(b).length});
 const docs=new Map(),scopes={};
-const emitted=readFileSync(join(out,'_lume/search.js'),'utf8');
+const emitted=readFileSync(join(out,mode==='installed'?'_lume/search-body.js':'_lume/search.js'),'utf8');
 const script=mode==='candidate'?readFileSync(new URL('candidate.js',import.meta.url),'utf8'):mode==='installed'?readFileSync(join(out,'_lume/search-body.js'),'utf8'):emitted;
 function articleBlocks(article){
     let section='';

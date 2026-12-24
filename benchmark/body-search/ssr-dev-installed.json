@@ -1,0 +1,137 @@
+{
+  "mode": "installed",
+  "corpus": "ssr",
+  "base": "/lume-ssr/",
+  "split": "dev",
+  "inventory": {
+    "/": {
+      "rows": 67,
+      "bytes": 51713,
+      "gzipBytes": 16251,
+      "augmented": {
+        "bytes": 51713,
+        "gzipBytes": 16251
+      }
+    }
+  },
+  "script": {
+    "bytes": 2165,
+    "gzipBytes": 911
+  },
+  "uniquePages": 6,
+  "result": [
+    {
+      "id": "d20",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "client disconnect",
+      "targets": [
+        [
+          "docs/extending/",
+          "Server integration"
+        ],
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ],
+        [
+          "docs/api-reference/"
+        ]
+      ],
+      "count": 2,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Plugins and server integrations",
+          "heading": "Server integration",
+          "relative": "docs/extending/",
+          "hash": "#user-content-server-integration"
+        },
+        {
+          "title": "Runtime portability",
+          "heading": "Native Fetch servers",
+          "relative": "docs/portability/",
+          "hash": "#user-content-native-fetch-servers"
+        }
+      ],
+      "queryMedianMs": 0.3540570000000116
+    },
+    {
+      "id": "d21",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "ambient global namespace",
+      "targets": [
+        [
+          "docs/api-reference/",
+          "Classic pragma"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "API reference",
+          "heading": "Classic pragma",
+          "relative": "docs/api-reference/",
+          "hash": "#user-content-classic-pragma"
+        }
+      ],
+      "queryMedianMs": 0.19303100000001905
+    },
+    {
+      "id": "d22",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "body",
+      "q": "globally before validation",
+      "targets": [
+        [
+          "docs/api-reference/",
+          "use(plugin) / unuse(name)"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "API reference",
+          "heading": "use(plugin) / unuse(name)",
+          "relative": "docs/api-reference/",
+          "hash": "#user-content-useplugin--unusename"
+        }
+      ],
+      "queryMedianMs": 0.2146819999999252
+    },
+    {
+      "id": "d23",
+      "split": "dev",
+      "corpus": "ssr",
+      "scope": "/",
+      "kind": "heading",
+      "q": "Native Fetch servers",
+      "targets": [
+        [
+          "docs/portability/",
+          "Native Fetch servers"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Runtime portability",
+          "heading": "Native Fetch servers",
+          "relative": "docs/portability/",
+          "hash": "#user-content-native-fetch-servers"
+        }
+      ],
+      "queryMedianMs": 0.22032099999989896
+    }
+  ]
+}
