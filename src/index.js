@@ -110,6 +110,22 @@ const routeOf = f => {
     return '/'+(root?root+'/':'');
 };
 const href = (base,route) => base.slice(0,-1)+route;
+// Structured landing metadata becomes ordinary HAST, not raw HTML. Links
+// pass through the same graph validation as links written in Markdown.
+function homeNodes(home){
+    if(!home)return [];
+    const text=value=>({type:'text',value});
+    const el=(tagName,children,properties={})=>({type:'element',tagName,properties,children});
+    const anchor=(label,href)=>el('a',[text(label)],{href});
+    const nodes=[];
+    if(home.tagline)nodes.push(el('p',[text(home.tagline)],{className:['home-tagline']}));
+    if(home.actions.length)nodes.push(el('ul',home.actions.map(a=>el('li',[anchor(a.text,a.link)])),{className:['home-actions']}));
+    if(home.features.length)nodes.push(el('ul',home.features.map(f=>el('li',[
+        el('h2',f.link?[anchor(f.title,f.link)]:[text(f.title)]),
+        ...(f.details?[el('p',[text(f.details)])]:[])
+    ])),{className:['home-features']}));
+    return nodes;
+}
 function layout(c,page,pages,collections) {
     const esc = escapeHtml;
     const current = pages.indexOf(page);
@@ -135,7 +151,7 @@ function layout(c,page,pages,collections) {
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
         head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${theme.toc?'':' no-toc'}"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}</main>${theme.toc?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -172,7 +188,8 @@ async function collect(c,reserve) {
                 }
             });
             title=metadata.title??title;
-            const page={file,route,title,description:metadata.description,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
+            tree.children.unshift(...homeNodes(metadata.home));
+            const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);

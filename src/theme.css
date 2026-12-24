@@ -37,3 +37,15 @@ header>a{min-width:0;overflow-wrap:anywhere}
 .search-controls input{flex:1;min-width:0}.search-controls button{cursor:pointer}
 .search-controls :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .search-page li{padding:.25rem 0}.search-page li span{color:var(--muted)}header .search-link{font-size:1rem;color:var(--accent);text-decoration:underline}
+
+/* Landing pages reuse site color/type tokens and the normal header. */
+.layout.home-layout{display:block;max-width:var(--lume-site-width,1320px)}
+.home-page{max-width:var(--lume-home-width,1050px);margin:auto}
+.home-page h1{font-size:clamp(2rem,5vw,3.5rem)}
+.home-tagline{font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--muted);max-width:46rem}
+.home-actions,.home-features{list-style:none;padding:0;display:flex;gap:1rem;flex-wrap:wrap}
+.home-actions a{display:inline-block;padding:.6rem 1rem;border:1px solid var(--accent);border-radius:.5rem;font-weight:650;overflow-wrap:anywhere}
+.home-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));margin:2rem 0}
+.home-features li{background:var(--panel);padding:1rem;border:1px solid var(--line);border-radius:.6rem;min-width:0}
+.home-features h2{font-size:1.2rem;margin:.25rem 0}
+.home-navigation{max-width:var(--lume-home-width,1050px);margin:2rem auto;border-top:1px solid var(--line);padding-top:1rem}

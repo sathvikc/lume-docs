@@ -495,3 +495,58 @@ test('local search is opt-in, scoped, escaped, and preserves static heading dest
     await set('_search.md','# Collision');await assert.rejects(check(cfg,root),/Output collision/);
     await assert.rejects(check({search:'yes'},root),/search must be/);
 });
+
+test('opt-in landing pages preserve navigation, metadata and safe links at both mounts',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md',`---
+layout: home
+title: Welcome & <team>
+description: Start safely
+hero:
+  tagline: Choose your next step <script>
+  actions:
+    - text: Read setup
+      link: guide/setup.md#run
+    - text: Repository
+      link: https://github.com/example/project
+features:
+  - title: Setup <now>
+    details: Plain text & more
+    link: /guide/setup/
+  - title: Plain card
+---
+
+## Learn more
+
+[Setup](guide/setup.md)
+`);
+    for(const base of ['/','/project/']){
+        const cfg={base,frontmatter:true,search:true,theme:{toc:false}};
+        assert.equal((await check(cfg,root)).pages,2);
+        await build(cfg,root);
+        const home=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+        assert.match(home,/class="layout home-layout no-toc"/);
+        assert.match(home,/class="home-page"/);
+        assert.match(home,/Welcome &amp; &lt;team&gt;/);
+        assert.match(home,/class="home-actions"/);
+        assert.ok(home.includes('href="'+base+'guide/setup/#user-content-run"'));
+        assert.ok(home.includes('href="'+base+'guide/setup/"'));
+        assert.match(home,/Choose your next step &#x3C;script>/);
+        assert.match(home,/Browse documentation/);
+        assert.match(home,/aria-current="page"/);
+        assert.match(home,/class="search-link"/);
+        assert.doesNotMatch(home,/<script>|aria-label="Page navigation"/);
+        const guide=await readFile(path.join(root,'dist-docs/guide/setup/index.html'),'utf8');
+        assert.doesNotMatch(guide,/home-layout/);
+        assert.match(guide,/aria-label="Page navigation"/);
+    }
+    const good=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    for(const link of ['javascript:alert(1)','//example.invalid','https:evil.test','missing.md','guide/setup.md#nope']){
+        await set('index.md','---\nlayout: home\ntitle: Home\nhero:\n  actions:\n    - text: Bad\n      link: "'+link+'"\n---\n');
+        await assert.rejects(build({frontmatter:true},root),/Broken or unsafe URL/);
+        assert.equal(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),good);
+    }
+    await set('index.md','---\nlayout: home\ntitle: Home\nfeatures: true\n---\n');
+    await assert.rejects(check({frontmatter:true},root),/Invalid frontmatter/);
+    await build({},root);assert.doesNotMatch(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/home-layout/);
+});

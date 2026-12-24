@@ -48,3 +48,19 @@ them. Keep draft content isolated until the generator has a tested production
 exclusion and preview contract. Further format adapters and the optional
 Git-backed authoring portal remain separate work as described in
 [compatibility roadmap](COMPATIBILITY.md).
+
+### 0.10.0 landing metadata check
+
+Run `node examples/external-docs/verify-home.mjs` from the checkout.
+The check fetches exactly the VitePress and Starlight homepage source at
+the pinned commits above, verifies the Git blobs
+`93f8f3f6a7f71a224003d39062a384494f9c91f7` and
+`a2c4611be94640c1f7da52edeb36b21173cf106e`, and checks the same pinned
+MIT licenses. It adapts only the title, description, tagline, action
+links and VitePress feature text. The original external destinations are
+resolved against their respective official sites, and a synthetic local
+guide checks navigation at root and subpath. It does not copy upstream
+prose into this repository, execute Starlight's MDX, import graphics or
+claim a full homepage migration. The same optional `LUME_BROWSER_TOOLS`
+and `CHROMIUM` variables enable JS-free browser navigation between the
+two collections, including at 320 and 1280 pixels in both color modes.

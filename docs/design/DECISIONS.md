@@ -145,3 +145,23 @@ time; no upstream prose is committed.
 [Pagefind](https://pagefind.app/docs/) provides a chunked full-text index for large static sites, and Starlight uses it by default. [MiniSearch](https://lucaong.github.io/minisearch/) offers in-memory full-text prefix/fuzzy search and powers [VitePress local search](https://vitepress.dev/reference/default-theme-search). [Lunr](https://lunrjs.com/guides/searching.html) provides ranked term queries; [MkDocs themes](https://www.mkdocs.org/user-guide/custom-themes/) may use its default plugin and generated index. These are stronger search engines than a literal heading lookup. For the current corpus the proven need is the same title/heading lookup as the original Lume.js site, scoped by version. Use generated HTML links as the index itself: no index parser, fetching, dependency, or new runtime on ordinary reading pages. JavaScript only filters and reports matches on the dedicated search page; without it the same links remain navigable. The bounded opt-in deliberately avoids full-text search, language stemming, fuzzy ranking or global search claims. Revisit a proven indexed library when a larger corpus or body-text use case requires it.
 
 With the pinned full Lume.js corpus (403 pages, ten collections), opt-in search produced 3,559 links. At root, the ten search pages totaled 436,632 uncompressed bytes, largest 56,824; at /lume-js/, 465,344 and 60,464 bytes. The shared filter script was 1,054 bytes. Each search page is loaded independently, not all versions at once. On this cloud Linux Node 24.24 / Chromium 158 environment with concurrent background verification, whole CLI builds took about 9.7 and 10.7 seconds; one synchronous input/filter dispatch per collection measured 0.3–3.4 and 0.4–6.4 ms respectively (not network, page load, user-perceived paint, or distribution statistics). The verifier checks every result belongs to the current manifest collection and every fragment corresponds to its generated heading, then tests matching/missing queries, Clear, focus, 320/1280 layouts, both color schemes and optional automated axe checks. Run `PLAYWRIGHT_CORE=... CHROMIUM=... AXE=... node examples/lume-js-docs/verify-search.mjs <checkout> <original site> <installed CLI>`. These are measurements of this small index, not comparative performance claims against other search engines.
+
+## 0.10.0 — landing pages
+
+The current real-site imports already require version entry pages. A
+package homepage needs clear starting links before the reader sees all
+reference material. VitePress's [home layout](https://vitepress.dev/reference/default-theme-home-page)
+and Starlight's [frontmatter reference](https://starlight.astro.build/reference/frontmatter/)
+use a hero and action links, and VitePress uses feature cards. Support
+this small shared pattern via opt-in Markdown metadata rather than a new
+route namespace or a CMS. The normal title, header, version and search
+controls, and Markdown content still work. The page replaces the sidebars
+and pager with an open native documentation disclosure after the content.
+Structured metadata is plain text and HAST only; its destinations are
+validated by the same graph as ordinary links. No separate route or
+publication path, no JavaScript, no external assets or runtime package.
+Limit actions/cards to 24 each and reuse the 16 KiB metadata limit.
+Unsupported icons, images, VitePress components and Starlight MDX
+components are not executed. Plain Markdown remains a valid landing
+page. Search indexes the ordinary document title and Markdown headings,
+not generated card headings.
