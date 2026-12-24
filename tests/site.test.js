@@ -42,6 +42,24 @@ test('rejects unsafe URLs, missing anchors, and leaves last valid build intact',
       assert.deepEqual(await readFile(path.join(root,'dist-docs/index.html')),old);
     }
 });
+test('links cannot climb above the source and accidentally match a page, asset or pinned file',async t=>{
+    const {root,set}=await fixture(t);
+    await set('logo.png','synthetic');
+    const cfg={frontmatter:true,base:'/pkg/',githubSource:{repository:'owner/project',commit:'a'.repeat(40),externalFiles:['LICENSE']}};
+    await set('guide/setup.md','# Setup\n\n## Run\n\n[Home](../index.md)\n\n![Logo](../logo.png)\n\n[License](../LICENSE)');
+    await build(cfg,root);
+    const read=()=>readFile(path.join(root,'dist-docs/index.html'));
+    const previous=await read();
+    for(const link of ['[Home](../index.md)','[Home](%2e./index.md)','[Home](/../index.md)',
+        '![Logo](guide/../../logo.png)','[License](../LICENSE)',
+        '---\nlayout: home\nfeatures: [{title: Home, link: ../index.md}]\n---']){
+        await set('index.md',link);
+        await assert.rejects(check(cfg,root),/Broken or unsafe URL in index.md/);
+        await assert.rejects(build(cfg,root),/Broken or unsafe URL in index.md/);
+        assert.deepEqual(await read(),previous);
+    }
+});
+
 test('refuses collisions, overlap, symlink and unowned output',async t=>{
     const {root,set}=await fixture(t);
     await assert.rejects(check({outDir:'docs'},root),/separate/);
@@ -60,6 +78,28 @@ test('GFM footnote ref and return links target generated anchors',async t=>{
     assert.match(html,/href="\/#user-content-user-content-fn-n"/);
     assert.match(html,/id="user-content-user-content-fn-n"/);
     assert.match(html,/href="\/#user-content-user-content-fnref-n"/);
+});
+
+test('repeated Unicode GFM footnotes retain both directions and the accessible label',async t=>{
+    const {root,set}=await fixture(t);
+    const body='# Home\n\nSee[^café] and again[^café]. Another[^n].\n\n[^café]: Note\n[^n]: Other';
+    // This heading duplicates a sanitized ID in safe mode. In GitHub mode
+    // it is distinct and must not steal the generated reference.
+    await set('index.md',body+'\n\n## user-content-fn-n');
+    await assert.rejects(check({},root),/Duplicate ID/);
+    for(const headingIds of ['github','safe']){
+        if(headingIds==='safe')await set('index.md',body);
+        await build({base:'/pkg/',headingIds},root);
+        const html=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+        const ids=new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]));
+        const links=[...html.matchAll(/href="\/pkg\/#([^"]+)"/g)];
+        assert.equal(links.length,6);
+        assert.ok(links.some(([,hash])=>hash==='user-content-user-content-fn-n'));
+        for(const [,hash] of links)assert.ok(ids.has(decodeURIComponent(hash)),hash);
+        const labels=[...html.matchAll(/aria-describedby="([^"]+)"/g)];
+        assert.equal(labels.length,3);
+        for(const [,label] of labels)assert.ok(ids.has(label),label);
+    }
 });
 
 test('output ownership, permission and exclusive builds',async t=>{
@@ -460,6 +500,24 @@ test('opt-in frontmatter supplies escaped page title and description without cha
     assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/ordinary rule/);
 });
 
+test('frontmatter with trailing delimiter whitespace still blocks drafts before replacement',async t=>{
+    const {root,set}=await fixture(t),cfg={frontmatter:true,search:true};
+    await set('index.md','--- \ntitle: Published\ndraft: false\n--- \n\n# Published');
+    await build(cfg,root);
+    const read=file=>readFile(path.join(root,'dist-docs',file),'utf8');
+    const files=['index.html','manifest.json','_search/index.html'];
+    const previous=await Promise.all(files.map(read));
+    assert.doesNotMatch(previous[0],/draft: false/);
+    for(const open of ['---  \n','\uFEFF---\t\r\n']){
+        await set('index.md',open+'draft: true\r\n---\r\n\r\n# Unpublished');
+        await assert.rejects(check(cfg,root),/draft content/);
+        await assert.rejects(build(cfg,root),/draft content/);
+        assert.deepEqual(await Promise.all(files.map(read)),previous);
+    }
+    await build({},root);
+    assert.match(await read('index.html'),/draft: true/);
+});
+
 test('nested navigation preserves depth-first reading order and expands active ancestors',async t=>{
     const {root}=await fixture(t);
     const navigation=[{title:'Guide <x>',pages:[{file:'index.md'}, {title:'Section',pages:[{title:'Deep',pages:[{file:'guide/setup.md',title:'Setup override'}]}]}]}];
@@ -825,6 +883,29 @@ test('legacy SPA is opt-in, generates only root and 404 entry points and leaves 
     await build({legacySpa:true},root);
     assert.match(await read('index.html'),/Home &amp; hello/);assert.match(await read('index.html'),/<script>/);
     assert.doesNotMatch(await read('guide/setup/index.html'),/<script>/);
+});
+
+test('legacy SPA and direct redirects agree on configured fragments',async t=>{
+    const {root}=await fixture(t);
+    for(const base of ['/','/pkg/']){
+        for(const legacySpa of [false,true]){
+            const redirects={'/fixed/':'/guide/setup/#run','/plain/':'/guide/setup/'};
+            await build({base,legacySpa,headingIds:'github',redirects},root);
+            for(const alias of ['fixed','plain']){
+                const html=await readFile(path.join(root,'dist-docs',alias,'index.html'),'utf8');
+                const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+                assert.ok(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
+                let target;
+                runInNewContext(script,{location:{hash:'#incoming',replace:v=>{target=v;}}});
+                const expected=base+'guide/setup/'+(legacySpa&&alias==='fixed'?'#run':'#incoming');
+                assert.equal(target,expected);
+                if(legacySpa){
+                    const aliases=Object.entries(redirects).map(([from,to])=>[from,base.slice(0,-1)+to]);
+                    assert.equal(legacyDestination({pathname:base,hash:'#/'+alias+'#incoming',search:''},base,[],aliases),target);
+                }
+            }
+        }
+    }
 });
 
 test('legacy SPA preview serves safe generated fallback only to valid local requests',async t=>{

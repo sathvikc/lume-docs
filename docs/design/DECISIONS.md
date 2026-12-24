@@ -255,3 +255,27 @@ No-JavaScript browsers follow ordinary links from fallback pages rather
 than magically resolving client-only bookmarks. This is a migration tool,
 not a general-purpose SPA router. The ten-version importer now enables it;
 the original site's 16 remaining non-doc sitemap URLs are still separate.
+
+### 0.13.1 — imported content and bookmarks
+
+With frontmatter enabled, the opening and closing delimiters now accept
+the same trailing spaces and tabs. Treating a padded opener as Markdown
+could put a draft in the site and search results. Keep drafts outside the
+source tree. The default Markdown mode does not inspect metadata.
+
+Check local links before URL normalization. Excess parent segments used to
+disappear at the origin, so a link to a repository README above the source
+could silently point back to the docs README. This is a link correctness
+check. The generator resolves links against the existing graph and never
+opens a file on the strength of a Markdown link.
+
+GFM footnote references and return links use literal percent escapes in
+their generated IDs. Match those IDs on the same page, keep the sanitizer
+prefix and encode once for the final URL. Ordinary authored heading links
+still use the selected heading mode. The accessible label follows that mode.
+
+In legacy SPA mode a fixed alias fragment now wins for direct directory
+requests too. Otherwise the same bookmark could land on different sections
+depending on how it reached the site. Keep the previous incoming-fragment
+behavior for sites without this option. No new script or dependency is
+needed on reading pages.

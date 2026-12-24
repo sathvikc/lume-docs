@@ -11,9 +11,9 @@ From the Lume Docs checkout:
 npm ci
 git clone --branch evolution/standalone-ssr https://github.com/sathvikc/lume-ssr ../lume-ssr
 node examples/lume-ssr-docs/import.mjs ../lume-ssr ../ssr-site /lume-ssr/
-npm pack
+tarball=$(npm pack --silent)
 cd ../ssr-site
-npm install -D ../lume-docs/lume-docs-0.6.0.tgz
+npm install -D "../lume-docs/$tarball"
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview

@@ -4,10 +4,13 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 
 ## Try it
 
-This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
+This package is not published yet. Run the first two commands in this checkout. Then switch to the project where you want to write docs.
 
 ```sh
-npm install -D /path/to/lume-docs-0.12.0.tgz
+npm ci
+tarball="$PWD/$(npm pack --silent)"
+cd /path/to/your-project
+npm install -D "$tarball"
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -15,7 +18,7 @@ npx lume-docs preview
 
 Open the printed local URL. For editing, run `npx lume-docs preview --watch` instead; it builds once and rebuilds when content or configured theme assets change. Refresh the browser after the terminal reports a successful rebuild. Broken links or invalid files leave the last valid site available, with an error in the terminal; correcting the file triggers another build. When another build temporarily holds the output lock, watch retries automatically with an increasing delay capped at four seconds; invalid content is retried only after a new edit. The watcher refuses to traverse symlinked source or asset ancestors. Like the build checks, this is not protection against a hostile local process replacing files between checks. If you change configuration (or its imported modules), restart preview. Both modes listen only on loopback; an optional port can appear before or after `--watch`. The watch mode writes the same owned output as `build`; it does not publish anything or treat pages as drafts. Do not deploy that directory while editing unpublished material. For a draft branch, keep its worktree and output separate from the published checkout.
 
-For documentation imported from other generators, add `frontmatter: true` to the site config (or a collection). A leading YAML block supplies plain text `title` and `description`. The title becomes the visible heading, tab title and default navigation label; an explicit navigation label still wins. Existing Markdown behavior is unchanged unless enabled. Each collection inherits the site setting when omitted or null; use `frontmatter: false` to turn it off for a collection. Other metadata is ignored, not executed; malformed YAML, explicit tags, aliases, and draft pages are rejected. Routes, ordering and draft workflow remain explicit and separate. See [real adopter checks](docs/design/ADOPTERS.md).
+For documentation imported from other generators, add `frontmatter: true` to the site config (or a collection). Put `---` on the first line and close the YAML block with another `---` line. Both delimiters allow trailing spaces or tabs. The block supplies plain text `title` and `description`. The title becomes the visible heading, tab title and default navigation label. An explicit navigation label still wins. Existing Markdown behavior is unchanged unless enabled. Each collection inherits the site setting when omitted or null. Use `frontmatter: false` to turn it off for a collection. The generator ignores unknown keys and rejects malformed YAML, explicit tags, aliases and drafts. Routes, ordering and draft workflow remain explicit and separate. See [real adopter checks](docs/design/ADOPTERS.md).
 
 ## Optional landing pages
 
@@ -95,7 +98,7 @@ requests. If you control the origin's `robots.txt`, you may add a Sitemap
 entry there. Lume Docs does not write that domain-wide file or promise
 indexing. `noindex` and sitemap exclusion do not make content private.
 
-Use `index.md` or `README.md` as the homepage and directory index. Other Markdown files get a directory-style URL. File names use ASCII letters, digits, underscores, hyphens and periods. Navigation is automatic, ordered by route. Relative Markdown links and heading fragments are checked; heading IDs use the sanitizer's `user-content-` prefix in generated HTML. Local raster images and PDF/text downloads are supported.
+Use `index.md` or `README.md` as the homepage and directory index. Other Markdown files get a directory-style URL. File names use ASCII letters, digits, underscores, hyphens and periods. Navigation is automatic, ordered by route. Relative Markdown links resolve from the source file. Use `../` to reach a parent directory within the source tree. Links above the source root fail even if a file with the same name exists at the root. Lume Docs checks heading fragments. By default, heading IDs use the sanitizer's `user-content-` prefix in generated HTML. Local raster images and PDF/text downloads are supported.
 
 `lume-docs check` validates without writing output. The generator rejects unsafe links, symlinks and overlapping paths, and only replaces builds that it previously marked as its own. Builds are exclusive per project. If an interrupted build leaves a lock, confirm no build is running before removing `.lume-build-lock/`. If a conflicting output appears during replacement, the previous site is preserved in a recovery directory named in the error. These checks protect ordinary project changes, not a hostile process modifying files during a build. Config is trusted executable JavaScript. Raw Markdown HTML is disabled except the restricted disclosure pattern below; fenced code is text. External links are not downloaded.
 
@@ -171,7 +174,8 @@ at the site level. The homepage and generated `404.html` resolve old
 routes and explicit `redirects` above. An explicit two-segment redirect such
 as `/docs/old/` also handles a stale child URL like `/docs/old/removed/`.
 The exact route wins if it still exists. A configured redirect fragment
-wins over an incoming bookmark fragment; otherwise the bookmark is kept.
+wins over an incoming bookmark fragment, including on direct directory
+redirects with this option enabled. Otherwise the bookmark is kept.
 Unknown routes stay on the fallback page. The earlier path's query string
 is not forwarded.
 
@@ -286,13 +290,13 @@ or ordered array of paths. No client JavaScript is added.
 
 ## Status
 
-0.5.0 adds theme customization with shared and per-collection defaults. 0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. 0.9.0 adds optional local title/heading search. Full-text search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+The site builds its own three guides with `npm run build`. The Lume.js migration example exercises ten documentation versions, including old bookmarks. Full-text search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).
 
 ### Local search
 
-Set `search: true` to add a Search link and a searchable list of page titles and section headings. For versioned collections, searches stay within the current collection. A collection can override the site setting with `search: false`. Search needs no server, extra package or network request beyond the generated static page and its small script. Readers without JavaScript can still browse every indexed link. The search page asks crawlers not to index it; public reading pages remain script-free. It is a literal case-insensitive, normalized substring lookup (all whitespace-separated terms must match), not full-text, fuzzy or semantic search. Clear restores the complete list. A collection with over 20,000 entries or 4 MiB of generated link markup fails the build rather than silently omitting entries. Split the collection or disable search for large sites. The search output is public, just like the docs it links to; do not include private material in a public source.
+Set `search: true` to add a Search link and a searchable list of page titles and section headings. For versioned collections, searches stay within the current collection. A collection can override the site setting with `search: false`. Search needs no server, extra package or network request beyond the generated static page and its small script. Readers without JavaScript can still browse every indexed link. The search page asks crawlers not to index it. Search adds no script to reading pages. It is a literal case-insensitive, normalized substring lookup (all whitespace-separated terms must match), not full-text, fuzzy or semantic search. Clear restores the complete list. A collection with over 20,000 entries or 4 MiB of generated link markup fails the build rather than silently omitting entries. Split the collection or disable search for large sites. The search output is public, just like the docs it links to. Keep private material out of public sources.
 
 ## Source downloads and examples
 

@@ -190,6 +190,9 @@ async function collect(c,reserve) {
                 const heading=/^h[1-6]$/.test(node.tagName);
                 if(heading&&c.headingIds==='github'&&typeof node.properties.id==='string')
                     node.properties.id=node.properties.id.replace(/^user-content-/,'');
+                // The generated footnote label is also a heading in GitHub mode.
+                if(c.headingIds==='github'&&node.properties.dataFootnoteRef)
+                    node.properties.ariaDescribedBy=node.properties.ariaDescribedBy.map(id=>id.replace(/^user-content-/,''));
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
@@ -209,6 +212,13 @@ async function collect(c,reserve) {
     pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
     return {c,pages,assets,sourceMap,routes};
 }
+// URL resolution silently clamps excess parent segments at the origin.
+// Check the source-relative path first, including URL-encoded dot segments.
+function climbsAboveSource(file,value){
+    const raw=value.split(/[?#]/,1)[0].replace(/%2e/ig,'.');
+    const relative=raw.startsWith('/')?path.posix.normalize(raw.slice(1)):path.posix.join(path.posix.dirname(file),raw);
+    return relative==='..'||relative.startsWith('../');
+}
 function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     const origin='https://docs.invalid';
     const used=new Set();
@@ -224,6 +234,15 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
             node.children.push({type:'text',value:' (not available in this version)'});
         };
         if(typeof value!=='string'||!value||/[\\\u0000-\u0020]/.test(value)||value.startsWith('//'))fail();
+        // GFM uses percent-encoded labels as literal IDs. Both ends are
+        // generated on this page and retain the sanitizer prefix even when
+        // an authored GitHub heading happens to match the unprefixed ID.
+        if(node.properties.dataFootnoteRef!==undefined||node.properties.dataFootnoteBackref!==undefined){
+            const id='user-content-'+value.slice(1);
+            if(!value.startsWith('#')||!page.ids.has(id))fail();
+            node.properties.href=href(c.base,page.route)+'#'+encodeURIComponent(id);
+            return;
+        }
         let pathname,fragment;
         if(/^[a-z][a-z\d+.-]*:/i.test(value)){
             if(image)fail();
@@ -232,9 +251,9 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
             try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
             if(!pathname){node.properties[prop]=u.href;return;}
         } else {
+            if(climbsAboveSource(page.file,value))fail();
             let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail();}
             if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname))fail();
-            // A path outside the corpus is not a local navigation target.
             try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
         }
         const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined);
@@ -291,7 +310,10 @@ async function prepare(config,cwd) {
 function redirectPage(c,target){
     const [route,fragment='']=target.split('#');
     const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
-    const script=`location.replace(${json(route)}+(location.hash||${json(fragment?'#'+fragment:'')}));`;
+    // Match legacyDestination for fixed aliases without changing ordinary redirects.
+    const script=c.legacySpa&&fragment
+        ? `location.replace(${json(target)});`
+        : `location.replace(${json(route)}+(location.hash||${json(fragment?'#'+fragment:'')}));`;
     const hash=createHash('sha256').update(script).digest('base64');
     return renderDocument({
         head:`<title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(canonicalUrl(c.siteUrl,route))}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,

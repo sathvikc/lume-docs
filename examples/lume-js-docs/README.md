@@ -37,9 +37,9 @@ npm run build
 node site/build.js --base /lume-js/ --out ../original-site
 cd ../lume-docs
 node examples/lume-js-docs/import-all.mjs ../lume-js ../original-site ../all-docs /lume-js/
-npm pack
+tarball=$(npm pack --silent)
 cd ../all-docs
-npm install -D ../lume-docs/lume-docs-0.13.0.tgz
+npm install -D "../lume-docs/$tarball"
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview

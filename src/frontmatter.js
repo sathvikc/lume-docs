@@ -3,7 +3,7 @@ import { parseDocument, isMap, isScalar, isSeq, isAlias, visit } from 'yaml';
 // Metadata is opt-in because a leading Markdown thematic break can otherwise
 // be misidentified. Only plain text fields cross into the renderer.
 export function readFrontmatter(input,file){
-    const open=/^(?:\uFEFF)?---\r?\n/.exec(input);
+    const open=/^(?:\uFEFF)?---[ \t]*\r?\n/.exec(input);
     if(!open)return {body:input};
     const rest=input.slice(open[0].length);
     const close=/^---[ \t]*(?:\r?\n|$)/m.exec(rest);
