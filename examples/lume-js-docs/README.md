@@ -120,3 +120,24 @@ With an installed Lume Docs CLI, `cd /path/to/new-project` and run
 `lume-docs build`, then `lume-docs preview`. The catalog occupies
 `/examples/` under the configured base. It is a standalone adoption check,
 not an in-place replacement of the existing versioned Lume.js website.
+
+
+## Verify public discovery metadata
+
+After installing the packed generator in a separate consumer project,
+run the discovery verifier (requires the Lume.js checkout's installed
+`parse5` and Python 3 for independent XML parsing):
+
+```sh
+node examples/lume-js-docs/verify-discovery.mjs ../lume-js ../original-site ../consumer/node_modules/lume-docs/src/cli.js
+```
+
+This recipe imports the same 403 pages, enables `siteUrl`, `sitemap` and
+local search, and checks both root and `/lume-js/` deployments with a
+reserved example domain. All 47 latest documentation URLs must match
+the pinned original sitemap's documentation subset; 356 other pages,
+46 redirects and ten noindex search pages must stay out. It verifies
+all canonical links and serves each sitemap-listed page through the
+packed CLI's loopback preview. The original sitemap has 16 further routes
+outside this docs-only importer; the result does not claim full-site parity.
+No site is deployed and no crawler is contacted.

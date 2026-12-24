@@ -7,7 +7,7 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.10.0.tgz
+npm install -D /path/to/lume-docs-0.12.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -69,7 +69,31 @@ export default {
 };
 ```
 
-Deploy the contents of `dist-docs` at your base path. For the domain root use `base: '/'`. Optional `siteUrl` is the full production URL ending at that base; it adds canonical links.
+Deploy the contents of `dist-docs` at your base path. For the domain root use `base: '/'`. Optional `siteUrl` is the full production URL ending at that base; it adds absolute canonical links to documents and redirect pages. It does not change local navigation or preview URLs.
+
+### Help search engines find published docs
+
+Set the production URL and enable a sitemap when you are ready to deploy:
+
+```js
+base: '/my-package/',
+siteUrl: 'https://example.com/my-package/',
+sitemap: true
+```
+
+The build writes `sitemap.xml` next to `404.html`. It contains the same
+absolute URLs as the canonical links on indexable documentation pages,
+not search pages, redirects, downloads, assets or old collections marked
+`noindex: true`. Older versions keep their own canonical URLs and remain
+readable. No last-modified dates are guessed. `sitemap` defaults to false;
+if enabled, the build fails rather than emitting an empty or oversized
+sitemap (50,000 URLs, 50 MiB, each URL under 2,048 characters).
+
+Publish the file with the site at your deployment base. You can submit
+its public URL to search engines yourself; Lume Docs makes no external
+requests. If you control the origin's `robots.txt`, you may add a Sitemap
+entry there. Lume Docs does not write that domain-wide file or promise
+indexing. `noindex` and sitemap exclusion do not make content private.
 
 Use `index.md` or `README.md` as the homepage and directory index. Other Markdown files get a directory-style URL. File names use ASCII letters, digits, underscores, hyphens and periods. Navigation is automatic, ordered by route. Relative Markdown links and heading fragments are checked; heading IDs use the sanitizer's `user-content-` prefix in generated HTML. Local raster images and PDF/text downloads are supported.
 

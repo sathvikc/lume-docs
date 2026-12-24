@@ -194,3 +194,37 @@ assets. Downloads are collection-local, included in watch fingerprints and
 staged with the rest of the site; the search index contains pages/headings, not
 source text. Configuration is trusted author input, not an automatic file
 discovery mechanism.
+
+
+### 0.12.0: published URL discovery
+
+The pinned Lume.js site already produces a sitemap: 63 URLs including all
+47 stable documentation pages. The other 16 are homepage, catalog,
+changelog, version and demo routes outside the versioned-docs importer.
+It marks main and earlier versions noindex. VitePress also supports a
+[configured sitemap hostname and deployment base](https://vitepress.dev/guide/sitemap-generation).
+The [Sitemaps protocol](https://www.sitemaps.org/protocol.html) requires
+absolute same-host URLs, XML escaping and bounded files; Google's
+[canonical guidance](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+and [sitemap guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)
+recommend consistent canonical URLs and sitemaps.
+
+Keep the existing explicit production `siteUrl` contract; no host is
+inferred from GitHub, preview or a package name. Opt in with the single
+`sitemap: true` setting (off by default to avoid claiming pre-existing
+routes). Generate one sorted XML file from the validated page graph.
+Exclude assets, downloads, redirects, search, 404 and whole collections
+marked noindex. Do not cross-canonicalize distinct versioned content or
+invent dates. Reject path/URL ambiguity, output collisions, all-noindex
+sites with sitemap enabled, and protocol size limits in both build and
+check. With siteUrl, redirect canonicals point absolutely to the same
+page as the local redirect, without its fragment. Without siteUrl, the
+old relative canonical on redirects is retained. The sitemap is staged
+and replaced alongside generated pages; preview serves XML as XML.
+
+Do not write `robots.txt`: a project deployed at a subpath cannot define
+the policy of other sites on the origin. Do not notify crawlers, add
+network calls or claim that any page has been indexed. This is a static
+output improvement, not a deployment feature. Search exclusion is not
+privacy. Verify against the original stable 47-document URL set while
+leaving the 16 unrelated routes unclaimed until the importer covers them.

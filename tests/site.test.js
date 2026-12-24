@@ -647,3 +647,109 @@ test('all collection source roots are excluded before any source download is rea
     await assert.rejects(check({collections:[{...stable,downloads:['alias/nested/example.txt']},next]},root),/Symlink/);
     await assert.rejects(check({collections:[stable,{...next,source:'docs/guide'}]},root),/must not overlap/);
 });
+
+test('opt-in sitemap uses canonical routes, excludes non-pages and old noindex versions',async t=>{
+    const {root}=await fixture(t);
+    await mkdir(path.join(root,'old'));await writeFile(path.join(root,'old','index.md'),'# Older version');
+    await mkdir(path.join(root,'examples'));await writeFile(path.join(root,'examples','script.js'),'console.log(1);');
+    await writeFile(path.join(root,'docs','asset.txt'),'Public text');
+    const collections=[{label:'Current',source:'docs',entry:'/',downloads:['examples/script.js']},
+        {label:'Old',source:'old',entry:'/old/',noindex:true}];
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    for(const base of ['/','/project/']){
+        const siteUrl='https://example.invalid'+base;
+        const cfg={base,siteUrl,collections,search:true,sitemap:true,redirects:{'/setup-old/':'/guide/setup/#user-content-run','/retired/':'/old/'}};
+        assert.equal((await check(cfg,root)).pages,3);
+        await build(cfg,root);
+        const xml=await read('sitemap.xml');
+        assert.equal(xml,'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+
+            '  <url><loc>'+siteUrl+'</loc></url>\n  <url><loc>'+siteUrl+'guide/setup/</loc></url>\n</urlset>\n');
+        const canonical=url=>'<link rel="canonical" href="'+url+'"';
+        for(const [file,suffix] of [['index.html',''],['guide/setup/index.html','guide/setup/'],['old/index.html','old/'],['setup-old/index.html','guide/setup/'],['retired/index.html','old/']]){
+            const html=await read(file);
+            assert.ok(html.includes(canonical(siteUrl+suffix)),file);
+            assert.equal(html.includes('name="robots" content="noindex"'),['old/index.html','setup-old/index.html','retired/index.html'].includes(file));
+        }
+        assert.ok((await read('setup-old/index.html')).includes('url='+base+'guide/setup/#user-content-run'));
+        await build(cfg,root);assert.equal(await read('sitemap.xml'),xml);
+        await build({...cfg,sitemap:false},root);
+        await assert.rejects(read('sitemap.xml'),{code:'ENOENT'});
+        assert.ok((await read('setup-old/index.html')).includes(canonical(siteUrl+'guide/setup/')));
+        await build({...cfg,sitemap:false,siteUrl:undefined},root);
+        assert.ok((await read('setup-old/index.html')).includes(canonical(base+'guide/setup/')));
+        assert.doesNotMatch(await read('index.html'),/rel="canonical"/);
+    }
+});
+
+test('sitemap validation rejects collisions, malformed site URLs, and no indexable pages before replacing output',async t=>{
+    const {root}=await fixture(t);
+    const out=path.join(root,'dist-docs'), read=()=>readFile(path.join(out,'index.html'));
+    const cfg={base:'/pkg/',siteUrl:'https://example.invalid/pkg/',sitemap:true};
+    await build(cfg,root);const before=await read(), xml=await readFile(path.join(out,'sitemap.xml'));
+    for(const siteUrl of [undefined,'https:example.invalid/pkg/','https:///example.invalid/pkg/','ftp://example.invalid/pkg/','http://u:p@example.invalid/pkg/','https://@example.invalid/pkg/','https://example.invalid/pkg/?','https://example.invalid/pkg/#','https://example.invalid/other/','https://example.invalid/pkg','https://example.invalid/./pkg/','https://example.invalid/%2e/pkg/','https://example.invalid\\pkg/','https://example.invalid/pkg/\n']){
+        await assert.rejects(check({...cfg,siteUrl},root),/siteUrl/);
+        await assert.rejects(build({...cfg,siteUrl},root),/siteUrl/);
+        assert.deepEqual(await read(),before);assert.deepEqual(await readFile(path.join(out,'sitemap.xml')),xml);
+    }
+    await assert.rejects(check({...cfg,sitemap:'true'},root),/sitemap must be true or false/);
+    await mkdir(path.join(root,'docs','sitemap.xml'));
+    await writeFile(path.join(root,'docs','sitemap.xml','index.md'),'# Collision');
+    await assert.rejects(check(cfg,root),/Output collision/);
+    await assert.rejects(build(cfg,root),/Output collision/);
+    assert.deepEqual(await read(),before);
+    await build({...cfg,sitemap:false},root);
+    assert.ok((await stat(path.join(out,'sitemap.xml'))).isDirectory());
+    await rm(path.join(root,'docs','sitemap.xml'),{recursive:true});
+    await mkdir(path.join(root,'other'));await writeFile(path.join(root,'other','index.md'),'# Other');
+    const collections=[{label:'One',source:'docs',entry:'/',noindex:true},{label:'Two',source:'other',entry:'/old/',noindex:true}];
+    await assert.rejects(check({...cfg,collections},root),/at least one indexable/);
+    await assert.rejects(check({...cfg,collections:[{...collections[0],sitemap:true},collections[1]]},root),/site config/);
+    await build({...cfg,collections,sitemap:false},root);
+    assert.match(await readFile(path.join(out,'index.html'),'utf8'),/name="robots" content="noindex"/);
+    await assert.rejects(readFile(path.join(out,'sitemap.xml')),{code:'ENOENT'});
+});
+
+test('sitemap bounds and XML entities are checked without a huge filesystem fixture',async()=>{
+    const {renderSitemap}=await import('../src/discovery.js');
+    const c={base:'/',siteUrl:'https://example.invalid/'};
+    const group=(pages)=>[{c:{},pages}];
+    const short={route:'/'};
+    assert.throws(()=>renderSitemap(c,group(Array(50001).fill(short))),/50,000/);
+    const tooLong={route:'/'+ 'a'.repeat(2048)+'/'};
+    assert.throws(()=>renderSitemap(c,group([tooLong])),/2,048/);
+    const wide={route:'/'+ 'a'.repeat(1050)+'/'};
+    assert.throws(()=>renderSitemap(c,group(Array(50000).fill(wide))),/50 MiB/);
+    assert.match(renderSitemap({...c,siteUrl:'https://a&b.invalid/'},group([short])),/<loc>https:\/\/a&amp;b\.invalid\/<\/loc>/);
+});
+
+test('preview serves sitemap XML from the generated base using GET and HEAD',async t=>{
+    const {root}=await fixture(t);
+    const base='/pkg/', siteUrl='https://example.invalid'+base;
+    const cfg={base,siteUrl,sitemap:true};
+    await writeFile(path.join(root,'lume.config.mjs'),'export default '+JSON.stringify(cfg));
+    await build(cfg,root);
+    const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+    const child=spawn(process.execPath,[cli,'preview','4211'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>child.kill());
+    await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('exit',reject);});
+    const endpoint='http://127.0.0.1:4211/pkg/sitemap.xml';
+    const res=await fetch(endpoint);assert.equal(res.status,200);assert.match(res.headers.get('content-type'),/^application\/xml/);
+    assert.equal(await res.text(),await readFile(path.join(root,'dist-docs','sitemap.xml'),'utf8'));
+    const head=await fetch(endpoint,{method:'HEAD'});assert.equal(head.status,200);assert.equal(await head.text(),'');
+    assert.equal((await fetch('http://127.0.0.1:4211/sitemap.xml')).status,404);
+});
+
+
+test('sitemap follows page removal and does not leave stale generated URLs',async t=>{
+    const {root,set}=await fixture(t);
+    const cfg={siteUrl:'https://example.invalid/',sitemap:true};
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    await build(cfg,root);assert.match(await read('sitemap.xml'),/guide\/setup\//);
+    await set('index.md','# Home');await rm(path.join(root,'docs','guide','setup.md'));
+    await build(cfg,root);
+    assert.doesNotMatch(await read('sitemap.xml'),/guide\/setup\//);
+    await assert.rejects(read('guide/setup/index.html'),{code:'ENOENT'});
+    await build({siteUrl:cfg.siteUrl},root);
+    await assert.rejects(read('sitemap.xml'),{code:'ENOENT'});
+    assert.match(await read('index.html'),/rel="canonical" href="https:\/\/example.invalid\/"/);
+});

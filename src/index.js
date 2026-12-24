@@ -20,6 +20,7 @@ import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch } from './search.js';
 import { prepareDownloads } from './downloads.js';
+import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -54,13 +55,9 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     if (typeof base!=='string'||!/^\/(?:[A-Za-z0-9_-]+\/)*$/.test(base)) throw new Error('Base must be / or /project/');
     const title = config.title ?? 'Documentation';
     if(typeof title!=='string'||!title.trim()) throw new Error('Title must be nonempty text');
-    let siteUrl;
-    if(config.siteUrl!==undefined) {
-        if(typeof config.siteUrl!=='string'||!/^https?:\/\/[^/?#]/i.test(config.siteUrl))throw new Error('siteUrl must be an absolute HTTP(S) URL');
-        const u=new URL(config.siteUrl);
-        if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash||u.pathname!==base)throw new Error('siteUrl must be an HTTP(S) URL ending at base');
-        siteUrl=u.href;
-    }
+    const siteUrl=normalizeSiteUrl(config.siteUrl,base);
+    if(config.sitemap!==undefined&&typeof config.sitemap!=='boolean')throw Error('sitemap must be true or false');
+    if(config.sitemap&&!siteUrl)throw Error('sitemap requires siteUrl');
     const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
@@ -69,7 +66,7 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,githubSource,theme,downloads,frontmatter,search:config.search??false,...options};
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -78,12 +75,13 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
     const labels=new Set(), collections=[], sourceRoots=[];
     const root=await realpath(cwd);
     // Resolve every source before reading any declared download. A collection
     // may not expose another collection's documentation as a download.
     for(const item of config.collections){
+        if(item?.sitemap!==undefined)throw Error('sitemap belongs in the site config, not a collection');
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const source=await canonicalIfPresent(await safePath(root,item.source));
@@ -159,7 +157,7 @@ function layout(c,page,pages,collections) {
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
-        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
+        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
         body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
@@ -252,6 +250,7 @@ async function prepare(config,cwd) {
     const names=new Set(), allRoutes=new Map(), collections=[];
     const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
     for(const name of ['_lume/site.css',marker,'.nojekyll','404.html','manifest.json','redirects.json'])reserve(name);
+    if(c.sitemap)reserve('sitemap.xml');
     for(const collection of c.collections??[c]){
         const group=await collect(collection,reserve);
         const belongs=route=>{
@@ -281,17 +280,18 @@ async function prepare(config,cwd) {
     const redirects=resolveRedirects(c,allRoutes,reserve);
     const pages=collections.flatMap(group=>group.pages);
     const assets=collections.flatMap(group=>[...group.assets.values()]);
-    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches};
+    const sitemap=c.sitemap?renderSitemap(c,collections):undefined;
+    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap};
 }
 // Only redirect pages use a script, to preserve an incoming old fragment.
 // Restrict CSP to that exact script; the meta refresh and link work without it.
-function redirectPage(target){
+function redirectPage(c,target){
     const [route,fragment='']=target.split('#');
     const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
     const script=`location.replace(${json(route)}+(location.hash||${json(fragment?'#'+fragment:'')}));`;
     const hash=createHash('sha256').update(script).digest('base64');
     return renderDocument({
-        head:`<title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(route)}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,
+        head:`<title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(canonicalUrl(c.siteUrl,route))}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,
         body:`<main><h1>Page moved</h1><a href="${escapeHtml(target)}">Continue to documentation</a></main>`
     });
 }
@@ -310,7 +310,7 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches} = await prepare(config,cwd);
+        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
@@ -326,8 +326,9 @@ export async function build(config={},cwd=process.cwd()) {
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){
             await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
-            for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(target));
+            for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(c,target));
         }
+        if(sitemap!==undefined)await write('sitemap.xml',sitemap);
         await write('.nojekyll','');await write(marker,markerText);
         await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(href(c.base,c.entry))}">Back to documentation</a></main>`}));
         // Staging remains private until the static site is complete.

@@ -4,6 +4,16 @@
 
 Choose a source directory and output directory in `lume.config.mjs`. For a project hosted under a subpath, set `base` to a path such as `/my-project/`.
 
+## Search discovery
+
+For a public site, set `siteUrl` to the full production URL including
+`base` (for example `https://example.com/my-project/`). All document and
+redirect canonical links then use that production URL. Add `sitemap: true`
+to produce `sitemap.xml` at the deployment base. It lists only indexable
+Markdown pages; search, redirects, assets and `noindex` collections are
+excluded. A sitemap is a discovery hint, not an indexing guarantee or
+an access control. Submit its public URL after deployment if you wish.
+
 ## Links
 
 Use relative Markdown links. Missing pages and headings fail the build. Arbitrary raw HTML is not rendered. Plain-text Markdown disclosures are supported.
