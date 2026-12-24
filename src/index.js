@@ -255,8 +255,8 @@ function redirectPage(target){
     });
 }
 export async function check(config={},cwd=process.cwd()) {
-    const {pages,assets,unavailableLinks}=await prepare(config,cwd);
-    return {pages:pages.length,assets:assets.length,...(unavailableLinks.length?{unavailableLinks}:{})};
+    const {pages,assets,unavailableLinks,themeAssets}=await prepare(config,cwd);
+    return {pages:pages.length,assets:assets.length+themeAssets.size,...(unavailableLinks.length?{unavailableLinks}:{})};
 }
 export async function build(config={},cwd=process.cwd()) {
     const c = await normalizeConfig(config,cwd);
@@ -291,7 +291,7 @@ export async function build(config={},cwd=process.cwd()) {
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);
         stage=undefined;
-        return {pages:pages.length,assets:assets.length,outDir:c.outDir,...(unavailableLinks.length?{unavailableLinks}:{})};
+        return {pages:pages.length,assets:assets.length+themeAssets.size,outDir:c.outDir,...(unavailableLinks.length?{unavailableLinks}:{})};
     } finally {
         try { if(stage) await rm(stage,{recursive:true,force:true}); }
         finally { await rmdir(lock); }

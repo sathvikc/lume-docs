@@ -237,7 +237,7 @@ test('theme customizes without changing safe text, route/base, defaults or outpu
     await writeFile(path.join(root,'logo.png'),Buffer.from('synthetic logo'));
     const theme={brand:'Brand <script>',logo:'logo.png',css:'brand.css',links:[{text:'Guide <x>',href:'/guide/setup/'},{text:'Repo',href:'https://example.invalid/'}],announcement:'Notice <b>',footer:'Footer & team',toc:false,pager:false};
     const cfg={base:'/project/',theme};
-    await check(cfg,root);await build(cfg,root);
+    assert.equal((await check(cfg,root)).assets,2);assert.equal((await build(cfg,root)).assets,2);
     const out=path.join(root,'dist-docs'),html=await readFile(path.join(out,'index.html'),'utf8');
     assert.match(html,/Brand &lt;script&gt;/);assert.match(html,/Guide &lt;x&gt;/);
     assert.match(html,/href="\/project\/guide\/setup\/"/);assert.match(html,/Notice &lt;b&gt;/);
@@ -261,7 +261,9 @@ test('collection theme inherits defaults and layers CSS in the documented order'
         {label:'Latest',source:'docs',entry:'/docs/'},
         {label:'Older',source:'older',entry:'/older/',theme:{brand:'Older docs',footer:'',css:'older.css',toc:false}}
     ]};
-    await build(cfg,root);
+    // Shared CSS appears in both collections, but is emitted only once.
+    assert.equal((await check(cfg,root)).assets,2);
+    assert.equal((await build(cfg,root)).assets,2);
     const read=f=>readFile(path.join(root,'dist-docs',f,'index.html'),'utf8');
     const latest=await read('docs'),older=await read('older');
     assert.match(latest,/>Common<\/a>/);assert.match(latest,/>Shared<\/footer>/);
