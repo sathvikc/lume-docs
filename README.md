@@ -354,6 +354,49 @@ own `theme` only for its differences. Individual values replace the site
 defaults, while collection CSS layers after site CSS. Set CSS to a path
 or ordered array of paths. No client JavaScript is added.
 
+### Add an edit or feedback link to each page
+
+Use `theme.links` for the same header links everywhere. Use `theme.pageLinks`
+when a link depends on the page. For example, point edits at your docs
+directory on the branch that accepts contributions and include the published
+route in an issue title.
+
+```js
+// lume.config.mjs
+const repo = 'https://github.com/owner/project';
+
+export default {
+  theme: {
+    pageLinks({ file, route }) {
+      return [
+        { text: 'Edit this page', href: repo + '/edit/main/docs/' + file },
+        { text: 'Report a problem', href: repo + '/issues/new?title=' + encodeURIComponent(route) }
+      ];
+    }
+  }
+};
+```
+
+The function gets a frozen object with the source-relative `file` (such as
+`guide/setup.md`), final `route` (such as `/start/`, without the deployment
+base), page `title` and `collection` label (`undefined` for single-source
+sites). Treat the title as author-supplied text. Return an array of links
+or `[]` to omit the region. For example, set `theme: { pageLinks: () => [] }`
+on an archived collection to keep just its pinned source link.
+
+Links appear in order after the article and any source link, before the
+pager. Style the list with `.page-links`. As in the header, labels are
+escaped, and destinations must be absolute HTTP(S) URLs without credentials
+or existing page routes such as `/guide/` without a query or fragment.
+Lume adds the base to local routes. It does not fetch external links.
+
+Use only trusted config modules. The function has Node privileges. Keep it
+deterministic and free of side effects. After site validation, `check` and
+`build` each call it once per Markdown page (including home layouts), in
+collection and reading order, awaiting each result. Watch rebuilds do the
+same. An error stops the run before output replacement. The function never
+runs in `inspect` or the browser. [Why this extension is small](docs/design/DECISIONS.md#0200--links-at-the-end-of-an-article).
+
 ## Status
 
 The site builds its own three guides with `npm run build`. The Lume.js migration example exercises ten documentation versions, including old bookmarks. Full-text search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).

@@ -2,7 +2,7 @@ import { readFile,lstat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 
-const keys=new Set(['brand','logo','css','links','announcement','footer','toc','pager','sourceLink']);
+const keys=new Set(['brand','logo','css','links','pageLinks','announcement','footer','toc','pager','sourceLink']);
 function validate(theme){
     if(theme===undefined)return {};
     if(theme===null||typeof theme!=='object'||Array.isArray(theme))throw Error('theme must be an object');
@@ -32,16 +32,44 @@ export async function prepareTheme(input,{root,outDir,safePath,contains}){
     const styles=theme.css===undefined?[]:Array.isArray(theme.css)?theme.css:[theme.css];
     const css=await Promise.all(styles.map(name=>asset(name,/\.css$/i)));
     const logo=theme.logo===undefined||theme.logo===false?null:await asset(theme.logo,/\.(png|jpe?g|gif|webp|avif|ico)$/i);
-    if(theme.links!==undefined&&!Array.isArray(theme.links))throw Error('theme.links must be an array');
-    const links=(theme.links??[]).map(link=>{
-        if(!link||typeof link.text!=='string'||!link.text.trim()||typeof link.href!=='string'||/[\\\u0000-\u0020]/.test(link.href))throw Error('Each theme link needs text and a safe href');
-        const url=link.href;
-        if(/^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$/.test(url)&&!url.split('/').some(s=>s.endsWith('.')))return {text:link.text,url};
+    const links=normalizeLinks(theme.links===undefined?[]:theme.links,'theme.links');
+    if(theme.pageLinks!==undefined&&typeof theme.pageLinks!=='function')throw Error('theme.pageLinks must be a function');
+    return {brand:theme.brand,logo,css,links,pageLinks:theme.pageLinks,announcement:theme.announcement,footer:theme.footer,
+        toc:theme.toc??true,pager:theme.pager??true,sourceLink:theme.sourceLink??true};
+}
+
+function normalizeLinks(links,option){
+    if(!Array.isArray(links))throw Error(option+' must be an array');
+    return Array.from(links,link=>{
+        const text=link?.text,url=link?.href;
+        if(typeof text!=='string'||!text.trim()||typeof url!=='string'||/[\\\u0000-\u0020]/.test(url))throw Error('Each theme link needs text and a safe href');
+        if(/^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$/.test(url)&&!url.split('/').some(s=>s.endsWith('.')))return {text,url};
         if(!/^https?:\/\/[^/?#]/i.test(url))throw Error('Theme link must be a site route or absolute HTTP(S) URL: '+url);
         const parsed=new URL(url);
         if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname||parsed.username||parsed.password)throw Error('Unsafe theme link: '+url);
-        return {text:link.text,url:parsed.href};
+        return {text,url:parsed.href};
     });
-    return {brand:theme.brand,logo,css,links,announcement:theme.announcement,footer:theme.footer,
-        toc:theme.toc??true,pager:theme.pager??true,sourceLink:theme.sourceLink??true};
+}
+
+export function checkThemeTargets(links,routes){
+    for(const {url} of links){
+        if(url.startsWith('/')&&!routes.has(url))throw Error('Theme link does not target a page: '+url);
+    }
+}
+
+// Only the snapshot crosses the config boundary. Keep normalized links on
+// this build's page so rendering never calls author code a second time.
+export async function preparePageLinks({c,pages},routes){
+    const {pageLinks}=c.theme;
+    if(!pageLinks)return;
+    for(const page of pages){
+        const {file,route,title}=page;
+        try{
+            const links=await pageLinks(Object.freeze({file,route,title,collection:c.label}));
+            page.pageLinks=normalizeLinks(links,'theme.pageLinks result');
+            checkThemeTargets(page.pageLinks,routes);
+        }catch(error){
+            throw new Error('theme.pageLinks failed for '+file+' ('+route+'): '+(error?.message??String(error)),{cause:error});
+        }
+    }
 }

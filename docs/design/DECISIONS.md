@@ -419,3 +419,46 @@ never opened, and potentially lost constructs are explicitly review hints.
 The report does not evaluate arbitrary generator configuration or predict
 route/anchor equivalence. `check` keeps its strict behavior and generated
 output is unchanged. No new dependency or parser adapter.
+
+## 0.20.0 — Links at the end of an article
+
+A contributor needs the source filename to suggest an edit. A reader reporting
+an error needs the public route. These can be different. In a two-page cookbook
+built with the installed 0.19.0 CLI, `recipes/roast.md` had the route `/cook/`.
+A header edit link also pointed the introduction at the roast recipe. The footer
+correctly escaped an anchor as text. The built-in GitHub source link points to
+an immutable commit, which we want to keep even when accepting edits elsewhere.
+Editing every Markdown file or patching generated HTML would couple content to
+the host and put links outside the normal theme checks.
+
+This also matters to existing sites. The [pinned MkDocs config](https://github.com/mkdocs/mkdocs/blob/2862536793b3c67d9d83c33e0dd6d50a791928f8/mkdocs.yml#L6-L7)
+uses a branch and source directory. These official APIs illustrate where the
+decision belongs. This is an API review, separate from the [adopter tests](ADOPTERS.md).
+
+| Generator | How a maintainer adds the link | Lesson for Lume Docs |
+| --- | --- | --- |
+| [Starlight](https://starlight.astro.build/reference/configuration/#editlink) | Set a base URL, or replace just [EditLink](https://starlight.astro.build/reference/overrides/#editlink) inside the default footer. | Keep the pager and other accessible defaults when adding one action. |
+| [VitePress](https://vitepress.dev/reference/default-theme-edit-link) | Use a path pattern or a function of page data. A Vue layout can also fill [doc-footer-before](https://vitepress.dev/guide/extending-default-theme). | One function handles monorepo paths without a template language or layout dependency. |
+| [Docusaurus](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs#editurlfunction) | Choose the edit target from document and version information. [Wrapping or ejecting](https://docusaurus.io/docs/swizzling) a component exposes much more of the theme. | Let old versions offer different actions. Avoid making users maintain a copied footer. |
+| [MkDocs](https://www.mkdocs.org/user-guide/configuration/#edit_uri_template) | Format the input path for the repository host. [Plugins](https://www.mkdocs.org/dev-guide/plugins/) also expose separate build, template and page events. | Compute links once at a known point. A general event system would need ordering and mutation rules. |
+| [Nextra](https://nextra.site/docs/docs-theme/built-ins/layout) | The docs layout uses repository settings for editing and issue feedback. | Both jobs fit an ordered list of ordinary links. |
+
+**Decision.** Add one optional `theme.pageLinks` function to the existing
+trusted config. A shared module can export it. After checking the site graph,
+pass a frozen snapshot of four strings (collection can be undefined) per
+Markdown page. Validate the returned links as strictly as header links before
+staging. Lume owns the markup, escaping and deployment base. Nothing in
+Markdown registers a function. There is no automatic repository, branch,
+network request or client component. Site authors control any code they import.
+
+Keep colors, type and widths in CSS tokens, common links in the header, and
+reading order in navigation. A package with a landing page and a versioned
+manual can share CSS and vary actions without replacing either layout.
+A small handbook can omit the function entirely. Search continues to index
+titles and headings only. If body-text searches prove necessary, test a
+separate scoped index like [Starlight's Pagefind integration](https://starlight.astro.build/guides/site-search/)
+against real queries and retain the static list. Consider another named region
+only when two concrete layouts need it. Keep parser adapters behind the
+[content checks](COMPATIBILITY.md). Do not expose raw HTML callbacks, private
+renderer nodes or a mandatory frontend runtime. A future editor belongs
+outside the public site.

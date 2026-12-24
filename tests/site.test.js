@@ -970,3 +970,84 @@ test('site-wide collection stays outside the docs version chooser',async t=>{
         assert.doesNotMatch(await read('docs/index.html'),/aria-label="Documentation versions"/);
     }
 });
+
+test('page links use the source file and final route once per page, with no client code', async t => {
+    const {root,set}=await fixture(t);
+    await set('index.md','---\nlayout: home\ntitle: Cookbook\n---\n[Read](guide/setup.md#run)');
+    await set('guide/setup.md','---\ntitle: "Tea <script> & toast"\n---\n## Run\n[Home](../index.md)');
+    const calls=[];
+    const theme={
+        links:[{text:'Contents',href:'/'}],
+        async pageLinks(page){
+            assert.ok(Object.isFrozen(page));
+            calls.push(page);
+            if(page.route==='/')return [];
+            return [
+                {text:'Edit '+page.title,href:'https://example.org/edit/docs/'+page.file+'?a=1&b=2'},
+                {text:'Recipe index',href:'/'}
+            ];
+        }
+    };
+    const expected=[
+        {file:'index.md',title:'Cookbook',route:'/',collection:undefined},
+        {file:'guide/setup.md',title:'Tea <script> & toast',route:'/cook/',collection:undefined}
+    ];
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    for(const base of ['/','/manual/']){
+        const cfg={base,theme,frontmatter:true,search:true,redirects:{'/old/':'/cook/'},
+            githubSource:{repository:'demo/book',commit:'1'.repeat(40)},
+            navigation:[{title:'Book',pages:[{file:'index.md'},{file:'guide/setup.md',route:'/cook/',title:'Recipe'}]}]};
+        for(const run of [check,build]){
+            calls.length=0;
+            await run(cfg,root);
+            assert.deepEqual(calls,expected);
+        }
+        const html=await read('cook/index.html');
+        assert.match(html,/class="source-link".*View source on GitHub.*<nav class="page-links" aria-label="Page links">.*class="pager"/s);
+        assert.ok(html.includes('href="https://example.org/edit/docs/guide/setup.md?a=1&amp;b=2">Edit Tea &lt;script&gt; &amp; toast</a>'));
+        assert.ok(html.includes('href="'+base+'">Recipe index</a>'));
+        assert.ok(html.includes('href="'+base+'">Contents</a>'));
+        assert.doesNotMatch(html,/<script|<iframe/);
+        for(const file of ['index.html','_search/index.html','404.html','old/index.html','manifest.json']){
+            assert.doesNotMatch(await read(file),/page-links|Recipe index|example\.org\/edit/);
+        }
+    }
+});
+
+test('collections inherit or replace page links and can target a different collection', async t => {
+    const {root}=await fixture(t);
+    await mkdir(path.join(root,'past'));
+    await writeFile(path.join(root,'past/index.md'),'# Archive');
+    const cfg={base:'/book/',theme:{pageLinks:({file,collection})=>[{text:'Edit '+collection,href:'https://example.org/edit/'+file}]},
+        collections:[
+            {label:'Latest',source:'docs',entry:'/current/'},
+            {label:'Archive',source:'past',entry:'/past/',theme:{pageLinks:()=>[{text:'Use current guide',href:'/current/guide/setup/'}]}}
+        ]};
+    await build(cfg,root);
+    const read=f=>readFile(path.join(root,'dist-docs',f,'index.html'),'utf8');
+    assert.match(await read('current/guide/setup'),/href="https:\/\/example.org\/edit\/guide\/setup.md">Edit Latest/);
+    assert.match(await read('past'),/href="\/book\/current\/guide\/setup\/">Use current guide/);
+    assert.doesNotMatch(await read('past'),/example\.org/);
+});
+
+test('page link errors identify the page and preserve the last valid site', async t => {
+    const {root,set}=await fixture(t);
+    await set('index.md','---\npageLinks: javascript:bad\n---\n# Home');
+    await build({frontmatter:true},root);
+    const read=()=>readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    const before=await read();
+    assert.doesNotMatch(before,/page-links|javascript:bad/);
+    await assert.rejects(check({theme:{pageLinks:[]}},root),/theme\.pageLinks must be a function/);
+    for(const bad of [undefined,'<b>markup</b>',[{text:' ',href:'/'}],
+        ...['/missing/','/guide/setup/#run','//host/','javascript:alert(1)','https://user:pw@example.org/','/../','/a\\b/','https://a/\n'].map(href=>[{text:'Go',href}])]){
+        const theme={pageLinks:({route})=>route==='/'?[]:bad};
+        for(const run of [check,build]){
+            await assert.rejects(run({theme,frontmatter:true},root),/theme\.pageLinks failed for guide\/setup.md \(\/guide\/setup\/\)/);
+        }
+    }
+    const theme={async pageLinks(){throw Error('missing project');}};
+    await assert.rejects(build({theme,frontmatter:true},root),/theme\.pageLinks failed for index.md .*missing project/);
+    assert.equal(await read(),before);
+    await set('index.md','[Missing](absent.md)');
+    await assert.rejects(check({theme},root),/Broken or unsafe URL/);
+});
