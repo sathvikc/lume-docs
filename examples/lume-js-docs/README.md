@@ -378,3 +378,50 @@ tests both 320px and 1280px viewports, real game/list interactions,
 opaque origin, denied parent/storage/fetch/extra script/popup access,
 collision rejection, deterministic output and JS-off fallback. It
 does not contact external sites.
+
+## Optional integrated runnable examples
+
+The default landing import is unchanged. To include the two reviewed demos as
+normal documentation routes, run the optional adapter instead:
+
+```sh
+node examples/lume-js-docs/import-runnable.mjs ../lume-js ../lume-js-original-build ../docs-with-demos /lume-js/
+cd ../docs-with-demos
+lume-docs check
+lume-docs build
+```
+
+Use the exact pinned Lume.js checkout and already-installed esbuild 0.25.12
+from the previous proof. The adapter does not download dependencies, execute
+upstream code during the import, or read inputs from the working tree.
+It bundles the same restricted Git object graph and records the input and
+script hashes in `runnable-source.json`. Only the two known document shapes
+are read; the other demos remain linked and source-downloadable.
+
+The two new Markdown pages own `/examples/tic-tac-toe/` and
+`/examples/template-list/` in the normal validated route graph.
+The catalogue keeps all eleven original live links and 23 inert source
+downloads; the two local links are additional. The normal atomic build writes
+the parent pages, not an executable child file or a post-build overwrite.
+With discovery enabled the optional site has 410 pages and 54 of 63 original
+sitemap routes. The other nine remain absent. It is not a full migration,
+nor does it include the interactive home counter.
+
+The original example HTML and CSS are placed only into an escaped `srcdoc`
+with `sandbox="allow-scripts"`, not the parent markup. A parent and child
+CSP allow only the specific script hash; the child denies resource requests
+and forms. The pinned source, not arbitrary code, is the trust boundary.
+JS-off users have the host page description and exact source downloads.
+Do not use this mechanism for untrusted content, persistent state, navigation,
+or demos that need network access. It does not prevent hostile child
+self-navigation, messages or CPU consumption.
+
+Verify the optional build against the ordinary 408-page build, using an
+installed packed CLI and local Chromium:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-runnable-site.mjs \
+  ../lume-js ../lume-js-original-build /path/to/node_modules/lume-docs/src/cli.js
+```

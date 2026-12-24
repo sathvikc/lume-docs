@@ -15,6 +15,7 @@ import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
 import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
+import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme } from './theme.js';
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
@@ -152,16 +153,16 @@ function layout(c,page,pages,collections,legacyScript) {
     }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
     const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
-    // The article fragment is the only unsescaped value: it came from
-    // the sanitized Markdown AST, not directly from source text.
+    // Markdown is serialized from a sanitized AST. A trusted demo, if
+    // present, is a separate escaped srcdoc attribute, not host markup.
     const html = stringify.stringify(page.tree);
     const theme=c.theme;
     const themeLinks=theme.links.length?`<nav class="header-links" aria-label="Site links"><ul>${theme.links.map(({text,url})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}">${esc(text)}</a></li>`).join('')}</ul></nav>`:'';
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
-        head: `${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -173,6 +174,7 @@ async function collect(c,reserve) {
             const option=c.pageOptions.get(file);
             if(c.pageOptions.size&&!option)throw Error('Markdown file missing from navigation: '+file);
             const route=option?.route??(c.label?c.entry.slice(0,-1)+routeOf(file):routeOf(file));reserve(route.slice(1)+'index.html');
+            if(option?.trustedDemo&&route==='/')throw Error('trustedDemo cannot be the root route');
             const input=await readFile(path.join(c.source,file),'utf8');
             const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
             const markdown=parser.parse(metadata.body);
@@ -207,7 +209,7 @@ async function collect(c,reserve) {
             if(overrides.size)throw Error('Unused headingOverrides in '+file+': '+[...overrides.keys()].join(', '));
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
-            const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
+            const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);

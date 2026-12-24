@@ -358,6 +358,42 @@ For versioned sites, declare downloads on the relevant collection and include
 its entry route in your links (for example, `/next/_downloads/...`).
 
 Use regular Markdown navigation and headings for your catalog. Link to a
-separately hosted runnable demo if you have one; Lume Docs does not execute,
-embed or bundle example code. Source downloads are not self-contained runnable
+separately hosted runnable demo if you have one. By default, Lume Docs does
+not execute, embed or bundle example code. Source downloads are not self-contained runnable
 packages. See [the Lume.js catalog and integrated landing recipe](examples/lume-js-docs/README.md) for a pinned real-site example.
+
+### Optional trusted runnable examples
+
+For a reviewed example that needs no network, storage or special browser
+permissions, add a `trustedDemo` to its existing navigation page. The Markdown
+page remains the host, with a description and source links you write yourself.
+No Markdown setting can enable this.
+
+```js
+{
+  file: 'example.md',
+  route: '/examples/hello/',
+  trustedDemo: {
+    title: 'Counter example',
+    markup: '<button id="count">0</button>',
+    stylesheet: 'button { font: inherit; }',
+    script: 'let n = 0; const button = document.querySelector("#count"); button.onclick = () => { button.textContent = ++n; };'
+  }
+}
+```
+
+All four strings are required and their combined JSON representation is limited
+to 1 MiB. Supply only code that you trust enough to ship in your own site.
+A sandboxed `srcdoc` iframe has an opaque origin and hashed inline script;
+there is no independently served executable child file. The frame needs no
+external requests. The generated policies deny resource fetches and forms;
+storage and parent access are unavailable. This is **not** isolation for
+hostile code: self-navigation, messages to the parent and excessive CPU use
+remain possible. The markup checks catch common mistakes, not malicious HTML.
+Never pass uploads, remote HTML, arbitrary snippets or unreviewed code.
+This is not a bundler, and no automatic installation occurs.
+
+The page cannot be the root route. Its restrictive policy also disallows
+external media, fonts and custom runtime scripts on that page; use a normal
+page when you need those. Keep the Markdown and inert downloads useful with
+JavaScript off. See the [two pinned Lume.js examples](examples/lume-js-docs/README.md#optional-integrated-runnable-examples).

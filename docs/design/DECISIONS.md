@@ -373,3 +373,22 @@ original sitemap routes remain unchanged; the other nine examples and
 full live-site adoption are explicitly unproven. The separate proof
 should not be copied into the production output until route/collision,
 host behavior and the remaining demo needs are deliberately addressed.
+
+## 0.18.0: opt-in demos through the existing route graph
+
+The two 0.17.0 proof demos do not need a new plugin system or an HTML
+import surface. Attach explicit trusted executable configuration to an
+ordinary navigation leaf; Markdown remains inert. The route participates
+in existing link, collision, discovery and atomic staging checks. The
+host uses the normal layout; a fully escaped sandboxed srcdoc holds the
+reviewed example. No independently served active child file is generated.
+The adapter uses the same immutable Git objects and bundle restrictions
+as the separate proof and keeps native text downloads.
+
+This is deliberately not a general secure code runner. The configuration
+is already privileged executable code and only trusted demos belong here.
+The policy is intentionally restrictive; it cannot guarantee no navigation,
+messages or excessive CPU use from hostile code. No same-origin exception
+or new required dependency was added. Keep all nine incompatible/unreviewed
+examples deferred until a real adopter needs them, rather than relax this
+boundary. The ordinary import remains unchanged.
