@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,readFile,readdir,rm,symlink} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+async function setup(t){
+    const root=await mkdtemp(path.join(os.tmpdir(),'lume-inspect-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    const put=async(f,value)=>{const p=path.join(root,f);await mkdir(path.dirname(p),{recursive:true});await writeFile(p,value);};
+    const run=(...args)=>spawnSync(process.execPath,[cli,...args],{cwd:root,encoding:'utf8'});
+    return {root,put,run};
+}
+test('inspect is read-only, deterministic, selected-folder-only and never imports config',async t=>{
+    const {root,put,run}=await setup(t);
+    await put('lume.config.mjs',"throw Error('must not run');");await put('docs/ignored.md','# not selected');
+    await put('pages/index.md','# Home\n\n[Setup](guide/setup.MD)\n\n![figure](image.png)\n');
+    await put('pages/guide/setup.MD','# Setup');await put('pages/image.png','not decoded');
+    await put('pages/other.mdx','throw Error()');await put('pages/reference.rst','.. include:: /etc/passwd');
+    await put('pages/chapter.adoc','include::secret[]');await put('pages/book.ipynb','not parsed');await put('pages/note.markdown','# Not a supported suffix');
+    await put('pages/theme.js','throw Error()');await put('pages/guide/.hidden.md','hidden');
+    const r=run('inspect','pages','--json');assert.equal(r.status,0,r.stderr);
+    assert.equal(run('inspect','--json','pages').stdout,r.stdout);
+    const data=JSON.parse(r.stdout);
+    assert.equal(data.source,'pages');assert.equal(data.ignored.hidden,1);
+    assert.deepEqual(data.files.map(f=>[f.path,f.kind]),[['book.ipynb','unsupported-document'],['chapter.adoc','unsupported-document'],['guide/setup.MD','markdown'],['image.png','asset'],['index.md','markdown'],['note.markdown','unsupported-document'],['other.mdx','unsupported-document'],['reference.rst','unsupported-document'],['theme.js','unsupported-file']]);
+    assert.deepEqual(data.files.find(f=>f.path==='index.md').findings,[]);
+    assert.deepEqual((await readdir(root)).sort(),['docs','lume.config.mjs','pages']);
+    assert.equal(await readFile(path.join(root,'pages/index.md'),'utf8'),'# Home\n\n[Setup](guide/setup.MD)\n\n![figure](image.png)\n');
+    const human=run('inspect','pages');assert.equal(human.status,0,human.stderr);assert.match(human.stdout,/unsupported-document/);assert.match(human.stdout,/not a build check/i);
+    assert.equal(run('inspect','--wat').status,1);assert.equal(run('inspect','pages','docs').status,1);
+});
+test('metadata, extension and file-reference findings are scoped and fence-aware',async t=>{
+    const {put,run}=await setup(t);
+    await put('docs/index.md',`---\ntitle: Home\nsidebar_position: 2\n---\n# Home\n\n:::note\n\n!!! tip\n\n<<< demo.js\n\nimport Widget from './x.js'\n\n<script>throw Error()</script>\n\n<!-- comment -->\n\n<details>\n<summary>Details</summary>\n\nWorks\n\n</details>\n\n\`:::note\`\n\n\\:::escaped\n\n\`\`\`md\n:::note\n!!! tip\n<<< file.js\nimport X from 'y'\n<script>bad</script>\n[bad](absent.md)\n\`\`\`\n\n\`\`\`{note}\nDirective body\n\`\`\`\n\n[missing](absent.md)\n\n[above](../secret.md)\n\n![remote](https://example.invalid/p.png)\n\n[route](/guide/)\n`);
+    await put('docs/bad.md','---\ntitle: !evil bad\n---\n# Bad');
+    await put('docs/draft.md','---\ndraft: true\n---\n# Draft');
+    await put('docs/big.md',Buffer.alloc(2*1024*1024+1));await put('docs/invalid.md',Buffer.from([0xff]));
+    const r=run('inspect','--json');assert.equal(r.status,0,r.stderr);
+    const data=JSON.parse(r.stdout), files=Object.fromEntries(data.files.map(f=>[f.path,f]));
+    const codes=files['index.md'].findings.map(f=>f.code);
+    for(const code of ['frontmatter-candidate','ignored-metadata','possible-directive','possible-import','raw-html','missing-source-reference','unsafe-reference','remote-image'])assert.ok(codes.includes(code),code);
+    assert.equal(codes.filter(c=>c==='possible-directive').length,4);
+    assert.equal(codes.filter(c=>c==='possible-import').length,1);
+    assert.equal(codes.filter(c=>c==='raw-html').length,1);
+    assert.equal(codes.filter(c=>c==='missing-source-reference').length,1);
+    assert.ok(files['bad.md'].findings.some(f=>f.code==='invalid-frontmatter'));assert.ok(files['draft.md'].findings.some(f=>f.code==='invalid-frontmatter'));
+    assert.equal(files['big.md'].kind,'unscanned-markdown');assert.equal(files['invalid.md'].kind,'unscanned-markdown');
+});
+test('inspect refuses traversal and symlinks like build, never reads target',async t=>{
+    const {root,put,run}=await setup(t);await put('outside.md','# secret');await put('docs/index.md','# Home');
+    await symlink(path.join(root,'outside.md'),path.join(root,'docs/link.md'));
+    assert.match(run('inspect').stderr,/Symlink is not allowed/);assert.equal(run('inspect','--json').status,1);assert.equal(run('inspect','--json').stdout,'');
+    assert.match(run('inspect','../docs').stderr,/Invalid project path/);await symlink(path.join(root,'docs'),path.join(root,'linked'));assert.match(run('inspect','linked').stderr,/Symlink is not allowed/);
+});
