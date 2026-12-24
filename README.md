@@ -165,6 +165,27 @@ existing heading fragments on script-free documentation pages; arbitrary
 HTML and other IDs are still sanitized. If you have a custom script, keep
 the default mode to avoid heading names conflicting with browser globals.
 
+If you are migrating a single-page documentation site, add `legacySpa: true`
+at the site level. The homepage and generated `404.html` resolve old
+`#/path#heading` bookmarks and `?_r=/path` fallbacks using the actual page
+routes and explicit `redirects` above. An explicit two-segment redirect such
+as `/docs/old/` also handles a stale child URL like `/docs/old/removed/`.
+The exact route wins if it still exists. A configured redirect fragment
+wins over an incoming bookmark fragment; otherwise the bookmark is kept.
+Unknown routes stay on the fallback page. The earlier path's query string
+is not forwarded.
+
+The option defaults to false. It does not add JavaScript to other document
+pages or make a fallback a searchable or sitemap-listed document. If no
+homepage exists, a small fallback homepage offers a link to `entry`; do not
+also reserve `/` as a redirect. With JavaScript disabled, the original
+homepage or the fallback entry link still works, but the browser cannot
+resolve hash routes. For missing paths on a static host, configure its
+custom `404.html` behavior to serve the file at the requested URL. The
+loopback preview does this automatically for valid local requests. No
+arbitrary URL targets, encoded path separators, malformed encodings or
+traversal are accepted.
+
 Native Markdown disclosures support the exact paired
 `<details>` / `<summary>Plain text</summary>` block with Markdown children and
 `</details>`; arbitrary HTML, attributes and nested raw disclosures are not

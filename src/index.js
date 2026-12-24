@@ -21,6 +21,7 @@ import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch } from './search.js';
 import { prepareDownloads } from './downloads.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
+import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -82,6 +83,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     // may not expose another collection's documentation as a download.
     for(const item of config.collections){
         if(item?.sitemap!==undefined)throw Error('sitemap belongs in the site config, not a collection');
+        if(item?.legacySpa!==undefined)throw Error('legacySpa belongs in the site config, not a collection');
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const source=await canonicalIfPresent(await safePath(root,item.source));
@@ -94,7 +96,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,assetPrefix:collection.entry+'_assets/'});
     }
-    const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects});
+    const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects,legacySpa:config.legacySpa});
     if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
     return {...collections[0],...site,collections};
 }
@@ -133,7 +135,7 @@ function homeNodes(home){
     ])),{className:['home-features']}));
     return nodes;
 }
-function layout(c,page,pages,collections) {
+function layout(c,page,pages,collections,legacyScript) {
     const esc = escapeHtml;
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
@@ -157,7 +159,7 @@ function layout(c,page,pages,collections) {
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
-        head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
+        head: `${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
         body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
@@ -278,12 +280,13 @@ async function prepare(config,cwd) {
     }
     if(searches.length)reserve('_lume/search.js');
     const redirects=resolveRedirects(c,allRoutes,reserve);
+    const legacy=prepareLegacySpa(c,allRoutes,redirects,reserve);
     const pages=collections.flatMap(group=>group.pages);
     const assets=collections.flatMap(group=>[...group.assets.values()]);
     const sitemap=c.sitemap?renderSitemap(c,collections):undefined;
-    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap};
+    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap,legacy};
 }
-// Only redirect pages use a script, to preserve an incoming old fragment.
+// Directory redirect pages use a script to preserve an incoming old fragment.
 // Restrict CSP to that exact script; the meta refresh and link work without it.
 function redirectPage(c,target){
     const [route,fragment='']=target.split('#');
@@ -310,14 +313,14 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap} = await prepare(config,cwd);
+        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap,legacy} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
             await mkdir(path.dirname(dest),{recursive:true});
             await writeFile(dest,data);
         };
-        for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections));
+        for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections,page.route==='/'?legacy?.script:undefined));
         for(const asset of assets){if(asset.download){await write(asset.route.slice(1),asset.bytes);continue;}const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
@@ -330,7 +333,10 @@ export async function build(config={},cwd=process.cwd()) {
         }
         if(sitemap!==undefined)await write('sitemap.xml',sitemap);
         await write('.nojekyll','');await write(marker,markerText);
-        await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(href(c.base,c.entry))}">Back to documentation</a></main>`}));
+        if(legacy){
+            if(!legacy.hasHome)await write('index.html',await legacyFallback(c,legacy.script));
+            await write('404.html',await legacyFallback(c,legacy.script,{missing:true}));
+        }else await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(href(c.base,c.entry))}">Back to documentation</a></main>`}));
         // Staging remains private until the static site is complete.
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);

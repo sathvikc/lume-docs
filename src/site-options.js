@@ -34,6 +34,7 @@ export function normalizeSiteOptions(config) {
         }
         for(const section of sections)navigation.push(group(section,1));
     }
+    if(config.legacySpa!==undefined&&typeof config.legacySpa!=='boolean')throw Error('legacySpa must be true or false');
     const redirects=config.redirects??{};
     if(!redirects||typeof redirects!=='object'||Array.isArray(redirects))throw Error('redirects must be an object');
     for(const [from,to] of Object.entries(redirects)){
@@ -49,7 +50,7 @@ export function normalizeSiteOptions(config) {
         if(unavailableLinks.has(key))throw Error('Duplicate unavailable link: '+link.href);
         unavailableLinks.set(key,{file:link.file,href:link.href});
     }
-    return {entry,headingIds,pageOptions,navigation,redirects,unavailableLinks};
+    return {entry,headingIds,pageOptions,navigation,redirects,legacySpa:config.legacySpa??false,unavailableLinks};
 }
 
 export function resolveRedirects(c,routes,reserve){

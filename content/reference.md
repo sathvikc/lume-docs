@@ -37,6 +37,14 @@ IDs are safer for pages with custom scripts. Local `redirects` map old
 directory-style paths to existing routes or headings, with a script-free
 fallback.
 
+Enable `legacySpa: true` only when migrating old client-side routes such
+as `#/docs/old#heading` or `?_r=/docs/old`. The root and custom 404 page
+use the built routes and redirects to resolve them. An unrecognized URL
+stays on the fallback page, and ordinary documents are unchanged except
+for a possible root-page script. Without JavaScript, readers can follow
+the fallback links to the documentation entry. On a static host, serve
+the generated `404.html` at missing paths to support old deep links.
+
 ## Documentation versions
 
 Use `collections` to build separate pinned source snapshots into one

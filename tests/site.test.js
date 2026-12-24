@@ -6,6 +6,9 @@ import { spawn } from 'node:child_process';
 import { get } from 'node:http';
 import { fileURLToPath } from 'node:url';
 import os from 'node:os';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import {legacyDestination} from '../src/legacy-spa.js';
 import { build,check } from '../src/index.js';
 import { fingerprintPath } from '../src/watch-preview.js';
 async function fixture(t){
@@ -752,4 +755,99 @@ test('sitemap follows page removal and does not leave stale generated URLs',asyn
     await build({siteUrl:cfg.siteUrl},root);
     await assert.rejects(read('sitemap.xml'),{code:'ENOENT'});
     assert.match(await read('index.html'),/rel="canonical" href="https:\/\/example.invalid\/"/);
+});
+
+
+test('legacy SPA selects only known page and redirect routes and preserves heading fragments',()=>{
+    for(const base of ['/','/project/']){
+        const at=route=>base.slice(0,-1)+route;
+        const pages=[['/',base],['/docs/',at('/docs/')],['/docs/new/',at('/docs/new/')],['/docs/old/actual/',at('/docs/old/actual/')]];
+        const aliases=[['/docs/old/',at('/docs/new/')],['/compare/',at('/docs/new/#fixed')]];
+        const resolve=(pathname=base,hash='',search='')=>legacyDestination({pathname,search,hash},base,pages,aliases);
+        for(const [pathname,hash,search,target] of [
+            [base,'#/docs/old#run','',at('/docs/new/#run')],
+            [base,'#/docs/old/?x=1#%C3%A9','',at('/docs/new/#%C3%A9')],
+            [base,'#run','?_r=%2Fdocs%2Fold',at('/docs/new/#run')],
+            [base,'','#no',null],
+            [base,'','?_r=docs%2Fold%23run',at('/docs/new/#run')],
+            [base,'#/compare#ignored','?_r=/docs/old',at('/docs/new/#fixed')],
+            [at('/docs/old/removed/'),'#run','',at('/docs/new/#run')],
+            [base,'#/docs/old/actual#run','',at('/docs/old/actual/#run')],
+            [base,'#/docs/old/extra#run','',at('/docs/new/#run')],
+            [at('/404.html'),'#/docs/new','',at('/docs/new/')],
+            [base,'#/docs','',at('/docs/')],
+            [base,'#/docs/%6eew#run','',at('/docs/new/#run')],
+            [base,'#/','',base],
+            [base,'#normal-heading','',null],
+            [base,'#/unknown','',null],
+            [base,'#/examples','',null],
+            [base,'#/docs/unknown/extra','',null],
+            [base,'#/docs//old','',null],
+            [base,'#//evil.invalid/x','',null],
+            [base,'#/docs/%2Fold','',null],
+            [base,'#/docs/%5Cold','',null],
+            [base,'#/docs/%2e%2e/old','',null],
+            [base,'#/docs/%ZZ','',null],
+            [base,'#/docs/old#%00','',null],
+            [base,'#/docs/old#%ZZ','',null],
+            [base,'','?_r=https://evil.invalid',null],
+            [base,'','?_r=//evil.invalid',null],
+            [base,'','?_r=/docs/old&_r=/docs/new',null],
+            [base,'#/docs/old#'+'x'.repeat(4100),'',null],
+        ])assert.equal(resolve(pathname,hash,search),target,JSON.stringify([pathname,hash,search]));
+        if(base!=='/')assert.equal(resolve('/other/','#/docs/old',''),null);
+    }
+});
+
+test('legacy SPA is opt-in, generates only root and 404 entry points and leaves the graph unchanged',async t=>{
+    const {root}=await fixture(t);
+    const navigation=[{title:'Guides',pages:[{file:'index.md',route:'/docs/'},{file:'guide/setup.md',route:'/docs/install/'}]}];
+    const cfg={entry:'/docs/',base:'/project/',siteUrl:'https://example.invalid/project/',sitemap:true,headingIds:'github',navigation,redirects:{'/docs/old/':'/docs/install/','/compare/':'/docs/install/#run'}};
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    await build(cfg,root); const basePage=await read('docs/index.html'),sitemap=await read('sitemap.xml'),redirect=await read('docs/old/index.html'),manifest=await read('manifest.json');
+    assert.doesNotMatch(await read('404.html'),/<script>/);await assert.rejects(read('index.html'),{code:'ENOENT'});
+    await build({...cfg,legacySpa:true},root);
+    assert.equal(await read('docs/index.html'),basePage);assert.equal(await read('sitemap.xml'),sitemap);assert.equal(await read('docs/old/index.html'),redirect);assert.equal(await read('manifest.json'),manifest);
+    for(const [file,pathname] of [['index.html','/project/'],['404.html','/project/docs/old/thing/']]){
+        const html=await read(file),script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+        assert.ok(html.includes('sha256-'+createHash('sha256').update(script).digest('base64')));
+        assert.match(html,/name="robots" content="noindex"/);assert.match(html,/href="\/project\/docs\/"/);
+        let target, onHashChange;
+        const location={pathname,search:'',hash:'#/docs/old#run',replace:v=>{target=v;}};
+        runInNewContext(script,{URLSearchParams,location,addEventListener:(name,callback)=>{assert.equal(name,'hashchange');onHashChange=callback;}});
+        assert.equal(target,'/project/docs/install/#run');
+        location.hash='#/compare';onHashChange();assert.equal(target,'/project/docs/install/#run');
+    }
+    await assert.rejects(check({...cfg,legacySpa:'true'},root),/legacySpa must/);
+    await assert.rejects(check({...cfg,legacySpa:true,redirects:{'/':'/docs/'}},root),/collision/);
+    await build(cfg,root);await assert.rejects(read('index.html'),{code:'ENOENT'});assert.doesNotMatch(await read('404.html'),/<script>/);
+    // A real home remains a normal document; only its compatibility script is added.
+    await build({legacySpa:true},root);
+    assert.match(await read('index.html'),/Home &amp; hello/);assert.match(await read('index.html'),/<script>/);
+    assert.doesNotMatch(await read('guide/setup/index.html'),/<script>/);
+});
+
+test('legacy SPA preview serves safe generated fallback only to valid local requests',async t=>{
+    const {root}=await fixture(t),cfg={base:'/project/',legacySpa:true};
+    await writeFile(path.join(root,'lume.config.mjs'),'export default '+JSON.stringify(cfg));
+    await build(cfg,root);
+    const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
+    const child=spawn(process.execPath,[cli,'preview','4198'],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>child.kill());await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('exit',reject);});
+    const origin='http://127.0.0.1:4198';
+    const expected=await readFile(path.join(root,'dist-docs/404.html'),'utf8');
+    const missing=await fetch(origin+'/project/missing/');assert.equal(missing.status,404);assert.equal(await missing.text(),expected);
+    const head=await fetch(origin+'/project/missing/',{method:'HEAD'});assert.equal(head.status,404);assert.equal(await head.text(),'');
+    for(const [url,options] of [['/elsewhere/',{}],['/project/%2Fbad',{}],['/project/missing/',{method:'POST'}]]){
+        const response=await fetch(origin+url,options);assert.equal(response.status,404);assert.doesNotMatch(await response.text(),/<script>/,url);
+    }
+    await new Promise((resolve,reject)=>get(origin+'/project/missing/',{headers:{Host:'other.invalid'}},response=>{
+        let body='';response.on('data',chunk=>body+=chunk);response.on('end',()=>{try{assert.equal(response.statusCode,404);assert.doesNotMatch(body,/<script>/);resolve();}catch(error){reject(error);}});
+    }).on('error',reject));
+    await rm(path.join(root,'dist-docs/404.html'));
+    await writeFile(path.join(root,'sentinel.txt'),'PRIVATE_SENTINEL');
+    await symlink(path.join(root,'sentinel.txt'),path.join(root,'dist-docs/404.html'));
+    for(const route of ['/project/404.html','/project/missing/']){
+        const response=await fetch(origin+route);assert.equal(response.status,404);assert.doesNotMatch(await response.text(),/PRIVATE_SENTINEL|<script>/);
+    }
 });

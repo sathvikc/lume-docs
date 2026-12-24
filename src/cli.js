@@ -23,6 +23,7 @@ async function preview(c,port){
     if(root!==c.outDir||!await ownedOutput(root))throw new Error('Invalid build output');
     const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.xml':'application/xml; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
     const server=createServer(async(req,res)=>{
+        let localRequest=false;
         try{
             if(!['GET','HEAD'].includes(req.method)||!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)||!await ownedOutput(root))throw Error();
             const p=req.url.split('?')[0];if(!p.startsWith(c.base)||/%2f|%5c/i.test(p))throw Error();
@@ -30,10 +31,21 @@ async function preview(c,port){
             if(rel.split('/').some(s=>s.startsWith('.')||s.includes('\\')||s.includes('\0')))throw Error();
             let full=path.resolve(root,rel);
             if(!full.startsWith(root+path.sep)&&full!==root)throw Error();
+            localRequest=true;
             if((await lstat(full)).isDirectory())full=path.join(full,'index.html');
             if(await realpath(full)!==full||!(await lstat(full)).isFile())throw Error();
             const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
-        }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>');}
+        }catch{
+            let fallback='<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>';
+            // Only the opt-in compatibility mode serves the generated fallback
+            // for valid local requests. Never read a symlinked fallback.
+            if(c.legacySpa&&localRequest)try{
+                const file=path.join(root,'404.html');
+                if(await ownedOutput(root)&&await realpath(file)===file&&(await lstat(file)).isFile())fallback=await readFile(file);
+            }catch{}
+            res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+            res.end(req.method==='HEAD'?undefined:fallback);
+        }
     });
     await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
     console.log('Preview: http://127.0.0.1:'+port+c.base.slice(0,-1)+c.entry);

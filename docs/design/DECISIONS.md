@@ -228,3 +228,30 @@ network calls or claim that any page has been indexed. This is a static
 output improvement, not a deployment feature. Search exclusion is not
 privacy. Verify against the original stable 47-document URL set while
 leaving the 16 unrelated routes unclaimed until the importer covers them.
+
+
+### Legacy SPA compatibility (0.13.0)
+
+The pinned [Lume.js legacy client](https://github.com/sathvikc/lume-js/blob/d03d08b05336e83635b9eafefc8f39daddde182f/site/client/legacy-links.js)
+uses a hash route, a `_r` query parameter and a 404-path fallback against
+46 old aliases. Directory redirects alone cannot read a browser fragment
+from the server, so preserve those links with an explicit `legacySpa` switch.
+The route table is embedded in the root and 404 pages from the validated
+actual page and redirect graph; the same resolver handles a later hash change
+on the already loaded homepage or fallback. There is no fetch, router or new runtime
+dependency. A normal Markdown root remains a normal page with the extra
+script only when enabled. A missing root gets a noindex entry-link fallback,
+which is not included in the manifest/search/sitemap. Generated fallback
+pages restrict inline scripts with an exact CSP hash. Bound the inline
+script to 1 MiB and each incoming URL field to 4096 characters. Legacy path
+query parameters are dropped, the alias's configured heading wins, and
+only valid local path segments can select an existing destination. Do not
+forward a user-provided URL or silently route to an unbuilt examples page.
+
+The preview serves its generated custom 404 only for valid local requests
+when the option is enabled, with ownership and non-symlink checks; normal
+404 behavior stays unchanged. Static hosts must opt into their 404 routing.
+No-JavaScript browsers follow ordinary links from fallback pages rather
+than magically resolving client-only bookmarks. This is a migration tool,
+not a general-purpose SPA router. The ten-version importer now enables it;
+the original site's 16 remaining non-doc sitemap URLs are still separate.

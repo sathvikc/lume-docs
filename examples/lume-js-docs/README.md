@@ -22,9 +22,16 @@ From a Lume Docs checkout:
 
 ```sh
 npm ci
-git clone https://github.com/sathvikc/lume-js ../lume-js
+git clone --no-tags https://github.com/sathvikc/lume-js ../lume-js
 cd ../lume-js
 git checkout --detach d03d08b05336e83635b9eafefc8f39daddde182f
+# Fetch only the release refs that this ten-version recipe pins.
+git fetch --no-tags origin \
+  refs/tags/v2.7.0:refs/tags/v2.7.0 refs/tags/v2.6.2:refs/tags/v2.6.2 \
+  refs/tags/v2.5.0:refs/tags/v2.5.0 refs/tags/v2.4.0:refs/tags/v2.4.0 \
+  refs/tags/v2.3.1:refs/tags/v2.3.1 refs/tags/v2.2.1:refs/tags/v2.2.1 \
+  refs/tags/v2.1.0:refs/tags/v2.1.0 refs/tags/v2.0.1:refs/tags/v2.0.1 \
+  refs/tags/v1.0.0:refs/tags/v1.0.0
 npm ci
 npm run build
 node site/build.js --base /lume-js/ --out ../original-site
@@ -32,15 +39,14 @@ cd ../lume-docs
 node examples/lume-js-docs/import-all.mjs ../lume-js ../original-site ../all-docs /lume-js/
 npm pack
 cd ../all-docs
-npm install -D ../lume-docs/lume-docs-0.6.0.tgz
+npm install -D ../lume-docs/lume-docs-0.13.0.tgz
 npx lume-docs check
 npx lume-docs build
 npx lume-docs preview
 ```
 
 Adjust directory names to match your checkout. Use `/` for the domain root.
-The
-importer creates new directories and records original source checksums in
+The importer creates new directories and records original source checksums in
 `source-manifest.json`. It does not modify the original Lume.js repository.
 
 The old site's generated redirect manifest supplies the 46 latest-release
@@ -93,16 +99,36 @@ already installed for the original Lume.js site build.
 | All 403 docs pages, ten pinned versions, manifest order, noindex and version selector | Implemented in combined fixture |
 | 46 legacy directory redirects | Implemented |
 | Home and versions catalogue pages | Not migrated |
-| Split changelog, legacy SPA hash/query/404 fallbacks | Not migrated |
-| 11 live examples, pinned JS/CDN imports, downloads, metrics, llms files | Not migrated |
-| Per-version search index, sitemap, noindex on older/main pages | Not migrated |
+| Legacy SPA hash/query/404 fallbacks for docs and explicit aliases | Implemented in combined fixture (requires browser JavaScript) |
+| Split changelog | Not migrated |
+| 11 live examples, pinned JS/CDN imports, metrics, llms files | Not migrated; separate source-only example catalog below |
+| Per-version title/heading search and sitemap | Opt-in; see verifier below |
 | Syntax highlighting, copy buttons and custom site chrome | Not migrated |
 
 Incoming fragments are preserved on directory redirects by a small
 hash-restricted script, but the meta refresh and link remain usable with
-script disabled. This does not implement the old SPA's hash-route or
-`?_r=` fallback. No live deployment is safe until the remaining routes and
-behavior are covered.
+script disabled. The combined importer now enables `legacySpa`: the generated root and 404
+pages resolve the original SPA's `#/docs/api-state#heading`, `?_r=/docs/api-state`
+and stale `/docs/<old-slug>/<child>` forms using the same 46 aliases and all
+403 real routes. The `/compare` alias retains its configured `#when-it-fits`
+fragment. Ordinary documentation pages stay script-free. With JavaScript
+disabled, the fallback links to the documentation introduction, not a guessed
+bookmark destination. The old `/examples` hash fallback is intentionally not
+redirected by this docs-only fixture because that route is not present. The
+remaining non-doc routes still prevent a complete website migration.
+
+To verify each legacy form with the installed package and a real browser:
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node examples/lume-js-docs/verify-legacy-spa.mjs ../lume-js ../original-site /absolute/path/to/installed/lume-docs/src/cli.js
+```
+
+The verifier uses the pinned generated aliases and current heading IDs;
+checks each hash/query/stale child redirect where applicable at both mounts;
+and checks no-JavaScript entry links and rejected routes. It does not deploy
+or configure a host's custom 404 behavior.
 
 ## Example catalog
 

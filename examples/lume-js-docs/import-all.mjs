@@ -25,7 +25,7 @@ const safeSource=file=>/^docs\/(?:[A-Za-z0-9_.-]+\/)*[A-Za-z0-9_-]+\.md$/.test(f
 
 export async function importAll(checkout,originalSite,destination,base='/'){
     const git=(...args)=>execFileSync('git',['-C',checkout,...args],{maxBuffer:8*1024*1024,stdio:['ignore','pipe','pipe']});
-    const config={title:'Lume.js',base,entry:'/docs/',headingIds:'github',collections:[],redirects:{}};
+    const config={title:'Lume.js',base,entry:'/docs/',headingIds:'github',legacySpa:true,collections:[],redirects:{}};
     await mkdir(destination);
     try{
         const provenance=[];
