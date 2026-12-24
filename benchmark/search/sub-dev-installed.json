@@ -1,0 +1,632 @@
+{
+  "split": "dev",
+  "base": "/lume-js/",
+  "inventory": {
+    "/docs/1.0/": {
+      "rows": 135,
+      "bytes": 18987,
+      "gzipBytes": 3405
+    },
+    "/docs/2.0/": {
+      "rows": 349,
+      "bytes": 46071,
+      "gzipBytes": 7541
+    },
+    "/docs/2.1/": {
+      "rows": 349,
+      "bytes": 46071,
+      "gzipBytes": 7541
+    },
+    "/docs/2.2/": {
+      "rows": 415,
+      "bytes": 54706,
+      "gzipBytes": 8602
+    },
+    "/docs/2.3/": {
+      "rows": 450,
+      "bytes": 59942,
+      "gzipBytes": 9435
+    },
+    "/docs/2.4/": {
+      "rows": 452,
+      "bytes": 60464,
+      "gzipBytes": 9547
+    },
+    "/docs/2.5/": {
+      "rows": 341,
+      "bytes": 43501,
+      "gzipBytes": 7289
+    },
+    "/docs/2.6/": {
+      "rows": 354,
+      "bytes": 45239,
+      "gzipBytes": 7558
+    },
+    "/docs/": {
+      "rows": 356,
+      "bytes": 44169,
+      "gzipBytes": 7594
+    },
+    "/docs/next/": {
+      "rows": 358,
+      "bytes": 46194,
+      "gzipBytes": 7660
+    }
+  },
+  "client": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 403,
+  "result": [
+    {
+      "id": "d01",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "state()",
+      "targets": [
+        [
+          "api/core/state/"
+        ]
+      ],
+      "count": 12,
+      "rank": 1,
+      "first": [
+        {
+          "title": "state()",
+          "heading": "",
+          "relative": "api/core/state/",
+          "hash": ""
+        },
+        {
+          "title": "state()",
+          "heading": "Parameters",
+          "relative": "api/core/state/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "state()",
+          "heading": "Returns",
+          "relative": "api/core/state/",
+          "hash": "#returns"
+        },
+        {
+          "title": "state()",
+          "heading": "Behaviour",
+          "relative": "api/core/state/",
+          "hash": "#behaviour"
+        },
+        {
+          "title": "state()",
+          "heading": "Nested objects",
+          "relative": "api/core/state/",
+          "hash": "#nested-objects"
+        }
+      ],
+      "queryMedianMs": 2.102136999999857,
+      "queryP95Ms": 5.337696999999935
+    },
+    {
+      "id": "d02",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "bindDom",
+      "targets": [
+        [
+          "api/core/bindDom/"
+        ]
+      ],
+      "count": 14,
+      "rank": 1,
+      "first": [
+        {
+          "title": "bindDom()",
+          "heading": "",
+          "relative": "api/core/bindDom/",
+          "hash": ""
+        },
+        {
+          "title": "bindDom()",
+          "heading": "Parameters",
+          "relative": "api/core/bindDom/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "bindDom()",
+          "heading": "Returns",
+          "relative": "api/core/bindDom/",
+          "hash": "#returns"
+        },
+        {
+          "title": "bindDom()",
+          "heading": "Attributes",
+          "relative": "api/core/bindDom/",
+          "hash": "#attributes"
+        },
+        {
+          "title": "bindDom()",
+          "heading": "data-bind",
+          "relative": "api/core/bindDom/",
+          "hash": "#data-bind"
+        }
+      ],
+      "queryMedianMs": 1.78449999999998,
+      "queryP95Ms": 3.4814850000000206
+    },
+    {
+      "id": "d03",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "repeat",
+      "targets": [
+        [
+          "api/addons/repeat/"
+        ]
+      ],
+      "count": 13,
+      "rank": 1,
+      "first": [
+        {
+          "title": "repeat()",
+          "heading": "",
+          "relative": "api/addons/repeat/",
+          "hash": ""
+        },
+        {
+          "title": "Performance",
+          "heading": "Render lists with repeat()",
+          "relative": "guides/performance/",
+          "hash": "#render-lists-with-repeat"
+        },
+        {
+          "title": "repeat()",
+          "heading": "Parameters",
+          "relative": "api/addons/repeat/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "repeat()",
+          "heading": "Returns",
+          "relative": "api/addons/repeat/",
+          "hash": "#returns"
+        },
+        {
+          "title": "repeat()",
+          "heading": "With a template",
+          "relative": "api/addons/repeat/",
+          "hash": "#with-a-template"
+        }
+      ],
+      "queryMedianMs": 1.1496369999999843,
+      "queryP95Ms": 3.378645000000006
+    },
+    {
+      "id": "d04",
+      "kind": "phrase",
+      "scope": "/docs/",
+      "q": "URL attributes",
+      "targets": [
+        [
+          "guides/security/",
+          "URL attributes are filtered"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Security",
+          "heading": "URL attributes are filtered",
+          "relative": "guides/security/",
+          "hash": "#url-attributes-are-filtered"
+        }
+      ],
+      "queryMedianMs": 0.027611999999862746,
+      "queryP95Ms": 0.613350999999966
+    },
+    {
+      "id": "d05",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "localStorage",
+      "targets": [
+        [
+          "api/addons/persist/"
+        ],
+        [
+          "tutorials/build-todo-app/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.02454699999998411,
+      "queryP95Ms": 0.08954500000004373
+    },
+    {
+      "id": "d06",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "server HTML",
+      "targets": [
+        [
+          "guides/ssr-hydration/",
+          "Binding server HTML"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Server rendering and hydration",
+          "heading": "Binding server HTML",
+          "relative": "guides/ssr-hydration/",
+          "hash": "#binding-server-html"
+        }
+      ],
+      "queryMedianMs": 0.028512999999975364,
+      "queryP95Ms": 0.1325090000000273
+    },
+    {
+      "id": "d07",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "prototype pollution",
+      "targets": [
+        [
+          "guides/security/",
+          "Prototype pollution"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Security",
+          "heading": "Prototype pollution",
+          "relative": "guides/security/",
+          "hash": "#prototype-pollution"
+        }
+      ],
+      "queryMedianMs": 1.121163999999908,
+      "queryP95Ms": 3.1210170000001654
+    },
+    {
+      "id": "d08",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "Node workers",
+      "targets": [
+        [
+          "guides/universal-core/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04682100000013634,
+      "queryP95Ms": 0.2314080000001013
+    },
+    {
+      "id": "d09",
+      "kind": "phrase",
+      "scope": "/docs/",
+      "q": "from npm",
+      "targets": [
+        [
+          "guides/installation/",
+          "From npm"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Installation",
+          "heading": "From npm",
+          "relative": "guides/installation/",
+          "hash": "#from-npm"
+        }
+      ],
+      "queryMedianMs": 0.9505980000001273,
+      "queryP95Ms": 1.670479000000114
+    },
+    {
+      "id": "d10",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "computed()",
+      "targets": [
+        [
+          "api/addons/computed/"
+        ]
+      ],
+      "count": 9,
+      "rank": 1,
+      "first": [
+        {
+          "title": "computed()",
+          "heading": "",
+          "relative": "api/addons/computed/",
+          "hash": ""
+        },
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "computed(): a derived value outside the store",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#computed-a-derived-value-outside-the-store"
+        },
+        {
+          "title": "computed()",
+          "heading": "Parameters",
+          "relative": "api/addons/computed/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "computed()",
+          "heading": "Returns",
+          "relative": "api/addons/computed/",
+          "hash": "#returns"
+        },
+        {
+          "title": "computed()",
+          "heading": "How it updates",
+          "relative": "api/addons/computed/",
+          "hash": "#how-it-updates"
+        }
+      ],
+      "queryMedianMs": 1.0664919999999256,
+      "queryP95Ms": 1.7722319999998035
+    },
+    {
+      "id": "d11",
+      "kind": "punctuation",
+      "scope": "/docs/",
+      "q": "data-bind-scope",
+      "targets": [
+        [
+          "api/core/bindDom/",
+          "Nested roots: data-bind-scope"
+        ]
+      ],
+      "count": 2,
+      "rank": 1,
+      "first": [
+        {
+          "title": "bindDom()",
+          "heading": "Nested roots: data-bind-scope",
+          "relative": "api/core/bindDom/",
+          "hash": "#nested-roots-data-bind-scope"
+        },
+        {
+          "title": "Design Decisions",
+          "heading": "Why data-bind-scope Marks Nested Roots (2026-10)",
+          "relative": "design/design-decisions/",
+          "hash": "#why-data-bind-scope-marks-nested-roots-2026-10"
+        }
+      ],
+      "queryMedianMs": 0.07829799999990428,
+      "queryP95Ms": 0.1698949999999968
+    },
+    {
+      "id": "d12",
+      "kind": "ambiguous",
+      "scope": "/docs/",
+      "q": "cleanup",
+      "targets": [
+        [
+          "guides/cleanup-and-dispose/"
+        ],
+        [
+          "guides/reactivity/",
+          "Cleanup"
+        ],
+        [
+          "api/core/bindDom/",
+          "Cleanup"
+        ],
+        [
+          "api/addons/computed/",
+          "Cleanup"
+        ]
+      ],
+      "count": 12,
+      "rank": 1,
+      "first": [
+        {
+          "title": "How reactivity works",
+          "heading": "Cleanup",
+          "relative": "guides/reactivity/",
+          "hash": "#cleanup"
+        },
+        {
+          "title": "Cleanup",
+          "heading": "",
+          "relative": "guides/cleanup-and-dispose/",
+          "hash": ""
+        },
+        {
+          "title": "bindDom()",
+          "heading": "Cleanup",
+          "relative": "api/core/bindDom/",
+          "hash": "#cleanup"
+        },
+        {
+          "title": "computed()",
+          "heading": "Cleanup",
+          "relative": "api/addons/computed/",
+          "hash": "#cleanup"
+        },
+        {
+          "title": "on()",
+          "heading": "Cleanup",
+          "relative": "api/handlers/on/",
+          "hash": "#cleanup"
+        }
+      ],
+      "queryMedianMs": 1.1003639999998995,
+      "queryP95Ms": 2.412638999999672
+    },
+    {
+      "id": "d13",
+      "kind": "typo",
+      "scope": "/docs/",
+      "q": "reactivty",
+      "targets": [
+        [
+          "guides/reactivity/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03238899999996647,
+      "queryP95Ms": 0.3556180000000495
+    },
+    {
+      "id": "d14",
+      "kind": "version",
+      "scope": "/docs/1.0/",
+      "q": "isReactive",
+      "targets": [
+        [
+          "api/core/isReactive/"
+        ]
+      ],
+      "count": 5,
+      "rank": 1,
+      "first": [
+        {
+          "title": "isReactive(value)",
+          "heading": "",
+          "relative": "api/core/isReactive/",
+          "hash": ""
+        },
+        {
+          "title": "isReactive(value)",
+          "heading": "Signature",
+          "relative": "api/core/isReactive/",
+          "hash": "#signature"
+        },
+        {
+          "title": "isReactive(value)",
+          "heading": "Parameters",
+          "relative": "api/core/isReactive/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "isReactive(value)",
+          "heading": "Returns",
+          "relative": "api/core/isReactive/",
+          "hash": "#returns"
+        },
+        {
+          "title": "isReactive(value)",
+          "heading": "Example",
+          "relative": "api/core/isReactive/",
+          "hash": "#example"
+        }
+      ],
+      "queryMedianMs": 0.022012999999788008,
+      "queryP95Ms": 0.05896900000016103
+    },
+    {
+      "id": "d15",
+      "kind": "negative",
+      "scope": "/docs/1.0/",
+      "q": "persist()",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03494299999965733,
+      "queryP95Ms": 0.17745899999999892
+    },
+    {
+      "id": "d16",
+      "kind": "version",
+      "scope": "/docs/2.0/",
+      "q": "import map",
+      "targets": [
+        [
+          "guides/installation/",
+          "Import map (recommended for CDN projects)"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Installation",
+          "heading": "Import map (recommended for CDN projects)",
+          "relative": "guides/installation/",
+          "hash": "#import-map-recommended-for-cdn-projects"
+        }
+      ],
+      "queryMedianMs": 0.029684000000088417,
+      "queryP95Ms": 0.18047299999989264
+    },
+    {
+      "id": "d17",
+      "kind": "negative",
+      "scope": "/docs/",
+      "q": "banana astronaut flight",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.026378999999906227,
+      "queryP95Ms": 0.09390200000007098
+    },
+    {
+      "id": "d18",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "arrays",
+      "targets": [
+        [
+          "tutorials/working-with-arrays/"
+        ],
+        [
+          "guides/lists/"
+        ]
+      ],
+      "count": 12,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Working with arrays",
+          "heading": "",
+          "relative": "tutorials/working-with-arrays/",
+          "hash": ""
+        },
+        {
+          "title": "Working with arrays",
+          "heading": "Why",
+          "relative": "tutorials/working-with-arrays/",
+          "hash": "#why"
+        },
+        {
+          "title": "Working with arrays",
+          "heading": "Common operations",
+          "relative": "tutorials/working-with-arrays/",
+          "hash": "#common-operations"
+        },
+        {
+          "title": "Working with arrays",
+          "heading": "Adding",
+          "relative": "tutorials/working-with-arrays/",
+          "hash": "#adding"
+        },
+        {
+          "title": "Working with arrays",
+          "heading": "Removing",
+          "relative": "tutorials/working-with-arrays/",
+          "hash": "#removing"
+        }
+      ],
+      "queryMedianMs": 0.027841999999964173,
+      "queryP95Ms": 0.11700700000028519
+    }
+  ]
+}

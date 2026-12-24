@@ -1,17 +1,31 @@
-// No HTML injection or network requests; only filter the generated link list.
+// No HTML injection or network requests. Filter titles and headings,
+// showing exact destination labels before other matching links.
 (() => {
     const controls=document.getElementById('search-controls');
     const input=document.getElementById('search-query');
     const status=document.getElementById('search-status');
-    const rows=Array.from(document.getElementById('search-results').children);
+    const list=document.getElementById('search-results');
+    const rows=Array.from(list.children);
     const normalize=s=>s.normalize('NFKC').toLowerCase();
-    const entries=rows.map(row=>({row,text:normalize(row.textContent)}));
+    const label=s=>normalize(s).trim().replace(/\(\)$/,'');
+    const entries=rows.map(row=>{
+        const heading=row.querySelector('span');
+        return {row,text:normalize(row.textContent),direct:label(heading?heading.textContent.replace(/^› /,''):row.textContent)};
+    });
+    let previous=rows;
     function filter(){
-        const terms=normalize(input.value.slice(0,128)).trim().split(/\s+/).filter(Boolean);
+        const query=normalize(input.value.slice(0,128)).trim();
+        const terms=query.split(/\s+/).filter(Boolean), exact=[], rest=[], exactLabel=label(query);
         let count=0;
-        for(const {row,text} of entries){
+        for(const {row,text,direct} of entries){
             row.hidden=!terms.every(term=>text.includes(term));
             if(!row.hidden)count++;
+            if(query&&!row.hidden&&direct===exactLabel)exact.push(row);else rest.push(row);
+        }
+        const ordered=exact.length?[...exact,...rest]:rows;
+        if(ordered.some((row,i)=>row!==previous[i])){
+            list.append(...ordered);
+            previous=ordered;
         }
         status.textContent=count===0?'No matching titles or headings':count+' entries';
     }

@@ -1,0 +1,14 @@
+{
+  "inventory": {
+    "/": {
+      "rows": 67,
+      "bytes": 10216,
+      "gzipBytes": 1980
+    }
+  },
+  "client": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 6
+}

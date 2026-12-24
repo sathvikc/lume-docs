@@ -1,0 +1,637 @@
+{
+  "split": "confirm",
+  "base": "/lume-js/",
+  "inventory": {
+    "/docs/1.0/": {
+      "rows": 135,
+      "bytes": 18987,
+      "gzipBytes": 3405
+    },
+    "/docs/2.0/": {
+      "rows": 349,
+      "bytes": 46071,
+      "gzipBytes": 7541
+    },
+    "/docs/2.1/": {
+      "rows": 349,
+      "bytes": 46071,
+      "gzipBytes": 7541
+    },
+    "/docs/2.2/": {
+      "rows": 415,
+      "bytes": 54706,
+      "gzipBytes": 8602
+    },
+    "/docs/2.3/": {
+      "rows": 450,
+      "bytes": 59942,
+      "gzipBytes": 9435
+    },
+    "/docs/2.4/": {
+      "rows": 452,
+      "bytes": 60464,
+      "gzipBytes": 9547
+    },
+    "/docs/2.5/": {
+      "rows": 341,
+      "bytes": 43501,
+      "gzipBytes": 7289
+    },
+    "/docs/2.6/": {
+      "rows": 354,
+      "bytes": 45239,
+      "gzipBytes": 7558
+    },
+    "/docs/": {
+      "rows": 356,
+      "bytes": 44169,
+      "gzipBytes": 7594
+    },
+    "/docs/next/": {
+      "rows": 358,
+      "bytes": 46194,
+      "gzipBytes": 7660
+    }
+  },
+  "client": {
+    "bytes": 1724,
+    "gzipBytes": 778
+  },
+  "uniquePages": 403,
+  "result": [
+    {
+      "id": "h01",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "effect()",
+      "targets": [
+        [
+          "api/core/effect/"
+        ]
+      ],
+      "count": 10,
+      "rank": 1,
+      "first": [
+        {
+          "title": "effect()",
+          "heading": "",
+          "relative": "api/core/effect/",
+          "hash": ""
+        },
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "effect(): derived keys and side effects",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#effect-derived-keys-and-side-effects"
+        },
+        {
+          "title": "effect()",
+          "heading": "Parameters",
+          "relative": "api/core/effect/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "effect()",
+          "heading": "Returns",
+          "relative": "api/core/effect/",
+          "hash": "#returns"
+        },
+        {
+          "title": "effect()",
+          "heading": "Tracking reads",
+          "relative": "api/core/effect/",
+          "hash": "#tracking-reads"
+        }
+      ],
+      "queryMedianMs": 2.0806370000000243,
+      "queryP95Ms": 3.518212000000176
+    },
+    {
+      "id": "h02",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "WATCH()",
+      "targets": [
+        [
+          "api/addons/watch/"
+        ]
+      ],
+      "count": 8,
+      "rank": 1,
+      "first": [
+        {
+          "title": "watch()",
+          "heading": "",
+          "relative": "api/addons/watch/",
+          "hash": ""
+        },
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "watch(): one key",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#watch-one-key"
+        },
+        {
+          "title": "watch()",
+          "heading": "Parameters",
+          "relative": "api/addons/watch/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "watch()",
+          "heading": "Returns",
+          "relative": "api/addons/watch/",
+          "hash": "#returns"
+        },
+        {
+          "title": "watch()",
+          "heading": "Examples",
+          "relative": "api/addons/watch/",
+          "hash": "#examples"
+        }
+      ],
+      "queryMedianMs": 1.0940550000000258,
+      "queryP95Ms": 2.09599100000014
+    },
+    {
+      "id": "h03",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "bindLive",
+      "targets": [
+        [
+          "api/addons/bindLive/"
+        ]
+      ],
+      "count": 10,
+      "rank": 1,
+      "first": [
+        {
+          "title": "bindLive()",
+          "heading": "",
+          "relative": "api/addons/bindLive/",
+          "hash": ""
+        },
+        {
+          "title": "bindLive()",
+          "heading": "Parameters",
+          "relative": "api/addons/bindLive/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "bindLive()",
+          "heading": "Returns",
+          "relative": "api/addons/bindLive/",
+          "hash": "#returns"
+        },
+        {
+          "title": "bindLive()",
+          "heading": "What it does",
+          "relative": "api/addons/bindLive/",
+          "hash": "#what-it-does"
+        },
+        {
+          "title": "bindLive()",
+          "heading": "Example",
+          "relative": "api/addons/bindLive/",
+          "hash": "#example"
+        }
+      ],
+      "queryMedianMs": 0.907032000000072,
+      "queryP95Ms": 2.773664999999937
+    },
+    {
+      "id": "h04",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "persist",
+      "targets": [
+        [
+          "api/addons/persist/"
+        ]
+      ],
+      "count": 7,
+      "rank": 1,
+      "first": [
+        {
+          "title": "persist()",
+          "heading": "",
+          "relative": "api/addons/persist/",
+          "hash": ""
+        },
+        {
+          "title": "persist()",
+          "heading": "Parameters",
+          "relative": "api/addons/persist/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "persist()",
+          "heading": "Returns",
+          "relative": "api/addons/persist/",
+          "hash": "#returns"
+        },
+        {
+          "title": "persist()",
+          "heading": "Example",
+          "relative": "api/addons/persist/",
+          "hash": "#example"
+        },
+        {
+          "title": "persist()",
+          "heading": "Details",
+          "relative": "api/addons/persist/",
+          "hash": "#details"
+        }
+      ],
+      "queryMedianMs": 0.9296560000000227,
+      "queryP95Ms": 1.5700050000000374
+    },
+    {
+      "id": "h05",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "stringAttr()",
+      "targets": [
+        [
+          "api/handlers/stringAttr/"
+        ]
+      ],
+      "count": 7,
+      "rank": 1,
+      "first": [
+        {
+          "title": "stringAttr()",
+          "heading": "",
+          "relative": "api/handlers/stringAttr/",
+          "hash": ""
+        },
+        {
+          "title": "stringAttr()",
+          "heading": "URL filtering",
+          "relative": "api/handlers/stringAttr/",
+          "hash": "#url-filtering"
+        },
+        {
+          "title": "stringAttr()",
+          "heading": "Names that run code are refused",
+          "relative": "api/handlers/stringAttr/",
+          "hash": "#names-that-run-code-are-refused"
+        },
+        {
+          "title": "stringAttr()",
+          "heading": "stringAttr or data-bind",
+          "relative": "api/handlers/stringAttr/",
+          "hash": "#stringattr-or-data-bind"
+        },
+        {
+          "title": "stringAttr()",
+          "heading": "See also",
+          "relative": "api/handlers/stringAttr/",
+          "hash": "#see-also"
+        }
+      ],
+      "queryMedianMs": 1.0715909999998985,
+      "queryP95Ms": 2.626708000000008
+    },
+    {
+      "id": "h06",
+      "kind": "api",
+      "scope": "/docs/",
+      "q": "hydrateState()",
+      "targets": [
+        [
+          "api/addons/hydrateState/"
+        ]
+      ],
+      "count": 6,
+      "rank": 1,
+      "first": [
+        {
+          "title": "hydrateState()",
+          "heading": "",
+          "relative": "api/addons/hydrateState/",
+          "hash": ""
+        },
+        {
+          "title": "hydrateState()",
+          "heading": "Parameters",
+          "relative": "api/addons/hydrateState/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "hydrateState()",
+          "heading": "Returns",
+          "relative": "api/addons/hydrateState/",
+          "hash": "#returns"
+        },
+        {
+          "title": "hydrateState()",
+          "heading": "Example",
+          "relative": "api/addons/hydrateState/",
+          "hash": "#example"
+        },
+        {
+          "title": "hydrateState()",
+          "heading": "TypeScript",
+          "relative": "api/addons/hydrateState/",
+          "hash": "#typescript"
+        }
+      ],
+      "queryMedianMs": 1.2307710000000043,
+      "queryP95Ms": 2.7450219999998353
+    },
+    {
+      "id": "h07",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "javascript: URLs",
+      "targets": [
+        [
+          "guides/security/",
+          "URL attributes are filtered"
+        ],
+        [
+          "api/handlers/stringAttr/",
+          "URL filtering"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03408100000001468,
+      "queryP95Ms": 1.4791669999999613
+    },
+    {
+      "id": "h08",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "save keys storage",
+      "targets": [
+        [
+          "api/addons/persist/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.03159800000003088,
+      "queryP95Ms": 0.40842799999995805
+    },
+    {
+      "id": "h09",
+      "kind": "task",
+      "scope": "/docs/",
+      "q": "when keys change",
+      "targets": [
+        [
+          "api/core/effect/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.04197300000009818,
+      "queryP95Ms": 0.15117899999995643
+    },
+    {
+      "id": "h10",
+      "kind": "phrase",
+      "scope": "/docs/",
+      "q": "read-only and required",
+      "targets": [
+        [
+          "guides/forms/",
+          "Disabled, read-only and required"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Forms",
+          "heading": "Disabled, read-only and required",
+          "relative": "guides/forms/",
+          "hash": "#disabled-read-only-and-required"
+        }
+      ],
+      "queryMedianMs": 0.047741999999971085,
+      "queryP95Ms": 0.1863820000000942
+    },
+    {
+      "id": "h11",
+      "kind": "phrase",
+      "scope": "/docs/",
+      "q": "history api",
+      "targets": [
+        [
+          "guides/routing/",
+          "Paths with the History API"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Routing",
+          "heading": "Paths with the History API",
+          "relative": "guides/routing/",
+          "hash": "#paths-with-the-history-api"
+        }
+      ],
+      "queryMedianMs": 0.02653099999997721,
+      "queryP95Ms": 0.269027000000051
+    },
+    {
+      "id": "h12",
+      "kind": "punctuation",
+      "scope": "/docs/",
+      "q": "$subscribe",
+      "targets": [
+        [
+          "guides/choosing-reactive-primitives/",
+          "$subscribe"
+        ],
+        [
+          "api/core/state/"
+        ]
+      ],
+      "count": 2,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Choosing effect, computed or watch",
+          "heading": "$subscribe",
+          "relative": "guides/choosing-reactive-primitives/",
+          "hash": "#subscribe"
+        },
+        {
+          "title": "Design Decisions",
+          "heading": "Why $subscribe() Calls Immediately?",
+          "relative": "design/design-decisions/",
+          "hash": "#why-subscribe-calls-immediately"
+        }
+      ],
+      "queryMedianMs": 1.103939999999966,
+      "queryP95Ms": 2.1623309999999947
+    },
+    {
+      "id": "h13",
+      "kind": "ambiguous",
+      "scope": "/docs/",
+      "q": "testing state",
+      "targets": [
+        [
+          "guides/testing/",
+          "State"
+        ]
+      ],
+      "count": 1,
+      "rank": 1,
+      "first": [
+        {
+          "title": "Testing",
+          "heading": "State",
+          "relative": "guides/testing/",
+          "hash": "#state"
+        }
+      ],
+      "queryMedianMs": 0.031026999999994587,
+      "queryP95Ms": 0.10840400000006412
+    },
+    {
+      "id": "h14",
+      "kind": "typo",
+      "scope": "/docs/",
+      "q": "instalation",
+      "targets": [
+        [
+          "guides/installation/"
+        ]
+      ],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.05338000000028842,
+      "queryP95Ms": 0.1317189999999755
+    },
+    {
+      "id": "h15",
+      "kind": "version",
+      "scope": "/docs/next/",
+      "q": "createCleanupGroup",
+      "targets": [
+        [
+          "api/addons/createCleanupGroup/"
+        ]
+      ],
+      "count": 5,
+      "rank": 2,
+      "first": [
+        {
+          "title": "Cleanup",
+          "heading": "createCleanupGroup()",
+          "relative": "guides/cleanup-and-dispose/",
+          "hash": "#createcleanupgroup"
+        },
+        {
+          "title": "createCleanupGroup()",
+          "heading": "",
+          "relative": "api/addons/createCleanupGroup/",
+          "hash": ""
+        },
+        {
+          "title": "createCleanupGroup()",
+          "heading": "Returns",
+          "relative": "api/addons/createCleanupGroup/",
+          "hash": "#returns"
+        },
+        {
+          "title": "createCleanupGroup()",
+          "heading": "Example",
+          "relative": "api/addons/createCleanupGroup/",
+          "hash": "#example"
+        },
+        {
+          "title": "createCleanupGroup()",
+          "heading": "See also",
+          "relative": "api/addons/createCleanupGroup/",
+          "hash": "#see-also"
+        }
+      ],
+      "queryMedianMs": 0.9474230000000716,
+      "queryP95Ms": 2.1625709999998435
+    },
+    {
+      "id": "h16",
+      "kind": "version",
+      "scope": "/docs/2.6/",
+      "q": "persist()",
+      "targets": [
+        [
+          "api/addons/persist/"
+        ]
+      ],
+      "count": 7,
+      "rank": 1,
+      "first": [
+        {
+          "title": "persist()",
+          "heading": "",
+          "relative": "api/addons/persist/",
+          "hash": ""
+        },
+        {
+          "title": "persist()",
+          "heading": "Parameters",
+          "relative": "api/addons/persist/",
+          "hash": "#parameters"
+        },
+        {
+          "title": "persist()",
+          "heading": "Returns",
+          "relative": "api/addons/persist/",
+          "hash": "#returns"
+        },
+        {
+          "title": "persist()",
+          "heading": "Example",
+          "relative": "api/addons/persist/",
+          "hash": "#example"
+        },
+        {
+          "title": "persist()",
+          "heading": "Details",
+          "relative": "api/addons/persist/",
+          "hash": "#details"
+        }
+      ],
+      "queryMedianMs": 1.595683999999892,
+      "queryP95Ms": 4.5604779999998755
+    },
+    {
+      "id": "h17",
+      "kind": "negative",
+      "scope": "/docs/1.0/",
+      "q": "hydrateState()",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.02021100000001752,
+      "queryP95Ms": 0.08760300000039933
+    },
+    {
+      "id": "h18",
+      "kind": "negative",
+      "scope": "/docs/",
+      "q": "postgres database adapter",
+      "targets": [],
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "queryMedianMs": 0.027751999999964028,
+      "queryP95Ms": 0.3081210000000283
+    }
+  ]
+}

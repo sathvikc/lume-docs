@@ -1051,3 +1051,33 @@ test('page link errors identify the page and preserve the last valid site', asyn
     await set('index.md','[Missing](absent.md)');
     await assert.rejects(check({theme},root),/Broken or unsafe URL/);
 });
+
+test('installed search client prioritizes exact matching destination labels and restores static reading order',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','# Guide\n\n## repeat(): use a list\n\n## Setup: safety');
+    await set('guide/setup.md','# repeat()\n\n## Setup\n\n## Run');
+    await build({search:true},root);
+    const source=await readFile(path.join(root,'dist-docs/_lume/search.js'),'utf8');
+    // The built client recognizes only generated text/span and list nodes.
+    // Simulate those DOM operations; this does not test a browser or repaint time.
+    const row=(title,heading='')=>({hidden:false,textContent:title+(heading?' › '+heading:''),
+        querySelector(s){assert.equal(s,'span');return heading?{textContent:'› '+heading}:null;}});
+    const rows=[row('Guide'),row('Guide','repeat(): use a list'),row('Guide','Setup: safety'),
+        row('repeat()'),row('repeat()','Setup'),row('repeat()','Run'),row('Other','<script>')];
+    const list={children:[...rows],append(...ordered){assert.equal(new Set(ordered).size,rows.length);this.children=[...ordered];}};
+    const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}};
+    const status={},controls={hidden:true},clear={addEventListener(_,fn){this.click=fn;}};
+    const document={getElementById:id=>({'search-controls':controls,'search-query':input,
+        'search-status':status,'search-results':list,'search-clear':clear})[id]};
+    runInNewContext(source,{document});
+    assert.equal(controls.hidden,false);
+    const search=q=>{input.value=q;input.filter();return list.children.filter(r=>!r.hidden);};
+    assert.deepEqual(search('REPEAT'),[rows[3],rows[1],rows[4],rows[5]]);
+    assert.deepEqual(search('setup'),[rows[4],rows[2]]);
+    assert.deepEqual(search('repeat()'),[rows[3],rows[1],rows[4],rows[5]]);
+    assert.deepEqual(search('<script>'),[rows[6]]);
+    assert.deepEqual(search('not found'),[]);
+    assert.equal(status.textContent,'No matching titles or headings');
+    clear.click();assert.deepEqual(list.children,rows);assert.ok(rows.every(r=>!r.hidden));assert.equal(input.focused,true);
+    assert.deepEqual(search(''),rows);assert.equal(status.textContent,'7 entries');
+});

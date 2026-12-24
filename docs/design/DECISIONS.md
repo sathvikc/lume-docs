@@ -462,3 +462,17 @@ only when two concrete layouts need it. Keep parser adapters behind the
 [content checks](COMPATIBILITY.md). Do not expose raw HTML callbacks, private
 renderer nodes or a mandatory frontend runtime. A future editor belongs
 outside the public site.
+
+## 0.20.1 — exact search destinations first
+
+The existing title/heading filter was easy to use but a direct API
+search sometimes listed a guide before the API reference. A frozen
+36-query known-answer fixture against all ten historical Lume.js
+collections found two such development cases and two further
+confirmation cases. Move exact matching destination labels to the
+front, leaving other matches in reading order. Empty queries restore
+the original order; the no-JavaScript list is unchanged. No index changes or
+new dependencies. The confirmation top-one count improved 9 to 11 of
+16 positive tasks; top-five remained 12 of 16. The body-text queries
+still failed. Do not represent this as full text or fuzzy search. See the
+[search evidence](../../benchmark/search/README.md) in the checkout.
