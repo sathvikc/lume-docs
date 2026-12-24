@@ -17,3 +17,33 @@ The Lume-SSR documentation uses links to the development branch alongside relati
 We kept predictable route-sorted navigation and the existing theme rather than introducing a navigation DSL before real use. Versioned docs collections, custom themes and search remain separate milestones.
 
 The real API reference exposed a mobile layout overflow (60 px at 320 px width), and Axe reported an unreachable horizontally scrollable code block. The theme now wraps long API names while preserving scrollable code, and generated code/table regions accept keyboard focus with a visible outline.
+
+## 0.3.0: route-compatible Lume.js fixture
+
+The current Lume.js site builds 403 docs in ten versions at main d03d08b.
+The two adopted snapshots contain 47 manifest pages each. We prioritized
+preserving exact files, existing public URL paths and heading bookmarks,
+and the original grouped reading order. Explicit ordered sections and
+routes let the existing manifest drive presentation without rewriting
+Markdown. Native navigation disclosures keep the sidebar compact, and
+only a precisely recognized terminal generated GitHub navigation footer
+is omitted; the source file stays unchanged.
+
+The opt-in heading ID compatibility mode retains sanitized heading slug
+values without the prefix to preserve existing bookmarks. This is for
+script-free documentation; retain the safer default when adding scripts.
+Other sanitized IDs remain prefixed. The two real tutorial disclosures are
+translated into a narrow semantic AST form with plain-text summary and
+Markdown children; general raw HTML remains disabled.
+
+The redirect writer accepts local routes only, rejects collisions and
+unknown fragments, and uses a content-hashed CSP for the small script
+that preserves incoming fragments. A meta refresh and link navigate even
+when scripts are disabled. The old SPA hash/query fallback is a separate
+feature not implemented here.
+
+The original site remains the authority on all other routes. The latest
+and main fixtures are built separately; combined version sources and live
+examples are the next adoption gaps, not hidden behind fake links.
+
+The real hydrateState API page exposed a 32-pixel mobile overflow from long previous/next labels; wrapping pager links prevents it without changing code-block scrolling.

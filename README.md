@@ -7,7 +7,7 @@ Build a static documentation site from Markdown. No framework or browser JavaScr
 This package is not published yet. In this checkout, run `npm ci` and `npm pack`. In another project, install the resulting tarball:
 
 ```sh
-npm install -D /path/to/lume-docs-0.2.0.tgz
+npm install -D /path/to/lume-docs-0.3.0.tgz
 npx lume-docs init
 npx lume-docs build
 npx lume-docs preview
@@ -31,7 +31,7 @@ Deploy the contents of `dist-docs` at your base path. For the domain root use `b
 
 Use `index.md` or `README.md` as the homepage and directory index. Other Markdown files get a directory-style URL. File names use ASCII letters, digits, underscores, hyphens and periods. Navigation is automatic, ordered by route. Relative Markdown links and heading fragments are checked; heading IDs use the sanitizer's `user-content-` prefix in generated HTML. Local raster images and PDF/text downloads are supported.
 
-`lume-docs check` validates without writing output. The generator rejects unsafe links, symlinks and overlapping paths, and only replaces builds that it previously marked as its own. Builds are exclusive per project. If an interrupted build leaves a lock, confirm no build is running before removing `.lume-build-lock/`. If a conflicting output appears during replacement, the previous site is preserved in a recovery directory named in the error. These checks protect ordinary project changes, not a hostile process modifying files during a build. Config is trusted executable JavaScript. Markdown HTML is disabled; fenced code is text. External links are not downloaded.
+`lume-docs check` validates without writing output. The generator rejects unsafe links, symlinks and overlapping paths, and only replaces builds that it previously marked as its own. Builds are exclusive per project. If an interrupted build leaves a lock, confirm no build is running before removing `.lume-build-lock/`. If a conflicting output appears during replacement, the previous site is preserved in a recovery directory named in the error. These checks protect ordinary project changes, not a hostile process modifying files during a build. Config is trusted executable JavaScript. Raw Markdown HTML is disabled except the restricted disclosure pattern below; fenced code is text. External links are not downloaded.
 
 ## Import existing GitHub docs
 
@@ -56,8 +56,43 @@ heading still fails the build. Each page has a pinned source link. See the
 [Lume-SSR example](examples/lume-ssr-docs/README.md) for a complete real
 documentation import.
 
+## Keep existing routes
+
+For an existing site, choose ordered navigation sections, with each Markdown
+file listed once:
+
+```js
+entry: '/docs/',
+headingIds: 'github',
+navigation: [{
+  title: 'Getting started',
+  pages: [
+    { file: 'docs/README.md', route: '/docs/', title: 'Introduction' },
+    { file: 'docs/install.md', route: '/docs/install/', title: 'Install' }
+  ]
+}],
+redirects: { '/old-install/': '/docs/install/' }
+```
+
+Routes and redirect targets must be local directory-style paths, and
+redirects cannot overwrite pages or point to missing sections. The default
+heading IDs use the sanitizer's prefix. Choose `github` only to preserve
+existing heading fragments on script-free documentation pages; arbitrary
+HTML and other IDs are still sanitized. If you have a custom script, keep
+the default mode to avoid heading names conflicting with browser globals.
+
+Native Markdown disclosures support the exact paired
+`<details>` / `<summary>Plain text</summary>` block with Markdown children and
+`</details>`; arbitrary HTML, attributes and nested raw disclosures are not
+enabled. A terminal marked Lume.js navigation footer is omitted when the
+navigation manifest supplies reading order.
+
+See the [real Lume.js migration example](examples/lume-js-docs/README.md).
+It builds the latest and main documentation separately; it is not yet a
+full versioned website replacement.
+
 ## Status
 
-0.2.0 adds pinned source links for existing GitHub documentation. The first release, 0.1.0, established the Markdown generator. The site builds its own three guides with `npm run build`. Search, versioned sources, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+0.3.0 adds explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, versioned sources, plugins, live reload and custom themes are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).

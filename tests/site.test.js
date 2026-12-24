@@ -151,3 +151,32 @@ test('pinned GitHub source links resolve locally or to explicit external files',
     await assert.rejects(check({githubSource:{...githubSource,commit:'main'}},root),/full commit SHA/);
     await assert.rejects(check({githubSource:{...githubSource,externalFiles:['../secret']}},root),/safe paths/);
 });
+
+test('explicit routes, grouped reading order and legacy redirects preserve safe destinations',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','# Home\n\n## Content\n\n[Guide](guide/setup.md#run)\n\n---\n\n<!-- lume:nav -->\n\n[Old next](guide/setup.md)\n\n<!-- /lume:nav -->');
+    const navigation=[{title:'Guides',pages:[{title:'Start',file:'index.md',route:'/docs/'},{title:'Setup',file:'guide/setup.md',route:'/docs/install/'}]}];
+    const config={entry:'/docs/',base:'/project/',headingIds:'github',navigation,redirects:{'/old/':'/docs/install/#run'}};
+    await build(config,root);
+    const get=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    const home=await get('docs/index.html'), old=await get('old/index.html');
+    assert.match(home,/id="content"/);assert.match(home,/id="lume-content"/);
+    assert.match(home,/href="\/project\/docs\/install\/#run"/);
+    assert.match(home,/<summary>Guides<\/summary>/);assert.doesNotMatch(home,/Old next/);
+    assert.match(old,/Content-Security-Policy/);assert.match(old,/sha256-/);
+    assert.match(old,/url=\/project\/docs\/install\/#run/);
+    for(const redirects of [{'/docs/':'/docs/install/'},{'/old/':'https://example.invalid/'},{'/old/':'//other/'},{'/old/':'/docs/install/#missing'},{'/old/':'/other/'},{'/../':'/docs/'}])
+        await assert.rejects(check({...config,redirects},root),/collision|Redirect|redirect/);
+    await assert.rejects(check({...config,navigation:[{title:'x',pages:[navigation[0].pages[0]]}]},root),/missing from navigation/);
+    await assert.rejects(check({...config,entry:'/missing/'},root),/Entry route not found/);
+});
+
+test('restricted Markdown disclosures preserve code without enabling raw HTML',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','# Home\n\n<details>\n<summary>Show finished code</summary>\n\n\`\`\`html\n<script>alert(1)</script>\n\`\`\`\n\n</details>\n\n<details open onclick="alert(2)">\n<summary>Unsafe</summary>\n\n</details>\n\n<script>alert(3)</script>');
+    await build({},root);
+    const html=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    assert.match(html,/<details>\s*<summary>Show finished code<\/summary>/);
+    assert.match(html,/&#x3C;script>alert\(1\)/);
+    assert.doesNotMatch(html,/<script>|onclick=|Unsafe/);
+});

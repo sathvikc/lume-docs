@@ -13,8 +13,11 @@ import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { escapeHtml } from '../vendor/ssr/src/core/utils.js';
 import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
+import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
+import details from './details.js';
+import { createHash } from 'node:crypto';
 
-const parser = unified().use(remarkParse).use(remarkGfm).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
+const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
@@ -53,7 +56,7 @@ export async function normalizeConfig(config={}, cwd=process.cwd()) {
         if(!['https:','http:'].includes(u.protocol)||u.username||u.password||u.search||u.hash||u.pathname!==base)throw new Error('siteUrl must be an HTTP(S) URL ending at base');
         siteUrl=u.href;
     }
-    return {root,source,outDir,base,title,siteUrl,githubSource:normalizeGithubSource(config.githubSource)};
+    return {root,source,outDir,base,title,siteUrl,githubSource:normalizeGithubSource(config.githubSource),...normalizeSiteOptions(config)};
 }
 async function inventory(root, dir=root) {
     const found=[];
@@ -78,14 +81,19 @@ function layout(c,page,pages) {
     const esc = escapeHtml;
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
-    const navigation = pages.map(p => `<li><a href="${esc(href(c.base,p.route))}"${p===page?' aria-current="page"':''}>${esc(p.title)}</a></li>`).join('');
+    const navLink=p=>`<li><a href="${esc(href(c.base,p.route))}"${p===page?' aria-current="page"':''}>${esc(p.navTitle??p.title)}</a></li>`;
+    const navigation=c.pageOptions.size?[...new Set(pages.map(p=>p.group))].map(group=>{
+        const items=pages.filter(p=>p.group===group);
+        return `<li class="nav-group"><details${items.includes(page)?' open':''}><summary>${esc(items[0].section)}</summary><ul>${items.map(navLink).join('')}</ul></details></li>`;
+    }).join(''):pages.map(navLink).join('');
+    let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
     const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
     // The article fragment is the only unsescaped value: it came from
     // the sanitized Markdown AST, not directly from source text.
     const html = stringify.stringify(page.tree);
     return renderDocument({
         head: `<title>${esc(page.title+' | '+c.title)}</title><link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#content">Skip to content</a><header><a href="${esc(c.base)}">${esc(c.title)}</a></header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="content"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+pages[current-1].title):''}${current<pages.length-1?link(pages[current+1],pages[current+1].title+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${esc(c.title)}</a></header><div class="layout"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside></div>`
     });
 }
 async function prepare(config,cwd) {
@@ -93,30 +101,44 @@ async function prepare(config,cwd) {
     const files=await inventory(c.source);
     const pages=[],assets=new Map(),names=new Set(),sourceMap=new Map(),routes=new Map();
     const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
-    reserve('_lume/site.css'); reserve(marker); reserve('.nojekyll');reserve('404.html');reserve('manifest.json');
+    reserve('_lume/site.css'); reserve(marker); reserve('.nojekyll');reserve('404.html');reserve('manifest.json');reserve('redirects.json');
     for(const file of files) {
         if(file.toLowerCase().endsWith('.md')) {
-            const route=routeOf(file);reserve(route.slice(1)+'index.html');
-            const tree=await parser.run(parser.parse(await readFile(path.join(c.source,file),'utf8')));
+            const option=c.pageOptions.get(file);
+            if(c.pageOptions.size&&!option)throw Error('Markdown file missing from navigation: '+file);
+            const route=option?.route??routeOf(file);reserve(route.slice(1)+'index.html');
+            const markdown=parser.parse(await readFile(path.join(c.source,file),'utf8'));
+            // The existing Lume.js manifest also generates a GitHub reading
+            // footer. Omit only the exact terminal marked paragraph.
+            const tail=markdown.children.slice(-4);
+            if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
+            const tree=await parser.run(markdown);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set();
             visit(tree,'element',(node,index,parent)=>{
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
+                // Migration mode preserves public heading fragments. Other
+                // sanitized IDs stay prefixed.
+                const heading=/^h[1-6]$/.test(node.tagName);
+                if(heading&&c.headingIds==='github'&&typeof node.properties.id==='string')
+                    node.properties.id=node.properties.id.replace(/^user-content-/,'');
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
-                if(/^h[1-6]$/.test(node.tagName)){
+                if(heading){
                     if(node.tagName==='h1'&&first){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
                     else{if(node.tagName==='h1')node.tagName='h2';headings.push({id,text:textOf(node)});}
                 }
             });
-            const page={file,route,title,tree,ids,headings};
+            const page={file,route,title,tree,ids,headings,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {reserve(file);assets.set('/'+file,'/'+file);}
         else throw new Error('Unsupported content file: '+file);
     }
-    if(!routes.has('/'))throw new Error('Add index.md or README.md at the source root');
-    pages.sort((a,b)=>a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
+    if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root':'Entry route not found: '+c.entry);
+    if(c.pageOptions.size!==0&&c.pageOptions.size!==pages.length)throw Error('Navigation includes unavailable Markdown files');
+    pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
+    const redirects=resolveRedirects(c,routes,reserve);
     const origin='https://docs.invalid';
     for(const page of pages)visit(page.tree,'element',node=>{
         const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
@@ -138,12 +160,24 @@ async function prepare(config,cwd) {
         }
         const dest=sourceMap.get(pathname)||routes.get(pathname);
         if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,pathname);return;}
-        if(dest){const id=fragment?'user-content-'+fragment:'';if(id&&!dest.ids.has(id))fail();node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
+        if(dest){const id=fragment?(c.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id))fail();node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
         if(assets.has(pathname)&&!fragment){node.properties[prop]=href(c.base,pathname);return;}
         if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
         fail();
     });
-    return {c,pages,assets};
+    return {c,pages,assets,redirects};
+}
+// Only redirect pages use a script, to preserve an incoming old fragment.
+// Restrict CSP to that exact script; the meta refresh and link work without it.
+function redirectPage(target){
+    const [route,fragment='']=target.split('#');
+    const json=v=>JSON.stringify(v).replace(/</g,'\\u003c');
+    const script=`location.replace(${json(route)}+(location.hash||${json(fragment?'#'+fragment:'')}));`;
+    const hash=createHash('sha256').update(script).digest('base64');
+    return renderDocument({
+        head:`<title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(route)}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,
+        body:`<main><h1>Page moved</h1><a href="${escapeHtml(target)}">Continue to documentation</a></main>`
+    });
 }
 export async function check(config={},cwd=process.cwd()) {
     const {pages,assets}=await prepare(config,cwd);
@@ -160,7 +194,7 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets} = await prepare(config,cwd);
+        const {pages,assets,redirects} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
@@ -171,8 +205,12 @@ export async function build(config={},cwd=process.cwd()) {
         for(const [f] of assets){const dest=path.join(stage,f.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(path.join(c.source,f.slice(1)),dest);}
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
         await write('manifest.json',JSON.stringify(pages.map(({route,title,headings})=>({route,title,headings})),null,2)+'\n');
+        if(redirects.length){
+            await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
+            for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(target));
+        }
         await write('.nojekyll','');await write(marker,markerText);
-        await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(c.base)}">Back to documentation</a></main>`}));
+        await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(href(c.base,c.entry))}">Back to documentation</a></main>`}));
         // Staging remains private until the static site is complete.
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);

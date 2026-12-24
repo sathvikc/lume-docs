@@ -6,7 +6,7 @@ Choose a source directory and output directory in `lume.config.mjs`. For a proje
 
 ## Links
 
-Use relative Markdown links. Missing pages and headings fail the build. Raw HTML is not rendered.
+Use relative Markdown links. Missing pages and headings fail the build. Arbitrary raw HTML is not rendered. Plain-text Markdown disclosures are supported.
 
 ## Existing GitHub documentation
 
@@ -16,5 +16,15 @@ commit SHA. List branch names to translate in `githubSource.refs`. Links to
 included pages stay local, and each page links to its original source.
 List intentionally omitted files in `githubSource.externalFiles` to link
 them at that exact commit. Missing links still fail the build.
+
+## Existing routes
+
+Set `entry` to the starting route (default `/`). An explicit
+`navigation` array of sections can specify each source file, route and
+navigation title. Use `headingIds: 'github'` only when preserving old
+heading bookmarks on pages without client scripts. The default prefixed
+IDs are safer for pages with custom scripts. Local `redirects` map old
+directory-style paths to existing routes or headings, with a script-free
+fallback.
 
 [Back to overview](index.md)

@@ -33,10 +33,10 @@ async function preview(c,port){
             if(await realpath(full)!==full||!(await lstat(full)).isFile())throw Error();
             const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
         }catch{res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:'<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>');}
-    }).listen(port,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:'+port+c.base));
+    }).listen(port,'127.0.0.1',()=>console.log('Preview: http://127.0.0.1:'+port+c.base.slice(0,-1)+c.entry));
 }
 try{
-    if(command==='--version')console.log('0.2.0');
+    if(command==='--version')console.log('0.3.0');
     else if(command==='init')await init();
     else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');}
     else if(command==='preview')await preview(await normalizeConfig(await config(),cwd),Number(process.argv[3]??4173));
