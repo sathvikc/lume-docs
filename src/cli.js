@@ -21,7 +21,7 @@ async function preview(c,port){
     if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
     const root=await realpath(c.outDir);
     if(root!==c.outDir||!await ownedOutput(root))throw new Error('Invalid build output');
-    const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
+    const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
     const server=createServer(async(req,res)=>{
         try{
             if(!['GET','HEAD'].includes(req.method)||!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)||!await ownedOutput(root))throw Error();
@@ -40,7 +40,7 @@ async function preview(c,port){
     return server;
 }
 try{
-    if(command==='--version')console.log('0.6.0');
+    if(command==='--version')console.log(JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
     else if(command==='init')await init();
     else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');}
     else if(command==='preview'){

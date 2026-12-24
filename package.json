@@ -1,6 +1,6 @@
 {
   "name": "lume-docs",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "description": "Build a static documentation site from Markdown.",
   "engines": {

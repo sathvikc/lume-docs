@@ -278,7 +278,7 @@ test('collection theme inherits defaults and layers CSS in the documented order'
 test('watched preview builds initially, updates safely, keeps last good output and applies repaired edits',async t=>{
     const {root,set}=await fixture(t);
     const conf=path.join(root,'lume.config.mjs');
-    await writeFile(conf,"export default {base:'/project/',theme:{css:'theme.css'}}");
+    await writeFile(conf,"export default {base:'/project/',search:true,theme:{css:'theme.css'}}");
     await writeFile(path.join(root,'theme.css'),'body{color:green}');
     const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
     const child=spawn(process.execPath,[cli,'preview','--watch','4198'],{cwd:root,stdio:['ignore','pipe','pipe']});
@@ -302,15 +302,20 @@ test('watched preview builds initially, updates safely, keeps last good output a
     // The lock goes away without another content edit. The pending snapshot must rebuild.
     await until(()=>logs.match(/Preview rebuilt/g)?.length===2);
     assert.match(await page(),/Updated/);
+    const searchHttp=async()=>{const r=await fetch('http://127.0.0.1:4198/project/_search/');assert.equal(r.status,200);return r.text();};
+    assert.match(await searchHttp(),/Updated/);
     const good=await page();
     await set('index.md','# Invalid\n\n[Missing](missing.md)');
     await until(()=>logs.includes('Preview rebuild failed'));
     assert.equal(await page(),good);
+    assert.doesNotMatch(await searchHttp(),/>Invalid<\/a>/);
     await new Promise(r=>setTimeout(r,1200));
     assert.equal(logs.match(/Preview rebuild failed/g)?.length,1);
     await set('index.md','# Repaired');
     await until(()=>logs.match(/Preview rebuilt/g)?.length===3);
     assert.match(await page(),/Repaired/);
+    assert.match(await searchHttp(),/Repaired/);
+    assert.doesNotMatch(await searchHttp(),/>Updated<\/a>/);
     await writeFile(path.join(root,'theme.css'),'body{color:blue}');
     await until(()=>logs.match(/Preview rebuilt/g)?.length===4);
     const updated=await page();assert.notEqual(updated,good);
@@ -461,4 +466,32 @@ test('nested navigation preserves depth-first reading order and expands active a
     let deep={file:'index.md'};for(let n=0;n<9;n++)deep={title:'Depth',pages:[deep]};
     await assert.rejects(check({navigation:[deep]},root),/eight levels/);
     await assert.rejects(check({navigation:[{title:'Dup',pages:[{file:'index.md'},{title:'Nested',pages:[{file:'index.md'}]}]}]},root),/duplicate/);
+});
+
+test('local search is opt-in, scoped, escaped, and preserves static heading destinations',async t=>{
+    const {root,set}=await fixture(t);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    await build({},root);
+    await assert.rejects(read('_search/index.html'),/ENOENT/);
+    await set('guide/setup.md','# Setup\n\n## Run & \<script>\n\n## Run & \<script>');
+    // Remove the old heading link; use the actual generated IDs to check results.
+    await set('index.md','# Home\n\n[Guide](guide/setup.md)');
+    await mkdir(path.join(root,'old'));await writeFile(path.join(root,'old/index.md'),'# Old only\n\n## Legacy');
+    const cfg={base:'/project/',search:true,entry:'/current/',collections:[
+        {label:'Current',source:'docs',entry:'/current/'},{label:'Old',source:'old',entry:'/old/'}]};
+    await build(cfg,root);
+    const current=await read('current/_search/index.html'),old=await read('old/_search/index.html');
+    assert.match(current,/Search Current/);assert.doesNotMatch(current,/Old only/);
+    assert.match(old,/Legacy/);assert.doesNotMatch(old,/Setup/);
+    assert.match(current,/Content-Security-Policy/);assert.match(current,/src="\/project\/_lume\/search.js"/);
+    const manifest=JSON.parse(await read('manifest.json'));
+    const guide=manifest.find(p=>p.route==='/current/guide/setup/');
+    for(const h of guide.headings)assert.ok(current.includes('/project/current/guide/setup/#'+encodeURIComponent(h.id)));
+    assert.doesNotMatch(current,/<script>.*<\/script>/);
+    const page=await read('current/index.html');
+    assert.match(page,/href="\/project\/current\/_search\/"/);assert.doesNotMatch(page,/<script/);
+    await build({...cfg,collections:[cfg.collections[0],{...cfg.collections[1],search:false}]},root);
+    await assert.rejects(read('old/_search/index.html'),/ENOENT/);
+    await set('_search.md','# Collision');await assert.rejects(check(cfg,root),/Output collision/);
+    await assert.rejects(check({search:'yes'},root),/search must be/);
 });

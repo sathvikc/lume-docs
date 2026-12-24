@@ -203,6 +203,10 @@ or ordered array of paths. No client JavaScript is added.
 
 ## Status
 
-0.5.0 adds theme customization with shared and per-collection defaults. 0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. Search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
+0.5.0 adds theme customization with shared and per-collection defaults. 0.4.0 combines independent version collections, with a script-free version chooser. 0.3.0 added explicit navigation, routes and legacy directory redirects for existing documentation sites. 0.2.0 added pinned GitHub sources. The site builds its own three guides with `npm run build`. 0.9.0 adds optional local title/heading search. Full-text search, plugins, live reload and full theme replacement are not implemented yet. See [the research blueprint](docs/design/BLUEPRINT.md).
 
 Lume-SSR 0.1.1 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; it is used only during generation. See [the decision record](docs/design/DECISIONS.md).
+
+### Local search
+
+Set `search: true` to add a Search link and a searchable list of page titles and section headings. For versioned collections, searches stay within the current collection. A collection can override the site setting with `search: false`. Search needs no server, extra package or network request beyond the generated static page and its small script. Readers without JavaScript can still browse every indexed link. The search page asks crawlers not to index it; public reading pages remain script-free. It is a literal case-insensitive, normalized substring lookup (all whitespace-separated terms must match), not full-text, fuzzy or semantic search. Clear restores the complete list. A collection with over 20,000 entries or 4 MiB of generated link markup fails the build rather than silently omitting entries. Split the collection or disable search for large sites. The search output is public, just like the docs it links to; do not include private material in a public source.

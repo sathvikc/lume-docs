@@ -11,7 +11,8 @@ import { createRequire } from 'node:module';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import { visit } from 'unist-util-visit';
-import { build } from '../../src/index.js';
+import { pathToFileURL } from 'node:url';
+const {build}=await import(process.env.LUME_INSTALLED_ENTRY?pathToFileURL(process.env.LUME_INSTALLED_ENTRY):new URL('../../src/index.js',import.meta.url));
 
 const sources=[
     {repo:'withastro/starlight',ref:'4b250bebc7146f03b176b48d500cef94f449d1e0',prefix:'docs/src/content/docs/',site:'https://starlight.astro.build/',license:'385b09dbf084027aa08be278f255975d5fd27406',section:'Reference',pages:[
@@ -62,7 +63,7 @@ async function browserCheck(root,base,nav){
             const pathname=new URL(req.url,'http://localhost').pathname;
             const file=pathname.slice(base.length)+(pathname.endsWith('/')?'index.html':'');
             if(!pathname.startsWith(base)||file.includes('..'))throw Error('invalid path');
-            res.setHeader('Content-Type',file.endsWith('.css')?'text/css':'text/html');
+            res.setHeader('Content-Type',file.endsWith('.css')?'text/css':file.endsWith('.js')?'text/javascript':'text/html');
             res.end(await readFile(path.join(root,'dist-docs',file)));
         }catch{res.statusCode=404;res.end('Not found');}
     });
@@ -87,7 +88,18 @@ async function browserCheck(root,base,nav){
                 await page.keyboard.press('Tab');
                 assert.equal(await page.locator(':focus').textContent(),'Skip to content');
             }
+            await page.getByRole('banner').getByRole('link',{name:'Search',exact:true}).click();
+            assert.ok(await page.locator('#search-results a').count()>=nav.length);
+            assert.equal(await page.locator('#search-controls').isVisible(),false);
             await ctx.close();
+            const js=await browser.newPage({viewport:{width,height:720}});
+            await js.goto(origin+base.slice(0,-1)+nav[0].route);
+            await js.getByRole('banner').getByRole('link',{name:'Search',exact:true}).click();
+            const q=js.locator('#search-query');await q.fill(nav[0].title);
+            assert.ok(await js.locator('#search-results li:visible').count()>0);
+            await q.fill('no-such-heading-982345');assert.equal(await js.locator('#search-results li:visible').count(),0);
+            await js.getByRole('button',{name:'Clear'}).click();assert.ok(await js.locator('#search-results li:visible').count()>=nav.length);
+            await js.close();
         }
     }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
@@ -105,7 +117,7 @@ for(const source of sources){
             nav.push({file,route:route(file),title});
         }
         for(const base of ['/','/test/']){
-            const config={frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:source.repo==='vuejs/vitepress'?[{title:'Guide',pages:nav.slice(0,2)},{title:'Reference',pages:[{title:'Default Theme',pages:nav.slice(2)}]}]:[{title:source.section,pages:nav}]};
+            const config={search:true,frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:source.repo==='vuejs/vitepress'?[{title:'Guide',pages:nav.slice(0,2)},{title:'Reference',pages:[{title:'Default Theme',pages:nav.slice(2)}]}]:[{title:source.section,pages:nav}]};
             const result=await build(config,root);
             assert.equal(result.pages,nav.length);
             const manifest=JSON.parse(await readFile(path.join(root,'dist-docs/manifest.json'),'utf8'));

@@ -18,6 +18,7 @@ import details from './details.js';
 import { mergeTheme, prepareTheme } from './theme.js';
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
+import { searchRoute, renderSearch } from './search.js';
 
 const parser = unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize);
 const stringify = unified().use(rehypeStringify);
@@ -61,9 +62,10 @@ async function normalizeSingle(config={}, cwd=process.cwd()) {
     const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
+    if(config.search!==undefined&&typeof config.search!=='boolean')throw Error('search must be true or false');
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,githubSource,theme,frontmatter,...options};
+    return {root,source,outDir,base,title,siteUrl,githubSource,theme,frontmatter,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -72,13 +74,13 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter};
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
     const labels=new Set(), collections=[];
     for(const item of config.collections){
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
+            githubSource:item.githubSource,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
         if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
             throw Error('Collection source directories must not overlap');
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
@@ -133,7 +135,7 @@ function layout(c,page,pages,collections) {
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return renderDocument({
         head: `<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(new URL(page.route.slice(1),c.siteUrl).href)}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${theme.toc?'':' no-toc'}"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}</main>${theme.toc?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${theme.toc?'':' no-toc'}"><nav aria-label="Documentation"><ul>${navigation}</ul></nav><main id="${esc(skipId)}"><article><h1>${esc(page.title)}</h1>${html}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${theme.pager?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}</main>${theme.toc?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -242,10 +244,17 @@ async function prepare(config,cwd) {
         }
     }
     const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes));
+    const searches=[];
+    for(const group of collections)if(group.c.search){
+        const route=searchRoute(group.c);
+        if(c.collections&&[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()))!==group.c)throw Error('Search route outside collection: '+route);
+        reserve(route.slice(1)+'index.html');searches.push({route,html:await renderSearch(group.c,group.pages)});
+    }
+    if(searches.length)reserve('_lume/search.js');
     const redirects=resolveRedirects(c,allRoutes,reserve);
     const pages=collections.flatMap(group=>group.pages);
     const assets=collections.flatMap(group=>[...group.assets.values()]);
-    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets};
+    return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches};
 }
 // Only redirect pages use a script, to preserve an incoming old fragment.
 // Restrict CSP to that exact script; the meta refresh and link work without it.
@@ -274,7 +283,7 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects,collections,unavailableLinks,themeAssets} = await prepare(config,cwd);
+        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches} = await prepare(config,cwd);
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
@@ -284,6 +293,8 @@ export async function build(config={},cwd=process.cwd()) {
         for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections));
         for(const asset of assets){const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
+        for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
+        if(searches.length)await write('_lume/search.js',await readFile(fileURLToPath(new URL('./search-client.js',import.meta.url))));
         await write('_lume/site.css',await readFile(fileURLToPath(new URL('./theme.css',import.meta.url))));
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){

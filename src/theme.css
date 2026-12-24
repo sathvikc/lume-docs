@@ -29,3 +29,11 @@ header>a{min-width:0;overflow-wrap:anywhere}
 
 /* Nested disclosure groups use the same native keyboard interaction at every level. */
 .nav-group .nav-group{margin-bottom:.35rem}.nav-group summary{display:list-item;overflow-wrap:anywhere}.nav-group .nav-group ul{padding-inline-start:.5rem}
+
+/* Search stays on a dedicated page; reading pages need no script. */
+.search-page{max-width:var(--lume-content-width,760px);margin:auto;padding:1rem}
+.search-page label{display:block;font-weight:650}.search-controls{display:flex;gap:.5rem;flex-wrap:wrap}
+.search-controls input,.search-controls button{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--muted);border-radius:.3rem;padding:.5rem;max-width:100%}
+.search-controls input{flex:1;min-width:0}.search-controls button{cursor:pointer}
+.search-controls :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.search-page li{padding:.25rem 0}.search-page li span{color:var(--muted)}header .search-link{font-size:1rem;color:var(--accent);text-decoration:underline}
