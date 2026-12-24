@@ -438,3 +438,27 @@ test('opt-in frontmatter supplies escaped page title and description without cha
     await build({},root);
     assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/ordinary rule/);
 });
+
+test('nested navigation preserves depth-first reading order and expands active ancestors',async t=>{
+    const {root}=await fixture(t);
+    const navigation=[{title:'Guide <x>',pages:[{file:'index.md'}, {title:'Section',pages:[{title:'Deep',pages:[{file:'guide/setup.md',title:'Setup override'}]}]}]}];
+    const cfg={navigation,base:'/project/'};
+    await build(cfg,root);
+    const html=await readFile(path.join(root,'dist-docs/guide/setup/index.html'),'utf8');
+    assert.match(html,/<details open><summary>Guide &lt;x&gt;<\/summary>/);
+    assert.match(html,/<details open><summary>Section<\/summary>/);
+    assert.match(html,/<details open><summary>Deep<\/summary>/);
+    assert.match(html,/href="\/project\/guide\/setup\/" aria-current="page">Setup override/);
+    const start=await readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    assert.match(start,/<details><summary>Section<\/summary>/);
+    assert.match(start,/Setup override →/);
+    navigation[0].pages[1].open=true;
+    await build(cfg,root);
+    assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/<details open><summary>Section<\/summary>/);
+    await assert.rejects(check({navigation:[{title:'Sparse',pages:Array(1)}]},root),/Invalid/);
+    const cycle={title:'Cycle',pages:[]};cycle.pages.push(cycle);
+    await assert.rejects(check({navigation:[cycle]},root),/Cyclic/);
+    let deep={file:'index.md'};for(let n=0;n<9;n++)deep={title:'Depth',pages:[deep]};
+    await assert.rejects(check({navigation:[deep]},root),/eight levels/);
+    await assert.rejects(check({navigation:[{title:'Dup',pages:[{file:'index.md'},{title:'Nested',pages:[{file:'index.md'}]}]}]},root),/duplicate/);
+});

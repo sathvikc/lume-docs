@@ -118,3 +118,24 @@ tags, anchors/aliases, non-mappings and oversized metadata rather than expanding
 untrusted YAML. No custom templates, HTML, JS, route or sidebar metadata is executed.
 Real-project links and unsupported structures must be accounted for by the adopter,
 not silently bypassed in the core link graph.
+
+## 0.8.0 — nested navigation
+
+The [VitePress sidebar](https://vitepress.dev/reference/default-theme-sidebar)
+and [Starlight sidebar](https://starlight.astro.build/guides/sidebar/) support
+nested groups and title fallbacks. Reuse our existing pages array instead of
+adding a second navigation schema. Explicit routes and labels remain valid;
+omitted fields use existing route and title defaults. Group ancestors of the
+current page always open; authors may opt into open-by-default groups.
+Depth-first ordering keeps previous/next consistent with the sidebar.
+Reject cycles, duplicates, empty groups, malformed leaves and depth beyond
+eight. Native details keep navigation available without JavaScript.
+The explicit list remains complete, local and validated; automatic directory
+groups and external sidebar links are intentionally separate future work.
+
+The external verifier now adds VitePress's pinned Nav and Sidebar reference
+pages and follows the actual Reference / Default Theme subgroup pattern
+described by the pinned Sidebar page, alongside the two Guide pages.
+It is a manually adapted subset, not a lossless importer or claim of full
+VitePress compatibility. Source hashes and MIT license are verified at run
+time; no upstream prose is committed.

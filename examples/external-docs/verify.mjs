@@ -20,7 +20,9 @@ const sources=[
     ]},
     {repo:'vuejs/vitepress',ref:'82705dd4c47e349ca05fab497283b5fa618f43b7',prefix:'docs/en/',site:'https://vitepress.dev/',license:'93a897153237ffe428d1b9ad5660a22e9e0b9ca9',section:'Guide',pages:[
         ['guide/routing.md','88387aa8e41bfb64861b13fbee2ebd72df7f35d7','Routing'],
-        ['guide/asset-handling.md','76b0c1c49b7965f780d7653217bb09e6ce3049a5','Asset Handling']
+        ['guide/asset-handling.md','76b0c1c49b7965f780d7653217bb09e6ce3049a5','Asset Handling'],
+        ['reference/default-theme-nav.md','02caac4154dd32ab5dac59f837b93dd4cd759113','Nav'],
+        ['reference/default-theme-sidebar.md','559cd61d6c15ca84f79974bea7278c66ba4b0e6f','Sidebar']
     ]}
 ];
 const fetchPinned=(source,file,sha)=>{
@@ -77,7 +79,9 @@ async function browserCheck(root,base,nav){
                 const url=origin+base.slice(0,-1)+item.route;
                 assert.equal((await page.goto(url)).status(),200);
                 assert.equal(await page.locator('h1').textContent(),item.title);
-                assert.equal(await page.locator('nav[aria-label="Documentation"] a[aria-current="page"]').count(),1);
+                const current=page.locator('nav[aria-label="Documentation"] a[aria-current="page"]');
+                assert.equal(await current.count(),1);
+                assert.ok(await current.evaluate(a=>{for(let n=a.parentElement;n;n=n.parentElement)if(n.tagName==='DETAILS'&&!n.open)return false;return true;}));
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'page overflow');
                 assert.equal(await page.locator('script').count(),0);
                 await page.keyboard.press('Tab');
@@ -101,9 +105,9 @@ for(const source of sources){
             nav.push({file,route:route(file),title});
         }
         for(const base of ['/','/test/']){
-            const config={frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:[{title:source.section,pages:nav}]};
+            const config={frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:source.repo==='vuejs/vitepress'?[{title:'Guide',pages:nav.slice(0,2)},{title:'Reference',pages:[{title:'Default Theme',pages:nav.slice(2)}]}]:[{title:source.section,pages:nav}]};
             const result=await build(config,root);
-            assert.equal(result.pages,2);
+            assert.equal(result.pages,nav.length);
             const manifest=JSON.parse(await readFile(path.join(root,'dist-docs/manifest.json'),'utf8'));
             for(const {route:r,title} of nav){
                 const entry=manifest.find(p=>p.route===r);

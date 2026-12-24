@@ -113,10 +113,9 @@ function layout(c,page,pages,collections) {
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
     const navLink=p=>`<li><a href="${esc(href(c.base,p.route))}"${p===page?' aria-current="page"':''}>${esc(p.navTitle??p.title)}</a></li>`;
-    const navigation=c.pageOptions.size?[...new Set(pages.map(p=>p.group))].map(group=>{
-        const items=pages.filter(p=>p.group===group);
-        return `<li class="nav-group"><details${items.includes(page)?' open':''}><summary>${esc(items[0].section)}</summary><ul>${items.map(navLink).join('')}</ul></details></li>`;
-    }).join(''):pages.map(navLink).join('');
+    const byFile=new Map(pages.map(p=>[p.file,p]));
+    const groupLink=g=>`<li class="nav-group"><details${g.open||current>=g.start&&current<g.end?' open':''}><summary>${esc(g.title)}</summary><ul>${g.children.map(item=>item.children?groupLink(item):navLink(byFile.get(item.file))).join('')}</ul></details></li>`;
+    const navigation=c.navigation.length?c.navigation.map(groupLink).join(''):pages.map(navLink).join('');
     const versions=collections.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${collections.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
@@ -171,7 +170,7 @@ async function collect(c,reserve) {
                 }
             });
             title=metadata.title??title;
-            const page={file,route,title,description:metadata.description,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,section:option?.section,rank:option?.rank,group:option?.group};
+            const page={file,route,title,description:metadata.description,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(imageTypes.test(file)||/\.(pdf|txt)$/i.test(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);

@@ -11,15 +11,28 @@ export function normalizeSiteOptions(config) {
     if(!['safe','github'].includes(headingIds))throw Error('headingIds must be safe or github');
     const sections=config.navigation;
     const pageOptions=new Map();
+    const navigation=[];
     if(sections!==undefined){
         if(!Array.isArray(sections)||!sections.length)throw Error('navigation requires nonempty sections');
-        for(const [group,section] of sections.entries()){
-            if(!section||!nonempty(section.title)||!Array.isArray(section.pages)||!section.pages.length)throw Error('Invalid navigation section');
-            for(const page of section.pages){
-                if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||!routePath(page.route)||!nonempty(page.title)||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
-                pageOptions.set(page.file,{route:page.route,title:page.title,section:section.title,rank:pageOptions.size,group});
-            }
+        const active=new Set();
+        function group(section,depth){
+            if(depth>8)throw Error('Navigation groups may be at most eight levels deep');
+            if(!section||!nonempty(section.title)||!Array.isArray(section.pages)||!section.pages.length||section.file!==undefined||section.route!==undefined||
+                (section.open!==undefined&&typeof section.open!=='boolean'))throw Error('Invalid navigation section');
+            if(active.has(section))throw Error('Cyclic navigation group');
+            active.add(section);
+            const start=pageOptions.size;
+            const children=Array.from(section.pages,page=>{
+                if(page&&page.pages!==undefined)return group(page,depth+1);
+                if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||
+                    (page.route!==undefined&&!routePath(page.route))||(page.title!==undefined&&!nonempty(page.title))||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
+                pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size});
+                return {file:page.file};
+            });
+            active.delete(section);
+            return {title:section.title,open:section.open??false,children,start,end:pageOptions.size};
         }
+        for(const section of sections)navigation.push(group(section,1));
     }
     const redirects=config.redirects??{};
     if(!redirects||typeof redirects!=='object'||Array.isArray(redirects))throw Error('redirects must be an object');
@@ -36,7 +49,7 @@ export function normalizeSiteOptions(config) {
         if(unavailableLinks.has(key))throw Error('Duplicate unavailable link: '+link.href);
         unavailableLinks.set(key,{file:link.file,href:link.href});
     }
-    return {entry,headingIds,pageOptions,redirects,unavailableLinks};
+    return {entry,headingIds,pageOptions,navigation,redirects,unavailableLinks};
 }
 
 export function resolveRedirects(c,routes,reserve){

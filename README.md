@@ -78,6 +78,24 @@ navigation: [{
 redirects: { '/old-install/': '/docs/install/' }
 ```
 
+Groups can contain pages or more groups (up to eight group levels). A page
+only needs its Markdown filename when its generated route and page title are
+fine. For example:
+
+```js
+navigation: [{
+  title: 'Reference',
+  pages: [
+    { file: 'reference/index.md' },
+    { title: 'Default Theme', pages: [{ file: 'reference/sidebar.md' }] }
+  ]
+}]
+```
+
+The current page's groups open automatically. Set `open: true` on a group to
+start it open on other pages as well. Pager order follows the nested list
+from top to bottom. Navigation still lists each page exactly once.
+
 Routes and redirect targets must be local directory-style paths, and
 redirects cannot overwrite pages or point to missing sections. The default
 heading IDs use the sanitizer's prefix. Choose `github` only to preserve

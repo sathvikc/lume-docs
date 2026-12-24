@@ -26,3 +26,6 @@ header>a{min-width:0;overflow-wrap:anywhere}
 .site-footer{border-bottom:0;border-top:1px solid var(--line);color:var(--muted)}
 .layout.no-toc{grid-template-columns:var(--lume-sidebar-width,230px) minmax(0,var(--lume-content-width,760px))}
 @media(max-width:900px){.layout.no-toc{grid-template-columns:180px minmax(0,1fr)}}
+
+/* Nested disclosure groups use the same native keyboard interaction at every level. */
+.nav-group .nav-group{margin-bottom:.35rem}.nav-group summary{display:list-item;overflow-wrap:anywhere}.nav-group .nav-group ul{padding-inline-start:.5rem}
