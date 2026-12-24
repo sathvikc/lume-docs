@@ -475,7 +475,7 @@ the original order; the no-JavaScript list is unchanged. No index changes or
 new dependencies. The confirmation top-one count improved 9 to 11 of
 16 positive tasks; top-five remained 12 of 16. The body-text queries
 still failed. Do not represent this as full text or fuzzy search. See the
-[search evidence](../../benchmark/search/README.md) in the checkout.
+[search evidence](https://github.com/sathvikc/lume-docs/blob/89b2aaf6686bf974023d76be8dade50747b3336e/benchmark/search/README.md) in the checkout.
 
 
 ## 0.21.0 — optional prose lookup without a separate engine
