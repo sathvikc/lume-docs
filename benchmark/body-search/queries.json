@@ -1,0 +1,669 @@
+[
+  {
+    "id": "d01",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "api",
+    "q": "withPlugins()",
+    "targets": [
+      [
+        "api/addons/withPlugins/"
+      ]
+    ]
+  },
+  {
+    "id": "d02",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "garbage collected",
+    "targets": [
+      [
+        "api/addons/bindLive/",
+        "What it does"
+      ]
+    ]
+  },
+  {
+    "id": "d03",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "reverse order",
+    "targets": [
+      [
+        "guides/cleanup-and-dispose/",
+        "An array"
+      ],
+      [
+        "guides/cleanup-and-dispose/",
+        "createCleanupGroup()"
+      ]
+    ]
+  },
+  {
+    "id": "d04",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "localStorage",
+    "targets": [
+      [
+        "api/addons/persist/"
+      ],
+      [
+        "guides/security/"
+      ],
+      [
+        "tutorials/build-todo-app/"
+      ]
+    ]
+  },
+  {
+    "id": "d05",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "prototype constructor dropped",
+    "targets": [
+      [
+        "guides/security/",
+        "Prototype pollution"
+      ]
+    ]
+  },
+  {
+    "id": "d06",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "empty number input",
+    "targets": [
+      [
+        "guides/two-way-binding/",
+        "Numbers"
+      ]
+    ]
+  },
+  {
+    "id": "d07",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "modifier key click",
+    "targets": [
+      [
+        "guides/routing/",
+        "Paths with the History API"
+      ]
+    ]
+  },
+  {
+    "id": "d08",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "store outside DOM",
+    "targets": [
+      [
+        "api/addons/bindLive/",
+        "Example"
+      ]
+    ]
+  },
+  {
+    "id": "d09",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "no storage warning",
+    "targets": [
+      [
+        "api/addons/persist/",
+        "Details"
+      ]
+    ]
+  },
+  {
+    "id": "d10",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "circular references",
+    "targets": [
+      [
+        "api/addons/persist/",
+        "Details"
+      ]
+    ]
+  },
+  {
+    "id": "d11",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "api",
+    "q": "classToggle()",
+    "targets": [
+      [
+        "api/handlers/classToggle/"
+      ]
+    ]
+  },
+  {
+    "id": "d12",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "heading",
+    "q": "Radio buttons",
+    "targets": [
+      [
+        "guides/two-way-binding/",
+        "Radio buttons"
+      ]
+    ]
+  },
+  {
+    "id": "d13",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "source side effect free",
+    "targets": [
+      [
+        "guides/installation/",
+        "From npm"
+      ]
+    ]
+  },
+  {
+    "id": "d14",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/1.0/",
+    "kind": "api",
+    "q": "isReactive()",
+    "targets": [
+      [
+        "api/core/isReactive/"
+      ]
+    ]
+  },
+  {
+    "id": "d15",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/1.0/",
+    "kind": "negative",
+    "q": "bindLive",
+    "targets": []
+  },
+  {
+    "id": "d16",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "negative",
+    "q": "zebra moon adapter",
+    "targets": []
+  },
+  {
+    "id": "d17",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "typo",
+    "q": "bindLvie",
+    "targets": [
+      [
+        "api/addons/bindLive/"
+      ]
+    ]
+  },
+  {
+    "id": "d18",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "Node workers",
+    "targets": [
+      [
+        "guides/universal-core/"
+      ]
+    ]
+  },
+  {
+    "id": "d19",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "when keys change",
+    "targets": [
+      [
+        "api/core/effect/"
+      ]
+    ]
+  },
+  {
+    "id": "d20",
+    "split": "dev",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "client disconnect",
+    "targets": [
+      [
+        "docs/extending/",
+        "Server integration"
+      ],
+      [
+        "docs/portability/",
+        "Native Fetch servers"
+      ],
+      [
+        "docs/api-reference/"
+      ]
+    ]
+  },
+  {
+    "id": "d21",
+    "split": "dev",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "ambient global namespace",
+    "targets": [
+      [
+        "docs/api-reference/",
+        "Classic pragma"
+      ]
+    ]
+  },
+  {
+    "id": "d22",
+    "split": "dev",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "globally before validation",
+    "targets": [
+      [
+        "docs/api-reference/",
+        "use(plugin) / unuse(name)"
+      ]
+    ]
+  },
+  {
+    "id": "d23",
+    "split": "dev",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "heading",
+    "q": "Native Fetch servers",
+    "targets": [
+      [
+        "docs/portability/",
+        "Native Fetch servers"
+      ]
+    ]
+  },
+  {
+    "id": "d24",
+    "split": "dev",
+    "corpus": "release",
+    "scope": "/docs/2.7/",
+    "kind": "negative",
+    "q": "zebra moon adapter",
+    "targets": []
+  },
+  {
+    "id": "h01",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "attribute removed old listener",
+    "targets": [
+      [
+        "api/addons/bindLive/",
+        "What it does"
+      ]
+    ]
+  },
+  {
+    "id": "h02",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "detach listeners unbind",
+    "targets": [
+      [
+        "api/handlers/on/",
+        "Cleanup"
+      ],
+      [
+        "guides/cleanup-and-dispose/",
+        "Listeners from on()"
+      ],
+      [
+        "api/addons/bindLive/",
+        "Returns"
+      ]
+    ]
+  },
+  {
+    "id": "h03",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "read after await",
+    "targets": [
+      [
+        "guides/core-concepts/",
+        "Effects"
+      ],
+      [
+        "api/core/effect/",
+        "Tracking reads"
+      ]
+    ]
+  },
+  {
+    "id": "h04",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "same derived value",
+    "targets": [
+      [
+        "guides/performance/",
+        "Derive expensive values once"
+      ]
+    ]
+  },
+  {
+    "id": "h05",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "code fn throws undefined",
+    "targets": [
+      [
+        "api/addons/computed/",
+        "How it updates"
+      ]
+    ]
+  },
+  {
+    "id": "h06",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "frozen plugin object",
+    "targets": [
+      [
+        "api/addons/withPlugins/",
+        "Hooks"
+      ]
+    ]
+  },
+  {
+    "id": "h07",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "same HTML file reloading",
+    "targets": [
+      [
+        "guides/routing/",
+        "Paths with the History API"
+      ]
+    ]
+  },
+  {
+    "id": "h08",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "input ignored dollar",
+    "targets": [
+      [
+        "guides/two-way-binding/",
+        "Paths"
+      ],
+      [
+        "guides/security/",
+        "Prototype pollution"
+      ]
+    ]
+  },
+  {
+    "id": "h09",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "writes one tick",
+    "targets": [
+      [
+        "guides/performance/",
+        "Batch related writes"
+      ]
+    ]
+  },
+  {
+    "id": "h10",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "modified array assigned",
+    "targets": [
+      [
+        "guides/lists/",
+        "Changing the list"
+      ],
+      [
+        "api/addons/persist/",
+        "Details"
+      ]
+    ]
+  },
+  {
+    "id": "h11",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "readable code min",
+    "targets": [
+      [
+        "guides/installation/",
+        "Using more than one entry point"
+      ]
+    ]
+  },
+  {
+    "id": "h12",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "body",
+    "q": "logged on every read",
+    "targets": [
+      [
+        "api/addons/debug/",
+        "createDebugPlugin()"
+      ]
+    ]
+  },
+  {
+    "id": "h13",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "api",
+    "q": "boolAttr()",
+    "targets": [
+      [
+        "api/handlers/boolAttr/"
+      ]
+    ]
+  },
+  {
+    "id": "h14",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "api",
+    "q": "isReactive()",
+    "targets": [
+      [
+        "api/addons/isReactive/"
+      ]
+    ]
+  },
+  {
+    "id": "h15",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "heading",
+    "q": "Multiple selects",
+    "targets": [
+      [
+        "guides/forms/",
+        "Multiple selects"
+      ]
+    ]
+  },
+  {
+    "id": "h16",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/2.7/",
+    "kind": "body",
+    "q": "other tabs storage",
+    "targets": [
+      [
+        "api/addons/persist/",
+        "Details"
+      ]
+    ]
+  },
+  {
+    "id": "h17",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/1.0/",
+    "kind": "negative",
+    "q": "withPlugins",
+    "targets": []
+  },
+  {
+    "id": "h18",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "negative",
+    "q": "kubernetes gpu helm",
+    "targets": []
+  },
+  {
+    "id": "h19",
+    "split": "confirm",
+    "corpus": "release",
+    "scope": "/docs/",
+    "kind": "typo",
+    "q": "hydarteState",
+    "targets": [
+      [
+        "api/addons/hydrateState/"
+      ]
+    ]
+  },
+  {
+    "id": "h20",
+    "split": "confirm",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "nonce unpredictable header",
+    "targets": [
+      [
+        "docs/api-reference/"
+      ]
+    ]
+  },
+  {
+    "id": "h21",
+    "split": "confirm",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "inert cloned later",
+    "targets": [
+      [
+        "docs/api-reference/"
+      ]
+    ]
+  },
+  {
+    "id": "h22",
+    "split": "confirm",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "ordinary functions layout",
+    "targets": [
+      [
+        "docs/extending/",
+        "Compose components"
+      ]
+    ]
+  },
+  {
+    "id": "h23",
+    "split": "confirm",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "body",
+    "q": "cancel arbitrary promises",
+    "targets": [
+      [
+        "docs/portability/",
+        "Native Fetch servers"
+      ]
+    ]
+  },
+  {
+    "id": "h24",
+    "split": "confirm",
+    "corpus": "ssr",
+    "scope": "/",
+    "kind": "negative",
+    "q": "android camera barcode",
+    "targets": []
+  }
+]
