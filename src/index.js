@@ -27,6 +27,7 @@ const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const contains = (a,b) => {const rel = path.relative(a,b);return rel === '' || (!rel.startsWith('..'+path.sep) && rel !== '..' && !path.isAbsolute(rel));};
 const exists = async p => {try{return await lstat(p);}catch(e){if(e.code==='ENOENT')return null;throw e;}};
+const canonicalIfPresent=async p=>{try{return await realpath(p);}catch(e){if(e.code==='ENOENT')return p;throw e;}};
 const imageTypes = /\.(png|jpe?g|gif|webp|avif|ico)$/i;
 
 export const defineConfig = config => config;
@@ -42,7 +43,7 @@ async function safePath(root, name) {
     return current;
 }
 
-async function normalizeSingle(config={}, cwd=process.cwd()) {
+async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const root = await realpath(cwd);
     const source = await safePath(root,config.source ?? 'docs');
     const outDir = await safePath(root,config.outDir ?? 'dist-docs');
@@ -66,7 +67,8 @@ async function normalizeSingle(config={}, cwd=process.cwd()) {
     if(config.search!==undefined&&typeof config.search!=='boolean')throw Error('search must be true or false');
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
-    const downloads=await prepareDownloads(config.downloads,{root,outDir,source,entry:options.entry,safePath,contains});
+    const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
+        sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
     return {root,source,outDir,base,title,siteUrl,githubSource,theme,downloads,frontmatter,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
@@ -77,16 +79,21 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
     const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,headingIds:config.headingIds,frontmatter:config.frontmatter,search:config.search};
-    const labels=new Set(), collections=[];
+    const labels=new Set(), collections=[], sourceRoots=[];
+    const root=await realpath(cwd);
+    // Resolve every source before reading any declared download. A collection
+    // may not expose another collection's documentation as a download.
     for(const item of config.collections){
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
             (item.noindex!==undefined&&typeof item.noindex!=='boolean'))throw Error('Each collection needs a unique label, source and entry');
+        const source=await canonicalIfPresent(await safePath(root,item.source));
+        if(sourceRoots.some(other=>contains(other,source)||contains(source,other)))throw Error('Collection source directories must not overlap');
+        sourceRoots.push(source);labels.add(item.label);
+    }
+    for(const item of config.collections){
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd);
-        if(collections.some(other=>contains(other.source,collection.source)||contains(collection.source,other.source)))
-            throw Error('Collection source directories must not overlap');
+            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
-        labels.add(item.label);
         collections.push({...collection,label:item.label,noindex:item.noindex??false,assetPrefix:collection.entry+'_assets/'});
     }
     const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects});

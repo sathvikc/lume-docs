@@ -619,3 +619,31 @@ test('downloads respect collection scopes, route collisions and opt-in landing l
     await assert.rejects(check({downloads:['samples/hello.py']},root),/collision/);
     await assert.rejects(check(cfg,root),/Asset link collision/);
 });
+
+test('all collection source roots are excluded before any source download is read',async t=>{
+    const {root,set}=await fixture(t);
+    await set('index.md','# Stable');
+    await mkdir(path.join(root,'next','nested'),{recursive:true});
+    await writeFile(path.join(root,'next','nested','index.md'),'# Next');
+    await writeFile(path.join(root,'next','nested','example.txt'),'inside next');
+    await writeFile(path.join(root,'docs','guide','source.txt'),'inside stable');
+    await mkdir(path.join(root,'docs-examples'));
+    await writeFile(path.join(root,'docs-examples','shared.py'),'print("shared")');
+    const stable={label:'Stable',source:'docs',entry:'/',downloads:['docs-examples/shared.py']};
+    const next={label:'Next',source:'next/nested',entry:'/next/',downloads:['docs-examples/shared.py']};
+    const cfg={collections:[stable,next]};
+    await build(cfg,root);
+    const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+    assert.equal(await read('_downloads/docs-examples/shared.py/source.txt'),'print("shared")');
+    assert.equal(await read('next/_downloads/docs-examples/shared.py/source.txt'),'print("shared")');
+    for(const [source,target] of [[stable,'next/nested/example.txt'],[next,'docs/guide/source.txt']]){
+        const bad={...source,downloads:[target]};
+        const collections=cfg.collections.map(item=>item===source?bad:item);
+        await assert.rejects(check({collections},root),/outside output and docs source/);
+        await assert.rejects(check({collections:[...collections].reverse()},root),/outside output and docs source/);
+    }
+    await symlink(path.join(root,'next'),path.join(root,'alias'));
+    await assert.rejects(check({collections:[stable,{...next,source:'alias/nested'}]},root),/Symlink/);
+    await assert.rejects(check({collections:[{...stable,downloads:['alias/nested/example.txt']},next]},root),/Symlink/);
+    await assert.rejects(check({collections:[stable,{...next,source:'docs/guide'}]},root),/must not overlap/);
+});

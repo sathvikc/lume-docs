@@ -1,14 +1,15 @@
 import path from 'node:path';
-import { lstat, readFile } from 'node:fs/promises';
+import { lstat, readFile, realpath } from 'node:fs/promises';
 
 // Publish source as inert text, never as a runnable document or script.
-export async function prepareDownloads(names,{root,outDir,source,entry,safePath,contains}){
+export async function prepareDownloads(names,{root,outDir,sources,entry,safePath,contains}){
     if(names===undefined)return [];
     if(!Array.isArray(names))throw Error('downloads must list individual public source files');
     const seen=new Set(), assets=[];
     for(const name of names){
         const file=await safePath(root,name);
-        if(contains(outDir,file)||contains(source,file)||seen.has(name.toLowerCase()))
+        const resolved=await realpath(file);
+        if(contains(outDir,resolved)||sources.some(source=>contains(source,resolved))||seen.has(name.toLowerCase()))
             throw Error('Download must be a distinct file outside output and docs source: '+name);
         seen.add(name.toLowerCase());
         const stat=await lstat(file);
