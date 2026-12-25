@@ -105,4 +105,17 @@ Custom renderers, general plugins and visual admin editing are not implemented.
 
 Use your browser's Print or Save as PDF command on a reading page. The default print style uses the paper width for the article, hides navigation controls, keeps text dark on a light background and wraps long code and table cells instead of clipping horizontally. Expand any optional examples you want included before printing.
 
+Tall diagrams may split across pages. If your `images/` directory is reserved for diagrams, this optional rule in your [custom theme CSS](#branding-and-page-regions) fits tall images into a 200 mm height limit for an A4-oriented print layout without changing the screen layout. Narrow the selector to your diagram files and adjust the limit for your paper size.
+
+```css
+@media print {
+  article img[src*="/images/"] {
+    max-height: 200mm;
+    width: auto;
+    height: auto;
+    break-inside: avoid-page;
+  }
+}
+```
+
 Your trusted custom CSS can override these rules with `@media print`. Review the browser preview, especially for very wide tables, long code, images or trusted demos. Print layout and PDF accessibility depend on the browser; Lume Docs does not create a PDF service or an entire printable book.

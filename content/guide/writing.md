@@ -163,6 +163,31 @@ Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or
 
 For source code outside the Markdown tree, use [explicit inert downloads](../examples/index.md#source-downloads). Keep secret or private files outside all publishing inputs.
 
+## Keep diagrams in sync
+
+Mermaid and Graphviz fences display as code, not drawings. Generate a local PNG with your diagram tool before building. Give the diagram useful alternative text, explain its important relationships nearby, and link to the full-size image for small screens.
+
+Keep one diagram source. For example, use trusted Graphviz DOT in `diagrams/flow.dot` outside the docs tree and create the output directory `docs/images/`:
+
+```sh
+dot -Tpng -Gdpi=144 -Gbgcolor=white diagrams/flow.dot -o docs/images/flow.png
+```
+
+Set `snippets: { flow: 'diagrams/flow.dot' }` in your config. In Markdown:
+
+````markdown
+![Client requests the API, which reads from the store](images/flow.png)
+
+[Open full-size diagram](images/flow.png)
+
+The API receives requests from the client and reads from the store.
+
+```dot snippet=flow
+```
+````
+
+Regenerate the PNG and check the description whenever the source changes, then run Lume Docs. The linked fence follows the source file, but Lume Docs does not run Graphviz or check whether the PNG is stale. Use reviewed local diagram input, not untrusted user diagrams, and keep important links as ordinary Markdown links rather than embedded image interactions. For tall drawings, see [printing diagrams](theme.md#print-a-documentation-page).
+
 ## Write occasional equations
 
 Lume Docs does not typeset LaTeX or raw MathML. For inline formulas, prefer readable plain text or Unicode; put an exact TeX expression in backticks. For longer formulas, a fenced `math` block preserves the source as selectable text, not a rendered equation.

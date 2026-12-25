@@ -676,3 +676,7 @@ Ordinary preview used the earlier constant error despite the generated static fa
 ## Occasional equations remain ordinary content
 
 Native math rendering needs a vetted TeX parser, deliberate MathML output validation and genuine accessibility evidence. Do not treat raw MathML as harmless HTML or enable a browser script/CDN by default. The installed baseline preserves a fenced TeX expression as text; the optional author-side PNG recipe for occasional formulas retains text alternatives and exact source. See the [writing guide](../../content/guide/writing.md#write-occasional-equations). Math-heavy sites should use semantic MathML-capable tools until a native integration can be demonstrated safely. No generator/dependency/version change.
+
+## Diagrams are local assets with a linked source
+
+Docusaurus Mermaid and Sphinx Graphviz provide specialized rendering, but the tested static docs use case does not require another parser. Use a trusted author-side PNG export, existing named snippets for the source, a nearby text explanation and a checked full-size link. Regeneration and text review belong in the author's build workflow; the generator does not infer image freshness from a code block. Real tall diagrams can split across printed pages, so offer a scoped A4-oriented custom print rule rather than changing every image's default layout. Keep the raw HTML/SVG policy and no-JavaScript reading unchanged. See the [writing guide](../../content/guide/writing.md#keep-diagrams-in-sync).
