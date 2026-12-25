@@ -1,10 +1,13 @@
 // GitHub-style alerts only. Work with parsed Markdown nodes, not HTML or
 // arbitrary directives. Check the original marker to distinguish escaped
 // text, code, reference links and same-line prose from real alert syntax.
+import {englishLabelProperties} from './language.js';
+
 const labels={NOTE:'Note',TIP:'Tip',IMPORTANT:'Important',WARNING:'Warning',CAUTION:'Caution'};
 export const calloutClasses=['lume-callout',...Object.keys(labels).map(key=>'lume-callout-'+key.toLowerCase())];
 
-export function convertCallouts(root,source){
+export function convertCallouts(root,source,c){
+    const properties=englishLabelProperties(c);
     for(const quote of root.children){
         if(quote.type!=='blockquote')continue;
         const first=quote.children[0], token=first?.children?.[0];
@@ -24,6 +27,6 @@ export function convertCallouts(root,source){
         // The body stays normal Markdown and the sanitizer/URL graph still
         // validate it. No generated IDs or active ARIA alert role.
         quote.data={hName:'aside',hProperties:{className:['lume-callout','lume-callout-'+kind.toLowerCase()],role:'note'}};
-        quote.children.unshift({type:'paragraph',children:[{type:'strong',children:[{type:'text',value:labels[kind]}]}]});
+        quote.children.unshift({type:'paragraph',children:[{type:'strong',data:{hProperties:properties},children:[{type:'text',value:labels[kind]}]}]});
     }
 }

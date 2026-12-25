@@ -66,7 +66,7 @@ export default {
 };
 ```
 
-Both options can be overridden independently per collection. If a site sets `dir: 'rtl'`, explicitly set `dir: 'ltr'` on a left-to-right collection. Use `versioned: false` for independent language sections, and link to their entries with your own theme links. The generated article declares its language and direction, and fenced code blocks retain left-to-right direction on RTL pages. Search results retain their collection's language and direction; the search interface and other built-in labels remain English.
+Both options can be overridden independently per collection. If a site sets `dir: 'rtl'`, explicitly set `dir: 'ltr'` on a left-to-right collection. Use `versioned: false` for independent language sections, and link to their entries with your own theme links. The generated article declares its language and direction, and fenced code blocks retain left-to-right direction on RTL pages. Search results retain their collection's language and direction. Generated English labels keep English language and left-to-right direction on non-English or RTL pages; the interface is not translated.
 
 This does not translate content, create locale routes automatically, mirror every detail of the layout or provide language-specific search stemming. Supply your own translated page titles and navigation labels. Check your theme visually with readers of the target language before publishing.
 

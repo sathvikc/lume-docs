@@ -137,8 +137,9 @@ function layout(c,page,pages,collections,legacyScript) {
     const versions=c.versioned!==false&&versionGroups.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
-        const label=group.c.label+(equivalent?'':' (introduction)');
-        return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}${languageAttributes(group.c,c)}>${esc(label)}</a></li>`;
+        const englishSuffix=englishAttribute(group.c);
+        const suffix=equivalent?'':englishSuffix?` <span${englishSuffix}>(introduction)</span>`:' (introduction)';
+        return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}${languageAttributes(group.c,c)}>${esc(group.c.label)}${suffix}</a></li>`;
     }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
     const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
@@ -174,7 +175,7 @@ async function collect(c,reserve) {
             // footer. Omit only the exact terminal marked paragraph.
             const tail=markdown.children.slice(-4);
             if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
-            if(c.callouts)convertCallouts(markdown,metadata.body);
+            if(c.callouts)convertCallouts(markdown,metadata.body,c);
             const tree=await markdownParser.run(markdown);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);

@@ -17,7 +17,11 @@ export function localizedDocument(c,parts){
     const html=renderDocument({...parts,lang:c.lang});
     return c.dir===undefined?html:html.replace(/^(<!DOCTYPE html>\n<html lang="[^"]+")>/,(_,opening)=>opening+' dir="'+c.dir+'">');
 }
-export function englishAttribute(c){return c.lang.split('-')[0]==='en'?'':' lang="en"';}
+// Mark generated English text only when its surrounding language or direction differs.
+export function englishLabelProperties(c){
+    return c.lang.split('-')[0]!=='en'||c.dir==='rtl'?{lang:'en',dir:'ltr'}:{};
+}
+export function englishAttribute(c){return englishLabelProperties(c).lang?' lang="en" dir="ltr"':'';}
 export function languageAttributes(c,parent){
     return (c.lang===parent.lang?'':' lang="'+c.lang+'"')+
         (c.dir===parent.dir?'':' dir="'+(c.dir??'ltr')+'"');

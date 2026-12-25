@@ -543,3 +543,9 @@ visual or assistive-technology behavior.
 **Alternatives:** An entire translation pipeline and language registry would add configuration and UI churn before anyone has demonstrated that need. Using CSS alone cannot convey reading direction when styles are unavailable. Do not introduce dependencies or change the vendor snapshot.
 
 **Tradeoff:** This is metadata and code-block direction, not a complete multilingual theme. English landmark labels, callout labels and search controls remain untranslated, and no browser or accessibility parity claim is made. Authors can provide separate collection labels, routes and theme links without requiring JavaScript.
+
+## 0.23.1: isolate generated English leaf labels
+
+**Decision:** On non-English or explicitly RTL documentation, mark the generated visible skip, search, source, browse, outline and callout labels and the English version fallback suffix `lang="en" dir="ltr"`. The version link itself retains the target collection language and direction. Apply attributes to the generated label only: neither the callout body nor author-supplied emphasis, collection name, article, navigation container or landmark gets relabeled.
+
+**Reason and limit:** The text remains English, but should not inherit a different language or RTL direction merely because the document does. Default English output remains unchanged. This does not translate labels, establish a fully localized UI or validate how assistive technology pronounces mixed-language ARIA names and search headings.

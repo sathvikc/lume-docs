@@ -108,7 +108,7 @@ try{
                 code+=(normalized.match(/<pre\b/g)??[]).length;
                 if(s.dir==='rtl')assert.equal((article(html).match(/<pre[^>]+ dir="ltr"/g)??[]).length,(normalized.match(/<pre\b/g)??[]).length);
                 const oldRemaining=before[name].replace(/<article[\s\S]*?<\/article>/,'');
-                const newRemaining=html.replace(/<article[\s\S]*?<\/article>/,'').replace(/ lang="en"(?= href=|>)/g,'').replace(`lang="${s.lang}" dir="${s.dir}"`,'lang="en"');
+                const newRemaining=html.replace(/<article[\s\S]*?<\/article>/,'').replace(/ lang="en"(?: dir="ltr")?(?= href=|>)/g,'').replace(`lang="${s.lang}" dir="${s.dir}"`,'lang="en"');
                 assert.equal(newRemaining,oldRemaining);
             }
             const name=s.lang+'/_search/index.html';files.push(name);let count=0;

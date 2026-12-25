@@ -56,3 +56,44 @@ test('invalid language and direction fail check before building',async t=>{
     for(const lang of [null,'','a b','fr_CA','fr" onclick="x',[],42])await assert.rejects(check({source:'fr',lang},root),/lang must be/);
     for(const dir of [null,'auto','RTL','rtl"',true])await assert.rejects(check({source:'ar',dir},root),/dir must be/);
 });
+
+test('generated English leaves are isolated without relabeling translated articles or authored emphasis',async t=>{
+    const {root,read}=await fixture(t);
+    await writeFile(path.join(root,'ar','index.md'),'---\nlayout: home\ntitle: مرحبا\n---\n\n[Guide](guide.md)\n');
+    await writeFile(path.join(root,'ar','guide.md'),'# خطوات\n\n> [!NOTE]\n> نص عربي **Note**.\n\n## تفاصيل\n');
+    const config={source:'ar',frontmatter:true,callouts:true,search:true,githubSource:{repository:'owner/repo',commit:'a'.repeat(40)}};
+    for(const language of [{lang:'ar',dir:'rtl'},{lang:'fr',dir:'ltr'},{lang:'en',dir:'rtl'},{}]){
+        await build({...config,...language},root);
+        const home=await read('index.html'),guide=await read('guide/index.html');
+        const attrs=language.lang?' lang="en" dir="ltr"':'';
+        assert.ok(home.includes(`<a class="skip"${attrs} href="#content">Skip to content</a>`));
+        assert.ok(home.includes(`<a class="search-link"${attrs} href="/_search/">Search</a>`));
+        assert.ok(home.includes(`<summary${attrs}>Browse documentation</summary>`));
+        assert.ok(guide.includes(`<strong${attrs}>On this page</strong>`));
+        assert.ok(guide.includes(`<a${attrs} href="https://github.com/owner/repo/blob/${'a'.repeat(40)}/guide.md">View source on GitHub</a>`));
+        assert.ok(guide.includes(`<strong${attrs}>Note</strong>`));
+        assert.match(guide,/<p>نص عربي <strong>Note<\/strong>\.<\/p>/);
+        assert.match(guide,/<aside class="lume-callout lume-callout-note" role="note">/);
+        assert.doesNotMatch(guide,/<article[^>]*(lang|dir)=|<aside[^>]*(lang|dir)=/);
+    }
+});
+
+test('version fallback suffix is English, while the author label retains its collection language',async t=>{
+    const {root,read}=await fixture(t);
+    await writeFile(path.join(root,'fr','extra.md'),'# Supplément\n');
+    await writeFile(path.join(root,'ar','extra-ar.md'),'# ملحق\n');
+    const collections=[{label:'Français & plus',source:'fr',entry:'/'},{label:'العربية',source:'ar',entry:'/ar/'}];
+    await build({collections},root);
+    const old=await read('extra/index.html');
+    assert.match(old,/<a href="\/ar\/">العربية \(introduction\)<\/a>/);
+    assert.doesNotMatch(old,/<span[^>]*>\(introduction\)/);
+    await build({collections:[{...collections[0],lang:'fr',dir:'ltr'},{...collections[1],lang:'ar',dir:'rtl'}]},root);
+    const fr=await read('extra/index.html'),ar=await read('ar/extra-ar/index.html');
+    assert.match(fr,/<a href="\/ar\/" lang="ar" dir="rtl">العربية <span lang="en" dir="ltr">\(introduction\)<\/span><\/a>/);
+    assert.match(ar,/<a href="\/" lang="fr" dir="ltr">Français &amp; plus <span lang="en" dir="ltr">\(introduction\)<\/span><\/a>/);
+    const equivalent=await read('index.html');
+    assert.match(equivalent,/<a href="\/ar\/" lang="ar" dir="rtl">العربية<\/a>/);
+    // An English right-to-left collection still needs the LTR suffix.
+    await build({collections:[collections[0],{...collections[1],lang:'en',dir:'rtl'}]},root);
+    assert.match(await read('extra/index.html'),/<a href="\/ar\/" dir="rtl">العربية <span lang="en" dir="ltr">\(introduction\)<\/span><\/a>/);
+});
