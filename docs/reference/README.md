@@ -5,6 +5,7 @@ Start with the [quick start](../../content/guide/install.md) and [configuration 
 - [Authoring and preview details](authoring.md)
 - [Generate API reference pages with TypeDoc](typedoc.md)
 - [Generate HTTP API reference pages from OpenAPI](openapi.md)
+- [Reuse Markdown sections across pages](markdown-parts.md)
 - [Configuration and publishing details](configuration.md)
 - [Migration details](migration.md)
 - [Navigation and versioning details](navigation.md)

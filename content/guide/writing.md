@@ -78,6 +78,10 @@ A named region uses `// #region setup` and `// #endregion setup`, one marker per
 
 Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
 
+## Reuse a section across pages
+
+For shared prose, keep an ordinary Markdown part and assemble your pages as a separate build step. The [optional composition recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/markdown-parts.md) takes a short JSON list of pages and their parts. It produces checked Markdown and a local line map for troubleshooting. Keep each release's parts separate; there is no automatic include syntax or template engine in Lume Docs.
+
 ## Generate an API reference
 
 If your library has TypeScript source or declaration files, generate its API pages with [TypeDoc](https://typedoc.org/) and [typedoc-plugin-markdown](https://www.typedoc-plugin-markdown.org/), then build them alongside your hand-written guides. Lume Docs does not need to run TypeScript.
