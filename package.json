@@ -1,6 +1,6 @@
 {
   "name": "lume-docs",
-  "version": "0.31.1",
+  "version": "0.32.0",
   "type": "module",
   "description": "Build a static documentation site from Markdown.",
   "engines": {
@@ -9,7 +9,11 @@
   "bin": {
     "lume-docs": "src/cli.js"
   },
-  "exports": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    "types": "./src/index.d.ts",
+    "default": "./src/index.js"
+  },
   "files": [
     "src",
     "vendor",

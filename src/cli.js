@@ -13,7 +13,7 @@ const command=process.argv[2];
 const help='Usage: lume-docs init | build | check | inspect [source] [--json] | preview [port] [--watch]';
 async function config(){try{await lstat(path.join(cwd,'lume.config.mjs'));}catch(e){if(e.code==='ENOENT')return {};throw e;}return (await import(pathToFileURL(path.join(cwd,'lume.config.mjs')))).default;}
 async function init(){
-    const entries=[['lume.config.mjs',"export default { title: 'My project', source: 'docs', base: '/' };\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
+    const entries=[['lume.config.mjs',"/** @type {import('lume-docs').Config} */\nconst config = { title: 'My project', source: 'docs', base: '/' };\nexport default config;\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
     for(const [f] of entries){try{await lstat(path.join(cwd,f));throw new Error('Already exists: '+f);}catch(e){if(e.code!=='ENOENT')throw e;}}
     try{const dir=await lstat(path.join(cwd,'docs'));if(!dir.isDirectory()||dir.isSymbolicLink())throw new Error('Invalid docs directory');}catch(e){if(e.code!=='ENOENT')throw e;await mkdir(path.join(cwd,'docs'));}
     for(const [f,content] of entries)await writeFile(path.join(cwd,f),content,{flag:'wx'});

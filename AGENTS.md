@@ -59,7 +59,7 @@ Generated output, dependencies and downloaded fixtures stay out of commits.
 
 ## Quality gates
 
-Run `npm test`, `npm run check` and both site bases. For package or CLI changes, install the packed artifact in a separate project and test the public entry points. For importer or routing changes, run the relevant pinned adopter checks against unchanged sources. Use real browser and accessibility tests when available; distinguish their absence from a pass.
+Run `npm test`, `npm run check` and both site bases. For package or CLI changes, install the packed artifact in a separate project and test the public entry points. When changing config options or API exports, update the declaration and run the [configuration type checks](examples/config-types/README.md) against the packed install. For importer or routing changes, run the relevant pinned adopter checks against unchanged sources. Use real browser and accessibility tests when available; distinguish their absence from a pass.
 
 ## Commits and releases
 

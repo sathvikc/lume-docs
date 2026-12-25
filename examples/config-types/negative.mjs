@@ -1,0 +1,10 @@
+// @ts-check
+import {defineConfig} from 'lume-docs';
+// @ts-expect-error misspelled nested option
+defineConfig({theme:{brand:'Example',brnad:'Typo'}});
+// @ts-expect-error invalid callback result
+defineConfig({theme:{pageLinks:()=>[1]}});
+/** @type {import('lume-docs').Config} */
+// @ts-expect-error invalid search value
+const config={search:'invalid'};
+export default config;

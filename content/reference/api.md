@@ -7,7 +7,7 @@ Most projects can use the CLI. When you need to integrate site generation into a
 
 ## defineConfig(config)
 
-Returns the supplied config. Useful for a clear config-module contract, not a validator or TypeScript schema.
+Returns the supplied config unchanged. In a TypeScript-aware editor, it completes the supported options and checks their types. Runtime validation still happens in check or build.
 
 ```js
 import { defineConfig } from 'lume-docs';
@@ -18,6 +18,21 @@ export default defineConfig({
   base: '/'
 });
 ```
+
+### Editor checks without changing your build
+
+In `lume.config.mjs`, you can use the existing helper above, or annotate a plain object without a runtime import:
+
+```js
+// @ts-check
+/** @type {import('lume-docs').Config} */
+const config = { title: 'My package', search: 'body' };
+export default config;
+```
+
+In a TypeScript application calling the JavaScript API, use `import type { Config } from 'lume-docs'` and `satisfies Config` to retain your object's inferred type. The CLI still loads `lume.config.mjs`, not a TypeScript file. No TypeScript dependency or compile step is required for ordinary docs.
+
+These declarations catch literal misspellings and incorrect option shapes; they do not validate paths, routes, message placeholders or cross-option relationships such as sitemap requiring siteUrl. JavaScript objects and variables may contain additional properties under TypeScript's structural typing rules. Run `lume-docs check` before publishing.
 
 ## check(config, cwd)
 

@@ -42,7 +42,7 @@ docs/
   index.md
 ```
 
-Edit `docs/index.md` with your project introduction:
+The generated config includes a type annotation for editor completion. TypeScript is optional; no extra installation is needed to build. Edit `docs/index.md` with your project introduction:
 
 ```markdown
 # My package
