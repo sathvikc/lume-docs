@@ -130,12 +130,12 @@ function homeNodes(home){
     if(!home)return [];
     const text=value=>({type:'text',value});
     const el=(tagName,children,properties={})=>({type:'element',tagName,properties,children});
-    const anchor=(label,href)=>el('a',[text(label)],{href});
+    const anchor=(label,href,sourceField)=>({...el('a',[text(label)],{href}),data:{sourceField}});
     const nodes=[];
     if(home.tagline)nodes.push(el('p',[text(home.tagline)],{className:['home-tagline']}));
-    if(home.actions.length)nodes.push(el('ul',home.actions.map(a=>el('li',[anchor(a.text,a.link)])),{className:['home-actions']}));
-    if(home.features.length)nodes.push(el('ul',home.features.map(f=>el('li',[
-        el('h2',f.link?[anchor(f.title,f.link)]:[text(f.title)]),
+    if(home.actions.length)nodes.push(el('ul',home.actions.map((a,i)=>el('li',[anchor(a.text,a.link,'hero.actions['+i+'].link')])),{className:['home-actions']}));
+    if(home.features.length)nodes.push(el('ul',home.features.map((f,i)=>el('li',[
+        el('h2',f.link?[anchor(f.title,f.link,'features['+i+'].link')]:[text(f.title)]),
         ...(f.details?[el('p',[text(f.details)])]:[])
     ])),{className:['home-features']}));
     return nodes;
@@ -206,6 +206,7 @@ async function collect(c,reserve) {
             if(option?.trustedDemo&&route==='/')throw Error('trustedDemo cannot be the root route');
             const input=await readFile(path.join(c.source,file),'utf8');
             const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
+            const sourceLineOffset=input.slice(0,input.length-metadata.body.length).split('\n').length-1;
             const markdownParser=c.callouts?calloutParser:parser;
             const markdown=markdownParser.parse(metadata.body);
             includeSnippets(markdown,c.snippets,file);
@@ -257,7 +258,7 @@ async function collect(c,reserve) {
             }
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
-            const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
+            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
@@ -266,6 +267,26 @@ async function collect(c,reserve) {
     if(c.pageOptions.size!==0&&c.pageOptions.size!==pages.length)throw Error('Navigation includes unavailable Markdown files');
     pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
     return {c,pages,assets,sourceMap,routes};
+}
+// Diagnostic text is for logs, not link resolution. Keep source usage positions
+// when the Markdown parser provides them; never guess one for generated nodes.
+const logText=value=>value.slice(0,240).replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu,
+    ch=>ch.length===1?'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'):'\\u{'+ch.codePointAt(0).toString(16)+'}')+(value.length>240?'…':'');
+function diagnosticDestination(value){
+    if(typeof value!=='string'||!value)return '(URL unavailable)';
+    // Even malformed authority syntax can contain user info. Omit any
+    // failing destination with an @ delimiter (including an encoded one).
+    if(/@|%40/i.test(value))return '(destination with @ omitted)';
+    const query=value.indexOf('?'),fragment=value.indexOf('#');
+    if(query!==-1&&(fragment===-1||query<fragment))value=value.slice(0,query)+'?[query omitted]'+(fragment===-1?'':value.slice(fragment));
+    return logText(value);
+}
+function brokenLink(c,page,node,value,reason){
+    const pos=node.position?.start;
+    const location=pos&&Number.isInteger(pos.line)&&Number.isInteger(pos.column)
+        ? ':'+(pos.line+page.sourceLineOffset)+':'+pos.column
+        : node.data?.sourceField?' (frontmatter '+node.data.sourceField+')':' (generated link; no source position)';
+    return Error('Broken or unsafe URL in '+(c.label?logText(c.label)+' ':'')+page.file+location+': '+diagnosticDestination(value)+' ('+reason+')');
 }
 function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     const origin='https://docs.invalid';
@@ -276,44 +297,53 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
     for(const page of pages)visit(page.tree,'element',node=>{
         const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
         const prop=image?'src':'href', value=node.properties[prop];
-        const fail=()=>{throw new Error('Broken or unsafe URL in '+(c.label?c.label+' ':'')+page.file+': '+String(value));};
-        const unavailable=()=>{
+        const fail=reason=>{throw brokenLink(c,page,node,value,reason);};
+        const unavailable=reason=>{
             const key=page.file+'\0'+value;
-            if(image||!c.unavailableLinks.has(key))fail();
+            if(image||!c.unavailableLinks.has(key))fail(reason);
             used.add(key);
             node.tagName='span';node.properties={className:['unavailable-link']};
             node.children.push({type:'text',value:' (not available in this version)'});
         };
-        if(typeof value!=='string'||!value||/[\\\u0000-\u0020]/.test(value)||value.startsWith('//'))fail();
+        if(typeof value!=='string'||!value)fail('missing URL or removed by sanitizer');
+        if(/[\\\u0000-\u0020]/.test(value))fail('invalid URL syntax');
+        if(value.startsWith('//'))fail('protocol-relative URLs are not supported');
         // GFM uses percent-encoded labels as literal IDs. Both ends are
         // generated on this page and retain the sanitizer prefix even when
         // an authored GitHub heading happens to match the unprefixed ID.
         if(node.properties.dataFootnoteRef!==undefined||node.properties.dataFootnoteBackref!==undefined){
             const id='user-content-'+value.slice(1);
-            if(!value.startsWith('#')||!page.ids.has(id))fail();
+            if(!value.startsWith('#')||!page.ids.has(id))fail('generated footnote target not found');
             node.properties.href=href(c.base,page.route)+'#'+encodeURIComponent(id);
             return;
         }
         let pathname,fragment;
         if(/^[a-z][a-z\d+.-]*:/i.test(value)){
-            if(image)fail();
-            let u;try{u=new URL(value);}catch{fail();}
-            if(!((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'))fail();
-            try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
+            if(image)fail('external images are not supported');
+            let u;try{u=new URL(value);}catch{fail('invalid external URL');}
+            if(!((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'))fail('unsupported or malformed external URL');
+            try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid pinned source path or fragment');}
             if(!pathname){node.properties[prop]=u.href;return;}
         } else {
-            if(climbsAboveSource(page.file,value))fail();
-            let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail();}
-            if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname))fail();
-            try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail();}
+            if(climbsAboveSource(page.file,value))fail('path climbs above the source directory');
+            let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail('invalid local URL');}
+            if(u.origin!==origin)fail('expected a local URL');
+            if(u.search)fail('query strings are not supported in local links');
+            if(/%2f|%5c/i.test(u.pathname))fail('encoded path separators are not supported');
+            try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid path or fragment encoding');}
         }
         const sourceRoute=c.githubSource?.localRoutes.get(pathname.slice(1));
         const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined)||allRoutes.get(sourceRoute);
-        if(image){if(!assets.has(pathname)||!imageTypes.test(pathname)||fragment)fail();node.properties[prop]=href(c.base,assets.get(pathname).route);return;}
-        if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable();return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
+        if(image){
+            if(!assets.has(pathname))fail('image target not found');
+            if(!imageTypes.test(pathname))fail('unsupported image type');
+            if(fragment)fail('image fragments are not supported');
+            node.properties[prop]=href(c.base,assets.get(pathname).route);return;
+        }
+        if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable('heading fragment not found in target page');return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
         if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}
         if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
-        unavailable();
+        unavailable(assets.has(pathname)&&fragment?'asset fragments are not supported':'page or asset target not found');
     });
     for(const key of c.unavailableLinks.keys())if(!used.has(key))throw Error('Unused unavailable link: '+c.unavailableLinks.get(key).href);
     return [...used].map(key=>({collection:c.label,commit:c.githubSource.commit,...c.unavailableLinks.get(key)}));

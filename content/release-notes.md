@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.31.1
+
+- [Broken link errors](reference/cli.md#fix-broken-links) identify the source usage line and column and explain what failed. Existing validation and generated pages are unchanged.
+
 ## 0.31.0
 
 - Keep [old heading bookmarks](guide/navigation.md#keep-old-heading-bookmarks) when renaming headings. Explicit aliases preserve both old and current fragments without scripts or changes to search, navigation or other versions.

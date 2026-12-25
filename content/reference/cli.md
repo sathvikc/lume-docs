@@ -23,6 +23,18 @@ npx lume-docs inspect docs --json
 
 The default selected directory is `docs/`, independent of your config. Findings do not by themselves exit nonzero; unsafe paths or fatal filesystem errors do. Use `check` for build validity. See the [migration guide](../guide/migration.md).
 
+## Fix broken links
+
+Run `npx lume-docs check` before publishing. For a link or image that fails validation, the message identifies its source file, usage line and column when available, and why it failed:
+
+```text
+Broken or unsafe URL in guide/setup.md:24:8: usage.md#old (heading fragment not found in target page)
+```
+
+Versioned sites include the collection label. Reference-style links point to the usage, not their definition. Generated landing-page links identify the frontmatter field instead of guessing a line. Query values and destinations resembling user info are omitted from errors.
+
+Fix the first reported error and run check again. External URLs are not fetched. A failed build or watched rebuild leaves the last valid site intact.
+
 ## Preview and output ownership
 
 ```sh

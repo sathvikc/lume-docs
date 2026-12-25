@@ -571,3 +571,32 @@ node examples/external-docs/verify-heading-aliases.mjs /path/to/old-consumer /pa
 ```
 
 The verifier writes into those disposable project directories. It neither needs nor modifies the actual API source or published deployments.
+
+## 0.31.1: actionable link diagnostics
+
+**Maintainer workflow:** [Docusaurus edit URLs](https://docusaurus.io/docs/api/plugins/@docusaurus/plugin-content-docs), [Starlight edit links](https://starlight.astro.build/reference/configuration/#editlink) and [VitePress edit links](https://vitepress.dev/reference/default-theme-edit-link) allow a contribution URL. Lume Docs already supports the equivalent with collection-specific [page links](../reference/theme.md#add-an-edit-or-feedback-link-to-each-page), including disabling them for an archived collection. The separately configured pinned GitHub source link is provenance, not a mutable edit action. No duplicate configuration or guessed Git last-updated date was introduced.
+
+The actual gap was troubleshooting a generated broken heading fragment. The installed 0.31.0 CLI reported only source file and URL. Read-only `inspect` provides inventory hints but deliberately does not check generated fragments. The 0.31.1 diagnostic adds the original Markdown usage line/column and a reason. It keeps collection identity, handles frontmatter offsets, and names generated landing metadata fields when a parser source position does not exist. It still stops at the first invalid link.
+
+**Real copied sources:** the verifier adapts deliberately invalid fragments only in disposable copies, restores the original bytes, and verifies both installed versions reject `check` and `build` with status 1 without replacing the prior valid output. No actual documentation repository is modified.
+
+| Source | Actual usage location | Prior error location |
+| --- | --- | --- |
+| Lume.js 2.8.0, `docs/api/addons/repeat.md` | 43:175 | collection + file |
+| Lume.js 2.6.2, same path | 41:175 | collection + file |
+| Lume-SSR 0.1.1, `docs/api-reference.md` | 403:32 | file |
+| Rust Book Hello, World, reference usage | 88:1 (definition at line 212) | file |
+
+Lume.js uses the [pinned release import](../../examples/lume-js-docs/README.md), 2.8 release `d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd` and its ten release versions. Lume SSR uses the [six-page import](../../examples/lume-ssr-docs/README.md), `db2be5d732a924c6349e543c14c42c86828df419`. The independent Rust Book source is [revision 0dc9b6b](https://github.com/rust-lang/book/tree/0dc9b6b273e51160f839868c1b8287a4e4221cec), with `src/ch01-02-hello-world.md` blob `a70b2db6d39201822c1e77379dca127d19e446d2` and `src/ch01-01-installation.md` blob `a9e03f534aec9791f6b8200068376fa5678a576c`. [MIT](https://github.com/rust-lang/book/blob/0dc9b6b273e51160f839868c1b8287a4e4221cec/LICENSE-MIT) and [Apache](https://github.com/rust-lang/book/blob/0dc9b6b273e51160f839868c1b8287a4e4221cec/LICENSE-APACHE) license files are included in the isolated fixture, not distributed here. The Hello, World chapter is copied to `index.md`; its three reference destinations are adapted from mdBook HTML to the actual local installation Markdown or exact pinned source URLs for the other two chapters. Its line positions remain unchanged. The fault is injected only in the troubleshooting definition on line 212; the error correctly points to line 88's reference usage. This is a controlled two-chapter adoption, not a complete mdBook conversion.
+
+At root and subpath, 10 faults across the chosen sources (including both Rust Book heading modes) produce 20 matching old/new command failure checks. All valid builds remain byte-identical between independently packed and installed versions: 459 files per mount over 406 Lume.js reading pages, 11 files per mount for SSR, 9 files per Rust Book mode/mount, and 27 files per original own-source mount (1,030 file comparisons). The prior pinned unavailable links remain unchanged. Actual watched preview at `/book/` reports the Rust reference usage at 88:1, serves the exact prior response body during the failure, and restores the same body after the copied source is corrected. Focused tests also cover LF/CRLF and BOM with YAML, inline/reference links, callout/disclosure/list usage, images, missing aliases, generated metadata fields, invalid encodings, unsafe removed attributes, redacted query/user info and escaped control characters in labels and destinations. Existing acceptance and rejection rules remain unchanged; this is not general secret scanning. For unchanged sources, no generated output, client script, CSS or dependency changes. This diagnostic-only patch has no new browser or accessibility-performance claim.
+
+To reproduce, use the two pinned installed CLI paths and the imported fixtures above. Download the four exact Rust Book source/license files into a new fixture directory (without a `docs/` subdirectory). The source-only verifier builds its local two-page site and edits only the copied docs to inject and restore the faults. Pass an unchanged checkout of the prior own-site content for byte parity:
+
+```sh
+node examples/external-docs/verify-link-diagnostics.mjs \
+  /path/to/old/node_modules/lume-docs/src/cli.js \
+  /path/to/new/node_modules/lume-docs/src/cli.js \
+  /path/to/lume-js-import /path/to/ssr-import /path/to/rust-fixture \
+  /path/to/prior-lume-docs-checkout
+```
