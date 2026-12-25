@@ -31,6 +31,8 @@ export default {
 | `sitemap` | false | Emit sitemap when `siteUrl` is supplied. |
 | `frontmatter` | false | Enable supported YAML metadata on pages. |
 | `callouts` | false | Enable five GitHub-style alert markers. |
+| `lang` | `'en'` | Language of the documentation content, such as `'fr-CA'`. |
+| `dir` | unset | Explicit content direction: `'ltr'` or `'rtl'`. |
 | `search` | false | `true` for title/heading, `'body'` for optional prose lookup. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
 | `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
@@ -46,9 +48,27 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, language, direction, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
+
+## Docs in another language
+
+Use `lang` for your content's language. Set `dir: 'rtl'` for a right-to-left language such as Arabic; leave it unset for ordinary left-to-right content.
+
+```js
+export default {
+  title: 'وثائق المشروع',
+  source: 'docs',
+  lang: 'ar',
+  dir: 'rtl',
+  search: true
+};
+```
+
+Both options can be overridden independently per collection. If a site sets `dir: 'rtl'`, explicitly set `dir: 'ltr'` on a left-to-right collection. Use `versioned: false` for independent language sections, and link to their entries with your own theme links. The generated article declares its language and direction, and fenced code blocks retain left-to-right direction on RTL pages. Search results retain their collection's language and direction; the search interface and other built-in labels remain English.
+
+This does not translate content, create locale routes automatically, mirror every detail of the layout or provide language-specific search stemming. Supply your own translated page titles and navigation labels. Check your theme visually with readers of the target language before publishing.
 
 ## Customize without changing the content
 

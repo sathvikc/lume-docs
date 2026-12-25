@@ -67,3 +67,14 @@ Promotion from an example into an opt-in adapter needs a second independent real
 ## Follow-up: optional authoring at 0.22.0
 
 The [authoring portal roadmap](AUTHORING_PORTAL.md) compares Git editors and CMS workflows, defines a private local draft/preview/apply flow, and sets gates for a future optional companion. No editor is implemented; the generator remains a standalone static CLI.
+
+## Language adoption at 0.23.0
+
+| Source | Established pattern | Lume Docs scope |
+| --- | --- | --- |
+| [Starlight](https://starlight.astro.build/guides/i18n/) | Separate locale paths, language/direction and translated theme labels. | Explicit content metadata and independent collection paths; no translation or locale routing. |
+| [Docusaurus](https://docusaurus.io/docs/i18n/tutorial), [config](https://docusaurus.io/docs/api/docusaurus-config) | Locale-specific builds, HTML language/direction and localized UI. | Shared static output with separate collection scopes; no locale-specific build pipeline. |
+| [VitePress](https://vitepress.dev/guide/i18n) | Locale metadata, language/direction, theme message overrides and mirrored logical spacing. | Explicit HTML attributes, existing theme customization; full layout mirroring not verified. |
+| [MkDocs](https://www.mkdocs.org/user-guide/localizing-your-theme/) | Theme locale and localized theme labels; content translation is separate. | Author-provided content and theme labels; the built-in interface remains English. |
+
+W3C's [HTML language guidance](https://www.w3.org/International/questions/qa-html-language-declarations) and [bidirectional text guidance](https://www.w3.org/International/questions/qa-html-dir) support declaring language and direction using markup, even when CSS is unavailable. Lume Docs meets only that narrowly described behavior, not complete multilingual layout, translations or WCAG conformance. See the [adoption experiment](ADOPTERS.md#0230-real-french-and-arabic-documentation).

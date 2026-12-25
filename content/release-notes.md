@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.23.0
+
+- Set the [language and reading direction](reference.md#docs-in-another-language) of documentation pages and collections. Search results keep their language; translated content, UI language and full RTL styling remain the author's responsibility.
+
 ## 0.22.0
 
 - Opt-in `callouts: true` turns GitHub-style notes, tips and warnings into accessible labeled blocks without executing any content. Existing blockquotes remain unchanged unless enabled. See [writing pages](guide/writing.md#optional-callouts).

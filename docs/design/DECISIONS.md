@@ -533,3 +533,13 @@ visual or assistive-technology behavior.
 **Alternatives:** Promoting Pandoc or a Sphinx/AsciiDoc interpreter into core would add a process/runtime dependency and invite unsafe assumptions about directives, references and includes. Renaming files or suppressing diagnostics would silently change document meaning. A mature optional parser may be considered only with a demonstrated second corpus and useful bounded contract.
 
 **Tradeoff:** Other formats require a deliberate author conversion and review step. No generator behavior, package runtime, dependency, default output for unchanged Markdown or version increment is necessary. Maintain separate conversion evidence; the future admin/editor can use it without evaluating foreign code or publishing.
+
+## 0.23.0: declare documentation language and direction
+
+**Decision:** Add optional `lang` and `dir` at site and collection scope. These declare the content's language and reading direction in HTML, including LTR code blocks in explicitly RTL pages and language/direction metadata on static search results. Do not infer direction from language or change default output. Keep fixed English search and fallback shells, mark clearly English leaf labels in non-English layouts, and leave the pinned SSR implementation unchanged.
+
+**Reason:** Real French and Arabic Markdown previously inherited `lang="en"` from the renderer, with no way to declare page direction. Browser and assistive technology language processing is an HTML-level concern ([W3C language](https://www.w3.org/International/questions/qa-html-language-declarations), [direction](https://www.w3.org/International/questions/qa-html-dir)). Locale routing, translations and full theme localization are distinct design work.
+
+**Alternatives:** An entire translation pipeline and language registry would add configuration and UI churn before anyone has demonstrated that need. Using CSS alone cannot convey reading direction when styles are unavailable. Do not introduce dependencies or change the vendor snapshot.
+
+**Tradeoff:** This is metadata and code-block direction, not a complete multilingual theme. English landmark labels, callout labels and search controls remain untranslated, and no browser or accessibility parity claim is made. Authors can provide separate collection labels, routes and theme links without requiring JavaScript.

@@ -21,6 +21,7 @@ import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from '.
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch } from './search.js';
+import { normalizeLanguage, localizedDocument, englishAttribute, languageAttributes } from './language.js';
 import { prepareDownloads } from './downloads.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
 import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
@@ -61,11 +62,12 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
     if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body')throw Error('search must be true, false or body');
     const callouts=normalizeCallouts(config.callouts);
+    const language=normalizeLanguage(config.lang,config.dir);
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,search:config.search??false,...options};
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,...language,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -74,7 +76,8 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search};
+    normalizeLanguage(config.lang,config.dir);
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search,lang:config.lang,dir:config.dir};
     const labels=new Set(), collections=[], sourceRoots=[];
     const root=await realpath(cwd);
     // Resolve every source before reading any declared download. A collection
@@ -90,7 +93,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     }
     for(const item of config.collections){
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:item.lang===undefined?shared.lang:item.lang,dir:item.dir===undefined?shared.dir:item.dir,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
     }
@@ -123,6 +126,7 @@ function homeNodes(home){
 }
 function layout(c,page,pages,collections,legacyScript) {
     const esc = escapeHtml;
+    const english=englishAttribute(c);
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
     const navLink=p=>`<li><a href="${esc(href(c.base,p.route))}"${p===page?' aria-current="page"':''}>${esc(p.navTitle??p.title)}</a></li>`;
@@ -134,7 +138,7 @@ function layout(c,page,pages,collections,legacyScript) {
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
         const label=group.c.label+(equivalent?'':' (introduction)');
-        return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}>${esc(label)}</a></li>`;
+        return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}${languageAttributes(group.c,c)}>${esc(label)}</a></li>`;
     }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
     const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
@@ -147,9 +151,9 @@ function layout(c,page,pages,collections,legacyScript) {
     const pageLinks=linkList(page.pageLinks,'page-links','Page links');
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
-    return renderDocument({
+    return localizedDocument(c,{
         head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
-        body: `<a class="skip" href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link" href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip"${english} href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link"'+english+' href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${english} href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary${english}>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong${english}>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -177,6 +181,7 @@ async function collect(c,reserve) {
             visit(tree,'element',(node,index,parent)=>{
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
+                if(node.tagName==='pre'&&c.dir==='rtl')node.properties.dir='ltr';
                 // Migration mode preserves public heading fragments. Other
                 // sanitized IDs stay prefixed.
                 const heading=/^h[1-6]$/.test(node.tagName);

@@ -1,5 +1,6 @@
 // Local title/heading lookup. The static list is the index and fallback.
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
+import { languageAttributes } from './language.js';
 import { escapeHtml as esc } from '../vendor/ssr/src/core/utils.js';
 const href=(base,route)=>base.slice(0,-1)+route;
 export const searchRoute=c=>c.entry+'_search/';
@@ -40,7 +41,7 @@ export function renderSearch(c,pages){
         for(const h of p.headings)if(h.id&&p.ids.has(h.id)&&h.text.trim())rows.push([p.title,h.text,url+'#'+encodeURIComponent(h.id),blocks?.get(h.id)]);
     }
     if(rows.length>20000)throw Error('Search index exceeds 20,000 entries; disable search or split the collection');
-    const list=rows.map(([title,heading,url,blocks])=>'<li'+(body?' data-body="'+esc(JSON.stringify(blocks??[]))+'"':'')+'><a href="'+esc(url)+'">'+esc(title)+(heading?' <span>› '+esc(heading)+'</span>':'')+'</a></li>').join('');
+    const list=rows.map(([title,heading,url,blocks])=>'<li'+languageAttributes(c,{lang:'en'})+(body?' data-body="'+esc(JSON.stringify(blocks??[]))+'"':'')+'><a href="'+esc(url)+'">'+esc(title)+(heading?' <span>› '+esc(heading)+'</span>':'')+'</a></li>').join('');
     if(Buffer.byteLength(list,'utf8')>4*1024*1024)throw Error('Search index exceeds 4 MiB; disable search or split the collection');
     return renderDocument({
         head:'<title>Search | '+esc(c.title+(c.label?' '+c.label:''))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,body?'/_lume/search-body.js':'/_lume/search.js'))+'"></script>',

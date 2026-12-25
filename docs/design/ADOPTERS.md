@@ -258,3 +258,26 @@ LUME_INSTALLED_CLI=/absolute/project/node_modules/lume-docs/src/cli.js \
 ```
 
 The script retrieves only the pinned public source paths; use `LUME_UPSTREAM_ROOT` to read an already retrieved matching `owner/repo/path` tree without downloading. The actual check used the clean installed package and locally retrieved, hash-checked source files. Both the source and build remain temporary. Browser/assistive-technology checks were not run. Native .rst and AsciiDoc remain unsupported: adopting a different format needs explicit conversion and loss accounting, not just changing its extension. See [format decisions](COMPATIBILITY.md#follow-up-restructuredtext-adoption-at-0220).
+
+## 0.23.0: real French and Arabic documentation
+
+The pinned translated Rust Book chapters establish a concrete missing setting: the 0.22.0 output declares French and Arabic content as English and has no document direction option. The actual source is dual licensed under MIT and Apache-2.0 in each repository. No translated source pages or third-party code are committed. The [verifier](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/external-docs/verify-language.mjs) records exact source and license blob IDs and only downloads them to a temporary project; it can alternatively read matching local snapshots.
+
+| Actual source | Checked content |
+| --- | --- |
+| [French Rust Book `42bfcc8`](https://github.com/jimskapt/rust-book-fr/tree/42bfcc8ccea02a1272e5fda936dd593b88361b80/FRENCH/src) (`FRENCH/src`, not the English `src`) | Hello World and Hello Cargo: 21 parsed code blocks, 3 out-of-scope relative references adapted. |
+| [Arabic Rust Book `f01222a`](https://github.com/Khaled-Ghallab/book-rust-ar/tree/f01222ab7c286f478053bd39b762f3c8603e85f3/src) | Same two chapters: 21 parsed code blocks, 5 out-of-scope relative references adapted. |
+
+The recipe sets the chapter title from the first parsed heading, uses ordinary independent collections (`versioned: false`), adds source and license attribution, and maps eight out-of-scope mdBook `.html` links to pinned GitHub source files, without claiming their original upstream fragments. It retains all 42 parsed code-block values and records the 26 raw non-comment markup nodes in the input (mdBook listing/caption/old anchor markup is not preserved by the existing sanitizer). No original configuration, scripts or examples execute. The sample is limited to these four pages, not complete translations or mdBook parity.
+
+Using clean installed 0.22.0 and 0.23.0 CLI packages, all 12 output files matched byte-for-byte with language options disabled at `/` and `/project/`. With explicit French `lang: 'fr', dir: 'ltr'` and Arabic `lang: 'ar', dir: 'rtl'`, all four document openings declare the correct attributes, all 42 rendered code blocks still match the previous article output after removing the deliberate LTR attributes from Arabic code blocks, and the 26 rendered headings, article text, local fragment links and all other article bytes are preserved. Two static search pages retain exactly their prior index data/links except result-language/direction attributes; non-content output including CSS, manifest and 404 is unchanged. Six actual loopback GET/HEAD page pairs at each deployment mount match the build bytes, plus a 404 at each mount.
+
+The existing 17-page Lume Docs site matched all 27 generated files at `/` and `/example/` before public documentation changes. The full historical Lume.js 2.8 release fixture also retained exact output over 459 files at both `/` and `/lume-js/`. Its established verifier passed at both `/` and `/lume-js/`: 403 upstream source pages, 406 generated documentation pages, 2,630 code blocks, 3,561 upstream heading IDs, 4,030 version links, 3,996 local URLs, 1,428 upstream article links, 46 redirects, 3 historical unavailable links and 26 release notes. No new dependency or client script.
+
+```sh
+LUME_BASELINE_CLI=/absolute/old/node_modules/lume-docs/src/cli.js \
+LUME_INSTALLED_CLI=/absolute/new/node_modules/lume-docs/src/cli.js \
+node examples/external-docs/verify-language.mjs
+```
+
+The optional `LUME_LANG_ROOT` directory contains `fr/` and `ar/` subdirectories with the two pinned page roles and `LICENSE-APACHE` / `LICENSE-MIT` in each. No browser or assistive-technology session was used; this verifies HTML metadata, localized result entries, static output and local HTTP delivery, not visual mirroring, full localization, translated labels, multilingual search accuracy or accessibility certification.
