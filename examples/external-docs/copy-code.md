@@ -3,7 +3,7 @@
 ## Actual source pins
 
 - [VitePress getting started](https://github.com/vuejs/vitepress/blob/82705dd4c47e349ca05fab497283b5fa618f43b7/docs/en/guide/getting-started.md), blob `baa26f2b7bccf8b6bc7191cc0b499dd1d4c1a328`, MIT license blob `93a897153237ffe428d1b9ad5660a22e9e0b9ca9` (Yuxi/Evan You 2019-present). Two actual package-manager commands including prompts.
-- [Lume SSR stream inventory example](https://github.com/sathvikc/lume-ssr/blob/7495077c936a317c094e2a6425d4cb707e7d8757/docs/api-streams.md), blob `a762f1a61b3979b4dc1cace68c47bb57b0c671e5`, MIT license `f8e51e5afd2bddaefaf7a6101eacff9d4a20ac98` (Sathvik C). Full unchanged multiline JS code, also composed into a controlled local region snippet.
+- [Lume SSR stream inventory example](https://github.com/sathvikc/lume-ssr/blob/ac028583f51293715fc71945986de6df0c8540f2/docs/api-streams.md), blob `a762f1a61b3979b4dc1cace68c47bb57b0c671e5`, MIT license `f8e51e5afd2bddaefaf7a6101eacff9d4a20ac98` (Sathvik C). Full unchanged multiline JS code, also composed into a controlled local region snippet.
 
 Fixture adds an inert synthetic code block with markup-looking text and trailing whitespace, actual alternate shell command in a native disclosure, inline code, author-written RTL labels, a no-code page and a trusted demo. The exact source examples and licenses go into a disposable consumer, not this repository. This is not a syntax highlighting or automatic command conversion feature.
 

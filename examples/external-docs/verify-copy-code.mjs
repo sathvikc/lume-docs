@@ -10,7 +10,7 @@ const [vite,ssr,root,chrome,playwright]=process.argv.slice(2,7).map(p=>resolve(p
 const {chromium}=await import(pathToFileURL(playwright));
 const git=(dir,...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8'});
 const vp='82705dd4c47e349ca05fab497283b5fa618f43b7',vf='docs/en/guide/getting-started.md',
-    sp='7495077c936a317c094e2a6425d4cb707e7d8757',sf='docs/api-streams.md';
+    sp='ac028583f51293715fc71945986de6df0c8540f2',sf='docs/api-streams.md';
 for(const [dir,rev,file,blob,license] of [[vite,vp,vf,'baa26f2b7bccf8b6bc7191cc0b499dd1d4c1a328','93a897153237ffe428d1b9ad5660a22e9e0b9ca9'],[ssr,sp,sf,'a762f1a61b3979b4dc1cace68c47bb57b0c671e5','f8e51e5afd2bddaefaf7a6101eacff9d4a20ac98']]){
     assert.equal(git(dir,'rev-parse',rev+':'+file).trim(),blob);
     assert.equal(git(dir,'rev-parse',rev+':LICENSE').trim(),license);
