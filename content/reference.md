@@ -110,7 +110,7 @@ translations: [
 ]
 ```
 
-Lume Docs adds a Languages section in the header of each listed page. It uses the collections' labels, language and direction. Set `messages.languages` to translate its accessible name. Leave out any untranslated page. Readers will not be sent to another page by mistake.
+Lume Docs adds language choices to the header of each listed page, using the collections' labels, language and direction. Two or three choices appear directly; four or more use a compact expandable list showing the current language. Set `messages.languages` to translate the control's name. Leave out untranslated pages so readers never land on the wrong topic.
 
 When you combine translations and historical versions, each group should contain the same topic in the same release. With this option enabled, the version chooser stays in the current language; without it, existing version navigation is unchanged. All paths must be exact generated page routes, with a trailing slash. A group cannot repeat a route or language. Search pages and redirects are not allowed.
 

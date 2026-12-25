@@ -34,3 +34,6 @@ export function linkTranslations(groups,collections){
         for(const {page} of members)page.translations=links;
     }
 }
+
+// Keep two or three choices directly visible; longer lists use a disclosure.
+export const compactLanguageLinks=links=>(links?.length??0)>=4;

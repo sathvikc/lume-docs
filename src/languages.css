@@ -1,0 +1,7 @@
+
+/* Large explicit language groups use native, in-flow disclosures. Both lists
+   stay in flow even where the native details name grouping is unsupported. */
+.language-compact,.versions.language-coexist{min-inline-size:0;max-inline-size:100%}
+.language-compact details summary,.versions.language-coexist summary{cursor:pointer;color:var(--accent);overflow-wrap:anywhere}
+.language-compact details ul{display:block;margin-block-start:.4rem;padding-inline-start:1rem}
+.versions.language-coexist ul{position:static;min-width:0;max-width:100%;margin-block:.4rem 0}

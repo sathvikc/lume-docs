@@ -67,3 +67,28 @@ test('translation groups reject ambiguous or nonexistent routes, single-source u
     assert.match(languages(html),/&lt;svg onload=alert\(1\)&gt;/);
     assert.doesNotMatch(languages(html),/<svg/);
 });
+
+test('four or more language choices use a native disclosure with the current label and in-flow version coexistence',async t=>{
+    const {root,config,read}=await fixture(t);
+    await mkdir(path.join(root,'fr'));
+    await writeFile(path.join(root,'fr','index.md'),'# Français\n');
+    await writeFile(path.join(root,'fr','setup.md'),'# Installation\n');
+    const collections=[...config.collections,{source:'fr',entry:'/fr/',label:'Français',lang:'fr',versioned:false}];
+    const small=['/en/setup/','/ar/dalil/','/ja/setup/'];
+    const cssBaseline=await (async()=>{await build({...config,collections,translations:[small]},root);return read('_lume/site.css');})();
+    const before=await read('en/setup/index.html');
+    assert.match(before,/<nav class="header-links languages" aria-label="Languages"><ul>/);
+    assert.doesNotMatch(before,/language-compact|lume-header-navigation/);
+    assert.doesNotMatch(cssBaseline,/language-coexist/);
+    await build({...config,collections,translations:[[...small,'/fr/setup/']]},root);
+    const en=await read('en/setup/index.html'),ar=await read('ar/dalil/index.html'),ja=await read('ja/setup/index.html');
+    assert.match(en,/<nav class="header-links languages language-compact" aria-label="Languages"><details name="lume-header-navigation"><summary><span>Languages<\/span>: <bdi lang="en" dir="ltr">English 2<\/bdi><\/summary><ul>/);
+    assert.match(ar,/<summary><span>اللغات<\/span>: <bdi lang="ar" dir="rtl">العربية 2<\/bdi><\/summary>/);
+    assert.match(ja,/<summary><span lang="en" dir="ltr">Languages<\/span>: <bdi lang="ja" dir="ltr">日本語<\/bdi><\/summary>/);
+    assert.match(en,/<nav aria-label="Documentation versions" class="versions language-coexist"><details name="lume-header-navigation">/);
+    assert.equal((en.match(/lang="en" hreflang="en" dir="ltr" aria-current="page"/g)||[]).length,1);
+    assert.doesNotMatch(en,/<script|role="menu"|<details open name="lume-header-navigation"/);
+    assert.doesNotMatch(await read('en/untranslated/index.html'),/language-compact|lume-header-navigation/);
+    assert.match(await read('_lume/site.css'),/\.versions\.language-coexist ul\{position:static/);
+    assert.ok((await read('_lume/site.css')).startsWith(cssBaseline));
+});

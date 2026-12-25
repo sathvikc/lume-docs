@@ -24,7 +24,7 @@ import { searchRoute, renderSearch, searchAsset, localizedSearchClient } from '.
 import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale } from './messages.js';
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
-import { normalizeTranslations, linkTranslations } from './translations.js';
+import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
@@ -159,8 +159,10 @@ function layout(c,page,pages,collections,legacyScript) {
     const byFile=new Map(pages.map(p=>[p.file,p]));
     const groupLink=g=>`<li class="nav-group"><details${g.open||current>=g.start&&current<g.end?' open':''}><summary>${esc(g.title)}</summary><ul>${g.children.map(item=>item.children?groupLink(item):navLink(byFile.get(item.file))).join('')}</ul></details></li>`;
     const navigation=c.navigation.length?c.navigation.map(groupLink).join(''):pages.map(navLink).join('');
+    const compactLanguages=compactLanguageLinks(page.translations);
+    const disclosureGroup=compactLanguages?' name="lume-header-navigation"':'';
     const versionGroups=collections.filter(group=>group.c.versioned!==false&&(!c.languageSwitching||group.c.lang===c.lang));
-    const versions=c.versioned!==false&&versionGroups.length>1?`<nav ${versionName.name} class="versions">${versionName.node}<details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
+    const versions=c.versioned!==false&&versionGroups.length>1?`<nav ${versionName.name} class="versions${compactLanguages?' language-coexist':''}">${versionName.node}<details${disclosureGroup}><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
         const suffixAttr=messageAttribute(group.c,'introduction'),suffixText=messageText(group.c,'introduction');
@@ -173,13 +175,15 @@ function layout(c,page,pages,collections,legacyScript) {
     // present, is a separate escaped srcdoc attribute, not host markup.
     const html = stringify.stringify(page.tree);
     const theme=c.theme;
-    const linkList=(links,className,key)=>{
+    const linkList=(links,className,key,compact=false)=>{
         if(!links?.length)return '';
         const named=landmark(key);
-        return `<nav class="${className}" ${named.name}>${named.node}<ul>${links.map(({text,url,lang,dir})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}"${lang?` lang="${esc(lang)}" hreflang="${esc(lang)}"`:''}${dir?` dir="${dir}"`:''}${lang&&url===page.route?' aria-current="page"':''}>${esc(text)}</a></li>`).join('')}</ul></nav>`;
+        const list=`<ul>${links.map(({text,url,lang,dir})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}"${lang?` lang="${esc(lang)}" hreflang="${esc(lang)}"`:''}${dir?` dir="${dir}"`:''}${lang&&url===page.route?' aria-current="page"':''}>${esc(text)}</a></li>`).join('')}</ul>`;
+        const content=compact?`<details${disclosureGroup}><summary><span${attr(key)}>${txt(key)}</span>: <bdi lang="${c.lang}" dir="${c.dir??'ltr'}">${esc(c.label)}</bdi></summary>${list}</details>`:list;
+        return `<nav class="${className}" ${named.name}>${named.node}${content}</nav>`;
     };
     const themeLinks=linkList(theme.links,'header-links','siteLinks');
-    const languages=linkList(page.translations,'header-links languages','languages');
+    const languages=linkList(page.translations,compactLanguages?'header-links languages language-compact':'header-links languages','languages',compactLanguages);
     const pageLinks=linkList(page.pageLinks,'page-links','pageLinks');
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
@@ -387,8 +391,10 @@ export async function build(config={},cwd=process.cwd()) {
             await write('_lume/'+asset+'.js',localized?localizedSearchClient(source.toString('utf8')):source);
         }
         const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
-        const extraCss=(c.collections??[c]).some(collection=>collection.callouts)?await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))):null;
-        await write('_lume/site.css',extraCss?Buffer.concat([stylesheet,extraCss]):stylesheet);
+        const styles=[stylesheet];
+        if((c.collections??[c]).some(collection=>collection.callouts))styles.push(await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))));
+        if(pages.some(page=>compactLanguageLinks(page.translations)))styles.push(await readFile(fileURLToPath(new URL('./languages.css',import.meta.url))));
+        await write('_lume/site.css',styles.length===1?stylesheet:Buffer.concat(styles));
         await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
         if(redirects.length){
             await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
