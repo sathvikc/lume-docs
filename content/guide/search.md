@@ -42,6 +42,6 @@ The search page is not indexed by public search engines and the index contents a
 
 ## Which mode should I use?
 
-Start with title search; use body search if readers need to find task-oriented prose beyond headings. For large collections, measure the search-page transfer and decide if the extra coverage is worth it. The [reproducible body-search study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/body-search) records exact query results and the measured payload increase; browser rendering/performance was not verified by that study.
+Start with title search; use body search if readers need to find task-oriented prose beyond headings. For large collections, measure the search-page transfer and decide if the extra coverage is worth it. The whole selected collection's link list loads at once, so very large searches can slow down even below the build limit. A prose index can exceed the size cap with fewer pages than title search. Split genuinely separate documentation scopes rather than relying on a large single index. The [large-site browser study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/search-scale) measures this tradeoff.
 
 [Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/search.md).
