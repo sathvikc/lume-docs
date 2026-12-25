@@ -25,7 +25,7 @@ const single = {
     unavailableLinks:[{file:'index.md',href:'old.md'}]
 } satisfies Config;
 const first = {
-    label:'English',source:'en',entry:'/en/',lang:'en',versioned:false,
+    label:'English',source:'en',entry:'/en/',lang:'en',versioned:false,frontmatter:null,search:null,headingIds:null,
     navigation:[{title:'Docs',directory:'.'}],noindex:false,
     theme:{css:'theme.css',pageLinks:({route})=>[{text:'Link',href:route}]}
 } satisfies CollectionConfig;
@@ -33,6 +33,34 @@ const multi = defineConfig({
     title:'Translated',collections:[first,{label:'العربية',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',messages:{languages:'اللغات'},versioned:false,noindex:true,search:false}],
     translations:[['/en/','/ar/']],theme:{links:[{text:'العربية',href:'/ar/',lang:'ar',dir:'rtl'}]}
 });
+// Trusted config code commonly calculates optional fields that may be
+// undefined. Every supported optional authored field accepts omission.
+function configFromEnvironment(siteUrl: string | undefined, base: string | undefined) {
+    return defineConfig({siteUrl,base});
+}
+void configFromEnvironment;
+const environmentUrl: string | undefined = undefined;
+const undefinedSingle = defineConfig({
+    title:undefined,source:undefined,base:undefined,entry:undefined,outDir:undefined,siteUrl:environmentUrl,sitemap:undefined,
+    legacySpa:undefined,redirects:undefined,frontmatter:undefined,callouts:undefined,lang:undefined,dir:undefined,messages:undefined,
+    search:undefined,headingIds:undefined,headingAliases:undefined,githubSource:undefined,unavailableLinks:undefined,
+    downloads:undefined,snippets:undefined,navigation:undefined,theme:undefined,collections:undefined,translations:undefined
+});
+const undefinedNested = defineConfig({
+    theme:{brand:undefined,logo:undefined,css:undefined,links:[{text:'Home',href:'/',lang:undefined,dir:undefined}],pageLinks:undefined,
+        announcement:undefined,footer:undefined,toc:undefined,pager:undefined,sourceLink:undefined},
+    githubSource:{repository:'owner/repo',commit:'a'.repeat(40),refs:undefined,externalFiles:undefined,localRoutes:undefined},
+    snippets:{whole:{file:'public.mjs',region:undefined}},navigation:[{title:'Docs',open:undefined,directory:undefined,pages:[
+        {file:'index.md',title:undefined,route:undefined,headingOverrides:undefined,trustedDemo:undefined,pages:undefined,directory:undefined}
+    ]}]
+});
+const undefinedMulti = defineConfig({
+    collections:[{label:'One',source:'one',entry:'/one/',versioned:undefined,noindex:undefined,frontmatter:undefined,search:undefined,headingIds:undefined},
+        {label:'Two',source:'two',entry:'/two/'}],
+    source:undefined,navigation:undefined,headingAliases:undefined,downloads:undefined,snippets:undefined,githubSource:undefined,
+    unavailableLinks:undefined,translations:undefined
+});
+void [undefinedSingle,undefinedNested,undefinedMulti];
 const checked: Promise<CheckResult> = check(single);
 const built: Promise<BuildResult> = build(multi);
 const normalized: Promise<NormalizedConfig> = normalizeConfig();

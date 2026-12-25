@@ -32,7 +32,7 @@ export default config;
 
 In a TypeScript application calling the JavaScript API, use `import type { Config } from 'lume-docs'` and `satisfies Config` to retain your object's inferred type. The CLI still loads `lume.config.mjs`, not a TypeScript file. No TypeScript dependency or compile step is required for ordinary docs.
 
-These declarations catch literal misspellings and incorrect option shapes; they do not validate paths, routes, message placeholders or cross-option relationships such as sitemap requiring siteUrl. JavaScript objects and variables may contain additional properties under TypeScript's structural typing rules. Run `lume-docs check` before publishing.
+Optional configuration fields accept explicit undefined where the runtime accepts it, even with TypeScript exact optional-property checking. Prefer omitting inherited theme fields: an explicit undefined on a collection theme property can reset that site-level value to its default. Required fields, supplied dictionary entries and mapping values still need valid values. These declarations catch literal misspellings and incorrect option shapes; they do not validate paths, routes, message placeholders or cross-option relationships such as sitemap requiring siteUrl. JavaScript objects and variables may contain additional properties under TypeScript's structural typing rules. Run `lume-docs check` before publishing.
 
 ## check(config, cwd)
 

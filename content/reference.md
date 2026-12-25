@@ -52,7 +52,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads, code snippet allowlists and heading aliases belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads, code snippet allowlists and heading aliases belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply. Omit inherited options to use the site setting. Explicit undefined is generally treated as omission, but a collection theme property with undefined can override a site theme property. Inside a collection, `frontmatter: null`, `search: null` and `headingIds: null` also inherit the corresponding site setting. Use the documented values at site level.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 

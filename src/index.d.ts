@@ -20,8 +20,8 @@ export interface ThemeLink {
     text: string;
     /** Local page route (before base), or absolute HTTP(S) URL. */
     href: string;
-    lang?: string;
-    dir?: Direction;
+    lang?: string | undefined;
+    dir?: Direction | undefined;
 }
 export interface PageContext {
     readonly file: string;
@@ -31,17 +31,17 @@ export interface PageContext {
     readonly collection: string | undefined;
 }
 export interface ThemeConfig {
-    brand?: string;
-    logo?: string | false;
-    css?: string | readonly string[];
-    links?: readonly ThemeLink[];
+    brand?: string | undefined;
+    logo?: string | false | undefined;
+    css?: string | readonly string[] | undefined;
+    links?: readonly ThemeLink[] | undefined;
     /** Trusted build-time function, called once per page. */
-    pageLinks?: (page: PageContext) => readonly ThemeLink[] | Promise<readonly ThemeLink[]>;
-    announcement?: string;
-    footer?: string;
-    toc?: boolean;
-    pager?: boolean;
-    sourceLink?: boolean;
+    pageLinks?: ((page: PageContext) => readonly ThemeLink[] | Promise<readonly ThemeLink[]>) | undefined;
+    announcement?: string | undefined;
+    footer?: string | undefined;
+    toc?: boolean | undefined;
+    pager?: boolean | undefined;
+    sourceLink?: boolean | undefined;
 }
 
 export interface TrustedDemo {
@@ -52,31 +52,31 @@ export interface TrustedDemo {
 }
 export interface NavigationPage {
     file: string;
-    title?: string;
-    route?: string;
-    /** Old slug to replacement slug; requires github heading mode. */
-    headingOverrides?: Readonly<Record<string, string>>;
-    trustedDemo?: TrustedDemo;
-    pages?: never;
-    directory?: never;
+    title?: string | undefined;
+    route?: string | undefined;
+    /** Generated slug to retained replacement slug; requires github heading mode. */
+    headingOverrides?: Readonly<Record<string, string>> | undefined;
+    trustedDemo?: TrustedDemo | undefined;
+    pages?: undefined;
+    directory?: undefined;
 }
 type GroupFields = {
     title: string;
-    open?: boolean;
-    file?: never;
-    route?: never;
+    open?: boolean | undefined;
+    file?: undefined;
+    route?: undefined;
 };
 export type NavigationGroup = GroupFields & (
-    | { pages: readonly (NavigationPage | NavigationGroup)[]; directory?: never }
-    | { directory: string; pages?: never }
+    | { pages: readonly (NavigationPage | NavigationGroup)[]; directory?: undefined }
+    | { directory: string; pages?: undefined }
 );
 export interface GithubSource {
     repository: string;
     /** Full lowercase 40-character commit SHA. */
     commit: string;
-    refs?: readonly string[];
-    externalFiles?: readonly string[];
-    localRoutes?: Readonly<Record<string, string>>;
+    refs?: readonly string[] | undefined;
+    externalFiles?: readonly string[] | undefined;
+    localRoutes?: Readonly<Record<string, string>> | undefined;
 }
 export interface UnavailableLink {
     file: string;
@@ -84,60 +84,64 @@ export interface UnavailableLink {
 }
 export interface Snippet {
     file: string;
-    region?: string;
+    region?: string | undefined;
 }
 interface SharedOptions {
-    frontmatter?: boolean;
-    callouts?: boolean;
+    frontmatter?: boolean | undefined;
+    callouts?: boolean | undefined;
     /** HTML language tag; defaults to en. */
-    lang?: string;
-    dir?: Direction;
+    lang?: string | undefined;
+    dir?: Direction | undefined;
     /** Partial dictionary; omitted keys fall back to English. */
-    messages?: Messages;
-    search?: SearchMode;
-    headingIds?: HeadingIds;
-    theme?: ThemeConfig;
+    messages?: Messages | undefined;
+    search?: SearchMode | undefined;
+    headingIds?: HeadingIds | undefined;
+    theme?: ThemeConfig | undefined;
 }
 interface SourceOptions {
-    navigation?: readonly NavigationGroup[];
-    githubSource?: GithubSource;
-    unavailableLinks?: readonly UnavailableLink[];
-    downloads?: readonly string[];
-    snippets?: Readonly<Record<string, string | Snippet>>;
+    navigation?: readonly NavigationGroup[] | undefined;
+    githubSource?: GithubSource | undefined;
+    unavailableLinks?: readonly UnavailableLink[] | undefined;
+    downloads?: readonly string[] | undefined;
+    snippets?: Readonly<Record<string, string | Snippet>> | undefined;
     /** Source file mapped to old and current heading slugs. */
-    headingAliases?: Readonly<Record<string, Readonly<Record<string, string>>>>;
+    headingAliases?: Readonly<Record<string, Readonly<Record<string, string>>>> | undefined;
 }
 
-export interface CollectionConfig extends SharedOptions, SourceOptions {
+export interface CollectionConfig extends Omit<SharedOptions, 'frontmatter' | 'search' | 'headingIds'>, SourceOptions {
+    /** Omit or use null to inherit the site setting. */
+    frontmatter?: boolean | null | undefined;
+    search?: SearchMode | null | undefined;
+    headingIds?: HeadingIds | null | undefined;
     label: string;
     source: string;
     entry: string;
-    noindex?: boolean;
-    versioned?: boolean;
+    noindex?: boolean | undefined;
+    versioned?: boolean | undefined;
 }
 interface SiteOptions extends SharedOptions {
-    title?: string;
-    outDir?: string;
+    title?: string | undefined;
+    outDir?: string | undefined;
     /** Public directory-style prefix, for example / or /project/. */
-    base?: string;
-    entry?: string;
+    base?: string | undefined;
+    entry?: string | undefined;
     /** Absolute production URL ending at base. */
-    siteUrl?: string;
-    sitemap?: boolean;
-    redirects?: Readonly<Record<string, string>>;
-    legacySpa?: boolean;
+    siteUrl?: string | undefined;
+    sitemap?: boolean | undefined;
+    redirects?: Readonly<Record<string, string>> | undefined;
+    legacySpa?: boolean | undefined;
 }
 export interface SingleSourceConfig extends SiteOptions, SourceOptions {
-    source?: string;
-    collections?: never;
-    translations?: never;
+    source?: string | undefined;
+    collections?: undefined;
+    translations?: undefined;
 }
 export type CollectionSiteConfig = SiteOptions & {
     collections: readonly CollectionConfig[];
     /** Explicit groups of equivalent translated page routes. */
-    translations?: readonly (readonly string[])[];
-    source?: never;
-} & { [Key in keyof SourceOptions]?: never };
+    translations?: readonly (readonly string[])[] | undefined;
+    source?: undefined;
+} & { [Key in keyof SourceOptions]?: undefined };
 export type Config = SingleSourceConfig | CollectionSiteConfig;
 
 export interface UsedUnavailableLink extends UnavailableLink {

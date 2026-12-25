@@ -4,6 +4,10 @@ import {defineConfig} from 'lume-docs';
 defineConfig({theme:{brand:'Example',brnad:'Typo'}});
 // @ts-expect-error invalid callback result
 defineConfig({theme:{pageLinks:()=>[1]}});
+// @ts-expect-error site frontmatter cannot be null
+defineConfig({frontmatter:null});
+// @ts-expect-error supplied message must be a string
+defineConfig({messages:{search:undefined}});
 /** @type {import('lume-docs').Config} */
 // @ts-expect-error invalid search value
 const config={search:'invalid'};

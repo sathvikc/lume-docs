@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.32.1
+
+- Correct configuration types for inherited collection options and explicit undefined values that the runtime already accepts. Runtime validation and output are unchanged.
+
 ## 0.32.0
 
 - [Configuration types](reference/api.md#editor-checks-without-changing-your-build) help JavaScript and TypeScript editors catch incorrect option names and shapes. The config loader and generated site behavior stay the same.

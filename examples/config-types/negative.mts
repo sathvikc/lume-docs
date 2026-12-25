@@ -9,6 +9,14 @@ defineConfig({search:'full'});
 defineConfig({dir:'auto'});
 // @ts-expect-error invalid heading mode
 defineConfig({headingIds:'legacy'});
+// @ts-expect-error site frontmatter cannot be null
+defineConfig({frontmatter:null});
+// @ts-expect-error site search cannot be null
+defineConfig({search:null});
+// @ts-expect-error dictionary entries must be strings when supplied
+defineConfig({messages:{search:undefined}});
+// @ts-expect-error required collection label cannot be undefined
+defineConfig({collections:[{label:undefined,source:'a',entry:'/a/'}]});
 // @ts-expect-error unknown message key alongside valid key
 defineConfig({messages:{search:'Find',serach:'Find'}});
 // @ts-expect-error non-string message
