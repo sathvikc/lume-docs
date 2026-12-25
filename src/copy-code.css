@@ -1,0 +1,8 @@
+@media screen {
+    .lume-copy-controls { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .5rem; margin-block-start: 1rem; overflow-wrap: anywhere; }
+    .lume-copy-controls button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--muted); border-radius: .3rem; padding: .4rem .65rem; min-block-size: 2.75rem; max-inline-size: 100%; cursor: pointer; overflow-wrap: anywhere; }
+    .lume-copy-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .lume-copy-controls span { color: var(--muted); max-inline-size: 100%; }
+    .lume-copy-controls + pre { margin-block-start: .25rem; }
+}
+@media print { .lume-copy-controls { display: none; } }

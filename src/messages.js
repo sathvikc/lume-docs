@@ -6,6 +6,7 @@ import {englishAttribute,englishLabelProperties} from './language.js';
 export const defaultMessages=Object.freeze({
     skip:'Skip to content',search:'Search',source:'View source on GitHub',browse:'Browse documentation',outline:'On this page',
     documentation:'Documentation',versions:'Documentation versions',languages:'Languages',siteLinks:'Site links',pageLinks:'Page links',pager:'Page navigation',previousPage:'← {title}',nextPage:'{title} →',introduction:'(introduction)',
+    copyCode:'Copy code',codeCopied:'Copied',copyFailed:'Could not copy. Select the code manually.',
     calloutNote:'Note',calloutTip:'Tip',calloutImportant:'Important',calloutWarning:'Warning',calloutCaution:'Caution',
     searchBack:'← Back to documentation',searchTitle:'Search | {title}',searchHeading:'Search {title}',
     searchHelp:'Find page titles and section headings in this documentation. Browse the full list below; filtering is available when JavaScript is enabled.',

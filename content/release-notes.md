@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.33.0
+
+- [Optional code-copy buttons](guide/theme.md#optional-copy-buttons) copy the exact rendered fence on a direct activation, with localized status and manual-selection fallback. Off by default; ordinary output remains script-free unless explicitly enabled.
+
 ## 0.32.3
 
 - [Recover from missing pages](guide/preview.md#help-readers-recover-from-a-missing-page) with entry, optional search and collection links. Normal local preview returns the generated 404 instead of a dead end; invalid requests retain the fixed safe response. Legacy mode is unchanged.

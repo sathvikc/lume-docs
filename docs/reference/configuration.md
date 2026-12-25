@@ -48,6 +48,7 @@ Set `messages` to a plain object of translated strings, either directly or impor
 | --- | --- |
 | Reading | `skip`, `search`, `source`, `browse`, `outline`, `documentation`, `siteLinks`, `pageLinks` |
 | Versions and pager | `versions`, `languages`, `pager`, `introduction`, `previousPage`, `nextPage` |
+| Copy buttons | `copyCode`, `codeCopied`, `copyFailed` |
 | Callouts | `calloutNote`, `calloutTip`, `calloutImportant`, `calloutWarning`, `calloutCaution` |
 | Search shell | `searchBack`, `searchTitle`, `searchHeading`, `searchHelp`, `searchVersionHelp`, `searchBodyHelp`, `searchBodyVersionHelp`, `searchInput`, `searchBodyInput`, `searchClear` |
 | Search status | `searchCount`, `searchEmpty`, `searchBodyEmpty` |

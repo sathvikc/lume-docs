@@ -36,3 +36,6 @@ The local preview uses loopback; it is not a production hosting server.
 - A claim of complete browser or assistive-technology support without testing your actual theme and site.
 
 Use the [migration inventory](../guide/migration.md) to identify practical differences before changing an existing site.
+
+
+Optional code-copy controls use the standard Clipboard write method only after a direct user click or keyboard activation. They copy the visible code block's exact rendered text, never read clipboard contents, make network requests, run that text, or use a hidden textarea or insecure fallback. Browser policy may reject the request; the button reports failure instead of claiming it copied. Trusted demo pages do not load the copy script.

@@ -8,6 +8,7 @@ export type MessageKey =
     | 'skip' | 'search' | 'source' | 'browse' | 'outline' | 'documentation'
     | 'versions' | 'languages' | 'siteLinks' | 'pageLinks' | 'pager'
     | 'previousPage' | 'nextPage' | 'introduction'
+    | 'copyCode' | 'codeCopied' | 'copyFailed'
     | 'calloutNote' | 'calloutTip' | 'calloutImportant' | 'calloutWarning' | 'calloutCaution'
     | 'searchBack' | 'searchTitle' | 'searchHeading' | 'searchHelp' | 'searchVersionHelp'
     | 'searchBodyHelp' | 'searchBodyVersionHelp' | 'searchInput' | 'searchBodyInput'
@@ -42,6 +43,8 @@ export interface ThemeConfig {
     toc?: boolean | undefined;
     pager?: boolean | undefined;
     sourceLink?: boolean | undefined;
+    /** Optional copy buttons on ordinary reading pages (secure contexts). */
+    copyCode?: boolean | undefined;
 }
 
 export interface TrustedDemo {

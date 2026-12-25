@@ -78,6 +78,8 @@ A named region uses `// #region setup` and `// #endregion setup`, one marker per
 
 Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
 
+For optional one-click copying of the exact displayed fence, see [copy buttons](theme.md#optional-copy-buttons). Do not put shell prompt markers in copy-ready commands unless you want readers to receive them.
+
 ## Show alternative commands
 
 Keep the most useful command visible. For several equivalent alternatives, use a native disclosure with a plain-text summary and ordinary fenced code:

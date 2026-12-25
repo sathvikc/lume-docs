@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import {normalizeLanguage} from './language.js';
 
-const keys=new Set(['brand','logo','css','links','pageLinks','announcement','footer','toc','pager','sourceLink']);
+const keys=new Set(['brand','logo','css','links','pageLinks','announcement','footer','toc','pager','sourceLink','copyCode']);
 function validate(theme){
     if(theme===undefined)return {};
     if(theme===null||typeof theme!=='object'||Array.isArray(theme))throw Error('theme must be an object');
@@ -22,7 +22,7 @@ export async function prepareTheme(input,{root,outDir,safePath,contains}){
     const theme=validate(input);
     for(const key of ['brand','announcement','footer'])if(theme[key]!==undefined&&typeof theme[key]!=='string')throw Error('theme.'+key+' must be text');
     if(theme.brand!==undefined&&!theme.brand.trim())throw Error('theme.brand must be nonempty text');
-    for(const key of ['toc','pager','sourceLink'])if(theme[key]!==undefined&&typeof theme[key]!=='boolean')throw Error('theme.'+key+' must be true or false');
+    for(const key of ['toc','pager','sourceLink','copyCode'])if(theme[key]!==undefined&&typeof theme[key]!=='boolean')throw Error('theme.'+key+' must be true or false');
     const asset=async(name,extension)=>{
         if(typeof name!=='string'||!extension.test(name))throw Error('Invalid theme asset: '+name);
         const full=await safePath(root,name);
@@ -36,7 +36,7 @@ export async function prepareTheme(input,{root,outDir,safePath,contains}){
     const links=normalizeLinks(theme.links===undefined?[]:theme.links,'theme.links');
     if(theme.pageLinks!==undefined&&typeof theme.pageLinks!=='function')throw Error('theme.pageLinks must be a function');
     return {brand:theme.brand,logo,css,links,pageLinks:theme.pageLinks,announcement:theme.announcement,footer:theme.footer,
-        toc:theme.toc??true,pager:theme.pager??true,sourceLink:theme.sourceLink??true};
+        toc:theme.toc??true,pager:theme.pager??true,sourceLink:theme.sourceLink??true,copyCode:theme.copyCode??false};
 }
 
 function normalizeLinks(links,option){

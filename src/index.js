@@ -21,7 +21,7 @@ import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from '.
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch, searchAsset, localizedSearchClient } from './search.js';
-import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale } from './messages.js';
+import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale, message, statusLocale } from './messages.js';
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
@@ -187,9 +187,13 @@ function layout(c,page,pages,collections,legacyScript) {
     const languages=linkList(page.translations,compactLanguages?'header-links languages language-compact':'header-links languages','languages',compactLanguages);
     const pageLinks=linkList(page.pageLinks,'page-links','pageLinks');
     const brand=theme.brand??c.title;
+    const copyLabels=page.copyCode?Object.fromEntries(['copyCode','codeCopied','copyFailed'].map(key=>[key,{text:message(c,key),...statusLocale(c,key)}])):undefined;
+    const copyStyle=page.copyCode?'<link rel="stylesheet" href="'+esc(href(c.base,'/_lume/copy-code.css'))+'" />':'';
+    const copyScript=page.copyCode?'<script defer src="'+esc(href(c.base,'/_lume/copy-code.js'))+'" data-copy-messages="'+esc(JSON.stringify(copyLabels))+'"></script>':'';
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return localizedDocument(c,{
-        head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
+        scripts:copyScript,
+        head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${copyStyle}${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
         body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
@@ -384,6 +388,13 @@ async function prepare(config,cwd) {
     const redirects=resolveRedirects(c,allRoutes,reserve);
     const legacy=prepareLegacySpa(c,allRoutes,redirects,reserve);
     const pages=collections.flatMap(group=>group.pages);
+    // Copy UI is a presentation enhancement, never part of Markdown or
+    // trusted-demo HTML. Only reserve and emit its assets for actual pages.
+    for(const {c:collection,pages:reading} of collections)if(collection.theme.copyCode)
+        for(const page of reading)if(!page.trustedDemo)visit(page.tree,'element',node=>{
+            if(node.tagName==='pre'&&node.children.some(child=>child.type==='element'&&child.tagName==='code'))page.copyCode=true;
+        });
+    if(pages.some(page=>page.copyCode)){reserve('_lume/copy-code.js');reserve('_lume/copy-code.css');}
     const assets=collections.flatMap(group=>[...group.assets.values()]);
     const sitemap=c.sitemap?renderSitemap(c,collections):undefined;
     for(const group of collections)await preparePageLinks(group,allRoutes);
@@ -453,6 +464,8 @@ export async function build(config={},cwd=process.cwd()) {
             const source=await readFile(fileURLToPath(new URL('./'+name+'-client.js',import.meta.url)));
             await write('_lume/'+asset+'.js',localized?localizedSearchClient(source.toString('utf8')):source);
         }
+        if(pages.some(page=>page.copyCode))for(const name of ['copy-code.js','copy-code.css'])
+            await write('_lume/'+name,await readFile(fileURLToPath(new URL('./'+name,import.meta.url))));
         const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
         const styles=[stylesheet];
         if((c.collections??[c]).some(collection=>collection.callouts))styles.push(await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))));

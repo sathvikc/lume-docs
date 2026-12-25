@@ -54,6 +54,18 @@ Test contrast, keyboard focus and small screens in both color schemes. CSS is tr
 
 This site uses those same tokens and semantic classes. See the [actual theme source](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/site/theme.css).
 
+## Optional copy buttons
+
+Enable copy buttons for fenced code blocks if your readers frequently copy commands or examples:
+
+```js
+theme: { copyCode: true }
+```
+
+This is off by default. On a secure site (HTTPS or local preview where supported), a small local script adds a Copy code button. It copies the displayed code text, including indentation, prompts and trailing newline. It never executes code, reads the clipboard or saves a preference. If copying is unavailable or fails, select the code manually.
+
+Use `copyCode: false` in a collection to turn off an inherited setting. Supply `messages.copyCode`, `messages.codeCopied` and `messages.copyFailed` for translated button and status text. Without JavaScript, the same code remains readable and selectable. Trusted demo pages keep their separate security policy and do not add these buttons.
+
 ## Page-specific links
 
 Add `theme.pageLinks` when links depend on each page rather than being the same on every page:

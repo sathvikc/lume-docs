@@ -34,7 +34,7 @@ Put CSS in your project (outside the generated directory). It loads after the bu
 
 Public color tokens: `--bg`, `--text`, `--muted`, `--line`, `--accent`, `--panel`. Layout tokens: `--lume-font`, `--lume-font-size`, `--lume-site-width`, `--lume-content-width`, `--lume-sidebar-width`, `--lume-toc-width`, `--lume-gap`. Mobile and tablet layouts adapt automatically. More advanced CSS can style the semantic header, nav, article, aside and footer.
 
-For version collections, set site-wide `theme` once and add a collection's own `theme` only for its differences. Individual values replace the site defaults, while collection CSS layers after site CSS. Set CSS to a path or ordered array of paths. No client JavaScript is added.
+For version collections, set site-wide `theme` once and add a collection's own `theme` only for its differences. Individual values replace the site defaults, while collection CSS layers after site CSS. Set CSS to a path or ordered array of paths. Theme customization itself adds no client JavaScript unless you enable the optional copy controls.
 
 ### Add an edit or feedback link to each page
 
@@ -70,3 +70,10 @@ For an explicitly configured language link, write `{ text: 'العربية', hre
 ## Print styles
 
 The built-in theme uses a print-only media rule: ordinary reading pages omit navigation controls, use light paper colors, wrap code and display tables without horizontal scrolling. The RTL rule isolates inline code only when printing. Closed disclosures stay closed; open them in the browser before printing if desired. Your configured custom CSS loads afterward and may override these defaults. Use browser Print/Save as PDF; Lume Docs does not generate PDFs or combine the book automatically. Complex tables, long code, images, layouts and trusted demos need preview review. See the [short print guide](../../content/guide/theme.md#print-a-documentation-page).
+
+
+## Copy fenced code
+
+Set `theme.copyCode: true` to add optional copy buttons; default false, independently overridable for collections. Only ordinary pages with rendered block code get the local script and style, never search, errors, redirects or trusted-demo pages. The script inserts native controls only when a secure context exposes Clipboard.writeText; a direct trusted user activation writes that block's textContent, including rendered newline, whitespace and shell prompt characters. It does not remove line numbers or prompts, interpret Markdown metadata, modify source text, read the clipboard, request permissions or use an insecure fallback. The current renderer does not provide syntax highlighting or line-number widgets. A failed or unavailable browser write leaves manual selection available.
+
+The optional interface strings are `copyCode`, `codeCopied`, `copyFailed` in messages; omitted values retain English language/direction metadata. Status is a visible live region and focus stays on the native button. Controls stay within their disclosure, are hidden in print, and are styled by `.lume-copy-controls`. Your custom CSS loads afterward. The script is a fixed local asset, compatible with a host's script-src self policy; a host that blocks it or a reader without JavaScript still sees the same code, with no inactive buttons. Browser Clipboard API support and permission behavior vary. See the [short guide](../../content/guide/theme.md#optional-copy-buttons).

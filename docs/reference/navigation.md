@@ -33,7 +33,7 @@ navigation: [{
 
 The current page's groups open automatically. Set `open: true` on a group to start it open on other pages as well. Pager order follows the nested list from top to bottom. Navigation still lists each page exactly once.
 
-Routes and redirect targets must be local directory-style paths, and redirects cannot overwrite pages or point to missing sections. The default heading IDs use the sanitizer's prefix. Choose `github` only to preserve existing heading fragments on script-free documentation pages; arbitrary HTML and other IDs are still sanitized. If you have a custom script, keep the default mode to avoid heading names conflicting with browser globals.
+Routes and redirect targets must be local directory-style paths, and redirects cannot overwrite pages or point to missing sections. The default heading IDs use the sanitizer's prefix. Choose `github` only to preserve existing heading fragments; arbitrary HTML and other IDs are still sanitized. The built-in optional copy controls do not look up heading-named globals. If you have your own custom scripts, keep the default mode to avoid heading names conflicting with browser globals.
 
 When splitting a long imported document, repeated headings may restart their suffixes. A navigation page in `github` mode can explicitly preserve an old public fragment with `headingOverrides: { added: 'added-8' }`. Use the ID that would be generated for that page as the key, and the old ID as the value. IDs in this mapping must be nonempty ASCII letters, digits, `_` or `-`; reserved footnote IDs, missing keys and duplicate resulting IDs fail. The heading text remains unchanged. Links use the final preserved ID. The option does not authorize raw HTML or change the default sanitizer mode.
 

@@ -26,7 +26,7 @@ Body mode adds sanitized prose to the search page. All terms must match one bloc
 
 Inline code is included; fenced code, image attributes and demos are not. Results link to real pages or sections. No typo correction, fuzzy matching or semantic search.
 
-Body mode increases search-page size. No mode needs a network fetch, hosted index or new dependency; reading pages stay script-free.
+Body mode increases search-page size. No mode needs a network fetch, hosted index or new dependency; search itself adds no script to reading pages.
 
 ## Search without spaces
 

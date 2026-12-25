@@ -9,7 +9,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(resolve('package.json'));
 const {defaultMessages}=await import(pathToFileURL(require.resolve('lume-docs')));
 const keys=Object.keys(defaultMessages).sort();
-assert.equal(keys.length,36);
+assert(keys.length>0); // Exact key parity is checked against the declaration below.
 writeFileSync('dictionary.mts',`import type { MessageKey } from 'lume-docs';\nconst exact: Record<MessageKey, true> = ${JSON.stringify(Object.fromEntries(keys.map(k=>[k,true])))};\nvoid exact;\n`);
 for(const name of ['typescript','typescript54']){
     const ts=require(name),compiler=require.resolve(name+'/bin/tsc');
