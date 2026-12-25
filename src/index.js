@@ -24,6 +24,7 @@ import { searchRoute, renderSearch, searchAsset, localizedSearchClient } from '.
 import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale } from './messages.js';
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
+import { normalizeTranslations, linkTranslations } from './translations.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
@@ -77,7 +78,11 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
 export async function normalizeConfig(config={},cwd=process.cwd()) {
-    if(config.collections===undefined)return normalizeSingle(config,cwd);
+    if(config.collections===undefined){
+        if(config.translations!==undefined)throw Error('translations requires collections');
+        return normalizeSingle(config,cwd);
+    }
+    const translations=normalizeTranslations(config.translations);
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.snippets!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
@@ -88,6 +93,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     // Resolve every source before reading any declared download. A collection
     // may not expose another collection's documentation as a download.
     for(const item of config.collections){
+        if(item?.translations!==undefined)throw Error('translations belongs in the site config, not a collection');
         if(item?.sitemap!==undefined)throw Error('sitemap belongs in the site config, not a collection');
         if(item?.legacySpa!==undefined)throw Error('legacySpa belongs in the site config, not a collection');
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
@@ -104,11 +110,11 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
             githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
-        collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
+        collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,languageSwitching:translations!==undefined,assetPrefix:collection.entry+'_assets/'});
     }
     const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects,legacySpa:config.legacySpa});
     if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
-    return {...collections[0],...site,collections};
+    return {...collections[0],...site,collections,translations};
 }
 const textOf = n => n.type==='text'?n.value:(n.children??[]).map(textOf).join('');
 const routeOf = f => {
@@ -153,7 +159,7 @@ function layout(c,page,pages,collections,legacyScript) {
     const byFile=new Map(pages.map(p=>[p.file,p]));
     const groupLink=g=>`<li class="nav-group"><details${g.open||current>=g.start&&current<g.end?' open':''}><summary>${esc(g.title)}</summary><ul>${g.children.map(item=>item.children?groupLink(item):navLink(byFile.get(item.file))).join('')}</ul></details></li>`;
     const navigation=c.navigation.length?c.navigation.map(groupLink).join(''):pages.map(navLink).join('');
-    const versionGroups=collections.filter(group=>group.c.versioned!==false);
+    const versionGroups=collections.filter(group=>group.c.versioned!==false&&(!c.languageSwitching||group.c.lang===c.lang));
     const versions=c.versioned!==false&&versionGroups.length>1?`<nav ${versionName.name} class="versions">${versionName.node}<details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
@@ -173,12 +179,13 @@ function layout(c,page,pages,collections,legacyScript) {
         return `<nav class="${className}" ${named.name}>${named.node}<ul>${links.map(({text,url,lang,dir})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}"${lang?` lang="${esc(lang)}" hreflang="${esc(lang)}"`:''}${dir?` dir="${dir}"`:''}${lang&&url===page.route?' aria-current="page"':''}>${esc(text)}</a></li>`).join('')}</ul></nav>`;
     };
     const themeLinks=linkList(theme.links,'header-links','siteLinks');
+    const languages=linkList(page.translations,'header-links languages','languages');
     const pageLinks=linkList(page.pageLinks,'page-links','pageLinks');
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return localizedDocument(c,{
         head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
-        body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -307,6 +314,7 @@ async function prepare(config,cwd) {
         for(const asset of group.assets.values())belongs(asset.route);
         collections.push(group);
     }
+    linkTranslations(c.translations,collections);
     const themeAssets=new Map();
     for(const {c:collection} of collections){
         checkThemeTargets(collection.theme.links,allRoutes);

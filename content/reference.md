@@ -45,6 +45,7 @@ export default {
 | `githubSource` | unset | Exact imported GitHub source and known local link mapping. |
 | `unavailableLinks` | empty | Explicit pinned exceptions for audited missing historical links. |
 | `collections` | unset | Separate versioned or ordinary site-wide content trees. |
+| `translations` | unset | Explicit groups of equivalent translated page routes. |
 
 Paths must be relative to the project. Sources and output must be separate and symlinks are rejected. A configured entry must resolve to a real page. Read [navigation and routes](guide/navigation.md) for detailed rules.
 
@@ -100,7 +101,20 @@ theme: {
 }
 ```
 
-These are checked static links, not automatic locale detection or matching translated pages. No content translation, remote service or plural rules are built in; provide your own translated content and test layout and assistive technology before publishing.
+These static links are useful for language homepages. To let readers keep their place when switching languages, list equivalent pages using their generated routes:
+
+```js
+translations: [
+  ['/en/', '/ar/'],
+  ['/en/getting-started/', '/ar/start/']
+]
+```
+
+Lume Docs adds a Languages section in the header of each listed page. It uses the collections' labels, language and direction. Set `messages.languages` to translate its accessible name. Leave out any untranslated page. Readers will not be sent to another page by mistake.
+
+When you combine translations and historical versions, each group should contain the same topic in the same release. With this option enabled, the version chooser stays in the current language; without it, existing version navigation is unchanged. All paths must be exact generated page routes, with a trailing slash. A group cannot repeat a route or language. Search pages and redirects are not allowed.
+
+There is no automatic translation, language detection or remote service. Provide translated content and test layout and assistive technology before publishing.
 
 ## Accessibility is built in
 

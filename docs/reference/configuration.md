@@ -47,7 +47,7 @@ Set `messages` to a plain object of translated strings, either directly or impor
 | Area | Keys |
 | --- | --- |
 | Reading | `skip`, `search`, `source`, `browse`, `outline`, `documentation`, `siteLinks`, `pageLinks` |
-| Versions and pager | `versions`, `pager`, `introduction`, `previousPage`, `nextPage` |
+| Versions and pager | `versions`, `languages`, `pager`, `introduction`, `previousPage`, `nextPage` |
 | Callouts | `calloutNote`, `calloutTip`, `calloutImportant`, `calloutWarning`, `calloutCaution` |
 | Search shell | `searchBack`, `searchTitle`, `searchHeading`, `searchHelp`, `searchVersionHelp`, `searchBodyHelp`, `searchBodyVersionHelp`, `searchInput`, `searchBodyInput`, `searchClear` |
 | Search status | `searchCount`, `searchEmpty`, `searchBodyEmpty` |
@@ -57,6 +57,29 @@ Set `messages` to a plain object of translated strings, either directly or impor
 
 A site dictionary applies to collections with the same normalized language and effective direction; a matching collection overrides individual keys. A different locale starts with its own dictionary and English fallback, not the other language's values. The entry collection supplies generated site-wide redirect/404 labels. Preview serves the localized generated 404 for valid missing local paths. Restart watched preview after changing an imported dictionary (config modules are not live-reloaded).
 
-Generated English fallback leaves carry English/LTR metadata. On any non-English or RTL page, an untranslated landmark name points to a language-marked hidden label instead of assigning English to the navigation container. The search client updates the live result count/empty state with the selected text's language and direction. Browser title text cannot mark individual spans; supply `searchTitle` for a fully translated search title. Assistive-technology pronunciation and RTL visual layout must still be tested. No automatic translation, locale-routing, hreflang alternates or WCAG certification.
+Generated English fallback leaves carry English/LTR metadata. On any non-English or RTL page, an untranslated landmark name points to a language-marked hidden label instead of assigning English to the navigation container. The search client updates the live result count/empty state with the selected text's language and direction. Browser title text cannot mark individual spans; supply `searchTitle` for a fully translated search title. Assistive-technology pronunciation and RTL visual layout must still be tested. No automatic translation, inferred locale routing, SEO head alternates or WCAG certification.
 
 To provide language choices, use ordinary validated `theme.links` entries with optional `lang`, `dir`, and native script text. An explicit `lang` also supplies the link's `hreflang` (the intended destination language); a link to the current page gets `aria-current="page"`. The links can point to collection entries without changing version navigation or assuming filenames in two languages correspond. See the [configuration guide](../../content/reference.md#docs-in-another-language).
+
+
+### Link translated pages
+
+Set the site-level `translations` option when you already have corresponding translated pages in separate collections:
+
+```js
+collections: [
+  { label: 'English', source: 'en', entry: '/en/', lang: 'en', versioned: false },
+  { label: 'العربية', source: 'ar', entry: '/ar/', lang: 'ar', dir: 'rtl',
+    versioned: false, messages: { languages: 'اللغات' } }
+],
+translations: [
+  ['/en/', '/ar/'],
+  ['/en/installation/', '/ar/setup/']
+]
+```
+
+Each group has at least two distinct exact, generated directory-style page routes from different normalized language tags. Use routes before the site's deployment base. A route may appear in only one group. Wrong case, missing pages, redirects, search routes, query strings and fragments fail validation. The generator does not infer equivalence from filenames, labels or URL structure; editors are responsible for the correspondence. A page outside these groups has no generated language navigation. The links are reciprocal, with the configured collection label, explicit `lang`, `dir`, `hreflang` and `aria-current="page"` on the current choice. They work without JavaScript.
+
+With `translations` enabled, the independent version menu only includes versioned collections with the current normalized language tag. Existing same-file matching and introduction fallback within that language stay unchanged. Group translated pages from the same release yourself; the generator cannot check release equivalence. Unversioned collections still do not appear in the version menu. Omit `translations` for existing version-navigation behavior.
+
+Use `theme.links` for always-present language homepage links if desired. This feature has no browser-language detection, remembered preference, translation content fallback, automatic section/fragment or query preservation, SEO head alternate generation, or automatic version matching.

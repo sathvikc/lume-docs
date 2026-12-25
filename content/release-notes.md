@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.28.0
+
+- [Link equivalent translated pages](reference.md#docs-in-another-language) with explicit route groups. The header offers native language choices without guessing a destination or sending readers to another language’s homepage. Version choices stay in the current language when enabled.
+
 ## 0.27.2
 
 - Keep narrow documentation layouts within the viewport even when a custom theme changes alignment. Long code and wide tables still scroll in their own keyboard-accessible areas.
