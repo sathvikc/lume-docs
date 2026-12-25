@@ -40,3 +40,10 @@ test('accessibility markup and keyboard-native controls do not need locale confi
     assert.match(search,/<button id="search-clear" type="button">Clear<\/button>/);assert.match(search,/aria-live="polite" role="status"/);
     assert.match(search,/<div id="search-controls" hidden>/);assert.match(search,/<ul id="search-results">/);
 });
+
+test('version dropdown anchor and grouped navigation indentation follow inline direction',async()=>{
+    const css=await readFile(new URL('../src/theme.css',import.meta.url),'utf8');
+    const group=css.match(/\.nav-group ul\{([^}]+)\}/)[1],menu=css.match(/\.versions ul\{([^}]+)\}/)[1];
+    assert.match(group,/padding-inline-start:\.6rem/);assert.doesNotMatch(group,/padding-left|padding-right/);
+    assert.match(menu,/inset-inline-end:0/);assert.doesNotMatch(menu,/(^|;)\s*(left|right):/);
+});

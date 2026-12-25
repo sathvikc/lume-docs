@@ -7,13 +7,13 @@
 main,aside{min-width:0}h1,h2,h3,h4,h5,h6,code{overflow-wrap:anywhere}pre code{overflow-wrap:normal}
 pre:focus-visible,table:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
-.nav-group{margin-bottom:1rem}.nav-group summary{cursor:pointer;display:block;color:var(--text);font-size:.95rem}.nav-group ul{margin:.4rem 0 0;padding-left:.6rem}
+.nav-group{margin-bottom:1rem}.nav-group summary{cursor:pointer;display:block;color:var(--text);font-size:.95rem}.nav-group ul{margin:.4rem 0 0;padding-inline-start:.6rem}
 @media(max-width:620px){.layout>nav:has(.nav-group) ul{display:block}.nav-group{margin-bottom:.5rem}}
 summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .pager a{min-width:0;overflow-wrap:anywhere}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.versions{font-size:1rem;font-weight:400;position:relative}.versions summary{cursor:pointer;color:var(--accent)}.versions ul{position:absolute;right:0;top:100%;background:var(--bg);border:1px solid var(--line);padding:.5rem 1rem;min-width:10rem;max-width:calc(100vw - 2rem);z-index:4}.versions li{padding:.35rem 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.versions{font-size:1rem;font-weight:400;position:relative}.versions summary{cursor:pointer;color:var(--accent)}.versions ul{position:absolute;inset-inline-end:0;top:100%;background:var(--bg);border:1px solid var(--line);padding:.5rem 1rem;min-width:10rem;max-width:calc(100vw - 2rem);z-index:4}.versions li{padding:.35rem 0}
 
 /* Public theme controls: keep presentation in CSS, layout in HTML. */
 .header-links{font-size:1rem;font-weight:400;min-width:0}

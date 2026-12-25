@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.27.1
+
+- Fix RTL version-menu alignment and grouped navigation indentation. Real Chrome checks at narrow and desktop widths verify that the menu stays within the viewport and long code scrolls locally.
+
 ## 0.27.0
 
 - [Link a code example to its source file](guide/writing.md#keep-code-examples-in-sync) or a named region. Watched preview updates it when the source changes; no source execution or new client script.
