@@ -48,6 +48,20 @@ A shared release catalogue may have its own collection:
 
 Use it alongside at least one other collection. These pages build normally but do not appear in the documentation version chooser. They can be linked in the site header.
 
+## Let readers follow releases
+
+If your public GitHub repository publishes releases, link to its existing Atom feed instead of maintaining a second changelog feed. Replace the repository URL with your own and confirm it returns an Atom feed:
+
+```js
+theme: {
+  links: [
+    { text: 'Release feed', href: 'https://github.com/owner/project/releases.atom' }
+  ]
+}
+```
+
+Readers can subscribe using their feed reader. Collection-specific theme links can point to different repositories. Lume Docs adds an ordinary link; it does not fetch the feed, send notifications, or create RSS/Atom XML. The repository feed may include prereleases or multiple packages and does not cover docs-only edits without a release.
+
 ## Pinned source rather than a guessed snapshot
 
 When importing a repository's existing docs, record the exact commit for each release with `githubSource`. Keep its source layout and verify links. Create a next collection only when you actually have an unreleased version distinct from the latest release.
