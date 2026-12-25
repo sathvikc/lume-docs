@@ -625,3 +625,11 @@ The own site's custom theme uses `align-items: start`. Combined with a stacked m
 **Reason:** The installed 0.29.0 package accepts the real declaration outputs of Lume SSR's six public entry points and mitt without Markdown rewriting. The static link graph, method fragments, overloads, clean source-change regeneration and search are proven by the adopter script. TypeDoc's real warnings for privately named helper types are preserved.
 
 **Tradeoff:** Owners must regenerate the dedicated API directory after changing declarations, review the generated content and resolve unsupported Markdown or warnings in their own build. A generic Markdown recipe is preferable to embedding a second API documentation tool or permitting raw HTML anchors.
+
+## Use generator titles for versioned API search
+
+**Decision:** Keep the normal version collections and existing search. For new TypeDoc references, document the upstream `pageTitleTemplates: { member: "{name}" }` option rather than adding a TypeDoc-specific ranking mode or source parser.
+
+**Reason:** The frozen actual SSR 0.3.8/0.4.0 developer-query set exposes a rank problem with kind-prefixed titles: a symbol's re-export or parameter heading can outrank the defining API page. The official [page-title template option](https://www.typedoc-plugin-markdown.org/docs/options/display#pagetitletemplates) improves first-position task results from 28/44 to 36/44 in the measured fixture and neither changes the public signatures nor mixes release search scopes. Exact declaration snapshots, version choices and checked local links already work.
+
+**Tradeoff:** Short titles improve some lookups, not arbitrary semantic search. Generic names and mixed prose queries still miss or rank lower. Page routes and lower section headings remain, but the H1 fragment changes when its title changes; preserve existing published bookmarks instead of silently retitling historical sites. Keep this a documented optional build-tool setting, not new runtime configuration.

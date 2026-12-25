@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "tasksSha256": "e0afaa3057d6a395a82f370f9240a1f05bd36e4791a2699a179955cc63515a38",
+  "browser": "156.0.8078.4",
+  "mounts": [
+    "/",
+    "/project/"
+  ],
+  "mountResultsIdentical": true,
+  "rows": [
+    {
+      "version": "0.4.0",
+      "query": "renderToString",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 3,
+      "defaultMatches": 36,
+      "conciseRank": 1,
+      "conciseMatches": 36,
+      "defaultFirst": "index/variables/default/#rendertostring",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "renderToString()",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 32,
+      "conciseRank": 1,
+      "conciseMatches": 32,
+      "defaultFirst": "index/functions/renderToString/",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "render to string",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 36,
+      "conciseRank": 1,
+      "conciseMatches": 36,
+      "defaultFirst": "index/functions/renderToString/",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "renderToStream",
+      "expected": [
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 24,
+      "conciseRank": 1,
+      "conciseMatches": 24,
+      "defaultFirst": "index/functions/renderToStream/",
+      "conciseFirst": "index/functions/renderToStream/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "renderTo",
+      "expected": [
+        "index/functions/renderToString/",
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 59,
+      "conciseRank": 1,
+      "conciseMatches": 59,
+      "defaultFirst": "index/functions/renderToStream/",
+      "conciseFirst": "index/functions/renderToStream/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "htmlResponse",
+      "expected": [
+        "index/functions/htmlResponse/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 28,
+      "conciseRank": 1,
+      "conciseMatches": 28,
+      "defaultFirst": "index/functions/htmlResponse/",
+      "conciseFirst": "index/functions/htmlResponse/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "HtmlResponseOptions",
+      "expected": [
+        "index/type-aliases/HtmlResponseOptions/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 9,
+      "conciseRank": 1,
+      "conciseMatches": 9,
+      "defaultFirst": "index/type-aliases/HtmlResponseOptions/",
+      "conciseFirst": "index/type-aliases/HtmlResponseOptions/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "StreamOptions",
+      "expected": [
+        "index/type-aliases/StreamOptions/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 10,
+      "conciseRank": 1,
+      "conciseMatches": 10,
+      "defaultFirst": "index/type-aliases/StreamOptions/",
+      "conciseFirst": "index/type-aliases/StreamOptions/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "DocumentOptions",
+      "expected": [
+        "index/interfaces/DocumentOptions/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 15,
+      "conciseRank": 2,
+      "conciseMatches": 15,
+      "defaultFirst": "render/#documentoptions",
+      "conciseFirst": "render/#documentoptions"
+    },
+    {
+      "version": "0.4.0",
+      "query": "DocumentSlot",
+      "expected": [
+        "index/type-aliases/DocumentSlot/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 10,
+      "conciseRank": 1,
+      "conciseMatches": 10,
+      "defaultFirst": "render/#documentslot",
+      "conciseFirst": "index/type-aliases/DocumentSlot/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "SyncDocumentSlot",
+      "expected": [
+        "index/type-aliases/SyncDocumentSlot/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 5,
+      "conciseRank": 1,
+      "conciseMatches": 5,
+      "defaultFirst": "render/#syncdocumentslot",
+      "conciseFirst": "index/type-aliases/SyncDocumentSlot/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "jsx",
+      "expected": [
+        "jsx-runtime/functions/jsx/"
+      ],
+      "defaultRank": 35,
+      "defaultMatches": 59,
+      "conciseRank": 4,
+      "conciseMatches": 59,
+      "defaultFirst": "index/namespaces/h/namespaces/JSX/",
+      "conciseFirst": "index/namespaces/h/namespaces/JSX/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "jsxs",
+      "expected": [
+        "jsx-runtime/variables/jsxs/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 2,
+      "conciseRank": 1,
+      "conciseMatches": 2,
+      "defaultFirst": "jsx-runtime/variables/jsxs/",
+      "conciseFirst": "jsx-runtime/variables/jsxs/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "jsxDEV",
+      "expected": [
+        "jsx-dev-runtime/functions/jsxDEV/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 15,
+      "conciseRank": 1,
+      "conciseMatches": 15,
+      "defaultFirst": "jsx-dev-runtime/functions/jsxDEV/",
+      "conciseFirst": "jsx-dev-runtime/functions/jsxDEV/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "serializeState",
+      "expected": [
+        "index/functions/serializeState/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 8,
+      "conciseRank": 1,
+      "conciseMatches": 8,
+      "defaultFirst": "render/#serializestate",
+      "conciseFirst": "index/functions/serializeState/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "SafeString",
+      "expected": [
+        "index/classes/SafeString/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 25,
+      "conciseRank": 1,
+      "conciseMatches": 25,
+      "defaultFirst": "utils/#safestring",
+      "conciseFirst": "index/classes/SafeString/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "createElement",
+      "expected": [
+        "index/functions/createElement/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 15,
+      "conciseRank": 1,
+      "conciseMatches": 15,
+      "defaultFirst": "index/functions/createElement/",
+      "conciseFirst": "index/functions/createElement/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "Component",
+      "expected": [
+        "index/type-aliases/Component/"
+      ],
+      "defaultRank": 12,
+      "defaultMatches": 36,
+      "conciseRank": 12,
+      "conciseMatches": 36,
+      "defaultFirst": "index/functions/htmlResponse/#component",
+      "conciseFirst": "index/functions/htmlResponse/#component"
+    },
+    {
+      "version": "0.4.0",
+      "query": "ComponentResult",
+      "expected": [
+        "index/type-aliases/ComponentResult/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 5,
+      "conciseRank": 1,
+      "conciseMatches": 5,
+      "defaultFirst": "index/type-aliases/ComponentResult/",
+      "conciseFirst": "index/type-aliases/ComponentResult/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "isSelfClosing",
+      "expected": [
+        "utils/functions/isSelfClosing/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 5,
+      "conciseRank": 1,
+      "conciseMatches": 5,
+      "defaultFirst": "utils/functions/isSelfClosing/",
+      "conciseFirst": "utils/functions/isSelfClosing/"
+    },
+    {
+      "version": "0.4.0",
+      "query": "abort signal",
+      "expected": [
+        "index/type-aliases/StreamOptions/",
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 4,
+      "conciseRank": 1,
+      "conciseMatches": 4,
+      "defaultFirst": "index/type-aliases/StreamOptions/#signal",
+      "conciseFirst": "index/type-aliases/StreamOptions/#signal"
+    },
+    {
+      "version": "0.4.0",
+      "query": "progressive false",
+      "expected": [
+        "index/type-aliases/StreamOptions/"
+      ],
+      "defaultRank": 0,
+      "defaultMatches": 3,
+      "conciseRank": 0,
+      "conciseMatches": 3,
+      "defaultFirst": "index/functions/renderToStream/#call-signature",
+      "conciseFirst": "index/functions/renderToStream/#call-signature"
+    },
+    {
+      "version": "0.3.8",
+      "query": "renderToString",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 3,
+      "defaultMatches": 36,
+      "conciseRank": 1,
+      "conciseMatches": 36,
+      "defaultFirst": "index/variables/default/#rendertostring",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "renderToString()",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 32,
+      "conciseRank": 1,
+      "conciseMatches": 32,
+      "defaultFirst": "index/functions/renderToString/",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "render to string",
+      "expected": [
+        "index/functions/renderToString/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 36,
+      "conciseRank": 1,
+      "conciseMatches": 36,
+      "defaultFirst": "index/functions/renderToString/",
+      "conciseFirst": "index/functions/renderToString/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "renderToStream",
+      "expected": [
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 24,
+      "conciseRank": 1,
+      "conciseMatches": 24,
+      "defaultFirst": "index/functions/renderToStream/",
+      "conciseFirst": "index/functions/renderToStream/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "renderTo",
+      "expected": [
+        "index/functions/renderToString/",
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 59,
+      "conciseRank": 1,
+      "conciseMatches": 59,
+      "defaultFirst": "index/functions/renderToStream/",
+      "conciseFirst": "index/functions/renderToStream/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "htmlResponse",
+      "expected": [
+        "index/functions/htmlResponse/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 23,
+      "conciseRank": 1,
+      "conciseMatches": 23,
+      "defaultFirst": "index/functions/htmlResponse/",
+      "conciseFirst": "index/functions/htmlResponse/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "HtmlResponseOptions",
+      "expected": [],
+      "defaultRank": 1,
+      "defaultMatches": 0,
+      "conciseRank": 1,
+      "conciseMatches": 0,
+      "defaultFirst": null,
+      "conciseFirst": null
+    },
+    {
+      "version": "0.3.8",
+      "query": "StreamOptions",
+      "expected": [
+        "index/functions/renderToStream/",
+        "index/functions/htmlResponse/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 4,
+      "conciseRank": 1,
+      "conciseMatches": 4,
+      "defaultFirst": "index/functions/renderToStream/#options",
+      "conciseFirst": "index/functions/renderToStream/#options"
+    },
+    {
+      "version": "0.3.8",
+      "query": "DocumentOptions",
+      "expected": [
+        "index/functions/renderDocument/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 3,
+      "conciseRank": 1,
+      "conciseMatches": 3,
+      "defaultFirst": "index/functions/renderDocument/#options-2",
+      "conciseFirst": "index/functions/renderDocument/#options-2"
+    },
+    {
+      "version": "0.3.8",
+      "query": "DocumentSlot",
+      "expected": [
+        "index/functions/renderDocument/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 3,
+      "conciseRank": 1,
+      "conciseMatches": 3,
+      "defaultFirst": "index/functions/renderDocument/#options-2",
+      "conciseFirst": "index/functions/renderDocument/#options-2"
+    },
+    {
+      "version": "0.3.8",
+      "query": "SyncDocumentSlot",
+      "expected": [
+        "index/functions/renderDocument/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 1,
+      "conciseRank": 1,
+      "conciseMatches": 1,
+      "defaultFirst": "index/functions/renderDocument/#options",
+      "conciseFirst": "index/functions/renderDocument/#options"
+    },
+    {
+      "version": "0.3.8",
+      "query": "jsx",
+      "expected": [
+        "jsx-runtime/functions/jsx/"
+      ],
+      "defaultRank": 35,
+      "defaultMatches": 60,
+      "conciseRank": 4,
+      "conciseMatches": 60,
+      "defaultFirst": "index/namespaces/h/namespaces/JSX/",
+      "conciseFirst": "index/namespaces/h/namespaces/JSX/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "jsxs",
+      "expected": [
+        "jsx-runtime/variables/jsxs/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 2,
+      "conciseRank": 1,
+      "conciseMatches": 2,
+      "defaultFirst": "jsx-runtime/variables/jsxs/",
+      "conciseFirst": "jsx-runtime/variables/jsxs/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "jsxDEV",
+      "expected": [
+        "jsx-dev-runtime/functions/jsxDEV/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 15,
+      "conciseRank": 1,
+      "conciseMatches": 15,
+      "defaultFirst": "jsx-dev-runtime/functions/jsxDEV/",
+      "conciseFirst": "jsx-dev-runtime/functions/jsxDEV/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "serializeState",
+      "expected": [
+        "index/functions/serializeState/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 8,
+      "conciseRank": 1,
+      "conciseMatches": 8,
+      "defaultFirst": "render/#serializestate",
+      "conciseFirst": "index/functions/serializeState/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "SafeString",
+      "expected": [
+        "index/classes/SafeString/"
+      ],
+      "defaultRank": 2,
+      "defaultMatches": 22,
+      "conciseRank": 1,
+      "conciseMatches": 22,
+      "defaultFirst": "utils/#safestring",
+      "conciseFirst": "index/classes/SafeString/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "createElement",
+      "expected": [
+        "index/functions/createElement/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 15,
+      "conciseRank": 1,
+      "conciseMatches": 15,
+      "defaultFirst": "index/functions/createElement/",
+      "conciseFirst": "index/functions/createElement/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "Component",
+      "expected": [
+        "index/type-aliases/Component/"
+      ],
+      "defaultRank": 12,
+      "defaultMatches": 35,
+      "conciseRank": 12,
+      "conciseMatches": 35,
+      "defaultFirst": "index/functions/htmlResponse/#component",
+      "conciseFirst": "index/functions/htmlResponse/#component"
+    },
+    {
+      "version": "0.3.8",
+      "query": "ComponentResult",
+      "expected": [
+        "index/type-aliases/ComponentResult/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 5,
+      "conciseRank": 1,
+      "conciseMatches": 5,
+      "defaultFirst": "index/type-aliases/ComponentResult/",
+      "conciseFirst": "index/type-aliases/ComponentResult/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "isSelfClosing",
+      "expected": [
+        "utils/functions/isSelfClosing/"
+      ],
+      "defaultRank": 1,
+      "defaultMatches": 5,
+      "conciseRank": 1,
+      "conciseMatches": 5,
+      "defaultFirst": "utils/functions/isSelfClosing/",
+      "conciseFirst": "utils/functions/isSelfClosing/"
+    },
+    {
+      "version": "0.3.8",
+      "query": "abort signal",
+      "expected": [
+        "index/functions/renderToStream/",
+        "index/functions/htmlResponse/"
+      ],
+      "defaultRank": 0,
+      "defaultMatches": 0,
+      "conciseRank": 0,
+      "conciseMatches": 0,
+      "defaultFirst": null,
+      "conciseFirst": null
+    },
+    {
+      "version": "0.3.8",
+      "query": "progressive false",
+      "expected": [
+        "index/functions/renderToStream/"
+      ],
+      "defaultRank": 0,
+      "defaultMatches": 0,
+      "conciseRank": 0,
+      "conciseMatches": 0,
+      "defaultFirst": null,
+      "conciseFirst": null
+    }
+  ]
+}

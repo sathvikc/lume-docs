@@ -443,3 +443,43 @@ node examples/external-docs/verify-typedoc.mjs /tmp/lume-typedoc-tools /absolute
 ```
 
 Create the SSR tarball with the ordinary `npm pack --ignore-scripts` command on the pinned commit above. The verifier checks all declaration and license installed-byte hashes, the exact tool versions and mitt's registry integrity. It runs TypeDoc only against copies of the declared inputs, uses Lume Docs' real installed check/build/preview entry points, prints JSON evidence and removes its temporary output. The original runtime, version and dependency graph are unchanged.
+
+## Versioned API references and symbol lookup
+
+The installed Lume Docs 0.29.0 package (runtime unchanged from `1c86f3263b86204139ec24e745e100a943cf78c1`) consumes independently installed Lume SSR declaration packages: [0.3.8 at 967dc00](https://github.com/sathvikc/lume-ssr/tree/967dc00b0921cdb64264ab79636762c670ed16e7) (artifact SHA-512 `8484d30d3cb2eaef3d75bcd951f84288ee98c1b815806bc4b43711d1fbf7cbe0a171b14dbbbd3232f7565ca203bd3edb19d0f22243bc494c6cd2289fe6c5933a`) and [0.4.0 at bf1e64f](https://github.com/sathvikc/lume-ssr/tree/bf1e64f00e13f2e65fb63428e0314fc339d373b9) (artifact SHA-512 `4d38df21d386238813e2a63624f61ceecc53e60dd4ef7128d2f6eddbf6a0c0a81bcc02efbe26241a439e421cd90c1e46ecaedada1d8091600d916dca8e0f861d`). TypeDoc 0.28.20, Markdown plugin 4.14.1, TypeScript 5.9.3 copy only the six declared public entry points, required declaration helper and license from each installed package into a temporary project. The verifier checks exact installed-byte Git-style hashes. The new `index.d.ts` and `render.d.ts` hashes match pinned source blobs `326c67ad86e4bfe6bb5f56034b666794befa62ac` and `e8df0bd3ef737e6f821d4f64e2c10093ec8f5b9e`.
+
+| Release | Generated API pages | Public export entries | Re-exports | Function export entries checked / call signatures | TypeDoc warnings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.3.8 | 52 | 48 | 15 | 36 / 61 | 17 |
+| 0.4.0 | 57 | 56 | 18 | 36 / 61 | 14 |
+
+TypeScript's checker verifies export names and function-signature counts per entry, including repeated re-exports; variables and type-only callable aliases are outside this metric. All direct overload headings are checked. 0.4.0 adds public `DocumentOptions`, `DocumentSlot`, `SyncDocumentSlot`, `StreamOptions` and `HtmlResponseOptions`; the three document types are also re-exported by `lume-ssr/render`. There are no removed public names in this pair; a removal scenario is not claimed. The SSR warnings for still-private helper types remain visible (the new public options remove four prior warnings and introduce one `OptionalProps` warning). No diagnostics from TypeScript or TypeDoc errors.
+
+### Frozen search task results
+
+The 22 [developer queries and expected destination routes](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/external-docs/ssr-api-search-tasks.json) per release were fixed before testing (SHA-256 `e0afaa3057d6a395a82f370f9240a1f05bd36e4791a2699a179955cc63515a38`). Rank is the first result leading to one of the predeclared pages, with or without a section fragment. One task expects `HtmlResponseOptions` to be absent in 0.3.8; a correctly empty list scores one for that task. Missing expected destinations score zero. The reciprocal-rank score is the mean of those per-task scores, not a broad relevance benchmark.
+
+The baseline and the alternative both use the existing body search client. Only the [upstream Markdown plugin title template](https://www.typedoc-plugin-markdown.org/docs/options/display#pagetitletemplates) changes: `pageTitleTemplates: { member: "{name}" }`. It changes only the first H1 in 42 old and 47 new Markdown files; every other line, filename, declaration signature, source link and code example remains unchanged.
+
+| Release, 22 tasks | Baseline first / top 3 / found | Short title first / top 3 / found | Baseline → short-title reciprocal-rank score |
+| --- | --- | --- | --- |
+| 0.3.8 | 15 / 18 / 20 | 18 / 18 / 20 | 0.748 → 0.833 |
+| 0.4.0 | 13 / 19 / 21 | 18 / 19 / 21 | 0.725 → 0.856 |
+
+No predeclared task's rank worsened. For both releases, canonical `renderToString` moves 3→1, `serializeState` and `SafeString` 2→1, and `jsx` 35→4. New `DocumentSlot` and `SyncDocumentSlot` move 2→1, while generic `DocumentOptions` stays 2 and `Component` stays 12. Old `abort signal` and `progressive false` return no result; new `progressive false` returns three other matches but misses the predeclared `StreamOptions` page. These are real misses, not evidence that all other returned pages are useless. The result is specific to this fixture and task set.
+
+At root and `/project/`, both title configurations generate 109 reading pages and 119 files with identical file inventories; repeated TypeDoc generation and repeated installed site builds are byte-deterministic per configuration. The independent HTML graph checks 8,387 local links and 1,411 fragments each. All 104 equivalent-page version links and five introduction fallbacks are checked against the actual route inventory per configuration/mount. Eleven GET bodies, eleven HEAD status/MIME checks and five missing-old-version symbol 404s pass per configuration and mount. Real Chrome 156.0.8078.4 / Playwright 1.64.1 runs every frozen query and verifies all returned links stay in the selected release, including the expected empty old new-symbol query. JS-off checks at 320 and 1280 CSS px activate the existing equivalent-page version link and labeled missing-symbol introduction fallback by keyboard, and the static search list stays version-local. No generated reading page has a script. No physical device, WebKit or AT claim.
+
+All 89 retitled pages change their generated title fragments; for example, `#function-rendertostring` becomes `#rendertostring`. Do not silently alter prior published API bookmarks. The lower heading content and all generated route paths remain. The [versioned reference recipe](../reference/typedoc.md#keep-api-references-by-release) documents the option and limits; Lume Docs runtime and package version remain unchanged.
+
+Reproduce with independently installed SSR 0.3.8 and 0.4.0 tarballs from the pinned commits, a separate tools project containing `typedoc@0.28.20`, `typedoc-plugin-markdown@4.14.1` and `typescript@5.9.3`, and the separately installed Lume Docs CLI. Use the [verified browser setup](https://github.com/sathvikc/lume-docs/tree/4f3298e9fe507486d8da382b5fa39c81ab1e68fb/examples/external-docs/rtl-versions) (no browser runtime dependency):
+
+```sh
+LUME_PLAYWRIGHT=/abs/tools/node_modules/playwright/index.mjs \
+LUME_CHROMIUM=/abs/chrome-headless-shell-linux64/chrome-headless-shell \
+node examples/external-docs/verify-versioned-typedoc.mjs \
+  /abs/typedoc-tools /abs/old/node_modules/lume-ssr \
+  /abs/new/node_modules/lume-ssr /abs/docs/node_modules/lume-docs/src/cli.js
+```
+
+The [task-by-task observed results](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/external-docs/ssr-api-search-results.json) record both configurations; the two mounts yielded identical ranks, counts and first destinations. Rank zero means the predeclared target was not found (or the expected-empty task failed). The verifier prints full top-three results and checks the frozen task-file hash, public declarations, version route graph, deterministic rebuilds and browser behavior. This is optional build-tool advice, not a new search mode or a published release.

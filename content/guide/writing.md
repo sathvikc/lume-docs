@@ -112,7 +112,7 @@ npx lume-docs check
 npx lume-docs build
 ```
 
-Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/typedoc.md).
+Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. For versioned API docs, generate each release from its own pinned declarations into separate collections. For new API references, TypeDoc's `pageTitleTemplates: { member: "{name}" }` can make symbol titles easier to find; changing existing titles may change their heading bookmarks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/typedoc.md).
 
 ## Images and downloadable assets
 

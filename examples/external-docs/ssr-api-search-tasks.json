@@ -1,0 +1,203 @@
+[
+  {
+    "query": "renderToString",
+    "0.3.8": [
+      "index/functions/renderToString/"
+    ],
+    "0.4.0": [
+      "index/functions/renderToString/"
+    ]
+  },
+  {
+    "query": "renderToString()",
+    "0.3.8": [
+      "index/functions/renderToString/"
+    ],
+    "0.4.0": [
+      "index/functions/renderToString/"
+    ]
+  },
+  {
+    "query": "render to string",
+    "0.3.8": [
+      "index/functions/renderToString/"
+    ],
+    "0.4.0": [
+      "index/functions/renderToString/"
+    ]
+  },
+  {
+    "query": "renderToStream",
+    "0.3.8": [
+      "index/functions/renderToStream/"
+    ],
+    "0.4.0": [
+      "index/functions/renderToStream/"
+    ]
+  },
+  {
+    "query": "renderTo",
+    "0.3.8": [
+      "index/functions/renderToString/",
+      "index/functions/renderToStream/"
+    ],
+    "0.4.0": [
+      "index/functions/renderToString/",
+      "index/functions/renderToStream/"
+    ]
+  },
+  {
+    "query": "htmlResponse",
+    "0.3.8": [
+      "index/functions/htmlResponse/"
+    ],
+    "0.4.0": [
+      "index/functions/htmlResponse/"
+    ]
+  },
+  {
+    "query": "HtmlResponseOptions",
+    "0.3.8": [],
+    "0.4.0": [
+      "index/type-aliases/HtmlResponseOptions/"
+    ]
+  },
+  {
+    "query": "StreamOptions",
+    "0.3.8": [
+      "index/functions/renderToStream/",
+      "index/functions/htmlResponse/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/StreamOptions/"
+    ]
+  },
+  {
+    "query": "DocumentOptions",
+    "0.3.8": [
+      "index/functions/renderDocument/"
+    ],
+    "0.4.0": [
+      "index/interfaces/DocumentOptions/"
+    ]
+  },
+  {
+    "query": "DocumentSlot",
+    "0.3.8": [
+      "index/functions/renderDocument/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/DocumentSlot/"
+    ]
+  },
+  {
+    "query": "SyncDocumentSlot",
+    "0.3.8": [
+      "index/functions/renderDocument/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/SyncDocumentSlot/"
+    ]
+  },
+  {
+    "query": "jsx",
+    "0.3.8": [
+      "jsx-runtime/functions/jsx/"
+    ],
+    "0.4.0": [
+      "jsx-runtime/functions/jsx/"
+    ]
+  },
+  {
+    "query": "jsxs",
+    "0.3.8": [
+      "jsx-runtime/variables/jsxs/"
+    ],
+    "0.4.0": [
+      "jsx-runtime/variables/jsxs/"
+    ]
+  },
+  {
+    "query": "jsxDEV",
+    "0.3.8": [
+      "jsx-dev-runtime/functions/jsxDEV/"
+    ],
+    "0.4.0": [
+      "jsx-dev-runtime/functions/jsxDEV/"
+    ]
+  },
+  {
+    "query": "serializeState",
+    "0.3.8": [
+      "index/functions/serializeState/"
+    ],
+    "0.4.0": [
+      "index/functions/serializeState/"
+    ]
+  },
+  {
+    "query": "SafeString",
+    "0.3.8": [
+      "index/classes/SafeString/"
+    ],
+    "0.4.0": [
+      "index/classes/SafeString/"
+    ]
+  },
+  {
+    "query": "createElement",
+    "0.3.8": [
+      "index/functions/createElement/"
+    ],
+    "0.4.0": [
+      "index/functions/createElement/"
+    ]
+  },
+  {
+    "query": "Component",
+    "0.3.8": [
+      "index/type-aliases/Component/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/Component/"
+    ]
+  },
+  {
+    "query": "ComponentResult",
+    "0.3.8": [
+      "index/type-aliases/ComponentResult/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/ComponentResult/"
+    ]
+  },
+  {
+    "query": "isSelfClosing",
+    "0.3.8": [
+      "utils/functions/isSelfClosing/"
+    ],
+    "0.4.0": [
+      "utils/functions/isSelfClosing/"
+    ]
+  },
+  {
+    "query": "abort signal",
+    "0.3.8": [
+      "index/functions/renderToStream/",
+      "index/functions/htmlResponse/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/StreamOptions/",
+      "index/functions/renderToStream/"
+    ]
+  },
+  {
+    "query": "progressive false",
+    "0.3.8": [
+      "index/functions/renderToStream/"
+    ],
+    "0.4.0": [
+      "index/type-aliases/StreamOptions/"
+    ]
+  }
+]

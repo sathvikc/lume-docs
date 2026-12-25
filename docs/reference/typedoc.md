@@ -38,6 +38,47 @@ A directory group automatically discovers the generated Markdown files. The sour
 
 Use your deployment base in the usual Lume Docs config. If you edit a declaration, rerun TypeDoc; Lume Docs watched preview observes the generated Markdown changes, not the upstream TypeScript dependency graph.
 
+## Keep API references by release
+
+Generate each release from its own pinned declaration or source snapshot, into a separate dedicated folder. Do not regenerate an older API reference from the latest version's declarations. TypeDoc must use the public entry points of that release. Keep the previous release available when you add new API types.
+
+For example, the tested Lume SSR setup uses two separate generated folders and collections:
+
+```js
+export default {
+  title: 'Lume SSR',
+  entry: '/api/',
+  headingIds: 'github',
+  search: 'body',
+  collections: [
+    {
+      label: '0.4.0', source: 'docs/api-0.4.0', entry: '/api/',
+      navigation: [{ title: 'API reference', directory: '.' }]
+    },
+    {
+      label: '0.3.8', source: 'docs/api-0.3.8', entry: '/v038/',
+      navigation: [{ title: 'API reference', directory: '.' }]
+    }
+  ]
+};
+```
+
+The version chooser links to the same relative Markdown file in the other release when it exists; otherwise it labels the other release's entry as its introduction. The two search pages only index their own release. An added public type is not silently invented in older docs. The site entry in this example is `/api/` (plus your deployment base).
+
+### Shorter symbol titles for new API pages
+
+By default TypeDoc writes titles like `Function: renderToString()`. If you prefer the symbol name itself, add this to each release's **TypeDoc** config:
+
+```json
+{
+  "pageTitleTemplates": { "member": "{name}" }
+}
+```
+
+This [official TypeDoc Markdown plugin option](https://www.typedoc-plugin-markdown.org/docs/options/display#pagetitletemplates) keeps signatures and file paths intact. In the measured two-release API site, it improved symbol lookup without changing Lume Docs search. It does not make every query precise: generic type names, common names and mixed prose queries can still rank imperfectly.
+
+Prefer this option when starting a new reference. It changes page H1 text, so already-published H1 fragment links may change even though page routes and lower headings remain the same. Keep the original title template for existing references unless you have audited bookmarks and explicitly preserved needed anchors or redirects with the [migration guidance](migration.md). This recipe does not promise automatic old-fragment migration.
+
 ## What to check
 
 - TypeDoc's default list formats avoid raw HTML anchors in tables. The tested setup uses no custom or HTML anchors, no MDX, no arbitrary HTML and no generated source links (`disableSources: true`). Other plugin routers, comment markup, custom anchors or table formats may need adaptation; run `lume-docs check` rather than disabling sanitization. Existing site heading mode and route choices should not be changed without reviewing old bookmarks.
