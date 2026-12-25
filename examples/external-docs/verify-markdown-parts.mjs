@@ -72,7 +72,8 @@ for(const [input,output] of [['parts-current','generated-current'],['parts-prior
     const map=JSON.parse(await read(output+'/.lume-parts.json'));
     for(const page of [web,react]){
         const generated=(await read(output+'/'+page)).split('\n');
-        for(const range of map.pages[page]){
+        assert.equal(sha(await fs.readFile(output+'/'+page)),map.pages[page].sha256);
+        for(const range of map.pages[page].ranges){
             const bytes=await fs.readFile(range.file);assert.equal(sha(bytes),range.sha256);
             const lines=bytes.toString('utf8').replace(/\r\n?/g,'\n').replace(/\n+$/,'').split('\n');
             assert.deepEqual(generated.slice(range.start-1,range.end),lines);
@@ -134,7 +135,7 @@ for(const base of ['/','/project/']){
         const response=cli('check');assert.equal(response.status,1);
         const match=response.stderr.match(/Broken or unsafe URL in Current source snapshot (\S+\.md):(\d+):(\d+):/);
         assert(match,response.stderr);
-        const [,page,line,col]=match,range=map.pages[page].find(r=>+line>=r.start&&+line<=r.end);
+        const [,page,line,col]=match,range=map.pages[page].ranges.find(r=>+line>=r.start&&+line<=r.end);
         assert.equal(range.file,'parts-current/shared/footer.md');assert.equal(+line-range.start+range.sourceStart,1);
         assert.equal(+col,5);
         assert.equal(cli('build').status,1);assert.deepEqual(await inventory('dist-docs'),files);
@@ -182,5 +183,59 @@ await assert.rejects(compose(plan,'parts-current','linked-output'));assert.equal
 await fs.mkdir('generated-current/unexpected-empty');
 await assert.rejects(compose(plan,'parts-current','generated-current'));
 await fs.rmdir('generated-current/unexpected-empty');results.denials++;
+assert.deepEqual(await inventory('generated-current'),originalCurrent);
+// Ownership denials include the precise peer regression, complete file bytes,
+// marker bytes, directory names and symlink destinations (never traverse them).
+const snapshot=async dir=>Object.fromEntries(await Promise.all((await fs.readdir(dir,{recursive:true,withFileTypes:true})).map(async e=>{
+    const f=join(e.parentPath,e.name);
+    return [f.slice(dir.length+1),e.isSymbolicLink()?['link',await fs.readlink(f)]:e.isDirectory()?['directory']:['file',sha(await fs.readFile(f))]];
+})));
+const deny=async(dir,proposed=plan)=>{
+    const before=await snapshot(dir);
+    await assert.rejects(compose(proposed,'parts-current',dir));
+    assert.deepEqual(await snapshot(dir),before);results.denials++;
+};
+await put('bad-marker/keep.md','# hand-written\n');
+await put('bad-marker/.lume-parts.json',JSON.stringify({version:1,pages:{'keep.md':null}}));
+await deny('bad-marker');
+const badEntry={sha256:sha('# not this file\n'),ranges:[{file:'parts-current/index.md',start:1,end:1,sourceStart:1,sha256:'a'.repeat(64)}]};
+await put('bad-marker/.lume-parts.json',JSON.stringify({version:2,pages:{'keep.md':badEntry}}));
+await deny('bad-marker');
+const markerFile='generated-current/.lume-parts.json',markerText=await read(markerFile);
+const mutateMarker=async change=>{
+    const map=JSON.parse(markerText);change(map);
+    await put(markerFile,JSON.stringify(map));await deny('generated-current');
+    await put(markerFile,markerText);
+};
+for(const change of [
+    m=>m.pages=null,m=>m.pages=[],m=>m.pages={},m=>m.pages[web]=null,
+    m=>m.pages[web].ranges=[],m=>m.pages[web].sha256='g'.repeat(64),
+    m=>m.pages[web].ranges[0].file='../secret.md',
+    m=>m.pages[web].ranges[0].file='parts-current/index.md\n',
+    m=>m.pages[web].ranges[0].start=1.5,
+    m=>m.pages[web].ranges[0].end=0,
+    m=>m.pages[web].ranges[0].end=Number.MAX_SAFE_INTEGER,
+    m=>m.pages[web].ranges[0].sourceStart=2,
+    m=>m.pages[web].ranges[0].sha256='a'.repeat(64)+'\n',
+    m=>m.pages[web].ranges[1].start++,
+    m=>m.pages[web].ranges.at(-1).end++,
+    m=>m.pages[web].ranges[0].extra=true,
+    m=>m.pages['Docs/new.md']=m.pages[web],
+    m=>m.pages['docs/iconify-icon/ADD-API-PROVIDER.md']=m.pages[web],
+])await mutateMarker(change);
+const original=await read('generated-current/'+web);
+await put('generated-current/'+web,original+'Hand edit.\n');await deny('generated-current');await put('generated-current/'+web,original);
+await put('generated-current/docs/extra.md','Keep me.\n');await deny('generated-current');await fs.unlink('generated-current/docs/extra.md');
+await fs.unlink('generated-current/'+web);await deny('generated-current');await put('generated-current/'+web,original);
+await fs.symlink('../unowned/keep.md','generated-current/other.md');await deny('generated-current');await fs.unlink('generated-current/other.md');
+await fs.symlink('../unowned','generated-current/linked-dir');await deny('generated-current');await fs.unlink('generated-current/linked-dir');
+assert.equal(await read('unowned/keep.md'),'# keep');
+await fs.mkdir('empty-output');await deny('empty-output');
+for(const names of [['Guide/a.md','guide/b.md'],['guide/One/a.md','guide/one/b.md'],['a.md','a.md/b.md'],['guide/é.md','guide/e\u0301.md'],['guide\n/a.md','guide/b.md']]){
+    await deny('generated-current',names.map(page=>({page,parts:['index.md']})));
+}
+for(const output of ['.','..','/tmp','../unowned','unowned/keep.md']){
+    await assert.rejects(compose(plan,'parts-current',output));results.denials++;
+}
 assert.deepEqual(await inventory('generated-current'),originalCurrent);
 console.log(JSON.stringify(results,null,2));
