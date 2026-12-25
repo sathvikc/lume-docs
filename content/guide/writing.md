@@ -163,6 +163,38 @@ Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or
 
 For source code outside the Markdown tree, use [explicit inert downloads](../examples/index.md#source-downloads). Keep secret or private files outside all publishing inputs.
 
+## Write occasional equations
+
+Lume Docs does not typeset LaTeX or raw MathML. For inline formulas, prefer readable plain text or Unicode; put an exact TeX expression in backticks. For longer formulas, a fenced `math` block preserves the source as selectable text, not a rendered equation.
+
+If an occasional display formula needs a visual, generate a local PNG before running Lume Docs. Keep a meaningful text equivalent and the original source beside it. For example, in a separate Python environment with `matplotlib==3.10.8` installed, create `docs/equations/` and run:
+
+```python
+from matplotlib import rc_context
+from matplotlib.mathtext import math_to_image
+
+with rc_context({"text.usetex": False, "savefig.facecolor": "white",
+                 "savefig.transparent": False}):
+    math_to_image(r"$\frac{a}{b}$", "docs/equations/fraction.png",
+                  dpi=200, format="png", color="black")
+```
+
+Then write ordinary Markdown:
+
+````markdown
+![a divided by b](equations/fraction.png)
+
+The denominator b must not be zero.
+
+```math
+\frac{a}{b}
+```
+````
+
+[MathText](https://matplotlib.org/3.10.8/users/explain/text/mathtext.html) handles a subset of TeX without running a TeX engine. Use trusted author-written expressions, check each rendered image, and keep the original source if a macro is unsupported. No Python or math library is needed by the site or its readers.
+
+Images are not semantic math. For equation-heavy documentation, prefer a tool that renders accessible MathML; see [W3C guidance on images of math expressions](https://www.w3.org/WAI/tutorials/images/textual/). Lume Docs does not offer that rendering today.
+
 ## A readable default
 
 The default page has navigation, an outline, previous/next links and keyboard-focusable scrollable tables/code. Reading needs no JavaScript.
