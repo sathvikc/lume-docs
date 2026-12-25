@@ -114,6 +114,12 @@ npx lume-docs build
 
 Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. For versioned API docs, generate each release from its own pinned declarations into separate collections. For new API references, TypeDoc's `pageTitleTemplates: { member: "{name}" }` can make symbol titles easier to find; changing existing titles may change their heading bookmarks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/typedoc.md).
 
+## Generate an HTTP API reference
+
+If you have an OpenAPI description, use a build-time Markdown generator instead of maintaining a second copy of your HTTP contract. The optional [OpenAPI recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/openapi.md) starts from bundled local JSON, generates one page per operation, and uses the same directory navigation, checked links and search as other Markdown. Run the recipe before `lume-docs check` and `lume-docs build`.
+
+The generated reference is static. It does not make API calls, run the example requests, or require an interactive API console.
+
 ## Images and downloadable assets
 
 Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Remote images and arbitrary raw HTML are not rendered.

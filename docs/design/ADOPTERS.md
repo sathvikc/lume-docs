@@ -507,3 +507,37 @@ Synthetic source tests also cover regional/script tags, valid extended/numeric l
 Run `python3 examples/external-docs/verify-translated-head.py /abs/old/src/cli.js /abs/new/src/cli.js` with two separately installed packages. Optional `LUME_SEO_SOURCE` points to `en/`, `ar/`, and `fr/` subdirectories with the exact pinned chapter and license files; otherwise the verifier downloads only those public files. Python's standard HTML and XML parsers are development verification tools, not runtime dependencies.
 
 The original 17-page own site matches all 27 files per mount without production metadata and all 28 files with its existing production URL/sitemap. The pinned Lume.js v2.8.0 historical 406-page fixture matches all 459 files at root and `/lume-js/`, including its three pre-existing unavailable-link notices (sorted file/SHA-256 manifests `4d5f99bdb3feaa038a0ad85f47c7484660393bcb347280ba2f0054e953a1c4f9` and `3b9ffd9e8510412c2152be8e3f46fde90c7b9e94cafd9e57c3b88a3208ffc97b`). All 82 tests pass. The updated own site checks/builds 17 pages and three assets at both mounts. No new dependency or client code.
+
+## Static HTTP API reference from OpenAPI
+
+**Decision:** use a separate maintained generator, not an OpenAPI parser or API console inside Lume Docs. The optional [consumer script and guide](../reference/openapi.md) use Scalar 1.9.0 (MIT, Node ≥22.19; npm integrity `sha512-M+uMLiHq5xrhYkiorhdGa4+JobQh0kffoDSbrd06Qbfasb0e0SVBWHRF/Uzr1G8k+S7ru/FwnRNYxODd7qqHwQ==`). It produces plain Markdown using a reusable renderer, independently of Lume Docs 0.30.0 and its supported Node versions. Compare the [OpenAPI 3.1 specification](https://spec.openapis.org/oas/v3.1.2.html), [Scalar generator's published API](https://www.npmjs.com/package/@scalar/openapi-to-markdown/v/1.9.0) and [GitHub's actual bundled description guidance](https://docs.github.com/en/rest/about-the-rest-api/about-the-openapi-description-for-the-rest-api). No new runtime setting or dependency was necessary.
+
+**Source:** GitHub REST API description [revision 969698b2](https://github.com/github/rest-api-description/tree/969698b2f8d0d511d3ed208a3868d0772d4f5df6), `descriptions/api.github.com/api.github.com.json`, Git blob `b6236f4abf9c9a858789b355753aa42cb022bae9`, SHA-256 `4dce9e1717057156657c7206ad42bff60f6ca1e6982a4525d75ad5fcc2f1ceb3`. [MIT license](https://github.com/github/rest-api-description/blob/969698b2f8d0d511d3ed208a3868d0772d4f5df6/LICENSE.md), blob `b50625eb63949013cae604b1cadd42cfa1eaf825`, copyright GitHub 2020, included in the isolated fixture. The published source contains 858 paths and 11,147 internal references; the verifier checks the entire bundle's internal `$ref` targets but generates only five selected operations, including the original components unchanged. This is **not** proof of all paths, full OpenAPI semantics or a live API. No source or generated API content is distributed here.
+
+| Selected operations | Why |
+| --- | --- |
+| GET repository languages | Small map-shaped response and authored JSON example. |
+| GET repository issues | Required path and optional query parameters; array response and grouped error statuses. |
+| POST issue | Required request body, required and optional fields, examples and multiple response media types. |
+| GET issue | Multiple authored response examples and no-content status. |
+| PATCH issue | Optional body, nested and composed types, error groups. |
+
+The verifier independently reads the pinned JSON, checks operation title/method/path/ID, resolves local reference values for this sample, and compares output. All 5 operations, 25 parameters (12 required, 13 optional), 2 body requiredness flags, 22 top-level request fields, 24 declared response statuses, 24 status/media pairs, 21 direct response schema label occurrences and 8 authored JSON examples agree in their response-group or request-body sections. Repeated status schemas use Scalar's explicit “shown above” text. Nested schema fields, semantic constraints, every response header and generated/synthetic examples are not exhaustively graded. Model labels are not necessarily links; the actual checked page headings and `#schemas`/request-body fragments remain navigable. Scalar documents a recursion depth limit, marked-internal omissions and partial schema keyword coverage.
+
+The installed Lume Docs 0.30.0 CLI builds 8 reading pages (5 operations, intro, authored guide, license), 15 total files per base including 2 hidden output files. Both `/` and `/project/` repeated builds are byte-identical. Across the real preview servers: 26 exact public GET bodies, 26 HEAD status/content-type pairs and 2 missing-route 404s. Chrome for Testing 156.0.8078.4 (sandbox enabled) with Playwright 1.64.1 at 320px reads every index page with JS off, verifies no scripts on API pages, checks 420 local references and 200 fragments and checks selected active elements/attributes (iframe, object, embed, form action, inline script, onclick, onerror) are absent. The authored request-body link is activated in both no-JS mounts. Static search list is usable with JS off; with JS on, the exact titles Create an issue, List repository languages and Update an issue rank first at both mounts, and an absent query returns no visible results. No visual layout, assistive tech or API behavior claim.
+
+The verifier blocks global fetch during generation (zero observed attempts), checks seven unsafe/missing reference and external-data probes fail, rejects a colliding operation ID without changing output, refuses an unowned folder and leaves its authored file intact, and passes a local parsed object without approving Scalar file loading. A network-blocked trusted build is still recommended; this is not a sandbox against malicious dependencies or arbitrary descriptions. No source API endpoint was contacted. Removing PATCH from a copied description removes its generated Markdown, route, index and search entry; regeneration from the original restores exact bytes. The script and fixture deliberately exclude external or scoped schema references, referenced path items and webhooks. Source is already bundled by GitHub; multi-file bundling is not benchmarked.
+
+Reproduce in an empty consumer project with the packed Lume Docs artifact, Scalar and Playwright:
+
+```sh
+npm init -y
+npm install --ignore-scripts --save-exact /path/to/lume-docs-0.30.0.tgz @scalar/openapi-to-markdown@1.9.0 playwright@1.64.1
+curl -fL https://raw.githubusercontent.com/github/rest-api-description/969698b2f8d0d511d3ed208a3868d0772d4f5df6/descriptions/api.github.com/api.github.com.json -o github.json
+curl -fL https://raw.githubusercontent.com/github/rest-api-description/969698b2f8d0d511d3ed208a3868d0772d4f5df6/LICENSE.md -o github.LICENSE
+cp /path/to/lume-docs/docs/reference/openapi-generate.mjs generate.mjs
+cp /path/to/lume-docs/examples/external-docs/verify-openapi.mjs verify-openapi.mjs
+CHROME_BIN=/absolute/path/to/chrome-headless-shell node verify-openapi.mjs
+```
+
+Use the [pinned browser setup](../../examples/external-docs/rtl-versions/README.md). The fixture commands create or edit the isolated consumer's `docs/` and config; do not run in an existing documentation project.
