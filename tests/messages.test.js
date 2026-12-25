@@ -101,6 +101,29 @@ test('generated 404 and redirect shells use the entry dictionary and leave fallb
     assert.match(await read('404.html'),/script-src 'sha256-/);
 });
 
+test('ordinary missing-page recovery links only to actual configured entries and entry search',async t=>{
+    const {root,read}=await fixture(t);
+    const collections=[{label:'English <script>',source:'en',entry:'/en/',lang:'en',search:true},
+        {label:'العربية',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',messages:{pageNotFound:'الصفحة غير موجودة',search:'بحث'},search:'body'},
+        {label:'日本語',source:'ja',entry:'/ja/',lang:'ja',search:false,noindex:true}];
+    const cfg={base:'/project/',entry:'/ar/',collections,siteUrl:'https://example.invalid/project/',sitemap:true};
+    await build(cfg,root);
+    const error=await read('404.html');
+    assert.match(error,/<html lang="ar" dir="rtl">/);
+    assert.match(error,/href="\/project\/ar\/_search\/">بحث<\/a>/);
+    assert.match(error,/<a lang="en" dir="ltr" href="\/project\/en\/">English &lt;script&gt;<\/a>/);
+    assert.match(error,/<a href="\/project\/ar\/">العربية<\/a>/);
+    assert.match(error,/<a lang="ja" dir="ltr" href="\/project\/ja\/">日本語<\/a>/);
+    assert.match(error,/name="robots" content="noindex"/);
+    assert.doesNotMatch(error,/<script>|rel="canonical"|href="\/project\/ja\/_search\/"/);
+    assert.doesNotMatch(await read('manifest.json'),/404.html/);
+    assert.doesNotMatch(await read('sitemap.xml'),/404.html/);
+    await build({...cfg,entry:'/ja/'},root);
+    assert.doesNotMatch(await read('404.html'),/_search\//);
+    assert.match(await read('404.html'),/<html lang="en">/);
+    assert.match(await read('404.html'),/<a lang="ar" dir="rtl" href="\/project\/ar\/">العربية<\/a>/);
+});
+
 test('English search shell marks only the untranslated author label and query direction for non-English or RTL locales',async t=>{
     const {root,read}=await fixture(t);
     const collections=[

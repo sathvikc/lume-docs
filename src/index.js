@@ -406,6 +406,22 @@ function redirectPage(c,target){
         body:`<main><h1${locale.messages===undefined?'':messageAttribute(locale,'pageMoved')}>${txt}</h1><a${locale.messages===undefined?'':messageAttribute(locale,'continue')} href="${escapeHtml(target)}">${messageText(locale,'continue')}</a></main>`
     });
 }
+// All recovery destinations are validated build routes, with the deployment
+// base, never derived from the missing URL.
+function notFoundPage(c){
+    const locale=entryLocale(c),title=messageText(locale,'pageNotFound');
+    const shellLocale=locale.messages===undefined?{lang:'en',dir:undefined}:locale;
+    const shell=locale.messages===undefined?renderDocument:parts=>localizedDocument(locale,parts);
+    const attr=key=>locale.messages===undefined?'':messageAttribute(locale,key);
+    const anchor=(route,text,attributes='')=>'<a'+attributes+' href="'+escapeHtml(href(c.base,route))+'">'+text+'</a>';
+    const search=locale.search?'<p>'+anchor(searchRoute(locale),messageText(locale,'search'),attr('search'))+'</p>':'';
+    const choices=c.collections?.length>1
+        ? '<nav aria-labelledby="lume-404-collections"><h2 id="lume-404-collections"'+attr('browse')+'>'+messageText(locale,'browse')+'</h2><ul>'+c.collections.map(group=>'<li>'+anchor(group.entry,escapeHtml(group.label),languageAttributes(group,shellLocale))+'</li>').join('')+'</ul></nav>':'';
+    return shell({
+        head:'<title>'+title+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'">',
+        body:'<main><h1'+attr('pageNotFound')+'>'+title+'</h1>'+anchor(c.entry,messageText(locale,'back'),attr('back'))+search+choices+'</main>'
+    });
+}
 export async function check(config={},cwd=process.cwd()) {
     const {pages,assets,unavailableLinks,themeAssets}=await prepare(config,cwd);
     return {pages:pages.length,assets:assets.length+themeAssets.size,...(unavailableLinks.length?{unavailableLinks}:{})};
@@ -452,11 +468,7 @@ export async function build(config={},cwd=process.cwd()) {
         if(legacy){
             if(!legacy.hasHome)await write('index.html',await legacyFallback(c,legacy.script));
             await write('404.html',await legacyFallback(c,legacy.script,{missing:true}));
-        }else {
-            const locale=entryLocale(c),title=messageText(locale,'pageNotFound'),shell=locale.messages===undefined?renderDocument:parts=>localizedDocument(locale,parts);
-            const attr=key=>locale.messages===undefined?'':messageAttribute(locale,key);
-            await write('404.html',await shell({head:`<title>${title}</title>`,body:`<main><h1${attr('pageNotFound')}>${title}</h1><a${attr('back')} href="${escapeHtml(href(c.base,c.entry))}">${messageText(locale,'back')}</a></main>`}));
-        }
+        }else await write('404.html',await notFoundPage(c));
         // Staging remains private until the static site is complete.
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);

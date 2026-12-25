@@ -131,6 +131,16 @@ test('preview never serves symlinked 404 or invalid ownership',async t=>{
     const child=spawn(process.execPath,[cli,'preview','4197'],{cwd:root,stdio:['ignore','pipe','pipe']});
     t.after(()=>{child.kill();});
     await new Promise((resolve,reject)=>{child.stdout.once('data',resolve);child.once('exit',reject);});
+    const expected=await readFile(path.join(out,'404.html'),'utf8');
+    const missing=await fetch('http://127.0.0.1:4197/missing/deep/?q=PRIVATE_SENTINEL');
+    assert.equal(missing.status,404);assert.equal(await missing.text(),expected);
+    assert.doesNotMatch(expected,/PRIVATE_SENTINEL/);
+    assert.match(expected,/name="robots" content="noindex"/);
+    assert.doesNotMatch(expected,/_search\//); // search not enabled
+    const head=await fetch('http://127.0.0.1:4197/missing/deep/',{method:'HEAD'});
+    assert.equal(head.status,404);assert.equal(await head.text(),'');
+    const invalid=await fetch('http://127.0.0.1:4197/%2fmissing');
+    assert.equal(invalid.status,404);assert.doesNotMatch(await invalid.text(),/href=/);
     await rm(path.join(out,'404.html')); await symlink(sentinel,path.join(out,'404.html'));
     for(const route of ['/missing/','/404.html']){
         const r=await fetch('http://127.0.0.1:4197'+route);

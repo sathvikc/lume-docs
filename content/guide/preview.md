@@ -72,3 +72,10 @@ LUME_DOCS_BASE=/lume-docs/ npm run preview
 Use the same base for build and preview. This checkout config also accepts `LUME_DOCS_SITE_URL` for a real deployment; these are not built-in Lume Docs environment variables.
 
 [Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/configuration.md).
+
+
+## Help readers recover from a missing page
+
+Lume Docs writes a `404.html` page. It has a link to the configured documentation entry, a search link if enabled there, and links to the explicit collection entries when you have multiple versions or languages. It does not guess a replacement URL. Local preview returns this page with HTTP 404 for valid missing paths, including deep URLs and project subpaths.
+
+Configure your production host to use the generated file for failed page requests while preserving HTTP 404. [GitHub Pages supports a custom 404 page](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site); other hosts differ. The single fallback uses the entry collection's messages and links, not the missing URL's presumed language. Explicit [redirects](navigation.md) remain the way to preserve known old routes; the separate legacy SPA compatibility mode keeps its existing behavior.

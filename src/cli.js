@@ -4,7 +4,6 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build,check,normalizeConfig } from './index.js';
-import {entryLocale} from './messages.js';
 import { ownedOutput } from './output.js';
 import { inspectSource, printInspection } from './inspect.js';
 import { watchPreview } from './watch-preview.js';
@@ -39,9 +38,10 @@ async function preview(c,port){
             const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
         }catch{
             let fallback='<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>';
-            // Only the opt-in compatibility mode serves the generated fallback
-            // for valid local requests. Never read a symlinked fallback.
-            if((c.legacySpa||entryLocale(c).messages!==undefined)&&localRequest)try{
+            // A valid local miss uses the same fixed generated error page as
+            // static hosting. Invalid requests keep the constant fallback.
+            // Never resolve a request-derived error path or symlinked fallback.
+            if(localRequest)try{
                 const file=path.join(root,'404.html');
                 if(await ownedOutput(root)&&await realpath(file)===file&&(await lstat(file)).isFile())fallback=await readFile(file);
             }catch{}

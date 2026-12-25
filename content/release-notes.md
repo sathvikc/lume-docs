@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.32.3
+
+- [Recover from missing pages](guide/preview.md#help-readers-recover-from-a-missing-page) with entry, optional search and collection links. Normal local preview returns the generated 404 instead of a dead end; invalid requests retain the fixed safe response. Legacy mode is unchanged.
+
 ## 0.32.2
 
 - [Print documentation pages](guide/theme.md#print-a-documentation-page) without clipped long code, distracting navigation or unreadable dark-mode text on paper. On-screen styles stay unchanged.
