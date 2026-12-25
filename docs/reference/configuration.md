@@ -38,7 +38,7 @@ Use `index.md` or `README.md` as the homepage and directory index. Other Markdow
 
 `lang` sets the HTML language of documentation pages. It defaults to `en`. Lume Docs canonicalizes tags using `Intl.getCanonicalLocales`, such as `FR-ca` to `fr-CA`. `dir` accepts `ltr` or `rtl`; omit it to leave the HTML direction unspecified. This is an explicit setting, not automatic detection. Both options are independently inherited by collections and can be overridden.
 
-Authors supply their own translated page titles, navigation labels, theme links, footer and content. Without a message dictionary, built-in English labels and search/error shells remain English; fallback navigation names inside non-English or RTL pages are language-marked. Code blocks on explicit RTL pages are marked LTR. For Japanese and other text without spaces, see the opt-in [word fallback](search.md).
+Authors supply their own translated page titles, navigation labels, theme links, footer and content. Without a message dictionary, built-in English labels and search/error shells remain English; fallback navigation names inside non-English or RTL pages are language-marked. The search heading marks the author-supplied site or collection name with its language/direction and the query input uses `dir="auto"` on those pages. Code blocks on explicit RTL pages are marked LTR. For Japanese and other text without spaces, see the opt-in [word fallback](search.md).
 
 ## Interface messages
 

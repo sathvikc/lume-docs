@@ -100,3 +100,33 @@ test('generated 404 and redirect shells use the entry dictionary and leave fallb
     assert.match(await read('404.html'),/<h1>الصفحة غير موجودة<\/h1><p><a lang="en" dir="ltr"/);
     assert.match(await read('404.html'),/script-src 'sha256-/);
 });
+
+test('English search shell marks only the untranslated author label and query direction for non-English or RTL locales',async t=>{
+    const {root,read}=await fixture(t);
+    const collections=[
+        {label:'العربية <img src=x>',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',search:'body'},
+        {label:'日本語',source:'ja',entry:'/ja/',lang:'ja',search:'body-words'},
+        {label:'English RTL',source:'en',entry:'/en/',lang:'en',dir:'rtl',search:true},
+        {label:'English UK',source:'ja2',entry:'/uk/',lang:'en-GB',dir:'ltr',search:true}
+    ];
+    for(const base of ['/','/project/']){
+        await build({base,collections},root);
+        for(const [route,expected,asset] of [
+            ['ar','<span lang="ar" dir="rtl">العربية &lt;img src=x&gt;</span>','search-body'],
+            ['ja','<span lang="ja" dir="ltr">日本語</span>','search-body-words'],
+            ['en','<span lang="en" dir="rtl">English RTL</span>','search'],
+            ['uk','English UK','search']
+        ]){
+            const html=await read(route+'/_search/index.html');
+            assert.match(html,/<html lang="en">/);
+            assert.ok(html.includes('<h1>Search '+expected+'</h1>'));
+            assert.ok(html.includes('<input id="search-query"'+(route==='uk'?'':' dir="auto"')+' type="search"'));
+            assert.ok(html.includes('src="'+base+'_lume/'+asset+'.js"'));
+            assert.match(html,/<button id="search-clear" type="button">Clear<\/button>/);
+            assert.match(html,/<p id="search-status" aria-live="polite" role="status">\d+ entries<\/p>/);
+            assert.doesNotMatch(html,/<img src=x|data-count=|-localized\.js/);
+        }
+    }
+    await build({source:'ar',title:'العربية',lang:'ar',dir:'rtl',search:true},root);
+    assert.match(await read('_search/index.html'),/<h1>Search <span lang="ar" dir="rtl">العربية<\/span><\/h1>/);
+});

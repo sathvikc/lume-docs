@@ -308,3 +308,16 @@ node examples/external-docs/verify-language.mjs
 Use `LUME_LANG_ROOT` with `ja/` and `ar/` local pinned snapshots to avoid re-downloading. There is no third-party translation request or new runtime dependency. All three search modes retain original optional client behavior; localized clients use a single deterministic substitution of the known status assignment, not an executed message template. The Node DOM model tests nonempty and empty results, localized language/direction, clear/focus and escape/error cases. Six new dictionary/default-accessibility regressions pass against both checkout and installed package; full suite 66 tests. All 27 original self-site output files and 459 historical Lume.js release output files remain byte-identical using installed 0.24.0/0.25.0 at both original mounts (406 existing corpus pages). The updated self-site checks/builds 17 pages at both mounts.
 
 The [WCAG 2.2 contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) static checks calculate sRGB token ratios: light/dark body text against background 16.41/14.71, muted 6.74/9.88, accent 7.27/10.19; focus accent against panel 6.64/8.40. Tests guard ≥4.5 text and ≥3 focus token contrast, the semantic skip target, navigation/active links, native disclosure, keyboard-reachable scrollable code/table, labeled search control and live status without localization settings. Chromium launch failed because the available launcher points at a missing executable. No browser layout, keyboard focus order in a real browser, screen-reader pronunciation, zoom/reflow, translated-content quality or full WCAG conformance claim. The audit does not cover arbitrary author themes/content or embedded demo internals.
+
+## 0.25.1: untranslated search-heading follow-up
+
+The added regression checks Arabic, Japanese, explicitly RTL English, ordinary English and a single-source site, at root and subpath, including escaped label text and the original English shell/status/client. All 67 tests pass, including the five message tests against the actual installed package. The same pinned chapter verifier with `LUME_SEARCH_LABEL_PATCH=1` compares installed 0.25.0/0.25.1 in Arabic/Japanese and Arabic/French at `/` and `/project/`. Only the two untranslated search HTML pages per mount change: removing their new name spans and query direction reproduces the previous complete generated directory byte-for-byte. The actual Japanese JSON/Arabic JS message-dictionary builds remain entirely byte-identical to 0.25.0. Each source study preserves four articles (42 code blocks, 26 rendered heading occurrences) and verifies six GET bodies, six HEAD status/MIME responses and 404 per mount. All 27 original self-site files and all 459 files of the 406-page Lume.js release fixture remain byte-identical at both previous mounts. No new dependencies or client scripts. No browser or assistive-technology claim.
+
+```sh
+LUME_SEARCH_LABEL_PATCH=1 LUME_MESSAGES_ADOPTION=1 \
+LUME_BASELINE_CLI=/absolute/old/node_modules/lume-docs/src/cli.js \
+LUME_INSTALLED_CLI=/absolute/new/node_modules/lume-docs/src/cli.js \
+node examples/external-docs/verify-language.mjs
+```
+
+Omit `LUME_MESSAGES_ADOPTION` for the French/Arabic study.

@@ -13,6 +13,7 @@ import {visit} from 'unist-util-visit';
 
 const baseline=process.env.LUME_BASELINE_CLI,current=process.env.LUME_INSTALLED_CLI;
 const messageStudy=process.env.LUME_MESSAGES_ADOPTION==='1';
+const searchLabelPatch=process.env.LUME_SEARCH_LABEL_PATCH==='1';
 assert.ok(baseline&&current,'Set both installed CLI paths');
 const sources=[
     {lang:'fr',dir:'ltr',label:'Français',repo:'jimskapt/rust-book-fr',ref:'42bfcc8ccea02a1272e5fda936dd593b88361b80',prefix:'FRENCH/src/',
@@ -103,15 +104,28 @@ try{
         run(current,project,'check');run(current,project,'build');assert.deepEqual(await snapshot(path.join(project,'dist-docs')),before);
         const localized={...config,collections:collections.map((c,i)=>({...c,lang:sources[i].lang,dir:sources[i].dir}))};
         await configure(localized);
+        const previousLocale=searchLabelPatch?(run(baseline,project,'build'),await snapshot(path.join(project,'dist-docs'))):undefined;
         run(current,project,'check');run(current,project,'build');const after=await snapshot(path.join(project,'dist-docs'));
+        if(searchLabelPatch){
+            assert.deepEqual(Object.keys(after).sort(),Object.keys(previousLocale).sort());
+            for(const [name,html] of Object.entries(after)){
+                const matched=sources.find(spec=>name===spec.lang+'/_search/index.html');
+                const withoutLabel=matched?html.replace(new RegExp(`(<h1>Search )<span lang="${matched.lang}" dir="${matched.dir}">([^<]*)</span>(</h1>)`),'$1$2$3').replace('id="search-query" dir="auto"','id="search-query"'):html;
+                assert.equal(withoutLabel,previousLocale[name],name);
+                if(matched){assert.notEqual(html,previousLocale[name]);assert.ok(html.includes(`<h1>Search <span lang="${matched.lang}" dir="${matched.dir}">`));}
+            }
+        }
         if(messageStudy){
             // Same real content, JSON file read in the trusted JavaScript config
             // and a plain JS dictionary exported from a separate module.
             await writeFile(path.join(project,'ja.json'),JSON.stringify(dictionaries.ja));
             await writeFile(path.join(project,'ar.mjs'),'export default '+JSON.stringify(dictionaries.ar));
             const configFile=`import {readFile} from 'node:fs/promises';\nimport ar from './ar.mjs';\nconst ja=JSON.parse(await readFile(new URL('./ja.json',import.meta.url),'utf8'));\nconst config=${JSON.stringify({...localized,theme:{links:sources.map(s=>({text:s.label,href:'/'+s.lang+'/',lang:s.lang,dir:s.dir}))}})};\nexport default {...config,collections:config.collections.map(c=>({...c,messages:c.lang==='ja'?ja:ar}))};`;
-            await writeFile(path.join(project,'lume.config.mjs'),configFile);run(current,project,'check');run(current,project,'build');
+            await writeFile(path.join(project,'lume.config.mjs'),configFile);
+            const previousMessages=searchLabelPatch?(run(baseline,project,'build'),await snapshot(path.join(project,'dist-docs'))):undefined;
+            run(current,project,'check');run(current,project,'build');
             const translated=await snapshot(path.join(project,'dist-docs')),files=[];let headings=0,code=0;
+            if(searchLabelPatch)assert.deepEqual(translated,previousMessages);
             for(const spec of sources){
                 for(const file of ['index.html','cargo/index.html']){
                     const name=spec.lang+'/'+file,html=translated[name];files.push(name);
@@ -140,7 +154,7 @@ try{
             assert.ok(translated['404.html'].includes(dictionaries[sources[0].lang].pageNotFound));
             assert.equal(code,evidence.reduce((a,e)=>a+e.code,0));
             await http(project,base,translated,files);
-            console.log(JSON.stringify({base,messages:true,disabledFiles:Object.keys(before).length,pages:4,searchPages:2,headings,code,GET_HEAD:files.length,evidence}));
+            console.log(JSON.stringify({base,searchLabelPatch,messages:true,disabledFiles:Object.keys(before).length,pages:4,searchPages:2,headings,code,GET_HEAD:files.length,evidence}));
             continue;
         }
         const files=[];let headings=0,code=0;
@@ -160,12 +174,13 @@ try{
                 assert.equal(newRemaining,oldRemaining);
             }
             const name=s.lang+'/_search/index.html';files.push(name);let count=0;
-            const normalized=after[name].replace(new RegExp(`<li lang="${s.lang}" dir="${s.dir}"`,'g'),()=>{count++;return '<li';});
+            const normalized=after[name].replace(new RegExp(`<li lang="${s.lang}" dir="${s.dir}"`,'g'),()=>{count++;return '<li';})
+                .replace(new RegExp(`(<h1>Search )<span lang="${s.lang}" dir="${s.dir}">([^<]*)</span>(</h1>)`),'$1$2$3').replace('id="search-query" dir="auto"','id="search-query"');
             assert.ok(count>1);assert.equal(normalized,before[name]);
         }
         for(const key of Object.keys(before))if(!files.includes(key))assert.equal(after[key],before[key],key);
         assert.equal(code,evidence.reduce((a,e)=>a+e.code,0));
         await http(project,base,after,files);
-        console.log(JSON.stringify({base,disabledFiles:Object.keys(before).length,pages:4,searchPages:2,headings,code,GET_HEAD:files.length,evidence}));
+        console.log(JSON.stringify({base,searchLabelPatch,disabledFiles:Object.keys(before).length,pages:4,searchPages:2,headings,code,GET_HEAD:files.length,evidence}));
     }
 }finally{await rm(project,{recursive:true,force:true});}

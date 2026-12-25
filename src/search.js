@@ -1,7 +1,7 @@
 // Local title/heading lookup. The static list is the index and fallback.
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { languageAttributes, localizedDocument } from './language.js';
-import {messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
+import {defaultMessages,messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
 import { escapeHtml as esc } from '../vendor/ssr/src/core/utils.js';
 const href=(base,route)=>base.slice(0,-1)+route;
 export const searchRoute=c=>c.entry+'_search/';
@@ -61,6 +61,8 @@ export function localizedSearchClient(source){
 }
 function searchShell(c,list,count,body,words){
     const localized=c.messages!==undefined;
+    // An English, untranslated shell still contains an author-supplied locale name.
+    const markedLabel=!localized&&(c.lang.split('-')[0]!=='en'||c.dir==='rtl');
     const title=c.title+(c.label?' '+c.label:''),label=c.label??c.title;
     const version=c.label&&(!localized||c.versioned!==false);
     const help=body?(version?'searchBodyVersionHelp':'searchBodyHelp'):(version?'searchVersionHelp':'searchHelp');
@@ -68,9 +70,11 @@ function searchShell(c,list,count,body,words){
     const txt=key=>messageText(c,key),attr=key=>localized?messageAttribute(c,key):'';
     const statusData=(key,name)=>{const locale=statusLocale(c,key);return ` data-${name}="${txt(key)}" data-${name}-lang="${locale.lang}" data-${name}-dir="${locale.dir}"`;};
     const status=`<p id="search-status" aria-live="polite" role="status"${attr('searchCount')}${localized?statusData('searchCount','count')+statusData(empty,'empty'):''}>${esc(messageTemplate(c,'searchCount','{count}',count))}</p>`;
+    const labelHtml=markedLabel?`<span lang="${esc(c.lang)}" dir="${c.dir??'ltr'}">${esc(label)}</span>`:esc(label);
+    const heading=localized?headingTemplate(c,'searchHeading',label):esc(defaultMessages.searchHeading).replace('{title}',()=>labelHtml);
     const shell=localized?parts=>localizedDocument(c,parts):renderDocument;
     return shell({
         head:'<title>'+esc(messageTemplate(c,'searchTitle','{title}',title))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,'/_lume/'+searchAsset(c.search,localized)+'.js'))+'"></script>',
-        body:`<main class="search-page"><p><a${attr('searchBack')} href="${esc(href(c.base,c.entry))}">${txt('searchBack')}</a></p><h1>${localized?headingTemplate(c,'searchHeading',label):esc(messageTemplate(c,'searchHeading','{title}',label))}</h1><p${attr(help)}>${txt(help)}</p><div id="search-controls" hidden><label${attr(input)} for="search-query">${txt(input)}</label><div class="search-controls"><input id="search-query"${localized?' dir="auto"':''} type="search" maxlength="128" autocomplete="off"><button${attr('searchClear')} id="search-clear" type="button">${txt('searchClear')}</button></div></div>${status}<ul id="search-results"${words?' data-locale="'+esc(c.lang)+'"':''}>${list}</ul></main>`
+        body:`<main class="search-page"><p><a${attr('searchBack')} href="${esc(href(c.base,c.entry))}">${txt('searchBack')}</a></p><h1>${heading}</h1><p${attr(help)}>${txt(help)}</p><div id="search-controls" hidden><label${attr(input)} for="search-query">${txt(input)}</label><div class="search-controls"><input id="search-query"${localized||markedLabel?' dir="auto"':''} type="search" maxlength="128" autocomplete="off"><button${attr('searchClear')} id="search-clear" type="button">${txt('searchClear')}</button></div></div>${status}<ul id="search-results"${words?' data-locale="'+esc(c.lang)+'"':''}>${list}</ul></main>`
     });
 }

@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.25.1
+
+- Keep an untranslated search interface English while marking the collection or site name with its own language/direction and using automatic query direction for non-English or RTL documentation.
+
 ## 0.25.0
 
 - [Interface messages](reference.md#docs-in-another-language) accept small JSON or JS dictionaries with English fallback, including search status, accessible navigation names and version/callout labels.
