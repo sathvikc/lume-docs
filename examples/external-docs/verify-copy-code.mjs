@@ -32,7 +32,7 @@ for(const locale of ['en','ar','off']){
     await put(locale+'/synthetic.md','# Isolated clipboard probe\n\n'+fence('text','SYNTHETIC-LUME-COPY-PROBE'));
 }
 const cli=(...args)=>execFileSync(process.execPath,[join(root,'node_modules/lume-docs/src/cli.js'),...args],{cwd:root,encoding:'utf8'});
-assert.equal(cli('--version').trim(),candidate?'0.33.0':'0.32.3');
+assert.equal(cli('--version').trim(),candidate?'0.33.1':'0.32.3');
 const hashes=async()=>Object.fromEntries(await Promise.all((await readdir(join(root,'dist-docs'),{recursive:true,withFileTypes:true})).filter(e=>e.isFile()).map(async e=>{const file=join(e.parentPath,e.name);return [file.slice(join(root,'dist-docs').length+1),createHash('sha256').update(await readFile(file)).digest('hex')]})));
 const config=(base,enabled)=>({base,search:true,headingIds:base==='/'?'safe':'github',...(enabled?{theme:{copyCode:true}}:{}),collections:['en','ar','off'].map(locale=>({
     label:locale,source:locale,entry:'/'+locale+'/',lang:locale==='ar'?'ar':'en',...(locale==='ar'?{dir:'rtl',messages:enabled?{copyCode:'نسخ <script>',copyFailed:'تعذر النسخ'}:{}}:{}),
@@ -40,7 +40,7 @@ const config=(base,enabled)=>({base,search:true,headingIds:base==='/'?'safe':'gi
     navigation:[{title:'Examples',pages:[{file:'index.md'},{file:'license.md'},{file:'empty.md'},{file:'synthetic.md'},{file:'demo.md',trustedDemo:{title:'Demo',markup:'<p>Trusted demo</p>',stylesheet:'p{color:green}',script:'document.title="Demo"'}}]}]
 }))});
 const browser=await chromium.launch({executablePath:chrome,chromiumSandbox:true});
-const results={mounts:[],mockWrites:0,realWrite:'not attempted'};
+const results={mounts:[],mockWrites:0,visibilityProbes:0,realWrite:'not attempted'};
 try{for(const base of ['/','/project/']){
     await put('lume.config.mjs','export default '+JSON.stringify(config(base,false))+'\n');cli('check');cli('build');
     const disabled=await hashes();await put('disabled-'+(base==='/'?'root':'project')+'.json',JSON.stringify(disabled));
@@ -123,6 +123,82 @@ try{for(const base of ['/','/project/']){
             }finally{await ctx.close()}
         }
         if(candidate){
+            // Visibility regression: no fallback when the native API is
+            // missing or throws, and always check again at trusted activation.
+            for(const mode of ['missing','throws','false']){
+                const ctx=await browser.newContext();try{
+                    await ctx.addInitScript(mode=>{
+                        window.__writes=[];
+                        Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>{window.__writes.push(text);return Promise.resolve()}}});
+                        Object.defineProperty(Element.prototype,'checkVisibility',{configurable:true,value:mode==='missing'?undefined:mode==='throws'?()=>{throw Error('unavailable')}:()=>false});
+                    },mode);
+                    const p=await ctx.newPage();await p.goto(origin+base+'en/');
+                    assert.equal(await p.locator('.lume-copy-controls').count(),0);
+                    assert.deepEqual(await p.locator('article pre>code').allTextContents(),expected);
+                    assert.equal(await p.evaluate(()=>window.__writes.length),0);results.visibilityProbes++;
+                }finally{await ctx.close()}
+            }
+            const visibility=await browser.newContext();try{
+                await visibility.addInitScript(()=>{
+                    window.__writes=[];window.__pending=[];window.__mode='success';
+                    Object.defineProperty(navigator,'clipboard',{value:{writeText:text=>{
+                        window.__writes.push(text);
+                        return window.__mode==='pending'?new Promise(resolve=>window.__pending.push(resolve)):Promise.resolve();
+                    }}});
+                });
+                const p=await visibility.newPage();await p.goto(origin+base+'en/');
+                const first=p.locator('.lume-copy-controls button').first(),status=p.locator('.lume-copy-controls [role=status]').first();
+                const firstCode=p.locator('article pre>code').first();
+                const clear=()=>p.evaluate(()=>document.querySelector('.lume-copy-controls [role=status]').textContent='');
+                const noWrite=async()=>{assert.equal(await p.evaluate(()=>window.__writes.length),0);results.visibilityProbes++};
+                // Include every real ancestor (including body/root); a zero
+                // opacity element can still receive trusted pointer events.
+                const count=await firstCode.evaluate(node=>{let n=0;for(;node;node=node.parentElement)n++;return n});
+                for(let depth=0;depth<count;depth++){
+                    await clear();
+                    await firstCode.evaluate((node,depth)=>{for(let i=0;i<depth;i++)node=node.parentElement;node.style.opacity='0'},depth);
+                    await first.click({force:true});await noWrite();
+                    await firstCode.evaluate((node,depth)=>{for(let i=0;i<depth;i++)node=node.parentElement;node.style.opacity=''},depth);
+                }
+                for(const prop of ['display','visibility','contentVisibility','hidden']){
+                    await clear();
+                    await firstCode.evaluate((node,prop)=>{const pre=node.parentElement;if(prop==='hidden')pre.hidden=true;else pre.style[prop]=prop==='display'?'none':'hidden'},prop);
+                    await first.click();await noWrite();
+                    await firstCode.evaluate((node,prop)=>{const pre=node.parentElement;if(prop==='hidden')pre.hidden=false;else pre.style[prop]=''},prop);
+                }
+                for(const mode of ['missing','throws','false']){
+                    await clear();
+                    await p.evaluate(mode=>{window.__nativeCheck=Element.prototype.checkVisibility;Element.prototype.checkVisibility=mode==='missing'?undefined:mode==='throws'?()=>{throw Error('unavailable')}:()=>false},mode);
+                    await first.click();await noWrite();assert.equal(await status.textContent(),'');
+                    await p.evaluate(()=>Element.prototype.checkVisibility=window.__nativeCheck);
+                }
+                // Successful write initiation must not announce late success
+                // after code, controls or native visibility become unavailable.
+                await p.evaluate(()=>window.__mode='pending');
+                for(const mode of ['code','button','missing','throws','false','details']){
+                    const button=mode==='details'?p.locator('.lume-copy-controls button').last():first;
+                    const label=mode==='details'?p.locator('.lume-copy-controls [role=status]').last():status;
+                    if(mode==='details')await p.locator('article summary').click();
+                    await button.click();
+                    await p.evaluate(mode=>{
+                        const button=mode==='details'?[...document.querySelectorAll('.lume-copy-controls button')].at(-1):document.querySelector('.lume-copy-controls button');
+                        if(mode==='details')button.closest('details').open=false;
+                        else if(mode==='code')document.querySelector('article pre').style.opacity='0';
+                        else if(mode==='button')button.style.opacity='0';
+                        else {window.__nativeCheck=Element.prototype.checkVisibility;Element.prototype.checkVisibility=mode==='missing'?undefined:mode==='throws'?()=>{throw Error('unavailable')}:()=>false}
+                        window.__pending.at(-1)();
+                    },mode);
+                    assert.equal(await label.textContent(),'');results.visibilityProbes++;
+                    await p.evaluate(mode=>{
+                        if(mode==='code')document.querySelector('article pre').style.opacity='';
+                        else if(mode==='button')document.querySelector('.lume-copy-controls button').style.opacity='';
+                        else if(mode!=='details')Element.prototype.checkVisibility=window.__nativeCheck;
+                    },mode);
+                }
+                await p.evaluate(()=>window.__mode='success');await first.click();
+                await p.waitForFunction(()=>document.querySelector('.lume-copy-controls [role=status]').textContent==='Copied');
+                assert.equal(await p.evaluate(()=>window.__writes.length),7);
+            }finally{await visibility.close()}
             const absent=await browser.newContext();try{await absent.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));const p=await absent.newPage();await p.goto(origin+base+'en/');assert.equal(await p.locator('.lume-copy-controls').count(),0)}finally{await absent.close()}
             // Strict host CSP works with same-origin external JS, and
             // script-src none leaves selectable original code without controls.

@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.33.1
+
+- Code-copy controls require native visibility checks and suppress delayed status updates when the code or button becomes hidden. Unsupported browsers keep manual selection.
+
 ## 0.33.0
 
 - [Optional code-copy buttons](guide/theme.md#optional-copy-buttons) copy the exact rendered fence on a direct activation, with localized status and manual-selection fallback. Off by default; ordinary output remains script-free unless explicitly enabled.

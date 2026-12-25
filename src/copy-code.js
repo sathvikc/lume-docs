@@ -9,9 +9,16 @@
         node.lang=lang;
         node.dir=dir;
     };
-    const visible=node=>node.isConnected&&node.getClientRects().length>0&&
-        !node.closest('[hidden],details:not([open])')&&window.getComputedStyle(node).visibility==='visible'&&
-        (typeof node.checkVisibility!=='function'||node.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}));
+    // Without the native check, ancestor opacity and skipped content aren't
+    // reliably detected by geometry alone. Leave the original selectable code.
+    const visible=node=>{
+        try{
+            return node.isConnected&&node.getClientRects().length>0&&
+                !node.closest('[hidden],details:not([open])')&&window.getComputedStyle(node).visibility==='visible'&&
+                typeof node.checkVisibility==='function'&&node.checkVisibility({opacityProperty:true,visibilityProperty:true,contentVisibilityAuto:true,checkOpacity:true,checkVisibilityCSS:true});
+        }catch{return false;}
+    };
+    if(!visible(window.document.documentElement))return;
     for(const code of window.document.querySelectorAll('article pre > code')){
         const pre=code.parentElement;
         if(pre.dataset.lumeCopyReady)continue;
@@ -23,14 +30,15 @@
         controls.append(button,status);pre.before(controls);
         let serial=0;
         button.addEventListener('click',async event=>{
-            if(!event.isTrusted||!visible(button))return;
+            if(!event.isTrusted)return;
             const attempt=++serial;
+            if(!visible(button))return;
             status.textContent='';
             if(!visible(code)){setLabel(status,'copyFailed');return;}
             let key='codeCopied';
             try{await window.navigator.clipboard.writeText(code.textContent);}
             catch{key='copyFailed';}
-            if(attempt===serial&&button.isConnected&&status.isConnected&&code.isConnected)setLabel(status,key);
+            if(attempt===serial&&status.isConnected&&visible(button)&&visible(code))setLabel(status,key);
         });
     }
 })();

@@ -62,7 +62,7 @@ Enable copy buttons for fenced code blocks if your readers frequently copy comma
 theme: { copyCode: true }
 ```
 
-This is off by default. On a secure site (HTTPS or local preview where supported), a small local script adds a Copy code button. It copies the displayed code text, including indentation, prompts and trailing newline. It never executes code, reads the clipboard or saves a preference. If copying is unavailable or fails, select the code manually.
+This is off by default. On a secure site (HTTPS or local preview where supported), a small local script adds a Copy code button when the browser supports both clipboard writing and native visibility checks. It copies the displayed code text, including indentation, prompts and trailing newline. It never executes code, reads the clipboard or saves a preference. If copying is unavailable or fails, select the code manually.
 
 Use `copyCode: false` in a collection to turn off an inherited setting. Supply `messages.copyCode`, `messages.codeCopied` and `messages.copyFailed` for translated button and status text. Without JavaScript, the same code remains readable and selectable. Trusted demo pages keep their separate security policy and do not add these buttons.
 
