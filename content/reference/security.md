@@ -17,7 +17,7 @@ Explicit `trustedDemo` configurations can run reviewed local code in a constrain
 
 ## Publishing is public
 
-Search, generated HTML, assets, and source downloads can expose the data you publish. `noindex` and sitemap exclusions are not access controls. Keep drafts, secrets and private inputs outside all selected source and download paths.
+Search, generated HTML, assets, and source downloads can expose the data you publish. `noindex` and sitemap exclusions are not access controls. Keep drafts, secrets and private inputs outside all selected source, download and snippet paths. A code snippet can display only a named public file selected by trusted configuration; it is text, not an executable include.
 
 `draft: true` is rejected when frontmatter is enabled. There is no private-draft publication workflow, accounts, authentication or CMS in the generator.
 

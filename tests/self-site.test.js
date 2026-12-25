@@ -85,6 +85,8 @@ test('self-hosted site checks, builds, and links actual content at root and proj
     assert.match(search,/_lume\/search-body\.js/);
     assert.doesNotMatch(search,/<link rel="canonical"/);
     assert.ok(!(await files(out)).includes("sitemap.xml"));
+    const starterSource=await readFile(path.join(root,'site/sample-config.mjs'),'utf8');
+    assert.ok(html.get('examples/index.html').includes('<code class="language-js">'+starterSource+'</code>'));
     const demo=html.get('examples/counter/index.html');
     const hash=createHash('sha256').update(counter.script).digest('base64');
     assert.match(demo,/sandbox="allow-scripts"/);

@@ -1,0 +1,31 @@
+{
+  "ref": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+  "evidence": [
+    {
+      "base": "/",
+      "files": 10,
+      "linkedEqualsLiteral": true,
+      "defaultExact": true,
+      "actualImports": 6,
+      "distinctFiles": 4,
+      "changedAfterSourceEdit": [
+        "guide/index.html"
+      ],
+      "watchedRecovery": true,
+      "sourceWasNotServed": true
+    },
+    {
+      "base": "/project/",
+      "files": 10,
+      "linkedEqualsLiteral": true,
+      "defaultExact": true,
+      "actualImports": 6,
+      "distinctFiles": 4,
+      "changedAfterSourceEdit": [
+        "guide/index.html"
+      ],
+      "watchedRecovery": true,
+      "sourceWasNotServed": true
+    }
+  ]
+}

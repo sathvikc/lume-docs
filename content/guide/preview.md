@@ -9,7 +9,7 @@ description: Edit locally, validate a build, and publish the generated files.
 npx lume-docs preview --watch
 ```
 
-Watch builds and serves the site locally, then rebuilds when Markdown or configured assets change. Refresh the browser after each successful rebuild.
+Watch builds and serves the site locally, then rebuilds when Markdown, configured assets or linked code example files change. Refresh the browser after each successful rebuild.
 
 If a file is invalid, the last good build stays available. Fix the error shown in the terminal. Restart preview after changing config or its imports.
 

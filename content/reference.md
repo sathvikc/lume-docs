@@ -41,6 +41,7 @@ export default {
 | `redirects` | empty | Checked local aliases to existing routes and sections. |
 | `legacySpa` | false | Opt-in resolver for a previous client-side routing scheme. |
 | `downloads` | empty | Explicit public UTF-8 source downloads. |
+| `snippets` | unset | Named, public source code blocks. |
 | `githubSource` | unset | Exact imported GitHub source and known local link mapping. |
 | `unavailableLinks` | empty | Explicit pinned exceptions for audited missing historical links. |
 | `collections` | unset | Separate versioned or ordinary site-wide content trees. |
@@ -49,7 +50,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads and code snippet allowlists belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 

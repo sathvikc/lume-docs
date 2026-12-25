@@ -16,7 +16,7 @@ npx lume-docs build
 npx lume-docs preview
 ```
 
-Open the printed local URL. For editing, run `npx lume-docs preview --watch` instead; it builds once and rebuilds when content or configured theme assets change. Refresh the browser after the terminal reports a successful rebuild. Broken links or invalid files leave the last valid site available, with an error in the terminal; correcting the file triggers another build. When another build temporarily holds the output lock, watch retries automatically with an increasing delay capped at four seconds; invalid content is retried only after a new edit. The watcher refuses to traverse symlinked source or asset ancestors. Like the build checks, this is not protection against a hostile local process replacing files between checks. If you change configuration (or its imported modules), restart preview. Both modes listen only on loopback; an optional port can appear before or after `--watch`. The watch mode writes the same owned output as `build`; it does not publish anything or treat pages as drafts. Do not deploy that directory while editing unpublished material. For a draft branch, keep its worktree and output separate from the published checkout.
+Open the printed local URL. For editing, run `npx lume-docs preview --watch` instead; it builds once and rebuilds when content, configured assets or linked snippet files change. Refresh the browser after the terminal reports a successful rebuild. Broken links or invalid files leave the last valid site available, with an error in the terminal; correcting the file triggers another build. When another build temporarily holds the output lock, watch retries automatically with an increasing delay capped at four seconds; invalid content is retried only after a new edit. The watcher refuses to traverse symlinked source or asset ancestors. Like the build checks, this is not protection against a hostile local process replacing files between checks. If you change configuration (or its imported modules), restart preview. Both modes listen only on loopback; an optional port can appear before or after `--watch`. The watch mode writes the same owned output as `build`; it does not publish anything or treat pages as drafts. Do not deploy that directory while editing unpublished material. For a draft branch, keep its worktree and output separate from the published checkout.
 
 For documentation imported from other generators, add `frontmatter: true` to the site config (or a collection). Put `---` on the first line and close the YAML block with another `---` line. Both delimiters allow trailing spaces or tabs. The block supplies plain text `title` and `description`. The title becomes the visible heading, tab title and default navigation label. An explicit navigation label still wins. Existing Markdown behavior is unchanged unless enabled. Each collection inherits the site setting when omitted or null. Use `frontmatter: false` to turn it off for a collection. The generator ignores unknown keys and rejects malformed YAML, explicit tags, aliases and drafts. Routes, ordering and draft workflow remain explicit and separate. See [real adopter checks](../../docs/design/ADOPTERS.md).
 
@@ -59,3 +59,28 @@ features:
 Add normal Markdown below the closing delimiter. The hero title uses `title` (or `hero.text` if no title is supplied); without either, the usual Markdown title rules apply. Actions and cards are optional, up to 24 each. Links use the regular checked Markdown-source or output routes, including fragments, and support HTTP(S) and mailto links. No raw HTML, custom component, hero image, icon, or client JavaScript is required or interpreted. The shared CSS theme can override `--lume-home-width` and the semantic landing classes. Without `layout: home`, pages retain the normal documentation layout.
 
 See [real adopter checks](../../docs/design/ADOPTERS.md) for selected documentation from Starlight, VitePress, MkDocs and Docusaurus, and [format and authoring priorities](../../docs/design/COMPATIBILITY.md) for what works now, what is missing and how a separate optional editor could work. Markdown is the default; other source formats and a WordPress-style portal are not implemented.
+
+
+## Linked code examples
+
+Set `snippets` in trusted configuration to list the public code that Markdown may display. The key is a simple name (up to 64 ASCII letters, digits, underscores, dots or hyphens, starting with a letter, digit or underscore). A string value names a whole file; an object can name a region. Paths are project-relative and must be regular, UTF-8 files outside output and every docs source. Symlinks, absolute paths and traversal are refused. The source path never comes from Markdown.
+
+```js
+snippets: {
+  hello: 'examples/hello.js',
+  setup: { file: 'examples/full.js', region: 'setup' }
+}
+```
+
+~~~~markdown
+```js snippet=setup
+```
+~~~~
+
+Use an empty code fence with a language and exactly one `snippet=name` metadata token. If this option is not set, ordinary Markdown rendering is unchanged. If enabled, a missing name, invalid metadata or nonempty fence is an error. Code is inserted as literal code text, never parsed as Markdown, executed, imported, syntax-highlighted by a new engine or added to the body search index.
+
+For a region, use matching, standalone marker lines: `// #region setup` and `// #endregion setup` (JS-style); `#region setup` and `#endregion setup` (hash-style, with optional space after the hash); or `<!-- #region setup -->` and `<!-- #endregion setup -->` (HTML-style). The end name is optional; if present it must match. Region markers must have unique names, be closed and not nested. The selected region must contain nonblank text. The two marker lines are excluded from a region; whole-file examples keep them. An initial UTF-8 BOM is removed, line breaks are normalized to LF, indentation is preserved, and the usual code block has a final newline.
+
+The limits are 128 named entries per collection, 2 MiB per UTF-8 source file, 8 MiB of distinct source files per collection, 64 KiB per included snippet, and 128 references or 512 KiB of included code per page. Each collection declares its own allowlist; there is no site-wide allowlist when using collections. Watched preview tracks those configured files and leaves the last good output in place if a file or region becomes invalid.
+
+A snippet's rendered text is public, but the source file itself gets no URL unless separately opted into downloads. Keep credentials, private files and other unpublished material out of the allowlist. This is a code-example tool, not a Markdown include engine or a security boundary against trusted config or hostile concurrent filesystem modification.

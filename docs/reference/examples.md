@@ -22,6 +22,8 @@ The link works with or without JavaScript and saves the file as `hello.py`. The 
 
 Only explicitly listed UTF-8 text files up to 2 MiB are copied. Keep them outside the Markdown source and generated output; directories, symlinks, hidden paths and ambiguous links are rejected. List only files you intend to make public. The list is empty by default. Watch mode rebuilds when a listed file changes. For versioned sites, declare downloads on the relevant collection and include its entry route in your links (for example, `/next/_downloads/...`).
 
+To show code from the same public source without copying it by hand, use [linked code examples](authoring.md#linked-code-examples). A linked snippet does not create a download URL.
+
 Use regular Markdown navigation and headings for your catalog. Link to a separately hosted runnable demo if you have one. By default, Lume Docs does not execute, embed or bundle example code. Source downloads are not self-contained runnable packages. See [the Lume.js catalog and integrated landing recipe](../../examples/lume-js-docs/README.md) for a pinned real-site example.
 
 ### Optional trusted runnable examples

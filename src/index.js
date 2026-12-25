@@ -25,6 +25,7 @@ import { defaultMessages, normalizeMessages, messageText, messageAttribute, mess
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { prepareDownloads } from './downloads.js';
+import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
 import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
 import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
@@ -69,14 +70,16 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,...language,messages,search:config.search??false,...options};
+    const snippets=config.snippets===undefined?undefined:await prepareSnippets(config.snippets,{root,outDir:await canonicalIfPresent(outDir),
+        sources:sourceRoots??[await canonicalIfPresent(source)],safePath,contains});
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,snippets,frontmatter,callouts,...language,messages,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
 export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(config.collections===undefined)return normalizeSingle(config,cwd);
     if(!Array.isArray(config.collections)||config.collections.length<2||
-        config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
+        config.downloads!==undefined||config.snippets!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
     const siteLanguage=normalizeLanguage(config.lang,config.dir),siteMessages=normalizeMessages(config.messages);
     const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search,lang:config.lang,dir:config.dir};
@@ -99,7 +102,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         const inherited=locale.lang===siteLanguage.lang&&(locale.dir??'ltr')===(siteLanguage.dir??'ltr')?siteMessages:undefined;
         const messages=siteMessages===undefined&&overrides===undefined?undefined:{...inherited,...overrides};
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
     }
@@ -192,6 +195,7 @@ async function collect(c,reserve) {
             const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
             const markdownParser=c.callouts?calloutParser:parser;
             const markdown=markdownParser.parse(metadata.body);
+            includeSnippets(markdown,c.snippets,file);
             // The existing Lume.js manifest also generates a GitHub reading
             // footer. Omit only the exact terminal marked paragraph.
             const tail=markdown.children.slice(-4);

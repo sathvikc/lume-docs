@@ -56,6 +56,28 @@ Links and heading fragments are checked and rewritten for the deployment base. U
 
 Broken or unsafe links stop the build. External links are preserved, not fetched or validated for availability.
 
+## Keep code examples in sync
+
+Use the same file for your working example and the docs instead of maintaining two copies. List the public source file in trusted configuration:
+
+```js
+snippets: {
+  hello: 'examples/hello.js',
+  setup: { file: 'examples/full.js', region: 'setup' }
+}
+```
+
+Reference its name in an empty code fence (use the language you want displayed):
+
+~~~~markdown
+```js snippet=hello
+```
+~~~~
+
+A named region uses `// #region setup` and `// #endregion setup`, one marker per line. The builder copies the code between them without executing it. Watched preview updates when that source changes.
+
+Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
+
 ## Images and downloadable assets
 
 Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Remote images and arbitrary raw HTML are not rendered.

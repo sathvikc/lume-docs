@@ -7,7 +7,10 @@ Try a working example first: [counter](counter.md) has a live increment/reset de
 
 ## Smallest configuration
 
-[Download the sample config](/_downloads/site/sample-config.mjs/source.txt).
+[Download the sample config](/_downloads/site/sample-config.mjs/source.txt). This code block uses the same checked-in file, not a copied example.
+
+```js snippet=starter
+```
 
 It uses ordinary Markdown in `docs/` and enables title-and-heading search. Save it as `lume.config.mjs`, create your own `docs/index.md`, then run the [quick start](../guide/install.md).
 

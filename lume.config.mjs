@@ -16,6 +16,7 @@ export default defineConfig({
   callouts: true,
   search: 'body',
   downloads: ['site/counter.mjs', 'site/sample-config.mjs'],
+  snippets: { starter: 'site/sample-config.mjs' },
   theme: {
     brand: 'Lume Docs',
     css: 'site/theme.css',
