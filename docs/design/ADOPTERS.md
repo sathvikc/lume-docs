@@ -540,4 +540,4 @@ cp /path/to/lume-docs/examples/external-docs/verify-openapi.mjs verify-openapi.m
 CHROME_BIN=/absolute/path/to/chrome-headless-shell node verify-openapi.mjs
 ```
 
-Use the [pinned browser setup](../../examples/external-docs/rtl-versions/README.md). The fixture commands create or edit the isolated consumer's `docs/` and config; do not run in an existing documentation project.
+Use the [pinned browser setup](https://github.com/sathvikc/lume-docs/blob/0644f0f06a14645c5c3bb9fdd381ec32dd11bfa0/examples/external-docs/rtl-versions/README.md). The fixture commands create or edit the isolated consumer's `docs/` and config; do not run in an existing documentation project.
