@@ -72,7 +72,7 @@ async function verifyPublicExports(spec){
     const program=ts.createProgram(entries,{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext,strict:true,types:[]});
     const errors=ts.getPreEmitDiagnostics(program);assert.equal(errors.length,0,ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName:f=>f,getCurrentDirectory:()=>root,getNewLine:()=>'\n'}));
     const checker=program.getTypeChecker(),byId=new Map();collectIds(project,byId);
-    let exported=0,callables=0,signatures=0,reexports=0;
+    let exported=0,functionExports=0,signatures=0,reexports=0,jsxsAliasVerified=false;
     for(const file of entries){
         const src=program.getSourceFile(file),symbol=checker.getSymbolAtLocation(src);
         const module=entries.length===1?project:project.children.find(c=>c.name===path.basename(file,'.d.ts'));
@@ -85,11 +85,21 @@ async function verifyPublicExports(spec){
             const alias=refs.find(c=>c.kind===4194304);
             if(alias){assert.ok(byId.has(alias.target),name);reexports++;}
             const fn=refs.find(c=>c.kind===64)??(alias?byId.get(alias.target):undefined);
+            if(spec.key==='ssr'&&path.basename(file)==='jsx-runtime.d.ts'&&name==='jsxs'){
+                const variable=refs.find(c=>c.kind===32),query=variable?.type;
+                assert.equal(query?.type,'query');const target=byId.get(query.queryType.target);
+                assert.equal(target?.name,'jsx');assert.equal(target.signatures.length,2);
+                const type=checker.getTypeOfSymbolAtLocation(sym,sym.valueDeclaration??sym.declarations[0]);
+                assert.equal(checker.getSignaturesOfType(type,ts.SignatureKind.Call).length,2);
+                const md=await readFile(path.join(content,'ssr','jsx-runtime','variables','jsxs.md'),'utf8');
+                assert.match(md,/\*typeof\* \[`jsx`\]\(\.\.\/functions\/jsx\.md\)/);
+                jsxsAliasVerified=true;
+            }
             if(fn?.kind!==64)continue;
             const resolved=sym.flags&ts.SymbolFlags.Alias?checker.getAliasedSymbol(sym):sym;
             const type=checker.getTypeOfSymbolAtLocation(resolved,resolved.valueDeclaration??resolved.declarations[0]);
             const actual=checker.getSignaturesOfType(type,ts.SignatureKind.Call).length;
-            assert.equal(fn.signatures?.length,actual,file+' '+name);callables++;signatures+=actual;
+            assert.equal(fn.signatures?.length,actual,file+' '+name);functionExports++;signatures+=actual;
             // Direct functions with overloads must render all call signatures.
             if(!alias&&actual>1){
                 const folder=entries.length===1?'':path.basename(file,'.d.ts');
@@ -109,7 +119,8 @@ async function verifyPublicExports(spec){
             }
         }
     }
-    return {exported,callables,signatures,reexports};
+    if(spec.key==='ssr')assert.ok(jsxsAliasVerified);
+    return {exported,functionExports,signatures,reexports,...(jsxsAliasVerified?{jsxsAliasVerified}: {})};
 }
 // The generator emits predictable quoted href/id attributes; verify the
 // generated local graph independently of Lume Docs' own Markdown checker.
