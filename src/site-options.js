@@ -14,7 +14,44 @@ function headingOverrides(value,mode){
     return new Map(entries);
 }
 
-export function normalizeSiteOptions(config) {
+// Only directory groups need the source inventory during normalization.
+export function hasDirectoryNavigation(sections,seen=new Set(),depth=1){
+    if(depth>8||!Array.isArray(sections)||seen.has(sections))return false;
+    seen.add(sections);
+    return sections.some(section=>section?.directory!==undefined||hasDirectoryNavigation(section?.pages,seen,depth+1));
+}
+const compare=(a,b)=>a<b?-1:a>b?1:0;
+const folderTitle=name=>{
+    const words=name.replace(/[-_]+/g,' ').trim()||name;
+    return words[0].toUpperCase()+words.slice(1);
+};
+function directoryPages(directory,files,depth){
+    if(directory!=='.'&&!filePath(directory))throw Error('Invalid navigation directory: use a source-relative folder or .');
+    const prefix=directory==='.'?'':directory+'/';
+    const root={pages:[],folders:new Map()};
+    const matches=files.filter(file=>file.startsWith(prefix)&&file.toLowerCase().endsWith('.md'));
+    if(!matches.length)throw Error('Navigation directory contains no Markdown pages: '+directory);
+    for(const file of matches){
+        const parts=file.slice(prefix.length).split('/'),name=parts.pop();
+        if(depth+parts.length>8)throw Error('Navigation groups may be at most eight levels deep');
+        let current=root;
+        for(const part of parts){
+            if(!current.folders.has(part))current.folders.set(part,{pages:[],folders:new Map()});
+            current=current.folders.get(part);
+        }
+        current.pages.push({name,file});
+    }
+    const index=name=>/^(index|readme)\.md$/i.test(name)?0:1;
+    function children(node){
+        const pages=node.pages.sort((a,b)=>index(a.name)-index(b.name)||compare(a.name,b.name)).map(({file})=>({file}));
+        const groups=[...node.folders].sort(([a],[b])=>compare(a,b))
+            .map(([name,child])=>({title:folderTitle(name),pages:children(child)}));
+        return [...pages,...groups];
+    }
+    return children(root);
+}
+
+export function normalizeSiteOptions(config,files=[]) {
     const entry=config.entry??'/';
     if(!routePath(entry))throw Error('entry must be a directory-style local route');
     const headingIds=config.headingIds??'safe';
@@ -27,13 +64,14 @@ export function normalizeSiteOptions(config) {
         const active=new Set();
         function group(section,depth){
             if(depth>8)throw Error('Navigation groups may be at most eight levels deep');
-            if(!section||!nonempty(section.title)||!Array.isArray(section.pages)||!section.pages.length||section.file!==undefined||section.route!==undefined||section.headingOverrides!==undefined||section.trustedDemo!==undefined||
+            const automatic=section?.directory!==undefined;
+            if(!section||!nonempty(section.title)||(automatic?section.pages!==undefined:!Array.isArray(section.pages)||!section.pages.length)||section.file!==undefined||section.route!==undefined||section.headingOverrides!==undefined||section.trustedDemo!==undefined||
                 (section.open!==undefined&&typeof section.open!=='boolean'))throw Error('Invalid navigation section');
             if(active.has(section))throw Error('Cyclic navigation group');
             active.add(section);
             const start=pageOptions.size;
-            const children=Array.from(section.pages,page=>{
-                if(page&&page.pages!==undefined)return group(page,depth+1);
+            const children=Array.from(automatic?directoryPages(section.directory,files,depth):section.pages,page=>{
+                if(page&&(page.pages!==undefined||page.directory!==undefined))return group(page,depth+1);
                 if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||
                     (page.route!==undefined&&!routePath(page.route))||(page.title!==undefined&&!nonempty(page.title))||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
                 pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size,headingOverrides:headingOverrides(page.headingOverrides,headingIds),trustedDemo:normalizeTrustedDemo(page.trustedDemo)});

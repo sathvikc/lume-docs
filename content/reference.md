@@ -36,7 +36,7 @@ export default {
 | `messages` | English | Optional interface labels, with English fallback. |
 | `search` | false | `true` for title/heading, `'body'` for prose, `'body-words'` for optional word fallback. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
-| `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
+| `navigation` | automatic | Ordered pages, generated directory groups and route overrides. |
 | `theme` | built-in | Branding, CSS, navigation links and page regions. |
 | `redirects` | empty | Checked local aliases to existing routes and sections. |
 | `legacySpa` | false | Opt-in resolver for a previous client-side routing scheme. |

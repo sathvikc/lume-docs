@@ -1,0 +1,73 @@
+{
+  "ref": "4958a7d78099cb9f0e398e575a2843e138c7efdd",
+  "records": [
+    {
+      "fixture": "reference",
+      "base": "/",
+      "initialFiles": 10,
+      "expandedFiles": 11,
+      "identical": true,
+      "newPageWithoutConfigEdit": true,
+      "sourcePages": [
+        {
+          "name": "frontmatter",
+          "links": 11,
+          "blocks": 102,
+          "rawMarkup": 4
+        },
+        {
+          "name": "overrides",
+          "links": 6,
+          "blocks": 0,
+          "rawMarkup": 0
+        },
+        {
+          "name": "plugins",
+          "links": 10,
+          "blocks": 88,
+          "rawMarkup": 0
+        }
+      ]
+    },
+    {
+      "fixture": "reference",
+      "base": "/project/",
+      "initialFiles": 10,
+      "expandedFiles": 11,
+      "identical": true,
+      "newPageWithoutConfigEdit": true,
+      "sourcePages": [
+        {
+          "name": "frontmatter",
+          "links": 11,
+          "blocks": 102,
+          "rawMarkup": 4
+        },
+        {
+          "name": "overrides",
+          "links": 6,
+          "blocks": 0,
+          "rawMarkup": 0
+        },
+        {
+          "name": "plugins",
+          "links": 10,
+          "blocks": 88,
+          "rawMarkup": 0
+        }
+      ]
+    },
+    {
+      "fixture": "starter",
+      "base": "/",
+      "files": 10,
+      "identical": true
+    },
+    {
+      "fixture": "starter",
+      "base": "/project/",
+      "files": 10,
+      "identical": true
+    }
+  ]
+}

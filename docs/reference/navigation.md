@@ -72,3 +72,18 @@ For a site-wide page such as a release catalogue, add an ordinary collection wit
 This is independent of indexing and search: the catalogue can appear in the sitemap even though it does not represent a documentation version.
 
 For an audited historical broken link, set an explicit `unavailableLinks: [{ file: 'docs/README.md', href: 'missing.md' }]` in its pinned `githubSource` collection. Lume Docs displays the link text with a "not available in this version" note and reports the exact source commit. The default is still to fail on broken links. Unused exceptions also fail, so an updated source cannot silently retain stale waivers.
+
+## Generated directory groups
+
+Use a group with `directory` instead of `pages`:
+
+```js
+navigation: [
+    { title: 'Start', pages: [{ file: 'index.md' }] },
+    { title: 'API reference', directory: 'reference', open: true }
+]
+```
+
+The directory is relative to the collection's source, without a trailing slash; `'.'` means its root. Generate only from existing, nonempty Markdown directories. Routes follow the normal filename and collection rules. Within every folder, index/README comes first, then direct Markdown files in case-sensitive filename order, then nested folder groups in that order. Child labels replace hyphens/underscores with spaces and capitalize the first character; the current page's ancestors open as usual. To choose different labels, custom routes, order or per-page options, use explicit groups.
+
+Generated groups can be nested inside explicit groups. A group cannot combine `directory` and `pages`. Every Markdown page still belongs to exactly one group; duplicates, overlaps, uncovered pages, escaping directories, route collisions, and more than eight group levels fail validation. Assets and ignored hidden entries do not become pages. Draft content is still refused when frontmatter is enabled; a new valid Markdown page in a generated group will be included in the next build. No JavaScript is added.

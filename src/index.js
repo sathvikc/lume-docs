@@ -13,7 +13,7 @@ import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { escapeHtml } from '../vendor/ssr/src/core/utils.js';
 import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
-import { normalizeSiteOptions, resolveRedirects } from './site-options.js';
+import { hasDirectoryNavigation, normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
 import {calloutClasses,convertCallouts} from './callouts.js';
 import {demoPolicy,demoFrame} from './trusted-demo.js';
@@ -59,7 +59,7 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     const siteUrl=normalizeSiteUrl(config.siteUrl,base);
     if(config.sitemap!==undefined&&typeof config.sitemap!=='boolean')throw Error('sitemap must be true or false');
     if(config.sitemap&&!siteUrl)throw Error('sitemap requires siteUrl');
-    const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config);
+    const githubSource=normalizeGithubSource(config.githubSource), options=normalizeSiteOptions(config,hasDirectoryNavigation(config.navigation)?await inventory(source):undefined);
     if(options.unavailableLinks.size&&!githubSource)throw Error('unavailableLinks requires pinned githubSource provenance');
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
     if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body'&&config.search!=='body-words')throw Error('search must be true, false, body or body-words');

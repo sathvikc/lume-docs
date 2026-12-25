@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.26.0
+
+- [Generate navigation from a directory](guide/navigation.md#generate-navigation-from-folders). Add pages without updating a long list by hand; existing navigation and routes are unchanged.
+
 ## 0.25.1
 
 - Keep an untranslated search interface English while marking the collection or site name with its own language/direction and using automatic query direction for non-English or RTL documentation.

@@ -7,7 +7,7 @@ description: Group pages, choose stable routes, and keep links working.
 
 By default, the generator orders pages by their routes, with the root page first. Markdown headings form a section outline. The previous and next links use that same reading order.
 
-For larger docs, use an explicit navigation list:
+For larger docs, group pages yourself or generate a group from a folder. An explicit navigation list gives you exact page order and routes:
 
 ```js
 navigation: [
@@ -32,7 +32,23 @@ navigation: [
 ]
 ```
 
-Every Markdown file must appear once. A route or display title is optional. Groups can be nested up to eight levels; the current page's groups open automatically, and readers can open others without JavaScript. `open: true` makes a group open initially on other pages too.
+Every Markdown file must belong to one group. A route or display title is optional. Groups can be nested up to eight levels; the current page's groups open automatically, and readers can open others without JavaScript. `open: true` makes a group open initially on other pages too.
+
+## Generate navigation from folders
+
+If your guides or API reference grow often, let the directory generate its pages:
+
+```js
+navigation: [
+  { title: 'Start', pages: [{ file: 'index.md' }] },
+  { title: 'Guides', directory: 'guide', open: true },
+  { title: 'Reference', directory: 'reference' }
+]
+```
+
+Adding a Markdown file to either folder adds it to the next build's navigation and previous/next links. Nested folders become groups. The index or README comes first, then the other files, then folders, in filename order. Page labels use their rendered titles; nested group labels use folder names.
+
+Use `directory: '.'` to include all documentation in one group. Do not list the same page twice or overlap directories. Use explicit `pages` for special labels, custom routes, demos or a curated order. Only Markdown pages generate entries; assets do not.
 
 ## Route rules
 
