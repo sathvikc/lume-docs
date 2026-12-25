@@ -364,3 +364,19 @@ The [reproducible fixture and real before/after screenshots](https://github.com/
 Official Chrome for Testing headless shell 156.0.8078.4 (Playwright 1.64.1) ran 16 baseline/candidate, width, direction and mount combinations, each with JS-off native keyboard and JS-on search checks. At `/` and `/project/`, Tab/Enter activated the skip link then moved into the article, the native version disclosure opened with Enter/Space and Tab activated both missing-page fallback and equivalent-page links, and grouped navigation opened by keyboard. The long code's measured `scrollWidth` was 3714px inside a 288px mobile / 760px desktop scroller; the corrected document itself stayed within the viewport. The static no-script search list remained readable. JS-on search checked Arabic query direction, localized hit count, English fallback no-result language/direction, and keyboard clear/refocus in addition to LTR results. The browser role selector found the English fallback outline landmark. No physical device, WebKit, screen reader or full WCAG claim.
 
 Both installed packages check and build 15 output files per direction and mount; exactly `_lume/site.css` changes, all generated HTML, script, manifest and other bytes remain identical. Seven GET bodies, seven HEAD status/MIME checks and a missing-route 404 verify each fixture/mount/package. All 459 historical corpus files (406 pages) and 27 original self-site files per mount differ only in the shared CSS. The 320×720 screenshots are genuine viewport captures before and after the same keyboard-open interaction and are stored outside the npm package. See the [browser setup, checksums, and screenshot hashes](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/examples/external-docs/rtl-versions). The package adds no dependency or browser runtime.
+
+## 0.27.2: mobile reflow with a custom theme
+
+An installed-package browser audit of the own site and real English/Arabic Rust Book excerpts found a layout problem that automated WCAG-tagged axe checks did not detect. The site's custom `align-items: start` made long code, tables and an embedded demo widen the entire document. A separate bilingual fixture reproduced the failure with that same customization and a synthetic long-code/wide-table page.
+
+| At root and project subpath, light/dark, widths 320/1280 | 0.27.1 | 0.27.2 |
+| --- | ---: | ---: |
+| Browser axe-core 4.14.1 scans | 104 | 104 |
+| Reported WCAG A/AA-tagged violations | 0 | 0 |
+| Whole-document horizontal overflow at 320px | 24 | 0 |
+| Own affected page widths | 397–1020px | 320px |
+| External stress page width | 3730px | 320px |
+
+The patch kept 40 observed overflowing code/table scrollers keyboard-operable across 18 manual scenarios. The visible skip link moved focus into the article; the embedded counter operated by keyboard; English/Arabic search hit, empty and clear/refocus states worked. Selected computed text/background pairs measured at least 5.86:1. Axe marked color contrast incomplete in 24 baseline and 20 candidate scans; these remain incomplete, not passes or a comprehensive manual audit.
+
+The 77 tests pass. Of the 459 historic Lume.js corpus files (406 pages) and 27 original own-site files per mount, only the shared CSS differs between installed packages. No browser or axe dependency ships. See [the reproducible browser fixture, pinned public sources and actual viewport captures](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/examples/external-docs/a11y-browser). This is a narrow Chrome smoke against [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow), not full WCAG conformance, physical-device, WebKit, or assistive-technology testing.

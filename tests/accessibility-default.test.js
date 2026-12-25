@@ -47,3 +47,11 @@ test('version dropdown anchor and grouped navigation indentation follow inline d
     assert.match(group,/padding-inline-start:\.6rem/);assert.doesNotMatch(group,/padding-left|padding-right/);
     assert.match(menu,/inset-inline-end:0/);assert.doesNotMatch(menu,/(^|;)\s*(left|right):/);
 });
+
+// A custom cross-axis alignment must not widen a mobile layout to the
+// preferred size of a code/table/iframe child. Real browser fixture tests
+// this separately; this is a deliberately small CSS contract guard.
+test('mobile direct layout regions stay within the available inline size',async()=>{
+    const css=await readFile(new URL('../src/theme.css',import.meta.url),'utf8');
+    assert.match(css,/@media\(max-width:620px\)\{\.layout\{[^}]*display:flex[^}]*flex-direction:column[^}]*\}\.layout>nav,\.layout>main,\.layout>aside\{min-inline-size:0;max-inline-size:100%\}/);
+});

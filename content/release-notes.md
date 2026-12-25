@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.27.2
+
+- Keep narrow documentation layouts within the viewport even when a custom theme changes alignment. Long code and wide tables still scroll in their own keyboard-accessible areas.
+
 ## 0.27.1
 
 - Fix RTL version-menu alignment and grouped navigation indentation. Real Chrome checks at narrow and desktop widths verify that the menu stays within the viewport and long code scrolls locally.
