@@ -36,6 +36,7 @@ export default {
 | `messages` | English | Optional interface labels, with English fallback. |
 | `search` | false | `true` for title/heading, `'body'` for prose, `'body-words'` for optional word fallback. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
+| `headingAliases` | unset | Source-file mapping of old slugs to existing heading slugs. |
 | `navigation` | automatic | Ordered pages, generated directory groups and route overrides. |
 | `theme` | built-in | Branding, CSS, navigation links and page regions. |
 | `redirects` | empty | Checked local aliases to existing routes and sections. |
@@ -51,7 +52,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads and code snippet allowlists belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads, code snippet allowlists and heading aliases belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 

@@ -541,3 +541,33 @@ CHROME_BIN=/absolute/path/to/chrome-headless-shell node verify-openapi.mjs
 ```
 
 Use the [pinned browser setup](https://github.com/sathvikc/lume-docs/blob/0644f0f06a14645c5c3bb9fdd381ec32dd11bfa0/examples/external-docs/rtl-versions/README.md). The fixture commands create or edit the isolated consumer's `docs/` and config; do not run in an existing documentation project.
+
+## 0.31.0: retain old and current heading bookmarks
+
+**Problem:** the [versioned API reference](#versioned-api-references-and-symbol-lookup) improved symbol search using shorter TypeDoc titles, changing 89 existing heading IDs. [Docusaurus](https://docusaurus.io/docs/markdown-features/toc) supports explicit heading IDs, and [Starlight](https://starlight.astro.build/guides/authoring-content/) uses Astro's [custom heading ID plugin mechanism](https://docs.astro.build/en/guides/markdown-content/#heading-ids). Replacing an ID is useful if only the old bookmark matters. It does not keep both the old and new fragments. [MDN's fragment reference](https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Fragment) explains the native browser target.
+
+In a frozen synthetic migration fixture modeled on the actual TypeDoc title change, an installed 0.30.0 first builds `legacy/render.md` with `# Function: renderToString()` and `## Progressive rendering`. Their emitted IDs are present at the old route. Move the file to `api/render.md` and change to `# renderToString` and `## Streaming options`: both prior IDs disappear. In either heading mode and base the old+new checked links fail; switching to existing `headingOverrides` in GitHub mode restores the old IDs but then the new link fails. Six baseline checks rejected. This is a realistic controlled migration, not a new TypeDoc corpus or proof of automatic mapping.
+
+An explicit file/slug map, [`headingAliases`](../reference/navigation.md#preserve-old-and-current-heading-fragments-together), leaves the current heading IDs in place and adds inert empty spans as native fragment targets. No additional client script, CSS or dependency. Independent source files and versions own their own mappings. Targets are actual final headings, not another alias or raw HTML. The focused tests cover absent and malformed mappings, unsafe/reserved IDs, existing heading/footnote collisions, missing source and heading targets, chains/cycles, duplicate collisions, multiple aliases, Unicode, existing override coexistence, explicit redirects and version-isolated links. Failed builds preserve prior output.
+
+**Installed and browser proof:** use two separately installed package artifacts, 0.30.0 and 0.31.0. At both `/` and `/project/`, with safe and GitHub heading modes, all 36 fixture output file comparisons are byte-exact when aliases are absent. With aliases added and the source otherwise identical, only the target reading page changes (four cases); removing only the new spans recovers exact previous HTML including code/prose, and search/manifest bytes are identical. After adding both old/current source links and route aliases, all 40 public GET responses match generated files byte-for-byte and HEAD status/MIME matches.
+
+Chrome for Testing 156.0.8078.4 with Playwright 1.64.1, sandbox enabled: 16 contexts crossing both modes, both mounts, 320/1280px and JS enabled/disabled. Direct old/new H2 fragment positions differ by 2px at most; the prior/current H1 anchor positions are identical (the existing zero-height title anchor remains in use). Each H2 has one role/name, each page has one visible title with the new name, and Tab after either old/current H2 fragment reaches the same next link. IDs are unique, alias spans are hidden from accessibility naming, page scripts are absent, and the guide's old-link activation lands on the expected native target. No screen-reader, WebKit, visual-theme or accessibility-certification claim.
+
+| Moved route scenario | Observed old-fragment behavior |
+| --- | --- |
+| Explicit fixed alias fragment in redirect target | 16/16 reach the configured section, including JS off |
+| Route-only redirect with an incoming old fragment, JS on | 8/8 preserve the incoming fragment |
+| Route-only redirect with an incoming old fragment, JS off | 0/8 preserve the incoming fragment; the destination page still opens |
+
+This confirms the existing redirect limitation. The alias feature does not change redirect behavior.
+
+**Historical control:** regenerated the pinned Lume.js 2.8 release via the [ten-version import](../../examples/lume-js-docs/README.md), and built the same unchanged sources through both installed packages. All 459 files per mount (406 reading pages) are byte-exact at `/` and `/lume-js/`. The prior three unavailable v1.0.0 links remain unchanged. The original Lume Docs own source also produces identical 27 files per root/subpath before its new guide text. No-opt-in behavior is unchanged.
+
+Reproduce in two disposable projects using the packed old 0.30.0 and new 0.31.0 artifacts; install Playwright 1.64.1 in the new project and use the [pinned Chrome setup](https://github.com/sathvikc/lume-docs/blob/0644f0f06a14645c5c3bb9fdd381ec32dd11bfa0/examples/external-docs/rtl-versions/README.md). From the repository, run:
+
+```sh
+node examples/external-docs/verify-heading-aliases.mjs /path/to/old-consumer /path/to/new-consumer /path/to/chrome-headless-shell
+```
+
+The verifier writes into those disposable project directories. It neither needs nor modifies the actual API source or published deployments.

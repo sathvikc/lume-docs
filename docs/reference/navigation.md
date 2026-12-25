@@ -37,6 +37,25 @@ Routes and redirect targets must be local directory-style paths, and redirects c
 
 When splitting a long imported document, repeated headings may restart their suffixes. A navigation page in `github` mode can explicitly preserve an old public fragment with `headingOverrides: { added: 'added-8' }`. Use the ID that would be generated for that page as the key, and the old ID as the value. IDs in this mapping must be nonempty ASCII letters, digits, `_` or `-`; reserved footnote IDs, missing keys and duplicate resulting IDs fail. The heading text remains unchanged. Links use the final preserved ID. The option does not authorize raw HTML or change the default sanitizer mode.
 
+### Preserve old and current heading fragments together
+
+```js
+headingAliases: {
+  'guides/usage.md': {
+    'old-heading': 'current-heading',
+    'even-older-heading': 'current-heading'
+  }
+}
+```
+
+Place this option in the single-source config or the specific collection, not in a navigation page or shared across collections. It is independent of explicit or directory navigation. Use exact source-relative Markdown filenames. Each mapping is an old source slug to the current generated heading slug (after any `headingOverrides` replacement). Multiple old IDs can point to the same heading. The old fragment stays a native empty target at that heading, not a second heading, outline or search entry.
+
+Both modes take unprefixed, decoded slugs. With `headingIds: 'safe'`, internal source links use `#old-heading` while the generated public fragment is `#user-content-old-heading`. In `github` mode both use `#old-heading`. To move between heading modes, review existing public bookmarks separately. Use the actual **emitted** fragment for redirect destinations.
+
+Slugs support letters, Unicode marks and numbers, underscores and hyphens (up to 256 UTF-16 code units). Empty mappings, missing files or headings, old/current identity, chains, cycles, duplicate or existing IDs, and generator-reserved IDs fail. Footnote label and sanitizer-prefixed names, generated content/landmark names, HTML, whitespace, percent escapes and arbitrary punctuation are not alias slugs. A target must be an actual final Markdown heading, not a footnote label, raw HTML, generated landmark or another alias. Existing heading text, canonical ID, footnotes, version boundaries and checked links are unchanged. There is no automatic old-ID discovery or raw HTML opt-in.
+
+For renamed files, keep the old route using `redirects`. A route-only redirect forwards the incoming fragment with JavaScript; a configured fragment is a script-free destination. The tested no-JavaScript browser did not carry incoming fragments through route-only redirects, so use an explicit fixed fragment where that is appropriate. This does not route distinct old fragments to different pages.
+
 If you are migrating a single-page documentation site, add `legacySpa: true` at the site level. The homepage and generated `404.html` resolve old `#/path#heading` bookmarks and `?_r=/path` fallbacks using the actual page routes and explicit `redirects` above. An explicit two-segment redirect such as `/docs/old/` also handles a stale child URL like `/docs/old/removed/`. The exact route wins if it still exists. A configured redirect fragment wins over an incoming bookmark fragment, including on direct directory redirects with this option enabled. Otherwise the bookmark is kept. Unknown routes stay on the fallback page. The earlier path's query string is not forwarded.
 
 The option defaults to false. It does not add JavaScript to other document pages or make a fallback a searchable or sitemap-listed document. If no homepage exists, a small fallback homepage offers a link to `entry`; do not also reserve `/` as a redirect. With JavaScript disabled, the original homepage or the fallback entry link still works, but the browser cannot resolve hash routes. For missing paths on a static host, configure its custom `404.html` behavior to serve the file at the requested URL. The loopback preview does this automatically for valid local requests. No arbitrary URL targets, encoded path separators, malformed encodings or traversal are accepted.

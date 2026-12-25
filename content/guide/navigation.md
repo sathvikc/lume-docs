@@ -71,6 +71,22 @@ redirects: {
 
 Targets can include a valid local heading fragment if needed. Redirects cannot override a real page or point offsite. A generated redirect gives readers a script-free destination link.
 
+## Keep old heading bookmarks
+
+When renaming a heading, keep both its previous and current fragments instead of changing the current heading ID:
+
+```js
+headingAliases: {
+  'guide/usage.md': {
+    'old-heading': 'new-heading'
+  }
+}
+```
+
+Use the Markdown filename, then the **old slug → current slug**. This works with automatic or explicit navigation and needs no JavaScript. The outline and search still use the current heading. With collections, place this mapping inside the specific collection. With the default safe heading mode both emitted IDs have the `user-content-` prefix; with `headingIds: 'github'` they match the unprefixed slugs.
+
+If the page also moved, use a route redirect. A redirect with a fixed target fragment works without JavaScript; a route-only redirect cannot reliably carry an incoming fragment without JavaScript.
+
 To migrate an old hash-routed site, `legacySpa: true` resolves known old routes using the root and the generated 404 page. It cannot resolve an unknown hash with JavaScript off; the entry link still works. Serve the generated custom 404 for missing paths on the host. See [migration](migration.md) for more details.
 
 [Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/navigation.md).

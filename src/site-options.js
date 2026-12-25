@@ -14,6 +14,26 @@ function headingOverrides(value,mode){
     return new Map(entries);
 }
 
+// Explicit source-file mappings work with automatic navigation and either
+// heading mode. Keys/values are unprefixed source slugs, not URL escapes.
+const aliasSlug=s=>typeof s==='string'&&s.length<=256&&/^[\p{L}\p{M}\p{N}_-]+$/u.test(s)&&!s.startsWith('user-content-')&&s!=='footnote-label';
+const reservedAlias=s=>/^(?:lume-)*content$|^(?:lume-)+label-/i.test(s);
+function headingAliases(value){
+    if(value===undefined)return new Map();
+    const mapping=v=>v&&typeof v==='object'&&!Array.isArray(v)&&[Object.prototype,null].includes(Object.getPrototypeOf(v));
+    if(!mapping(value)||!Object.keys(value).length)throw Error('headingAliases requires a source-file mapping');
+    const files=new Map();
+    for(const [file,aliases] of Object.entries(value)){
+        if(!filePath(file)||!file.toLowerCase().endsWith('.md')||!mapping(aliases)||!Object.keys(aliases).length)
+            throw Error('Invalid headingAliases file mapping: '+file);
+        const entries=Object.entries(aliases);
+        if(entries.some(([old,current])=>!aliasSlug(old)||!aliasSlug(current)||reservedAlias(old)||old===current))
+            throw Error('Invalid headingAliases mapping in '+file);
+        files.set(file,new Map(entries));
+    }
+    return files;
+}
+
 // Only directory groups need the source inventory during normalization.
 export function hasDirectoryNavigation(sections,seen=new Set(),depth=1){
     if(depth>8||!Array.isArray(sections)||seen.has(sections))return false;
@@ -65,13 +85,14 @@ export function normalizeSiteOptions(config,files=[]) {
         function group(section,depth){
             if(depth>8)throw Error('Navigation groups may be at most eight levels deep');
             const automatic=section?.directory!==undefined;
-            if(!section||!nonempty(section.title)||(automatic?section.pages!==undefined:!Array.isArray(section.pages)||!section.pages.length)||section.file!==undefined||section.route!==undefined||section.headingOverrides!==undefined||section.trustedDemo!==undefined||
+            if(!section||!nonempty(section.title)||(automatic?section.pages!==undefined:!Array.isArray(section.pages)||!section.pages.length)||section.file!==undefined||section.route!==undefined||section.headingOverrides!==undefined||section.headingAliases!==undefined||section.trustedDemo!==undefined||
                 (section.open!==undefined&&typeof section.open!=='boolean'))throw Error('Invalid navigation section');
             if(active.has(section))throw Error('Cyclic navigation group');
             active.add(section);
             const start=pageOptions.size;
             const children=Array.from(automatic?directoryPages(section.directory,files,depth):section.pages,page=>{
                 if(page&&(page.pages!==undefined||page.directory!==undefined))return group(page,depth+1);
+                if(page?.headingAliases!==undefined)throw Error('headingAliases belongs in the source configuration');
                 if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||
                     (page.route!==undefined&&!routePath(page.route))||(page.title!==undefined&&!nonempty(page.title))||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
                 pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size,headingOverrides:headingOverrides(page.headingOverrides,headingIds),trustedDemo:normalizeTrustedDemo(page.trustedDemo)});
@@ -98,7 +119,7 @@ export function normalizeSiteOptions(config,files=[]) {
         if(unavailableLinks.has(key))throw Error('Duplicate unavailable link: '+link.href);
         unavailableLinks.set(key,{file:link.file,href:link.href});
     }
-    return {entry,headingIds,pageOptions,navigation,redirects,legacySpa:config.legacySpa??false,unavailableLinks};
+    return {entry,headingIds,headingAliases:headingAliases(config.headingAliases),pageOptions,navigation,redirects,legacySpa:config.legacySpa??false,unavailableLinks};
 }
 
 export function resolveRedirects(c,routes,reserve){

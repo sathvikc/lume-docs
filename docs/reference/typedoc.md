@@ -77,7 +77,7 @@ By default TypeDoc writes titles like `Function: renderToString()`. If you prefe
 
 This [official TypeDoc Markdown plugin option](https://www.typedoc-plugin-markdown.org/docs/options/display#pagetitletemplates) keeps signatures and file paths intact. In the measured two-release API site, it improved symbol lookup without changing Lume Docs search. It does not make every query precise: generic type names, common names and mixed prose queries can still rank imperfectly.
 
-Prefer this option when starting a new reference. It changes page H1 text, so already-published H1 fragment links may change even though page routes and lower headings remain the same. Keep the original title template for existing references unless you have audited bookmarks and explicitly preserved needed anchors or redirects with the [migration guidance](migration.md). This recipe does not promise automatic old-fragment migration.
+Prefer this option when starting a new reference. It changes page H1 text, so already-published H1 fragment links may change even though page routes and lower headings remain the same. Keep the original title template for existing references unless you have audited bookmarks and explicitly preserved needed anchors or redirects with the [migration guidance](migration.md). When both fragments must remain available, add explicit [heading aliases](navigation.md#preserve-old-and-current-heading-fragments-together) for reviewed old/current IDs. This works with the directory navigation above; there is no automatic old-fragment migration.
 
 ## What to check
 

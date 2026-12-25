@@ -82,6 +82,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         if(config.translations!==undefined)throw Error('translations requires collections');
         return normalizeSingle(config,cwd);
     }
+    if(config.headingAliases!==undefined)throw Error('headingAliases belongs in each collection, not the site config');
     const translations=normalizeTranslations(config.translations);
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.snippets!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
@@ -108,7 +109,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         const inherited=locale.lang===siteLanguage.lang&&(locale.dir??'ltr')===(siteLanguage.dir??'ltr')?siteMessages:undefined;
         const messages=siteMessages===undefined&&overrides===undefined?undefined:{...inherited,...overrides};
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,headingAliases:item.headingAliases,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,languageSwitching:translations!==undefined,assetPrefix:collection.entry+'_assets/'});
     }
@@ -194,6 +195,7 @@ function layout(c,page,pages,collections,legacyScript) {
 }
 async function collect(c,reserve) {
     const files=await inventory(c.source);
+    for(const file of c.headingAliases.keys())if(!files.includes(file))throw Error('Unused headingAliases file: '+file);
     const pages=[],assets=new Map(),sourceMap=new Map(),routes=new Map();
     for(const asset of c.downloads){reserve(asset.route.slice(1));assets.set(asset.route,asset);}
     for(const file of files) {
@@ -215,6 +217,7 @@ async function collect(c,reserve) {
             const tree=await markdownParser.run(markdown);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
+            const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
@@ -233,11 +236,25 @@ async function collect(c,reserve) {
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
+                    if(aliasTargets&&typeof id==='string'&&id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets.set(id,node);
                     if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
                     else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}
                 }
             });
             if(overrides.size)throw Error('Unused headingOverrides in '+file+': '+[...overrides.keys()].join(', '));
+            // Add inert fragment targets only after the canonical headings and
+            // all sanitized IDs are known. Aliases never become index entries
+            // or resolve to another alias, and do not change heading text.
+            if(aliases){
+                const idOf=slug=>c.headingIds==='safe'?'user-content-'+slug:slug;
+                for(const [old,current] of aliases){
+                    const id=idOf(old),target=aliasTargets.get(idOf(current));
+                    if(!target)throw Error('headingAliases target not found in '+file+': '+current);
+                    if(ids.has(id))throw Error('headingAliases duplicate ID in '+file+': '+old);
+                    ids.add(id);
+                    target.children.unshift({type:'element',tagName:'span',properties:{id,ariaHidden:'true'},children:[]});
+                }
+            }
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
             const page={file,route,title,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
