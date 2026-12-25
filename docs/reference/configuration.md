@@ -38,4 +38,25 @@ Use `index.md` or `README.md` as the homepage and directory index. Other Markdow
 
 `lang` sets the HTML language of documentation pages. It defaults to `en`. Lume Docs canonicalizes tags using `Intl.getCanonicalLocales`, such as `FR-ca` to `fr-CA`. `dir` accepts `ltr` or `rtl`; omit it to leave the HTML direction unspecified. This is an explicit setting, not automatic detection. Both options are independently inherited by collections and can be overridden.
 
-Authors supply their own translated titles, navigation labels, theme links, footer and content. The generated search page remains English and marks result entries with their collection's language and explicit direction. Fixed English leaf labels (skip, search, source, browse, outline, callout label and version fallback suffix) are marked English and LTR when surrounding content is non-English or explicitly RTL. This does not relabel authored content or collection names. Other built-in labels, including landmark names and search controls, remain untranslated; the generated 404 and redirect shells remain English. No translated equivalents, automatic locale routes, hreflang or full visual/accessible RTL theme are claimed. For Japanese and other text without spaces, see the opt-in [word fallback](search.md). Code blocks on explicit RTL pages are marked LTR. See the [configuration guide](../../content/reference.md#docs-in-another-language).
+Authors supply their own translated page titles, navigation labels, theme links, footer and content. Without a message dictionary, built-in English labels and search/error shells remain English; fallback navigation names inside non-English or RTL pages are language-marked. Code blocks on explicit RTL pages are marked LTR. For Japanese and other text without spaces, see the opt-in [word fallback](search.md).
+
+## Interface messages
+
+Set `messages` to a plain object of translated strings, either directly or imported from a separate JSON or JS file by the trusted config. Omit keys that are not translated; they fall back to the built-in English text. Supplied values are assumed to use the configured `lang` and `dir`. The frozen `defaultMessages` export is a complete list of keys and original strings (use it for reference, not as a spread into a partially translated dictionary).
+
+| Area | Keys |
+| --- | --- |
+| Reading | `skip`, `search`, `source`, `browse`, `outline`, `documentation`, `siteLinks`, `pageLinks` |
+| Versions and pager | `versions`, `pager`, `introduction`, `previousPage`, `nextPage` |
+| Callouts | `calloutNote`, `calloutTip`, `calloutImportant`, `calloutWarning`, `calloutCaution` |
+| Search shell | `searchBack`, `searchTitle`, `searchHeading`, `searchHelp`, `searchVersionHelp`, `searchBodyHelp`, `searchBodyVersionHelp`, `searchInput`, `searchBodyInput`, `searchClear` |
+| Search status | `searchCount`, `searchEmpty`, `searchBodyEmpty` |
+| Generated error/redirect pages | `pageNotFound`, `pageMoved`, `continue`, `back`, `documentation`, `browse` |
+
+`searchTitle`, `searchHeading`, `previousPage`, and `nextPage` require `{title}` exactly once; `searchCount` requires `{count}` exactly once. All other values are literal plain text. Unknown keys, blank strings, control characters, values over 2,048 characters, non-data properties and other placeholders fail `check` or `build`. Text is escaped, not interpreted as HTML. No functions or translation runtime are required. The count template is not a plural-rules API; use a neutral label appropriate for the locale such as `{count} 件`. A translated dictionary does not affect how search matches or ranks content.
+
+A site dictionary applies to collections with the same normalized language and effective direction; a matching collection overrides individual keys. A different locale starts with its own dictionary and English fallback, not the other language's values. The entry collection supplies generated site-wide redirect/404 labels. Preview serves the localized generated 404 for valid missing local paths. Restart watched preview after changing an imported dictionary (config modules are not live-reloaded).
+
+Generated English fallback leaves carry English/LTR metadata. On any non-English or RTL page, an untranslated landmark name points to a language-marked hidden label instead of assigning English to the navigation container. The search client updates the live result count/empty state with the selected text's language and direction. Browser title text cannot mark individual spans; supply `searchTitle` for a fully translated search title. Assistive-technology pronunciation and RTL visual layout must still be tested. No automatic translation, locale-routing, hreflang alternates or WCAG certification.
+
+To provide language choices, use ordinary validated `theme.links` entries with optional `lang`, `dir`, and native script text. An explicit `lang` also supplies the link's `hreflang` (the intended destination language); a link to the current page gets `aria-current="page"`. The links can point to collection entries without changing version navigation or assuming filenames in two languages correspond. See the [configuration guide](../../content/reference.md#docs-in-another-language).

@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { build,check,normalizeConfig } from './index.js';
+import {entryLocale} from './messages.js';
 import { ownedOutput } from './output.js';
 import { inspectSource, printInspection } from './inspect.js';
 import { watchPreview } from './watch-preview.js';
@@ -40,7 +41,7 @@ async function preview(c,port){
             let fallback='<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>';
             // Only the opt-in compatibility mode serves the generated fallback
             // for valid local requests. Never read a symlinked fallback.
-            if(c.legacySpa&&localRequest)try{
+            if((c.legacySpa||entryLocale(c).messages!==undefined)&&localRequest)try{
                 const file=path.join(root,'404.html');
                 if(await ownedOutput(root)&&await realpath(file)===file&&(await lstat(file)).isFile())fallback=await readFile(file);
             }catch{}

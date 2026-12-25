@@ -1,6 +1,7 @@
 import { readFile,lstat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import {normalizeLanguage} from './language.js';
 
 const keys=new Set(['brand','logo','css','links','pageLinks','announcement','footer','toc','pager','sourceLink']);
 function validate(theme){
@@ -43,11 +44,12 @@ function normalizeLinks(links,option){
     return Array.from(links,link=>{
         const text=link?.text,url=link?.href;
         if(typeof text!=='string'||!text.trim()||typeof url!=='string'||/[\\\u0000-\u0020]/.test(url))throw Error('Each theme link needs text and a safe href');
-        if(/^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$/.test(url)&&!url.split('/').some(s=>s.endsWith('.')))return {text,url};
+        const locale=normalizeLanguage(link.lang,link.dir),language={...(link.lang===undefined?{}:{lang:locale.lang}),...(link.dir===undefined?{}:{dir:locale.dir})};
+        if(/^\/(?:[A-Za-z0-9_][A-Za-z0-9_.-]*\/)*$/.test(url)&&!url.split('/').some(s=>s.endsWith('.')))return {text,url,...language};
         if(!/^https?:\/\/[^/?#]/i.test(url))throw Error('Theme link must be a site route or absolute HTTP(S) URL: '+url);
         const parsed=new URL(url);
         if(!['http:','https:'].includes(parsed.protocol)||!parsed.hostname||parsed.username||parsed.password)throw Error('Unsafe theme link: '+url);
-        return {text,url:parsed.href};
+        return {text,url:parsed.href,...language};
     });
 }
 

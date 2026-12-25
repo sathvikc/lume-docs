@@ -5,6 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.25.0
+
+- [Interface messages](reference.md#docs-in-another-language) accept small JSON or JS dictionaries with English fallback, including search status, accessible navigation names and version/callout labels.
+- Explicit language links support native-script labels and destination language metadata. Default accessibility markup and light/dark contrast have regression tests; no automatic translations or certification.
+
 ## 0.24.0
 
 - Opt-in [word fallback](guide/search.md#search-without-spaces) helps find Japanese documentation when a literal body search has no results. Existing search modes are unchanged.

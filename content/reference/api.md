@@ -46,3 +46,12 @@ console.log('Built', pages, 'pages in', outDir);
 The functions default to an empty config and the current working directory. Pass a project directory explicitly if the build script is located elsewhere. They reject on invalid inputs or failed filesystem operations, so let failures stop CI rather than hiding them.
 
 The exported async `normalizeConfig(config, cwd)` resolves and validates paths and configuration for integrations; its normalized internal shape is not a plugin or content adapter contract. Use `build` or `check` with the public config options for normal applications.
+
+## defaultMessages
+
+The frozen English dictionary lists every generated interface message. Read it to see the supported keys; supply only the strings you translate in `messages`. Variable labels use literal `{title}` or `{count}` placeholders. See the [language configuration](../reference.md#docs-in-another-language).
+
+```js
+import { defaultMessages } from 'lume-docs';
+console.log(Object.keys(defaultMessages));
+```

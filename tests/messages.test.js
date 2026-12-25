@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import vm from 'node:vm';
+import {build,check,defaultMessages} from '../src/index.js';
+
+async function fixture(t){
+    const root=await mkdtemp(path.join(os.tmpdir(),'lume-messages-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    for(const [lang,title,heading] of [['ar','العربية','خطوات'],['ja','日本語','手順'],['ja2','日本語2','手順'],['en','English','Steps']]){
+        await mkdir(path.join(root,lang));
+        await writeFile(path.join(root,lang,'index.md'),`# ${title}\n\n## ${heading}\n\n> [!NOTE]\n> ${heading} **Note**\n\n> [!TIP]\n> ${heading}\n\n[Guide](guide.md)\n`);
+        await writeFile(path.join(root,lang,'guide.md'),`# ${heading}\n\n${title}\n`);
+    }
+    return {root,read:file=>readFile(path.join(root,'dist-docs',file),'utf8')};
+}
+
+test('locale dictionaries are plain validated text; missing keys are English and inheritance is locale scoped',async t=>{
+    const {root,read}=await fixture(t);
+    assert.ok(Object.isFrozen(defaultMessages));
+    await writeFile(path.join(root,'ar','guide.md'),'# خطوات\n\n## Lume label outline\n');
+    await writeFile(path.join(root,'ar','extra.md'),'# ملحق\n');
+    const collections=[{label:'日本語',source:'ja',entry:'/ja/'},{label:'العربية',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',messages:{search:'بحث',calloutNote:'ملاحظة',documentation:'التوثيق'}},
+        {label:'日本語2',source:'ja2',entry:'/ja2/',messages:{calloutNote:'注記'}}];
+    await build({base:'/project/',lang:'ja',entry:'/ar/',messages:{skip:'本文へ移動',search:'検索',calloutNote:'注意',nextPage:'次: {title}',introduction:'（はじめに）',pageNotFound:'ページが見つかりません'},callouts:true,search:true,headingIds:'github',collections,
+        theme:{links:[{text:'日本語',href:'/ja/',lang:'ja',dir:'ltr'},{text:'العربية',href:'/ar/',lang:'ar',dir:'rtl'}]}},root);
+    const ja=await read('ja/index.html'),ar=await read('ar/index.html'),ja2=await read('ja2/index.html');
+    assert.match(ja,/<a class="skip" href="#content">本文へ移動<\/a>/);
+    assert.match(ja,/<strong>注意<\/strong>/);assert.match(ja,/>次: 手順<\/a>/);assert.match(ja,/<strong lang="en" dir="ltr">Tip<\/strong>/);
+    assert.match(ja2,/<strong>注記<\/strong>/);assert.match(ja2,/>本文へ移動<\/a>/);
+    assert.match(ar,/<html lang="ar" dir="rtl">/);
+    assert.match(ar,/<a class="skip" lang="en" dir="ltr" href="#content">Skip to content<\/a>/);
+    assert.match(ar,/<strong>ملاحظة<\/strong>/);assert.match(ar,/<strong lang="en" dir="ltr">Tip<\/strong>/);
+    assert.match(ar,/<p>خطوات <strong>Note<\/strong><\/p>/);
+    assert.match(ar,/<nav aria-label="التوثيق">/);
+    assert.match(ar,/<nav aria-labelledby="lume-label-outline"><span hidden id="lume-label-outline" lang="en" dir="ltr">On this page<\/span>/);
+    assert.match(await read('ar/guide/index.html'),/<nav aria-labelledby="lume-lume-label-outline"><span hidden id="lume-lume-label-outline" lang="en" dir="ltr">On this page<\/span>/);
+    assert.match(ar,/<a href="\/project\/ja\/" lang="ja" hreflang="ja" dir="ltr">日本語<\/a>/);assert.match(ar,/<a href="\/project\/ar\/" lang="ar" hreflang="ar" dir="rtl" aria-current="page">العربية<\/a>/);
+    assert.match(ja,/<a href="\/project\/ar\/" lang="ar" hreflang="ar" dir="rtl">العربية<\/a>/);
+    assert.match(await read('ar/extra/index.html'),/<a href="\/project\/ja\/" lang="ja" dir="ltr">日本語 （はじめに）<\/a>/);
+    assert.match(await read('404.html'),/<html lang="ar" dir="rtl">/); // entry, not first collection
+    assert.match(await read('404.html'),/<h1 lang="en" dir="ltr">Page not found<\/h1>/);
+    assert.doesNotMatch(ar,/本文へ移動|ページが見つかりません|<script/);
+});
+
+test('invalid dictionaries fail before output and overrides are escaped in text, names and data',async t=>{
+    const {root,read}=await fixture(t);
+    let invoked=false;const getter={get skip(){invoked=true;return 'skip';}};
+    for(const value of [null,[],new Date(),{unknown:'x'},{skip:''},{skip:1},{skip:'a\u0000b'},{skip:'x'.repeat(2049)},{searchCount:'matches'},{searchCount:'{count} {count}'},{searchHeading:'{wrong}'},{searchTitle:'{title} {other}'},{skip:'{count}'},getter,JSON.parse('{"__proto__":"pollute"}')])
+        await assert.rejects(check({source:'ar',messages:value},root),/message/i);
+    assert.equal(invoked,false);
+    const attack='"><img src=x onerror=alert(1)>';
+    await build({source:'ar',lang:'ar',dir:'rtl',callouts:true,search:true,messages:{skip:attack,documentation:attack,calloutNote:attack,searchEmpty:attack,searchCount:'{count} '+attack,searchHeading:'{title} '+attack}},root);
+    const page=await read('index.html'),search=await read('_search/index.html');
+    for(const html of [page,search]){assert.doesNotMatch(html,/<img src=x/);assert.match(html,/&quot;&gt;&lt;img src=x onerror=alert\(1\)&gt;/);}
+    assert.match(page,/aria-label="&quot;&gt;&lt;img/);
+    assert.match(page,/<strong>[^<]*&#x3C;img src=x onerror=alert\(1\)[^<]*<\/strong>/);
+    assert.match(search,/data-empty="&quot;&gt;&lt;img/);
+    await build({source:'ar',lang:'ar',dir:'rtl'},root);
+    assert.match(await read('index.html'),/<nav aria-labelledby="lume-label-documentation"><span hidden id="lume-label-documentation" lang="en" dir="ltr">Documentation<\/span>/);
+    await assert.rejects(check({source:'ar',theme:{links:[{text:'x',href:'/',lang:'ar" onmouseover="x'}]}},root),/lang must be/);
+});
+
+test('every search mode keeps the static fallback, updates language/direction of live status and focuses the query on clear',async t=>{
+    const {root,read}=await fixture(t);
+    for(const mode of [true,'body','body-words']){
+        const config={source:'ja',lang:'ja',search:mode,messages:{search:'検索',searchHeading:'{title}を検索',searchCount:'{count} 件',searchClear:'クリア'}};
+        await build(config,root);
+        const html=await read('_search/index.html');
+        const asset=(mode===true?'search':mode==='body'?'search-body':'search-body-words')+'-localized';
+        assert.match(html,/<html lang="ja">/);assert.ok(html.includes(asset+'.js'));
+        assert.match(html,/<h1>Documentationを検索<\/h1>/);assert.match(html,/<input id="search-query" dir="auto"/);
+        assert.match(html,/<button id="search-clear" type="button">クリア<\/button>/);
+        assert.match(html,/role="status"[^>]*data-count="\{count\} 件"[^>]*data-count-lang="ja"[^>]*data-empty-lang="en"/);
+        assert.match(html,/id="search-results"[^>]*><li[^>]*><a href="/);
+        const script=await read('_lume/'+asset+'.js');
+        const statusAttrs=new Map(Object.entries({'data-count':'{count} 件','data-count-lang':'ja','data-count-dir':'ltr','data-empty':mode===true?'No matching titles or headings':'No matching titles, headings or prose','data-empty-lang':'en','data-empty-dir':'ltr'}));
+        const status={getAttribute:k=>statusAttrs.get(k),setAttribute:(k,v)=>statusAttrs.set(k,v)};
+        const rows=[{hidden:false,textContent:'手順',querySelector:()=>null,getAttribute:()=>JSON.stringify(['説明'])}];
+        const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}},clear={addEventListener(_,fn){this.click=fn;}},controls={hidden:true},list={children:rows,getAttribute:()=> 'ja',append(...items){this.children=items;}};
+        vm.runInNewContext(script,{Intl,document:{getElementById:id=>({'search-controls':controls,'search-query':input,'search-status':status,'search-results':list,'search-clear':clear})[id]}});
+        assert.equal(controls.hidden,false);
+        input.value='手順';input.filter();assert.equal(status.textContent,'1 件');assert.equal(statusAttrs.get('lang'),'ja');assert.equal(statusAttrs.get('dir'),'ltr');
+        input.value='no-match';input.filter();assert.match(status.textContent,/No matching/);assert.equal(statusAttrs.get('lang'),'en');
+        clear.click();assert.equal(status.textContent,'1 件');assert.equal(input.focused,true);assert.equal(rows[0].hidden,false);
+        await build({...config,messages:undefined},root);
+        await assert.rejects(read('_lume/'+asset+'.js'),{code:'ENOENT'});
+    }
+});
+
+test('generated 404 and redirect shells use the entry dictionary and leave fallback text marked English',async t=>{
+    const {root,read}=await fixture(t);
+    const cfg={source:'ar',lang:'ar',dir:'rtl',messages:{pageNotFound:'الصفحة غير موجودة',pageMoved:'انتقلت الصفحة'},redirects:{'/old/':'/guide/'}};
+    await build(cfg,root);
+    assert.match(await read('404.html'),/<h1>الصفحة غير موجودة<\/h1><a lang="en" dir="ltr"/);
+    assert.match(await read('old/index.html'),/<h1>انتقلت الصفحة<\/h1><a lang="en" dir="ltr"/);
+    await build({...cfg,legacySpa:true},root);
+    assert.match(await read('404.html'),/<h1>الصفحة غير موجودة<\/h1><p><a lang="en" dir="ltr"/);
+    assert.match(await read('404.html'),/script-src 'sha256-/);
+});

@@ -12,6 +12,7 @@ import remarkGfm from 'remark-gfm';
 import {visit} from 'unist-util-visit';
 
 const baseline=process.env.LUME_BASELINE_CLI,current=process.env.LUME_INSTALLED_CLI;
+const messageStudy=process.env.LUME_MESSAGES_ADOPTION==='1';
 assert.ok(baseline&&current,'Set both installed CLI paths');
 const sources=[
     {lang:'fr',dir:'ltr',label:'Français',repo:'jimskapt/rust-book-fr',ref:'42bfcc8ccea02a1272e5fda936dd593b88361b80',prefix:'FRENCH/src/',
@@ -21,6 +22,12 @@ const sources=[
         licenses:['38634daab005dcffd47d8a68bd958c809fe2b59a','25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f'],
         pages:['219bcefab3ba95fb6f5ea5d9dec73ef5409a8445','4794305866818e6d6bc19db89eaff92c9a41f36f']}
 ];
+if(messageStudy)sources[0]={lang:'ja',dir:'ltr',label:'日本語',repo:'rust-lang-ja/book-ja',ref:'5092e5395bf32a65b277c3b1cc1a81ba288c7d46',prefix:'src/',
+    licenses:['3a391344f2f79d997ee0b02a1d671bc5b2bb5064','26d5dccd989dab1bd0931a298678573bf7ec7643'],
+    pages:['686cbfdb552d5ee143d06952e53adcb5905ca773','d925594f21f63005c6b44373e465fad401d8c936']};
+// Illustrative UI strings, not claimed native-speaker reviewed translations.
+const dictionaries={ja:{skip:'本文へ移動',search:'検索',documentation:'ドキュメント',siteLinks:'言語',searchHeading:'{title}を検索',searchCount:'{count} 件',searchClear:'クリア',pageNotFound:'ページが見つかりません'},
+    ar:{skip:'انتقل إلى المحتوى',search:'بحث',documentation:'التوثيق',siteLinks:'اللغات',searchHeading:'البحث في {title}',searchCount:'{count} نتائج',searchClear:'مسح',pageNotFound:'الصفحة غير موجودة'}};
 const filenames=['ch01-02-hello-world.md','ch01-03-hello-cargo.md'];
 const parser=unified().use(remarkParse).use(remarkGfm);
 const sourceUrl=(s,file)=>`https://github.com/${s.repo}/blob/${s.ref}/${file}`;
@@ -72,7 +79,8 @@ async function http(root,base,output,files){
             const url=origin+file.replace(/index\.html$/,'');const get=await fetch(url);assert.equal(get.status,200);assert.equal(await get.text(),output[file]);
             const head=await fetch(url,{method:'HEAD'});assert.equal(head.status,200);assert.match(head.headers.get('content-type'),/text\/html/);
         }
-        assert.equal((await fetch(origin+'missing/')).status,404);
+        const missing=await fetch(origin+'missing/');assert.equal(missing.status,404);
+        if(messageStudy)assert.equal(await missing.text(),output['404.html']);
     }finally{child.kill();}
 }
 const project=await mkdtemp(path.join(os.tmpdir(),'lume-language-adoption-'));
@@ -89,12 +97,52 @@ try{
     }
     const collections=sources.map(s=>({label:s.label,source:s.lang,entry:'/'+s.lang+'/',versioned:false}));
     for(const base of ['/','/project/']){
-        const config={base,entry:'/fr/',title:'Rust',frontmatter:true,search:'body',collections};
+        const config={base,entry:'/'+sources[0].lang+'/',title:'Rust',frontmatter:true,search:'body',collections};
         const configure=opts=>writeFile(path.join(project,'lume.config.mjs'),'export default '+JSON.stringify(opts));
         await configure(config);run(baseline,project,'check');run(baseline,project,'build');const before=await snapshot(path.join(project,'dist-docs'));
         run(current,project,'check');run(current,project,'build');assert.deepEqual(await snapshot(path.join(project,'dist-docs')),before);
-        await configure({...config,collections:collections.map((c,i)=>({...c,lang:sources[i].lang,dir:sources[i].dir}))});
+        const localized={...config,collections:collections.map((c,i)=>({...c,lang:sources[i].lang,dir:sources[i].dir}))};
+        await configure(localized);
         run(current,project,'check');run(current,project,'build');const after=await snapshot(path.join(project,'dist-docs'));
+        if(messageStudy){
+            // Same real content, JSON file read in the trusted JavaScript config
+            // and a plain JS dictionary exported from a separate module.
+            await writeFile(path.join(project,'ja.json'),JSON.stringify(dictionaries.ja));
+            await writeFile(path.join(project,'ar.mjs'),'export default '+JSON.stringify(dictionaries.ar));
+            const configFile=`import {readFile} from 'node:fs/promises';\nimport ar from './ar.mjs';\nconst ja=JSON.parse(await readFile(new URL('./ja.json',import.meta.url),'utf8'));\nconst config=${JSON.stringify({...localized,theme:{links:sources.map(s=>({text:s.label,href:'/'+s.lang+'/',lang:s.lang,dir:s.dir}))}})};\nexport default {...config,collections:config.collections.map(c=>({...c,messages:c.lang==='ja'?ja:ar}))};`;
+            await writeFile(path.join(project,'lume.config.mjs'),configFile);run(current,project,'check');run(current,project,'build');
+            const translated=await snapshot(path.join(project,'dist-docs')),files=[];let headings=0,code=0;
+            for(const spec of sources){
+                for(const file of ['index.html','cargo/index.html']){
+                    const name=spec.lang+'/'+file,html=translated[name];files.push(name);
+                    const article=h=>h.match(/<article[\s\S]*?<\/article>/)[0];
+                    assert.equal(article(html),article(after[name]));
+                    assert.ok(html.includes(`<html lang="${spec.lang}" dir="${spec.dir}">`));
+                    assert.ok(html.includes('>'+dictionaries[spec.lang].skip+'</a>'));
+                    assert.ok(html.includes('>'+dictionaries[spec.lang].search+'</a>'));
+                    assert.ok(html.includes('aria-label="'+dictionaries[spec.lang].documentation+'"'));
+                    assert.match(html,/<span hidden id="lume-label-outline" lang="en" dir="ltr">On this page<\/span>/);
+                    assert.ok(html.includes('lang="'+spec.lang+'" hreflang="'+spec.lang+'" dir="'+spec.dir+'"'));
+                    assert.doesNotMatch(html,/<script|<iframe/);
+                    headings+=(article(html).match(/<h[1-6](?: |\>)/g)??[]).length;
+                    code+=(article(html).match(/<pre\b/g)??[]).length;
+                }
+                const name=spec.lang+'/_search/index.html',search=translated[name];files.push(name);
+                assert.ok(search.includes(`<html lang="${spec.lang}" dir="${spec.dir}">`));
+                assert.ok(search.includes('data-count="'+dictionaries[spec.lang].searchCount+'"'));
+                assert.match(search,/data-empty-lang="en" data-empty-dir="ltr"/);
+                assert.match(search,/search-body-localized\.js/);
+                const result=h=>h.match(/<ul id="search-results"[\s\S]*?<\/ul>/)[0];
+                assert.equal(result(search),result(after[name]));
+            }
+            assert.equal(translated['manifest.json'],after['manifest.json']);
+            assert.equal(translated['_lume/site.css'],after['_lume/site.css']);
+            assert.ok(translated['404.html'].includes(dictionaries[sources[0].lang].pageNotFound));
+            assert.equal(code,evidence.reduce((a,e)=>a+e.code,0));
+            await http(project,base,translated,files);
+            console.log(JSON.stringify({base,messages:true,disabledFiles:Object.keys(before).length,pages:4,searchPages:2,headings,code,GET_HEAD:files.length,evidence}));
+            continue;
+        }
         const files=[];let headings=0,code=0;
         for(const s of sources){
             for(const file of ['index.html','cargo/index.html']){
@@ -108,7 +156,7 @@ try{
                 code+=(normalized.match(/<pre\b/g)??[]).length;
                 if(s.dir==='rtl')assert.equal((article(html).match(/<pre[^>]+ dir="ltr"/g)??[]).length,(normalized.match(/<pre\b/g)??[]).length);
                 const oldRemaining=before[name].replace(/<article[\s\S]*?<\/article>/,'');
-                const newRemaining=html.replace(/<article[\s\S]*?<\/article>/,'').replace(/ lang="en"(?: dir="ltr")?(?= href=|>)/g,'').replace(`lang="${s.lang}" dir="${s.dir}"`,'lang="en"');
+                const newRemaining=html.replace(/<article[\s\S]*?<\/article>/,'').replace(/aria-labelledby="([^"]+)"([^>]*?)><span hidden id="\1" lang="en" dir="ltr">([^<]*)<\/span>/g,'aria-label="$3"$2>').replace(/ lang="en"(?: dir="ltr")?(?= href=|>)/g,'').replace(`lang="${s.lang}" dir="${s.dir}"`,'lang="en"');
                 assert.equal(newRemaining,oldRemaining);
             }
             const name=s.lang+'/_search/index.html';files.push(name);let count=0;

@@ -20,8 +20,10 @@ import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from './theme.js';
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
-import { searchRoute, renderSearch, searchAsset } from './search.js';
-import { normalizeLanguage, localizedDocument, englishAttribute, languageAttributes } from './language.js';
+import { searchRoute, renderSearch, searchAsset, localizedSearchClient } from './search.js';
+import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale } from './messages.js';
+export {defaultMessages};
+import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { prepareDownloads } from './downloads.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap } from './discovery.js';
 import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
@@ -62,12 +64,12 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
     if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body'&&config.search!=='body-words')throw Error('search must be true, false, body or body-words');
     const callouts=normalizeCallouts(config.callouts);
-    const language=normalizeLanguage(config.lang,config.dir);
+    const language=normalizeLanguage(config.lang,config.dir),messages=normalizeMessages(config.messages);
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
     const downloads=config.downloads===undefined?[]:await prepareDownloads(config.downloads,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,...language,search:config.search??false,...options};
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,frontmatter,callouts,...language,messages,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -76,7 +78,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
-    normalizeLanguage(config.lang,config.dir);
+    const siteLanguage=normalizeLanguage(config.lang,config.dir),siteMessages=normalizeMessages(config.messages);
     const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search,lang:config.lang,dir:config.dir};
     const labels=new Set(), collections=[], sourceRoots=[];
     const root=await realpath(cwd);
@@ -92,8 +94,12 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         sourceRoots.push(source);labels.add(item.label);
     }
     for(const item of config.collections){
+        const locale=normalizeLanguage(item.lang===undefined?shared.lang:item.lang,item.dir===undefined?shared.dir:item.dir);
+        const overrides=normalizeMessages(item.messages);
+        const inherited=locale.lang===siteLanguage.lang&&(locale.dir??'ltr')===(siteLanguage.dir??'ltr')?siteMessages:undefined;
+        const messages=siteMessages===undefined&&overrides===undefined?undefined:{...inherited,...overrides};
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:item.lang===undefined?shared.lang:item.lang,dir:item.dir===undefined?shared.dir:item.dir,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,assetPrefix:collection.entry+'_assets/'});
     }
@@ -126,7 +132,18 @@ function homeNodes(home){
 }
 function layout(c,page,pages,collections,legacyScript) {
     const esc = escapeHtml;
-    const english=englishAttribute(c);
+    const txt=key=>messageText(c,key),attr=key=>messageAttribute(c,key);
+    // Preserve the default accessible names. When a document leaves
+    // a landmark untranslated, refer to a language-marked hidden text node
+    // rather than changing the language of the entire navigation container.
+    const reserved=new Set(page.ids);reserved.add('content');
+    const landmark=(key,suffix='')=>{
+        const value=txt(key),language=attr(key);
+        if(!language)return {name:`aria-label="${value}"`,node:''};
+        let id='lume-label-'+key+suffix;while(reserved.has(id))id='lume-'+id;reserved.add(id);
+        return {name:`aria-labelledby="${id}"`,node:`<span hidden id="${id}"${language}>${value}</span>`};
+    };
+    const versionName=landmark('versions'),docName=landmark('documentation'),homeName=landmark('documentation','-home'),pagerName=landmark('pager'),outlineName=landmark('outline');
     const current = pages.indexOf(page);
     const link = (p,label) => `<a href="${esc(href(c.base,p.route))}">${esc(label ?? p.title)}</a>`;
     const navLink=p=>`<li><a href="${esc(href(c.base,p.route))}"${p===page?' aria-current="page"':''}>${esc(p.navTitle??p.title)}</a></li>`;
@@ -134,11 +151,11 @@ function layout(c,page,pages,collections,legacyScript) {
     const groupLink=g=>`<li class="nav-group"><details${g.open||current>=g.start&&current<g.end?' open':''}><summary>${esc(g.title)}</summary><ul>${g.children.map(item=>item.children?groupLink(item):navLink(byFile.get(item.file))).join('')}</ul></details></li>`;
     const navigation=c.navigation.length?c.navigation.map(groupLink).join(''):pages.map(navLink).join('');
     const versionGroups=collections.filter(group=>group.c.versioned!==false);
-    const versions=c.versioned!==false&&versionGroups.length>1?`<nav aria-label="Documentation versions" class="versions"><details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
+    const versions=c.versioned!==false&&versionGroups.length>1?`<nav ${versionName.name} class="versions">${versionName.node}<details><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
         const equivalent=group.sourceMap.get('/'+page.file);
         const target=equivalent?.route??group.c.entry;
-        const englishSuffix=englishAttribute(group.c);
-        const suffix=equivalent?'':englishSuffix?` <span${englishSuffix}>(introduction)</span>`:' (introduction)';
+        const suffixAttr=messageAttribute(group.c,'introduction'),suffixText=messageText(group.c,'introduction');
+        const suffix=equivalent?'':suffixAttr?` <span${suffixAttr}>${suffixText}</span>`:' '+suffixText;
         return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}${languageAttributes(group.c,c)}>${esc(group.c.label)}${suffix}</a></li>`;
     }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
@@ -147,14 +164,18 @@ function layout(c,page,pages,collections,legacyScript) {
     // present, is a separate escaped srcdoc attribute, not host markup.
     const html = stringify.stringify(page.tree);
     const theme=c.theme;
-    const linkList=(links,className,label)=>links?.length?`<nav class="${className}" aria-label="${label}"><ul>${links.map(({text,url})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}">${esc(text)}</a></li>`).join('')}</ul></nav>`:'';
-    const themeLinks=linkList(theme.links,'header-links','Site links');
-    const pageLinks=linkList(page.pageLinks,'page-links','Page links');
+    const linkList=(links,className,key)=>{
+        if(!links?.length)return '';
+        const named=landmark(key);
+        return `<nav class="${className}" ${named.name}>${named.node}<ul>${links.map(({text,url,lang,dir})=>`<li><a href="${esc(url.startsWith('/')?href(c.base,url):url)}"${lang?` lang="${esc(lang)}" hreflang="${esc(lang)}"`:''}${dir?` dir="${dir}"`:''}${lang&&url===page.route?' aria-current="page"':''}>${esc(text)}</a></li>`).join('')}</ul></nav>`;
+    };
+    const themeLinks=linkList(theme.links,'header-links','siteLinks');
+    const pageLinks=linkList(page.pageLinks,'page-links','pageLinks');
     const brand=theme.brand??c.title;
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return localizedDocument(c,{
         head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}`,
-        body: `<a class="skip"${english} href="#${esc(skipId)}">Skip to content</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link"'+english+' href="'+esc(href(c.base,searchRoute(c)))+'">Search</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav aria-label="Documentation"><ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${english} href="${esc(sourceUrl(c.githubSource,page.file))}">View source on GitHub</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav aria-label="Page navigation" class="pager">${current>0?link(pages[current-1],'← '+(pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],(pages[current+1].navTitle??pages[current+1].title)+' →'):''}</nav>`:''}${page.home?`<nav class="home-navigation" aria-label="Documentation"><details open><summary${english}>Browse documentation</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav aria-label="On this page"><strong${english}>On this page</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve) {
@@ -294,7 +315,7 @@ async function prepare(config,cwd) {
     for(const group of collections)if(group.c.search){
         const route=searchRoute(group.c);
         if(c.collections&&[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()))!==group.c)throw Error('Search route outside collection: '+route);
-        reserve(route.slice(1)+'index.html');searches.push({route,asset:searchAsset(group.c.search),html:await renderSearch(group.c,group.pages)});
+        reserve(route.slice(1)+'index.html');searches.push({route,asset:searchAsset(group.c.search,group.c.messages!==undefined),html:await renderSearch(group.c,group.pages)});
     }
     for(const asset of new Set(searches.map(s=>s.asset)))reserve('_lume/'+asset+'.js');
     const redirects=resolveRedirects(c,allRoutes,reserve);
@@ -315,9 +336,11 @@ function redirectPage(c,target){
         ? `location.replace(${json(target)});`
         : `location.replace(${json(route)}+(location.hash||${json(fragment?'#'+fragment:'')}));`;
     const hash=createHash('sha256').update(script).digest('base64');
-    return renderDocument({
-        head:`<title>Page moved</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(canonicalUrl(c.siteUrl,route))}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,
-        body:`<main><h1>Page moved</h1><a href="${escapeHtml(target)}">Continue to documentation</a></main>`
+    const locale=entryLocale(c),txt=messageText(locale,'pageMoved');
+    const shell=locale.messages===undefined?renderDocument:parts=>localizedDocument(locale,parts);
+    return shell({
+        head:`<title>${txt}</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><link rel="canonical" href="${escapeHtml(canonicalUrl(c.siteUrl,route))}"><script>${script}</script><meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">`,
+        body:`<main><h1${locale.messages===undefined?'':messageAttribute(locale,'pageMoved')}>${txt}</h1><a${locale.messages===undefined?'':messageAttribute(locale,'continue')} href="${escapeHtml(target)}">${messageText(locale,'continue')}</a></main>`
     });
 }
 export async function check(config={},cwd=process.cwd()) {
@@ -346,7 +369,11 @@ export async function build(config={},cwd=process.cwd()) {
         for(const asset of assets){if(asset.download){await write(asset.route.slice(1),asset.bytes);continue;}const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
         for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
-        for(const asset of new Set(searches.map(s=>s.asset)))await write('_lume/'+asset+'.js',await readFile(fileURLToPath(new URL('./'+asset+'-client.js',import.meta.url))));
+        for(const asset of new Set(searches.map(s=>s.asset))){
+            const localized=asset.endsWith('-localized'),name=localized?asset.slice(0,-10):asset;
+            const source=await readFile(fileURLToPath(new URL('./'+name+'-client.js',import.meta.url)));
+            await write('_lume/'+asset+'.js',localized?localizedSearchClient(source.toString('utf8')):source);
+        }
         const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
         const extraCss=(c.collections??[c]).some(collection=>collection.callouts)?await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))):null;
         await write('_lume/site.css',extraCss?Buffer.concat([stylesheet,extraCss]):stylesheet);
@@ -360,7 +387,11 @@ export async function build(config={},cwd=process.cwd()) {
         if(legacy){
             if(!legacy.hasHome)await write('index.html',await legacyFallback(c,legacy.script));
             await write('404.html',await legacyFallback(c,legacy.script,{missing:true}));
-        }else await write('404.html',await renderDocument({head:'<title>Page not found</title>',body:`<main><h1>Page not found</h1><a href="${escapeHtml(href(c.base,c.entry))}">Back to documentation</a></main>`}));
+        }else {
+            const locale=entryLocale(c),title=messageText(locale,'pageNotFound'),shell=locale.messages===undefined?renderDocument:parts=>localizedDocument(locale,parts);
+            const attr=key=>locale.messages===undefined?'':messageAttribute(locale,key);
+            await write('404.html',await shell({head:`<title>${title}</title>`,body:`<main><h1${attr('pageNotFound')}>${title}</h1><a${attr('back')} href="${escapeHtml(href(c.base,c.entry))}">${messageText(locale,'back')}</a></main>`}));
+        }
         // Staging remains private until the static site is complete.
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);

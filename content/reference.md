@@ -33,6 +33,7 @@ export default {
 | `callouts` | false | Enable five GitHub-style alert markers. |
 | `lang` | `'en'` | Language of the documentation content, such as `'fr-CA'`. |
 | `dir` | unset | Explicit content direction: `'ltr'` or `'rtl'`. |
+| `messages` | English | Optional interface labels, with English fallback. |
 | `search` | false | `true` for title/heading, `'body'` for prose, `'body-words'` for optional word fallback. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
 | `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
@@ -48,7 +49,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, language, direction, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 
@@ -62,16 +63,50 @@ export default {
   source: 'docs',
   lang: 'ar',
   dir: 'rtl',
+  messages: { search: 'بحث', searchClear: 'مسح' },
   search: true
 };
 ```
 
-Both options can be overridden independently per collection. If a site sets `dir: 'rtl'`, explicitly set `dir: 'ltr'` on a left-to-right collection. Use `versioned: false` for independent language sections, and link to their entries with your own theme links. The generated article declares its language and direction, and fenced code blocks retain left-to-right direction on RTL pages. Search results retain their collection's language and direction. Generated English labels keep English language and left-to-right direction on non-English or RTL pages; the interface is not translated.
+Set `messages` only for the labels you want to translate. Omitted labels stay English and retain English language/direction metadata. You can load a plain JSON dictionary from your config instead of writing the strings inline:
 
-This does not translate content, create locale routes automatically, mirror every detail of the layout or provide language-specific search stemming. Supply your own translated page titles and navigation labels. Check your theme visually with readers of the target language before publishing.
+```js
+import { readFile } from 'node:fs/promises';
+
+const ar = JSON.parse(await readFile(new URL('./locales/ar.json', import.meta.url), 'utf8'));
+export default { title: 'وثائق المشروع', source: 'docs', lang: 'ar', dir: 'rtl', messages: ar };
+```
+
+```json
+{
+  "skip": "انتقل إلى المحتوى",
+  "search": "بحث",
+  "searchCount": "{count} نتائج",
+  "searchClear": "مسح"
+}
+```
+
+An ordinary JS module exporting the same object works too. Import `defaultMessages` from `lume-docs` to inspect every supported key. Keep only translated keys in your own dictionary and restart watched preview when you edit it.
+
+For several languages, use independent collections (`versioned: false`) with explicit entries and their own `lang`, `dir` and `messages`. Link to those entries with `theme.links`, using language names in their native script:
+
+```js
+theme: {
+  links: [
+    { text: '日本語', href: '/ja/', lang: 'ja', dir: 'ltr' },
+    { text: 'العربية', href: '/ar/', lang: 'ar', dir: 'rtl' }
+  ]
+}
+```
+
+These are checked static links, not automatic locale detection or matching translated pages. No content translation, remote service or plural rules are built in; provide your own translated content and test layout and assistive technology before publishing.
+
+## Accessibility is built in
+
+No accessibility switch is needed. The default site uses semantic HTML, a skip link, native keyboard controls, visible focus indicators, page language and a labeled search field with status updates. Tests guard default light/dark color contrast and the static markup. Custom themes and authored content still need real keyboard, zoom, reflow and screen-reader testing; the generator does not certify WCAG compliance.
 
 ## Customize without changing the content
 
 The optional [theme settings](guide/theme.md) control branding, header and page links, CSS, footer, outline and pager. A [landing page](examples/index.md#landing-page) uses Markdown metadata rather than a custom HTML renderer.
 
-The generator also exports [two JavaScript build functions and a config helper](reference/api.md). The config options here are shared with the CLI.
+The generator also exports [JavaScript build functions, a config helper and the default message keys](reference/api.md). The config options here are shared with the CLI.

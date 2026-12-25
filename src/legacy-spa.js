@@ -1,6 +1,8 @@
 import {createHash} from 'node:crypto';
 import {escapeHtml} from '../vendor/ssr/src/core/utils.js';
 import {renderDocument} from '../vendor/ssr/src/core/render.js';
+import {localizedDocument} from './language.js';
+import {entryLocale,messageText,messageAttribute} from './messages.js';
 
 // This pure resolver also runs in the two generated browser entry points.
 // A URL can only select an entry from the build's validated route table.
@@ -60,10 +62,11 @@ export function prepareLegacySpa(c,routes,redirects,reserve){
 }
 
 export function legacyFallback(c,script,{missing=false}={}){
-    const heading=missing?'Page not found':'Documentation';
+    const locale=entryLocale(c),headingKey=missing?'pageNotFound':'documentation',heading=messageText(locale,headingKey),backKey=missing?'back':'browse';
+    const attr=key=>locale.messages===undefined?'':messageAttribute(locale,key),shell=locale.messages===undefined?renderDocument:parts=>localizedDocument(locale,parts);
     const hash=createHash('sha256').update(script).digest('base64');
-    return renderDocument({
+    return shell({
         head:`<title>${heading}</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'"><script>${script}</script>`,
-        body:`<main><h1>${heading}</h1><p><a href="${escapeHtml(c.base.slice(0,-1)+c.entry)}">${missing?'Back to documentation':'Browse documentation'}</a></p></main>`
+        body:`<main><h1${attr(headingKey)}>${heading}</h1><p><a${attr(backKey)} href="${escapeHtml(c.base.slice(0,-1)+c.entry)}">${messageText(locale,backKey)}</a></p></main>`
     });
 }
