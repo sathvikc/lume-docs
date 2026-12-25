@@ -78,6 +78,37 @@ A named region uses `// #region setup` and `// #endregion setup`, one marker per
 
 Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
 
+## Show alternative commands
+
+Keep the most useful command visible. For several equivalent alternatives, use a native disclosure with a plain-text summary and ordinary fenced code:
+
+~~~~markdown
+**npm**
+
+```sh
+npm install my-package
+```
+
+<details>
+<summary>Other package managers</summary>
+
+**pnpm**
+
+```sh
+pnpm add my-package
+```
+
+**Yarn**
+
+```sh
+yarn add my-package
+```
+
+</details>
+~~~~
+
+Readers can expand the alternatives with the keyboard or pointer, without JavaScript. Use separate labels and actual tested commands; don't automatically rewrite package-manager syntax. For just two short variants or information everyone needs to read, show both directly. No tab preference is stored. Only this restricted top-level disclosure pattern is supported; arbitrary HTML and nested disclosures are not enabled.
+
 ## Reuse a section across pages
 
 For shared prose, keep an ordinary Markdown part and assemble your pages as a separate build step. The [optional composition recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/markdown-parts.md) takes a short JSON list of pages and their parts. It produces checked Markdown and a local line map for troubleshooting. Keep each release's parts separate; there is no automatic include syntax or template engine in Lume Docs.
