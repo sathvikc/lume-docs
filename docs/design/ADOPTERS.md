@@ -483,3 +483,27 @@ node examples/external-docs/verify-versioned-typedoc.mjs \
 ```
 
 The [task-by-task observed results](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/external-docs/ssr-api-search-results.json) record both configurations; the two mounts yielded identical ranks, counts and first destinations. Rank zero means the predeclared target was not found (or the expected-empty task failed). The verifier prints full top-three results and checks the frozen task-file hash, public declarations, version route graph, deterministic rebuilds and browser behavior. This is optional build-tool advice, not a new search mode or a published release.
+
+## 0.30.0: translated pages' production head metadata
+
+The previous installed 0.29.0 package had absolute self-canonicals and a correct sitemap, plus 18 ordinary explicit language links, but no head alternate links. The [Google localized-page documentation](https://developers.google.com/search/docs/specialty/international/localized-versions) recommends absolute reciprocal links including the source page itself, and treats HTML and sitemap approaches as equivalent. We use just the HTML head; no changes to the existing [sitemap protocol](https://www.sitemaps.org/protocol.html) URL list or canonical generation.
+
+The verifier uses exact pinned English, [French](https://github.com/jimskapt/rust-book-fr/blob/42bfcc8ccea02a1272e5fda936dd593b88361b80/FRENCH/src/ch01-02-hello-world.md), and [Arabic](https://github.com/Khaled-Ghallab/book-rust-ar/blob/f01222ab7c286f478053bd39b762f3c8603e85f3/src/ch01-02-hello-world.md) Rust Book project-directory excerpts, including two original code blocks per language. [English source](https://github.com/rust-lang/book/blob/0dc9b6b273e51160f839868c1b8287a4e4221cec/src/ch01-02-hello-world.md) and the translated chapter and dual MIT/Apache license blob hashes are checked. The French source's commented English originals are removed; visible prose and code blocks remain. Headings are promoted and attribution links added. The current/archived collections reuse these excerpts for two synthetic releases (not historic upstream snapshots). The different custom routes, landing pages and unpaired English page exercise genuine route mapping without guessed translations.
+
+| Fixture configuration, both mounts | Candidate head alternate pages / links | Indexable absolute canonicals |
+| --- | ---: | ---: |
+| Production URL, no translations mapping | 0 / 0 | 7 |
+| Translations, no production URL | 0 / 0 | 0 |
+| Current three mapped, archives noindex | 3 / 9 | 7 |
+| One current translation also noindex | 2 / 4 | 5 |
+| Only one current translation indexable | 0 / 0 | 3 |
+| Both release sets explicitly indexable | 6 / 18 | 13 |
+| Current group, production URL, sitemap off | 3 / 9 | 7 |
+
+The actual old and new installed CLIs build all 13 reading pages and 27–28 files per configuration at root and `/project/`. When no eligible group exists, all files are byte-identical. For changed files, removing only the new generated head links restores the exact old HTML bytes, including canonical, visible links, article, language, indexes and version controls. The unchanged sitemap XML is parsed and its URLs exactly equal indexable self-canonicals; no alternate extensions. An independent HTML parser checks head placement, unique IDs, reciprocal self-inclusive canonical targets, excluded pages, 153 local links and 13 fragments per mapped scenario (187 links without mapping). All 14 repeated builds are deterministic; 108 exact loopback GET bodies, 108 HEAD status/MIME checks and 14 missing-route 404s pass. Real production crawl, indexing, WebKit and AT behavior are not claimed.
+
+Synthetic source tests also cover regional/script tags, valid extended/numeric locale forms that remain visible but do not emit head links, fewer than two eligible members, canonical duplicate locale and invalid URL/route rejection. Existing HTML language validation still applies. Actual support for individual language/region codes remains the author's responsibility.
+
+Run `python3 examples/external-docs/verify-translated-head.py /abs/old/src/cli.js /abs/new/src/cli.js` with two separately installed packages. Optional `LUME_SEO_SOURCE` points to `en/`, `ar/`, and `fr/` subdirectories with the exact pinned chapter and license files; otherwise the verifier downloads only those public files. Python's standard HTML and XML parsers are development verification tools, not runtime dependencies.
+
+The original 17-page own site matches all 27 files per mount without production metadata and all 28 files with its existing production URL/sitemap. The pinned Lume.js v2.8.0 historical 406-page fixture matches all 459 files at root and `/lume-js/`, including its three pre-existing unavailable-link notices (sorted file/SHA-256 manifests `4d5f99bdb3feaa038a0ad85f47c7484660393bcb347280ba2f0054e953a1c4f9` and `3b9ffd9e8510412c2152be8e3f46fde90c7b9e94cafd9e57c3b88a3208ffc97b`). All 82 tests pass. The updated own site checks/builds 17 pages and three assets at both mounts. No new dependency or client code.

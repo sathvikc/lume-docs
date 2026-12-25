@@ -112,7 +112,7 @@ translations: [
 
 Lume Docs adds language choices to the header of each listed page, using the collections' labels, language and direction. Two or three choices appear directly; four or more use a compact expandable list showing the current language. Set `messages.languages` to translate the control's name. Leave out untranslated pages so readers never land on the wrong topic.
 
-When you combine translations and historical versions, each group should contain the same topic in the same release. With this option enabled, the version chooser stays in the current language; without it, existing version navigation is unchanged. All paths must be exact generated page routes, with a trailing slash. A group cannot repeat a route or language. Search pages and redirects are not allowed.
+When you combine translations and historical versions, each group should contain the same topic in the same release. With this option enabled, the version chooser stays in the current language; without it, existing version navigation is unchanged. All paths must be exact generated page routes, with a trailing slash. A group cannot repeat a route or language. Search pages and redirects are not allowed. If you also set `siteUrl` to your production URL, Lume Docs adds reciprocal absolute `hreflang` links in the head of explicitly mapped, indexable translations. Pages marked `noindex` and extended locale forms are left out of these discovery links; the visible language choices still work. No sitemap setting is needed and no search ranking is promised.
 
 There is no automatic translation, language detection or remote service. Provide translated content and test layout and assistive technology before publishing.
 

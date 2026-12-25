@@ -18,6 +18,23 @@ export function normalizeSiteUrl(value,base){
 // paths are checked directory-style routes before reaching this function.
 export const canonicalUrl=(siteUrl,publicPath)=>siteUrl?new URL(publicPath,siteUrl).href:publicPath;
 
+// HTML language tags can be broader than the common search-engine hreflang
+// form. Keep author-declared tags unchanged; never invent a shorter mapping.
+// This is a shape check, not a live registry of supported language codes.
+const alternateLanguage=lang=>/^[a-z]{2}(?:-[A-Z][a-z]{3})?(?:-[A-Z]{2})?$/.test(lang);
+
+export function linkLanguageAlternates(members){
+    const eligible=members.filter(({c})=>c.siteUrl&&!c.noindex&&alternateLanguage(c.lang));
+    if(eligible.length<2)return;
+    const alternates=eligible.map(({c,page})=>({lang:c.lang,url:canonicalUrl(c.siteUrl,c.base.slice(0,-1)+page.route)}));
+    // Every eligible page receives the same reciprocal, self-inclusive list.
+    for(const {page} of eligible)page.languageAlternates=alternates;
+}
+
+export function renderLanguageAlternates(page){
+    return (page.languageAlternates??[]).map(({lang,url})=>'<link rel="alternate" hreflang="'+escapeHtml(lang)+'" href="'+escapeHtml(url)+'" />').join('');
+}
+
 export function renderSitemap(c,collections){
     const urls=collections.filter(group=>!group.c.noindex)
         .flatMap(group=>group.pages.map(page=>canonicalUrl(c.siteUrl,c.base.slice(0,-1)+page.route))).sort();

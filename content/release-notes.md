@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.30.0
+
+- With a production `siteUrl` and explicit [translations](reference.md#docs-in-another-language), add reciprocal absolute language alternate links for indexable mapped pages. Keep canonicals, sitemap and visible language navigation unchanged.
+
 ## 0.29.0
 
 - Keep the header compact on pages with four or more [language choices](reference.md#docs-in-another-language). A native expandable list shows the current language; two or three choices stay directly visible. No JavaScript or new setting.

@@ -92,3 +92,64 @@ test('four or more language choices use a native disclosure with the current lab
     assert.match(await read('_lume/site.css'),/\.versions\.language-coexist ul\{position:static/);
     assert.ok((await read('_lume/site.css')).startsWith(cssBaseline));
 });
+
+const headOf=html=>html.match(/<head>[\s\S]*?<\/head>/)[0];
+const alternates=html=>Array.from(headOf(html).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g),m=>[m[1],m[2]]);
+
+test('explicit translations and production URL derive reciprocal indexable head alternates only',async t=>{
+    const {root,config,read}=await fixture(t);
+    const translations=[['/en/setup/','/ar/dalil/','/ja/setup/'],['/en1/setup/','/ar1/dalil/']];
+    const collections=config.collections.map(c=>({...c,noindex:['ja','en1','ar1'].includes(c.source)}));
+    for(const base of ['/','/project/']){
+        const siteUrl='https://docs.example.invalid:8443'+base,options={...config,collections,base,translations,siteUrl,sitemap:true,redirects:{'/old/':'/en/setup/'}};
+        await build(options,root);
+        const en=await read('en/setup/index.html'),ar=await read('ar/dalil/index.html'),ja=await read('ja/setup/index.html');
+        const expected=[['en',siteUrl+'en/setup/'],['ar',siteUrl+'ar/dalil/']];
+        assert.deepEqual(alternates(en),expected);assert.deepEqual(alternates(ar),expected);
+        assert.match(headOf(en),new RegExp('<link rel="canonical" href="'+siteUrl+'en/setup/" />'));
+        assert.match(headOf(ar),new RegExp('<link rel="canonical" href="'+siteUrl+'ar/dalil/" />'));
+        assert.match(headOf(ja),/<meta name="robots" content="noindex">/);
+        assert.ok(languages(en).includes(base+'ja/setup/'));assert.ok(languages(ja).includes(base+'en/setup/'));
+        for(const file of ['ja/setup/index.html','en1/setup/index.html','ar1/dalil/index.html','en/untranslated/index.html','en/index.html','en/_search/index.html','404.html','old/index.html'])assert.deepEqual(alternates(await read(file)),[],file);
+        const xml=await read('sitemap.xml');assert.doesNotMatch(xml,/xhtml:link|ja\/setup|en1\/setup|ar1\/dalil/);assert.ok(xml.includes(siteUrl+'en/setup/'));
+        await build({...options,sitemap:false},root);assert.deepEqual(alternates(await read('en/setup/index.html')),expected);
+        await build({...options,siteUrl:undefined,sitemap:false},root);assert.deepEqual(alternates(await read('en/setup/index.html')),[]);
+        await build({...options,translations:undefined},root);assert.deepEqual(alternates(await read('en/setup/index.html')),[]);
+        // One eligible member is not a useful reciprocal set.
+        await build({...options,collections:collections.map(c=>({...c,noindex:c.source!=='en'}))},root);
+        assert.deepEqual(alternates(await read('en/setup/index.html')),[]);
+        // If an older version is explicitly indexable, it has its own set only.
+        await build({...options,collections:config.collections},root);
+        assert.deepEqual(alternates(await read('en1/setup/index.html')),[['en',siteUrl+'en1/setup/'],['ar',siteUrl+'ar1/dalil/']]);
+    }
+});
+
+test('extended locale forms stay in content and human navigation but are not guessed for head alternates',async t=>{
+    const {root,config,read}=await fixture(t);
+    const tags=['EN-gb','zh-hant-tw','es-419','ja-JP-u-ca-japanese','tlh'];
+    const collections=config.collections.map((c,i)=>({...c,lang:tags[i]}));
+    const group=['/en/setup/','/ar/dalil/','/en1/setup/','/ar1/dalil/','/ja/setup/'];
+    const siteUrl='https://docs.example.invalid/',options={...config,collections,siteUrl,translations:[group]};
+    await build(options,root);
+    const expected=[['en-GB',siteUrl+'en/setup/'],['zh-Hant-TW',siteUrl+'ar/dalil/']];
+    const en=await read('en/setup/index.html'),ar=await read('ar/dalil/index.html');
+    assert.deepEqual(alternates(en),expected);assert.deepEqual(alternates(ar),expected);
+    for(const [file,lang] of [['en1/setup/index.html','es-419'],['ar1/dalil/index.html','ja-JP-u-ca-japanese'],['ja/setup/index.html','tlh']]){
+        const html=await read(file);assert.match(html,new RegExp('<html lang="'+lang+'"'));assert.deepEqual(alternates(html),[]);
+        assert.ok(html.includes('hreflang="'+lang+'"'));assert.ok(en.includes('hreflang="'+lang+'"'));
+    }
+    await build({...options,translations:[[group[0],group[2]]]},root);assert.deepEqual(alternates(await read('en/setup/index.html')),[]);
+    // Regional variants remain distinct, self-canonical targets, never an
+    // invented bare language or x-default.
+    const regional=collections.map((c,i)=>i===1?{...c,lang:'en-US'}:c);
+    await build({...options,collections:regional,translations:[[group[0],group[1]]]},root);
+    const regionalExpected=[['en-GB',siteUrl+'en/setup/'],['en-US',siteUrl+'ar/dalil/']];
+    assert.deepEqual(alternates(await read('en/setup/index.html')),regionalExpected);
+    assert.deepEqual(alternates(await read('ar/dalil/index.html')),regionalExpected);
+    assert.doesNotMatch(headOf(await read('en/setup/index.html')),/hreflang="(?:en|x-default)"/);
+
+    await assert.rejects(check({...options,collections:collections.map((c,i)=>i===1?{...c,lang:'en-GB'}:c)},root),/repeats language/);
+    await assert.rejects(check({...options,collections:collections.map((c,i)=>i===1?{...c,lang:'ar" onclick="x'}:c)},root),/lang must be/);
+    await assert.rejects(check({...options,base:'/project/',siteUrl:'https://docs.example.invalid/./project/'},root),/siteUrl/);
+    await assert.rejects(check({...options,translations:[['/en/setup/','/ar/../dalil/']]},root),/directory-style/);
+});

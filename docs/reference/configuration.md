@@ -14,7 +14,7 @@ export default {
 };
 ```
 
-Deploy the contents of `dist-docs` at your base path. For the domain root use `base: '/'`. Optional `siteUrl` is the full production URL ending at that base; it adds absolute canonical links to documents and redirect pages. It does not change local navigation or preview URLs.
+Deploy the contents of `dist-docs` at your base path. For the domain root use `base: '/'`. Optional `siteUrl` is the full production URL ending at that base; it adds absolute canonical links to documents and redirect pages, and enables language alternates for eligible explicit translation groups. It does not change local navigation or preview URLs.
 
 ### Help search engines find published docs
 
@@ -57,7 +57,7 @@ Set `messages` to a plain object of translated strings, either directly or impor
 
 A site dictionary applies to collections with the same normalized language and effective direction; a matching collection overrides individual keys. A different locale starts with its own dictionary and English fallback, not the other language's values. The entry collection supplies generated site-wide redirect/404 labels. Preview serves the localized generated 404 for valid missing local paths. Restart watched preview after changing an imported dictionary (config modules are not live-reloaded).
 
-Generated English fallback leaves carry English/LTR metadata. On any non-English or RTL page, an untranslated landmark name points to a language-marked hidden label instead of assigning English to the navigation container. The search client updates the live result count/empty state with the selected text's language and direction. Browser title text cannot mark individual spans; supply `searchTitle` for a fully translated search title. Assistive-technology pronunciation and RTL visual layout must still be tested. No automatic translation, inferred locale routing, SEO head alternates or WCAG certification.
+Generated English fallback leaves carry English/LTR metadata. On any non-English or RTL page, an untranslated landmark name points to a language-marked hidden label instead of assigning English to the navigation container. The search client updates the live result count/empty state with the selected text's language and direction. Browser title text cannot mark individual spans; supply `searchTitle` for a fully translated search title. Assistive-technology pronunciation and RTL visual layout must still be tested. No automatic translation, inferred locale routing or WCAG certification.
 
 To provide language choices, use ordinary validated `theme.links` entries with optional `lang`, `dir`, and native script text. An explicit `lang` also supplies the link's `hreflang` (the intended destination language); a link to the current page gets `aria-current="page"`. The links can point to collection entries without changing version navigation or assuming filenames in two languages correspond. See the [configuration guide](../../content/reference.md#docs-in-another-language).
 
@@ -82,4 +82,12 @@ Each group has at least two distinct exact, generated directory-style page route
 
 With `translations` enabled, the independent version menu only includes versioned collections with the current normalized language tag. Existing same-file matching and introduction fallback within that language stay unchanged. Group translated pages from the same release yourself; the generator cannot check release equivalence. Unversioned collections still do not appear in the version menu. Omit `translations` for existing version-navigation behavior.
 
-Use `theme.links` for always-present language homepage links if desired. This feature has no browser-language detection, remembered preference, translation content fallback, automatic section/fragment or query preservation, SEO head alternate generation, or automatic version matching.
+### Publish translated pages
+
+Set the existing `siteUrl` to the absolute production URL ending at your deployment base. Each explicit translation group with at least two eligible indexable members gets an identical set of absolute self-inclusive `<link rel="alternate" hreflang="...">` tags in its HTML heads. Each page keeps its own canonical URL. For example, `siteUrl: 'https://docs.example.com/project/'` and `base: '/project/'` produce links to `https://docs.example.com/project/en/installation/` and the other mapped routes.
+
+Only mapped pages without `noindex: true` and with a simple normalized language tag (two-letter language, optional script, optional two-letter region, such as `en`, `fr-CA` or `zh-Hant-TW`) participate. Valid broader language tags such as `es-419` and tags with locale extensions remain in the document language and visible language links, but are not used for head alternates. The shape check is not a registry of assigned or search-engine-supported codes; select supported language and region codes yourself. Tags are never shortened or guessed. If fewer than two eligible translations remain, no head alternates are emitted.
+
+Archived collections marked `noindex: true`, unmapped pages, search, redirects and errors do not emit alternate heads; visible navigation is unaffected. Explicit groups determine equivalence, so keep each release's translations in its own group. No language chooser is guessed as `x-default`. The optional sitemap retains its existing canonical indexable URL list rather than duplicating the head annotations. This follows [Google's localized-page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions); it does not guarantee crawling, indexing or search position.
+
+Use `theme.links` for always-present language homepage links if desired. This feature has no browser-language detection, remembered preference, translation content fallback, automatic section/fragment or query preservation, or automatic version matching.

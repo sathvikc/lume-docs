@@ -1,4 +1,5 @@
 import {routePath} from './site-options.js';
+import {linkLanguageAlternates} from './discovery.js';
 
 // A site-level list of equivalent page routes. The same route cannot belong
 // to two groups. No filename, version label or locale prefix implies a match.
@@ -32,6 +33,7 @@ export function linkTranslations(groups,collections){
         });
         const links=members.map(({c,page})=>({url:page.route,text:c.label,lang:c.lang,dir:c.dir??'ltr'}));
         for(const {page} of members)page.translations=links;
+        linkLanguageAlternates(members);
     }
 }
 
