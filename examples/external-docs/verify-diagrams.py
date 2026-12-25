@@ -21,6 +21,7 @@ pins = {
     "shaka-LICENSE": "42402fc81ba06119a4a062d550c409bf95dd86cf",
     "openshift.md": "24a4587ab43ad62739946939b09f24550bad2e96",
     "openshift-LICENSE": "01e141147fcf9c82f25623690dff0ffaeea66d99",
+    "openshift-NOTICE": "571695f5f26fa87c0ae6156e480b7bbfbe305d74",
 }
 for name, expected in pins.items():
     data = (source / name).read_bytes()
@@ -139,6 +140,8 @@ for name, (graph, title, alt, description, family) in diagrams.items():
         image.parent.mkdir(parents=True, exist_ok=True)
         image.write_bytes(body)
         attribution = f"[Original source]({links[family]}) · [Original license]({family}-license.txt)."
+        if family == "openshift":
+            attribution += " · [Original NOTICE](openshift-notice.txt)."
         write(content / (name + ".md"), f"# {title}\n\n![{alt}](images/{name}.png)\n\n[Open full-size diagram](images/{name}.png)\n\n{description}\n\n## Diagram source\n\n```dot snippet={name}\n```\n\n{attribution}\n")
         # The baseline is the actual authored DOT block in a regular fence.
         write(content / (name + "-baseline.md"), f"# {title} baseline\n\n```dot\n{graph}```\n\n{attribution}\n")
@@ -147,6 +150,7 @@ for folder in folders:
     write(content / "index.md", "# Diagram examples\n\n" + "\n".join(f"- [{name}]({name}.md)" for name in diagrams) + "\n")
     for family in ["shaka", "openshift"]:
         (content / (family + "-license.txt")).write_bytes((source / (family + "-LICENSE")).read_bytes())
+    (content / "openshift-notice.txt").write_bytes((source / "openshift-NOTICE").read_bytes())
 
 class Article(HTMLParser):
     def __init__(self, body):
@@ -208,9 +212,13 @@ for base in ["/", "/project/"]:
             href = base + locale + "/_assets/images/" + name + ".png"
             assert len(page.images) == 1 and page.images[0]["src"] == href and page.images[0]["alt"] == alt
             assert href in page.links and description in "".join(page.text)
+            if family == "openshift":
+                notice = base + locale + "/_assets/openshift-notice.txt"
+                assert notice in page.links and notice in baseline.links
             assert (output / locale / "_assets/images" / (name + ".png")).read_bytes() == (root / folder / "images" / (name + ".png")).read_bytes()
         for family in links:
             assert (output / locale / "_assets" / (family + "-license.txt")).read_bytes() == (source / (family + "-LICENSE")).read_bytes()
+        assert (output / locale / "_assets/openshift-notice.txt").read_bytes() == (source / "openshift-NOTICE").read_bytes()
     previous = hashes()
     run("build")
     assert hashes() == previous

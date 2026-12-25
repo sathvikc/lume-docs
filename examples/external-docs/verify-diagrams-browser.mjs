@@ -32,7 +32,7 @@ try{
             const deadline=Date.now()+10000;while(!log.includes('Preview:')){assert(child.exitCode===null&&Date.now()<deadline);await new Promise(r=>setTimeout(r,30))}
             const origin='http://127.0.0.1:'+port;
             for(const locale of ['en','rtl']){
-                const files=[locale+'/index.html',locale+'/_assets/shaka-license.txt',locale+'/_assets/openshift-license.txt',
+                const files=[locale+'/index.html',locale+'/_assets/shaka-license.txt',locale+'/_assets/openshift-license.txt',locale+'/_assets/openshift-notice.txt',
                     ...Object.keys(spec.results).flatMap(name=>[locale+'/'+name+'/index.html',locale+'/'+name+'-baseline/index.html',locale+'/_assets/images/'+name+'.png'])];
                 for(const file of files){
                     const url=origin+base+file.replace(/index\.html$/,'');
