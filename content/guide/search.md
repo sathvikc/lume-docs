@@ -10,6 +10,7 @@ Search is optional. Choose the smallest mode that meets your docs' needs:
 | `search: false` | No generated search page or search link (default). |
 | `search: true` | Small local title and heading search. |
 | `search: 'body'` | Title, heading and selected visible prose search. |
+| `search: 'body-words'` | Body search with a word fallback for languages such as Japanese. |
 
 This site opts into body search, so you can try the real feature from the Search link in the header.
 
@@ -25,7 +26,13 @@ Body mode adds sanitized prose to the search page. All terms must match one bloc
 
 Inline code is included; fenced code, image attributes and demos are not. Results link to real pages or sections. No typo correction, fuzzy matching or semantic search.
 
-Body mode increases search-page size. Neither mode needs a network fetch, hosted index or new dependency; reading pages stay script-free.
+Body mode increases search-page size. No mode needs a network fetch, hosted index or new dependency; reading pages stay script-free.
+
+## Search without spaces
+
+For Japanese documentation, set `lang: 'ja'` and `search: 'body-words'`. If the literal search finds nothing, a compatible browser tries word segments instead. For example, `Cargoプロジェクト作成` can find `Cargoでプロジェクトを作成する`. Existing matches keep their original order.
+
+Older browsers use ordinary body search. This is not translation, stemming or fuzzy search. Japanese is the measured case; results vary with browser language data.
 
 ## Version scope and limits
 

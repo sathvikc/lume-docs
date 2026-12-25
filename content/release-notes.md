@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.24.0
+
+- Opt-in [word fallback](guide/search.md#search-without-spaces) helps find Japanese documentation when a literal body search has no results. Existing search modes are unchanged.
+
 ## 0.23.1
 
 - Preserve the language and direction of generated English labels in translated or RTL documentation, without relabeling authored content.

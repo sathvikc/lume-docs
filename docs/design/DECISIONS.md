@@ -549,3 +549,13 @@ visual or assistive-technology behavior.
 **Decision:** On non-English or explicitly RTL documentation, mark the generated visible skip, search, source, browse, outline and callout labels and the English version fallback suffix `lang="en" dir="ltr"`. The version link itself retains the target collection language and direction. Apply attributes to the generated label only: neither the callout body nor author-supplied emphasis, collection name, article, navigation container or landmark gets relabeled.
 
 **Reason and limit:** The text remains English, but should not inherit a different language or RTL direction merely because the document does. Default English output remains unchanged. This does not translate labels, establish a fully localized UI or validate how assistive technology pronounces mixed-language ARIA names and search headings.
+
+## 0.24.0: optional local word fallback
+
+**Decision:** A site or collection can set `search: 'body-words'` and its content language. Only when the previous body lookup finds no result, use the browser's word segmenter to retry script-containing, punctuation-free tokens. The same literal per-block matcher and ranking apply. Unsupported engines or locales use ordinary body lookup.
+
+**Reason:** The [pinned Japanese Rust Book experiment](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/locale-search) showed real compound-query misses. Separately frozen confirmation improved first-five judged destinations from 3 to 10 of 10, without disturbing tested exact or negative queries.
+
+**Alternatives:** Do not pre-tokenize the entire index, require a hosted search service, strip technical punctuation, broaden already useful matches, or default to a fuzzy/semantic engine. The small optional client is separate to preserve byte-identical previously verified output; this deliberately repeats the bounded body matcher rather than changing existing shipped scripts.
+
+**Tradeoff:** Japanese was measured; other scripts and changing browser dictionary versions are unverified. Literal matches can still be irrelevant and word segmentation is not stemming or translation. A real browser was unavailable. Existing non-opt-in sites and static fallback keep their current behavior.

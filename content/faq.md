@@ -33,6 +33,6 @@ Build with the real deployment base, serve the output directory at that base and
 
 ## Search did not find a word
 
-Title mode searches titles and headings. Enable `search: 'body'` for visible prose tokens; terms must occur in the same block. Fenced code and typo correction are not supported. The static link list still works with JavaScript off.
+Title mode searches titles and headings. Enable `search: 'body'` for visible prose tokens; terms must occur in the same block. Use `search: 'body-words'` and the content language for an optional word fallback, tested with Japanese. Fenced code and typo correction are not supported. The static link list still works with JavaScript off.
 
 See the [search guide](guide/search.md) for scope and payload limits.

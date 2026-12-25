@@ -1,0 +1,269 @@
+{
+  "base": "/",
+  "mode": "candidate",
+  "node": "v24.24.0",
+  "icu": "78.3",
+  "inventory": {
+    "ja": {
+      "rows": 48,
+      "html": {
+        "bytes": 101779,
+        "gzipBytes": 28914
+      },
+      "script": {
+        "bytes": 3187,
+        "gzipBytes": 1253
+      }
+    },
+    "fr": {
+      "rows": 13,
+      "html": {
+        "bytes": 22389,
+        "gzipBytes": 7338
+      },
+      "script": {
+        "bytes": 2165,
+        "gzipBytes": 911
+      }
+    },
+    "ar": {
+      "rows": 13,
+      "html": {
+        "bytes": 26155,
+        "gzipBytes": 8162
+      },
+      "script": {
+        "bytes": 2165,
+        "gzipBytes": 911
+      }
+    }
+  },
+  "result": [
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "Cargoリリースビルド",
+      "page": "cargo",
+      "heading": "リリースに向けたビルド",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "cargo",
+          "リリースに向けたビルド"
+        ]
+      ],
+      "medianMs": 0.15229999999974098
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "参照規則",
+      "page": "borrowing",
+      "heading": "参照の規則",
+      "count": 2,
+      "rank": 1,
+      "first": [
+        [
+          "borrowing",
+          "参照の規則"
+        ],
+        [
+          "borrowing",
+          "可変参照"
+        ]
+      ],
+      "medianMs": 0.1850800000001982
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "所有権関数",
+      "page": "ownership",
+      "heading": "所有権と関数",
+      "count": 3,
+      "rank": 1,
+      "first": [
+        [
+          "ownership",
+          "所有権と関数"
+        ],
+        [
+          "ownership",
+          "戻り値とスコープ"
+        ],
+        [
+          "borrowing",
+          "参照と借用"
+        ]
+      ],
+      "medianMs": 0.1335519999997814
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "クローン変数相互作用",
+      "page": "ownership",
+      "heading": "クローンによる変数とデータの相互作用",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "ownership",
+          "クローンによる変数とデータの相互作用"
+        ]
+      ],
+      "medianMs": 0.13438399999995454
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "スコープ戻り値",
+      "page": "ownership",
+      "heading": "戻り値とスコープ",
+      "count": 2,
+      "rank": 1,
+      "first": [
+        [
+          "ownership",
+          "戻り値とスコープ"
+        ],
+        [
+          "variables",
+          "シャドーイング"
+        ]
+      ],
+      "medianMs": 0.21213100000022678
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "mut変数名",
+      "page": "variables",
+      "heading": "変数と可変性",
+      "count": 2,
+      "rank": 1,
+      "first": [
+        [
+          "variables",
+          "変数と可変性"
+        ],
+        [
+          "variables",
+          "シャドーイング"
+        ]
+      ],
+      "medianMs": 0.1402619999998933
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "i32整数型",
+      "page": "types",
+      "heading": "整数型",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "types",
+          "整数型"
+        ]
+      ],
+      "medianMs": 0.16723300000012387
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "配列型",
+      "page": "types",
+      "heading": "配列型",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "types",
+          "配列型"
+        ]
+      ],
+      "medianMs": 0.10870399999976144
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "String型",
+      "page": "ownership",
+      "heading": "String型",
+      "count": 7,
+      "rank": 1,
+      "first": [
+        [
+          "ownership",
+          "String型"
+        ],
+        [
+          "ownership",
+          "メモリと確保"
+        ],
+        [
+          "ownership",
+          "変数スコープ"
+        ],
+        [
+          "ownership",
+          "ムーブによる変数とデータの相互作用"
+        ],
+        [
+          "ownership",
+          "クローンによる変数とデータの相互作用"
+        ]
+      ],
+      "medianMs": 0.06646099999989019
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "文と式",
+      "page": "functions",
+      "heading": "文と式",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "functions",
+          "文と式"
+        ]
+      ],
+      "medianMs": 0.07052700000031109
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "ぺんぎん天文学秘密",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.15428300000030504
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "Cargo::@@@プロジェクト",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.07239900000013222
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "!!!",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.06473800000003394
+    }
+  ]
+}

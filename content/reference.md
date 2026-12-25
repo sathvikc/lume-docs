@@ -33,7 +33,7 @@ export default {
 | `callouts` | false | Enable five GitHub-style alert markers. |
 | `lang` | `'en'` | Language of the documentation content, such as `'fr-CA'`. |
 | `dir` | unset | Explicit content direction: `'ltr'` or `'rtl'`. |
-| `search` | false | `true` for title/heading, `'body'` for optional prose lookup. |
+| `search` | false | `true` for title/heading, `'body'` for prose, `'body-words'` for optional word fallback. |
 | `headingIds` | `'safe'` | Sanitizer-prefixed IDs; `'github'` preserves imported heading bookmarks. |
 | `navigation` | automatic | Explicit ordered pages, groups and route overrides. |
 | `theme` | built-in | Branding, CSS, navigation links and page regions. |

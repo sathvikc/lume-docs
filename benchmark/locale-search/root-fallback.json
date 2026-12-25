@@ -1,0 +1,518 @@
+{
+  "base": "/",
+  "mode": "fallback",
+  "node": "v24.24.0",
+  "icu": "78.3",
+  "inventory": {
+    "ja": {
+      "rows": 48,
+      "html": {
+        "bytes": 101802,
+        "gzipBytes": 28930
+      },
+      "script": {
+        "bytes": 3320,
+        "gzipBytes": 1292
+      }
+    },
+    "fr": {
+      "rows": 13,
+      "html": {
+        "bytes": 22389,
+        "gzipBytes": 7338
+      },
+      "script": {
+        "bytes": 2165,
+        "gzipBytes": 911
+      }
+    },
+    "ar": {
+      "rows": 13,
+      "html": {
+        "bytes": 26155,
+        "gzipBytes": 8162
+      },
+      "script": {
+        "bytes": 2165,
+        "gzipBytes": 911
+      }
+    }
+  },
+  "result": [
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "Cargoプロジェクト作成",
+      "page": "cargo",
+      "heading": "Cargoでプロジェクトを作成する",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.12569600000006176
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "メモリ確保",
+      "page": "ownership",
+      "heading": "メモリと確保",
+      "count": 2,
+      "rank": null,
+      "first": [
+        [
+          "ownership",
+          "スタックのみのデータ: コピー"
+        ],
+        [
+          "ownership",
+          "スタックとヒープ"
+        ]
+      ],
+      "medianMs": 0.07094000000006417
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "関数戻り値",
+      "page": "functions",
+      "heading": "戻り値のある関数",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.0712109999999484
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "変数と可変性",
+      "page": "variables",
+      "heading": "変数と可変性",
+      "count": 4,
+      "rank": 2,
+      "first": [
+        [
+          "variables",
+          ""
+        ],
+        [
+          "variables",
+          "変数と可変性"
+        ],
+        [
+          "variables",
+          "定数"
+        ],
+        [
+          "variables",
+          "シャドーイング"
+        ]
+      ],
+      "medianMs": 0.08149700000012672
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "定数",
+      "page": "variables",
+      "heading": "定数",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "variables",
+          "定数"
+        ]
+      ],
+      "medianMs": 0.07124099999964528
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "可変参照",
+      "page": "borrowing",
+      "heading": "可変参照",
+      "count": 2,
+      "rank": 1,
+      "first": [
+        [
+          "borrowing",
+          "可変参照"
+        ],
+        [
+          "borrowing",
+          "参照の規則"
+        ]
+      ],
+      "medianMs": 0.11752299999989191
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "constキーワード宣言",
+      "page": "variables",
+      "heading": "定数",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.12014700000008816
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "火星虹色未登録",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.08210800000006202
+    },
+    {
+      "split": "dev",
+      "scope": "ja",
+      "q": "&String@@@参照",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.06660400000009759
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "Cargoリリースビルド",
+      "page": "cargo",
+      "heading": "リリースに向けたビルド",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.07718099999965489
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "参照規則",
+      "page": "borrowing",
+      "heading": "参照の規則",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.0852429999999913
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "所有権関数",
+      "page": "ownership",
+      "heading": "所有権と関数",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.12404400000013993
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "クローン変数相互作用",
+      "page": "ownership",
+      "heading": "クローンによる変数とデータの相互作用",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.06940800000029412
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "スコープ戻り値",
+      "page": "ownership",
+      "heading": "戻り値とスコープ",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.0771799999997711
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "mut変数名",
+      "page": "variables",
+      "heading": "変数と可変性",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.20028199999978824
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "i32整数型",
+      "page": "types",
+      "heading": "整数型",
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.0680160000001706
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "配列型",
+      "page": "types",
+      "heading": "配列型",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "types",
+          "配列型"
+        ]
+      ],
+      "medianMs": 0.11677300000019386
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "String型",
+      "page": "ownership",
+      "heading": "String型",
+      "count": 7,
+      "rank": 1,
+      "first": [
+        [
+          "ownership",
+          "String型"
+        ],
+        [
+          "ownership",
+          "メモリと確保"
+        ],
+        [
+          "ownership",
+          "変数スコープ"
+        ],
+        [
+          "ownership",
+          "ムーブによる変数とデータの相互作用"
+        ],
+        [
+          "ownership",
+          "クローンによる変数とデータの相互作用"
+        ]
+      ],
+      "medianMs": 0.12227099999972779
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "文と式",
+      "page": "functions",
+      "heading": "文と式",
+      "count": 1,
+      "rank": 1,
+      "first": [
+        [
+          "functions",
+          "文と式"
+        ]
+      ],
+      "medianMs": 0.12307200000032026
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "ぺんぎん天文学秘密",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.0651810000003934
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "Cargo::@@@プロジェクト",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.15989899999976842
+    },
+    {
+      "split": "confirm",
+      "scope": "ja",
+      "q": "!!!",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.11712299999999232
+    },
+    {
+      "split": "control",
+      "scope": "fr",
+      "q": "Cargo",
+      "page": "cargo",
+      "count": 8,
+      "rank": 1,
+      "first": [
+        [
+          "cargo",
+          ""
+        ],
+        [
+          "cargo",
+          "Hello, Cargo!"
+        ],
+        [
+          "cargo",
+          "Créer un projet avec Cargo"
+        ],
+        [
+          "cargo",
+          "Compiler et exécuter un projet Cargo"
+        ],
+        [
+          "cargo",
+          "Compiler pour diffuser"
+        ]
+      ],
+      "medianMs": 0.013681000000360655
+    },
+    {
+      "split": "control",
+      "scope": "fr",
+      "q": "compilation",
+      "page": "cargo",
+      "count": 5,
+      "rank": 2,
+      "first": [
+        [
+          "index",
+          "La compilation et l'exécution sont des étapes séparées"
+        ],
+        [
+          "cargo",
+          "Compiler et exécuter un projet Cargo"
+        ],
+        [
+          "cargo",
+          "Cargo comme convention"
+        ],
+        [
+          "cargo",
+          "Hello, Cargo!"
+        ],
+        [
+          "cargo",
+          "Compiler pour diffuser"
+        ]
+      ],
+      "medianMs": 0.020451000000321073
+    },
+    {
+      "split": "control",
+      "scope": "fr",
+      "q": "abcxyznotananswer",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.023175999999693886
+    },
+    {
+      "split": "control",
+      "scope": "ar",
+      "q": "Cargo",
+      "page": "cargo",
+      "count": 8,
+      "rank": 1,
+      "first": [
+        [
+          "cargo",
+          ""
+        ],
+        [
+          "cargo",
+          "!Hello, Cargo"
+        ],
+        [
+          "cargo",
+          "إنشاء مشروع باستخدام Cargo"
+        ],
+        [
+          "cargo",
+          "بناء مشروع Cargo وتشغيله"
+        ],
+        [
+          "cargo",
+          "البناء من أجل الإصدار (Release)"
+        ]
+      ],
+      "medianMs": 0.01683599999978469
+    },
+    {
+      "split": "control",
+      "scope": "ar",
+      "q": "Rust",
+      "page": "index",
+      "count": 11,
+      "rank": 1,
+      "first": [
+        [
+          "index",
+          "أساسيات برنامج Rust"
+        ],
+        [
+          "index",
+          "تشريح برنامج Rust"
+        ],
+        [
+          "cargo",
+          "الخلاصة"
+        ],
+        [
+          "index",
+          "التصريف والتنفيذ"
+        ],
+        [
+          "cargo",
+          "إنشاء مشروع باستخدام Cargo"
+        ]
+      ],
+      "medianMs": 0.01642600000013772
+    },
+    {
+      "split": "control",
+      "scope": "ar",
+      "q": "abcxyznotananswer",
+      "page": null,
+      "count": 0,
+      "rank": null,
+      "first": [],
+      "medianMs": 0.028123999999934313
+    }
+  ],
+  "files": {
+    ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+    ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "404.html": "37fca91b0aa86560d6bf9d4e98f8cfc819251e44a10d70782593a24ed4fe842b",
+    "_lume/search-body-words.js": "1d6b4765471a00b34a0a4bfc867ff8b5b5316d8bc5c70154bd37258ad0a9f732",
+    "_lume/search-body.js": "4f176333ac4d833bb0c51d5ae7ba48c0b05bbefb7a1d45f23ddda05157680adb",
+    "_lume/site.css": "c9e143c5a144d194df961f62bec9b91dbcdf5f5c42c091e22b594c08033c4cd0",
+    "ar/_search/index.html": "0b346d1cafa856db6e9c026a1bb44971c9d5584e6d1a570ab91661563a960d4e",
+    "ar/cargo/index.html": "5e46f6413155e4154b99f4ae9890624d1e1a51679605ad514fb71419c179ef9c",
+    "ar/index.html": "6cc7b10b3c86e265b4869acce06fd714e81893f6fcb1ac904d42e422030a9e3e",
+    "fr/_search/index.html": "545b0f354cc9ef0d5900b2ed5d6cda6114ff4584599569d76c41a42d43102c39",
+    "fr/cargo/index.html": "7a6f3b7d1d2eed13769362b63ecb6f99006a48b5a5aa0f305cb6dc8bcccfa1d3",
+    "fr/index.html": "0bdaa9fc8415ccf9eaeef0d3bcb06da890c59d7c29084317281dcf01d62f3ffd",
+    "ja/_search/index.html": "f13cc4fe1ac7fe70cf9fd2bb2e808632cd63ac3fa55038a9a249ff356a2c3af0",
+    "ja/borrowing/index.html": "b2df57a2f4b21f780e8f8417d2ee7f7db8170f74899391d82431b822a3d19cb4",
+    "ja/cargo/index.html": "ec8583cd15e8d988cba569353f3142bd54fc2e18f409e09a32f2d4e11b7330cf",
+    "ja/functions/index.html": "b05a25170433aacc81d8506a665f2e39ecd6e252e6384f765597568683eb55c4",
+    "ja/index.html": "47b274fda0241e1c4ae23755d40f2437ad84f0c10635d85f2bcacd3890f14f36",
+    "ja/ownership/index.html": "bbf9d2e064186123cab9a24ca683650d1fbeb1b3a8d1613d60a2977e3a496122",
+    "ja/types/index.html": "e55e1a0b901f4bad4146ed7c844e39c203fd01ac03d601ce936064c5c57945cf",
+    "ja/variables/index.html": "224444374c8b808dba31f4b9382bed7e9f917ffe677da63e84bd5d25db28d0aa",
+    "manifest.json": "3f7522e590fb7afeb7ae82e6c669c0b18170bd2731e56ba57bbd0f6fbd207b71"
+  }
+}
