@@ -65,3 +65,8 @@ Use only trusted config modules. The function has Node privileges. Keep it deter
 ## Language navigation
 
 For an explicitly configured language link, write `{ text: 'العربية', href: '/ar/', lang: 'ar', dir: 'rtl' }`. The same validated settings work for per-page links. Set `lang` to the label and destination language; `dir` is optional and not inferred. An explicit language link to the current route gets `aria-current="page"`. Routes must still resolve to generated documents or safe absolute HTTP(S) URLs. This is static link navigation, not locale detection or automatic translation matching. For page-specific equivalent translations use the site-level [translations groups](configuration.md#link-translated-pages). Set `messages.siteLinks` to a translated label such as Languages when the header links are used for language navigation.
+
+
+## Print styles
+
+The built-in theme uses a print-only media rule: ordinary reading pages omit navigation controls, use light paper colors, wrap code and display tables without horizontal scrolling. The RTL rule isolates inline code only when printing. Closed disclosures stay closed; open them in the browser before printing if desired. Your configured custom CSS loads afterward and may override these defaults. Use browser Print/Save as PDF; Lume Docs does not generate PDFs or combine the book automatically. Complex tables, long code, images, layouts and trusted demos need preview review. See the [short print guide](../../content/guide/theme.md#print-a-documentation-page).

@@ -87,3 +87,10 @@ Site theme values are inherited. A collection can override individual fields; co
 Custom renderers, general plugins and visual admin editing are not implemented.
 
 [Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/theme.md).
+
+
+## Print a documentation page
+
+Use your browser's Print or Save as PDF command on a reading page. The default print style uses the paper width for the article, hides navigation controls, keeps text dark on a light background and wraps long code and table cells instead of clipping horizontally. Expand any optional examples you want included before printing.
+
+Your trusted custom CSS can override these rules with `@media print`. Review the browser preview, especially for very wide tables, long code, images or trusted demos. Print layout and PDF accessibility depend on the browser; Lume Docs does not create a PDF service or an entire printable book.

@@ -49,3 +49,19 @@ header>a{min-width:0;overflow-wrap:anywhere}
 .home-features li{background:var(--panel);padding:1rem;border:1px solid var(--line);border-radius:.6rem;min-width:0}
 .home-features h2{font-size:1.2rem;margin:.25rem 0}
 .home-navigation{max-width:var(--lume-home-width,1050px);margin:2rem auto;border-top:1px solid var(--line);padding-top:1rem}
+
+/* Paper cannot scroll sideways. Keep printed articles readable without
+   changing screen styles or opening collapsed reader-selected content. */
+@media print {
+    :root { color-scheme: light; --bg: #fff; --text: #111; --muted: #333; --line: #888; --accent: #124b65; --panel: #fff; }
+    header, .skip, .layout > nav, .layout > aside, .pager, .home-navigation { display: none; }
+    .layout, .layout.no-toc, .layout.home-layout { display: block; max-width: none; padding: 0; }
+    .home-page { max-width: none; }
+    article pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); }
+    article pre code { white-space: inherit; overflow-wrap: anywhere; }
+    html[dir="rtl"] article code { direction: ltr; unicode-bidi: isolate; }
+    article table { display: table; width: 100%; table-layout: fixed; overflow: visible; }
+    article td, article th { overflow-wrap: anywhere; vertical-align: top; }
+    article tr { break-inside: avoid-page; }
+    article h1, article h2, article h3, article h4, article h5, article h6 { break-after: avoid-page; }
+}
