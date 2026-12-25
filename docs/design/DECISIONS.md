@@ -617,3 +617,11 @@ The own site's custom theme uses `align-items: start`. Combined with a stacked m
 **Reason:** [MDN's localization guide](https://developer.mozilla.org/en-US/docs/MDN/Community/Translated_content) confirms the practical need for many choices, and [its language-markup article](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang) shows native-language labels in a compact menu. The real eight-locale excerpt fixture grew from a 256px header for two or three choices to 302px for four and 348px for eight at 320 CSS px. A separate long-label RTL stress case reached 609px. An expandable list restores article space during normal reading.
 
 **Tradeoff:** Opening the list takes an extra action and temporarily increases header height. Keep it in flow rather than using fragile absolute positioning, clipping, fixed height or a custom keyboard menu. Enter/Space toggle and ordinary Tab navigation work without JavaScript; Escape did not close the native disclosure in the tested browser. No new configuration, language guessing or dependence on exclusive grouping for basic layout.
+
+## Generate API references outside the renderer
+
+**Decision:** Use TypeDoc and its maintained Markdown plugin as an optional, explicit build-time step. The existing checked Markdown parser and directory navigation can consume this output; no generator-specific runtime or TypeScript parser belongs in Lume Docs.
+
+**Reason:** The installed 0.29.0 package accepts the real declaration outputs of Lume SSR's six public entry points and mitt without Markdown rewriting. The static link graph, method fragments, overloads, clean source-change regeneration and search are proven by the adopter script. TypeDoc's real warnings for privately named helper types are preserved.
+
+**Tradeoff:** Owners must regenerate the dedicated API directory after changing declarations, review the generated content and resolve unsupported Markdown or warnings in their own build. A generic Markdown recipe is preferable to embedding a second API documentation tool or permitting raw HTML anchors.

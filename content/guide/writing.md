@@ -78,6 +78,42 @@ A named region uses `// #region setup` and `// #endregion setup`, one marker per
 
 Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
 
+## Generate an API reference
+
+If your library has TypeScript source or declaration files, generate its API pages with [TypeDoc](https://typedoc.org/) and [typedoc-plugin-markdown](https://www.typedoc-plugin-markdown.org/), then build them alongside your hand-written guides. Lume Docs does not need to run TypeScript.
+
+Install the build tools in your library project:
+
+```sh
+npm install -D --save-exact typedoc@0.28.20 typedoc-plugin-markdown@4.14.1
+```
+
+This combination was tested with TypeScript 5.9.3. Keep your existing compatible TypeScript version or pin 5.9.3 for the tested setup. Create `typedoc.json`:
+
+```json
+{
+  "entryPoints": ["src/index.ts"],
+  "plugin": ["typedoc-plugin-markdown"],
+  "out": "docs/api",
+  "readme": "none",
+  "entryFileName": "index",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "disableSources": true,
+  "cleanOutputDir": true
+}
+```
+
+Use your actual public entry points (for example `types/index.d.ts`). Reserve `docs/api` for generated files only: TypeDoc cleans that directory on each run. Add its folder to your site's existing navigation with `{ title: 'API', directory: 'api' }` and link to `api/index.md` from your guide. Enable `headingIds: 'github'` if you want to preserve generated heading fragments.
+
+```sh
+npx typedoc --options typedoc.json
+npx lume-docs check
+npx lume-docs build
+```
+
+Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/typedoc.md).
+
 ## Images and downloadable assets
 
 Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Remote images and arbitrary raw HTML are not rendered.

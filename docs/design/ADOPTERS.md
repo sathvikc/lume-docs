@@ -413,3 +413,33 @@ Real Chrome 156.0.8078.4 / Playwright 1.64.1 with JavaScript disabled ran 32 com
 At both bases, all 42 MDN fixture files and 35 RTL fixture files match byte-for-byte when the translation group is absent or has two or three choices. Larger groups change only the listed reading HTML files and conditional shared CSS. The unchanged Lume.js v2.8.0 406-page release corpus has all 459 files byte-identical at root and `/lume-js/`, including the three original unavailable historical-link notices. The previous own-site source remains byte-identical for all 27 files at root and its project mount; the updated own site checks and builds 17 pages and three assets at both mounts. All 80 tests pass. No browser tool or new dependency ships.
 
 Reproduce from the checkout with `node examples/external-docs/verify-language-menu.mjs /abs/old/src/cli.js /abs/new/src/cli.js` and the separately installed packages. Set `LUME_PLAYWRIGHT` and `LUME_CHROMIUM` using the [verified browser setup](https://github.com/sathvikc/lume-docs/tree/4f3298e9fe507486d8da382b5fa39c81ab1e68fb/examples/external-docs/rtl-versions). Optionally set `LUME_MENU_SOURCE` to a folder containing the eight pinned lowercase locale Markdown filenames and `mdn-license.md`; otherwise fetch the exact public files. `LUME_MENU_FOCUSED=1` runs the largest groups only. The script prints measurements and exact changed files as JSON lines.
+
+## Generate API references with TypeDoc
+
+The optional [TypeDoc recipe](../reference/typedoc.md) uses the existing 0.29.0 renderer. The official [entry-point options](https://typedoc.org/options/input/) and [Markdown plugin options](https://www.typedoc-plugin-markdown.org/docs/options) support separate public declaration entry points and Markdown output. Install TypeDoc 0.28.20, typedoc-plugin-markdown 4.14.1 and TypeScript 5.9.3 in the consumer's build environment; none becomes a Lume Docs runtime dependency.
+
+The verifier copies declarations from actual installed packages: Lume SSR 0.3.8, [967dc00](https://github.com/sathvikc/lume-ssr/tree/967dc00b0921cdb64264ab79636762c670ed16e7) (packed artifact SHA-512 `8484d30d3cb2eaef3d75bcd951f84288ee98c1b815806bc4b43711d1fbf7cbe0a171b14dbbbd3232f7565ca203bd3edb19d0f22243bc494c6cd2289fe6c5933a`), and independent MIT [mitt 3.0.1](https://github.com/developit/mitt/tree/b240473b5707857ba2c6a8e6d707c28d1e39da49) (npm integrity `sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw==`). The exact declaration and license Git blob hashes are checked. Both license texts are copied into the temporary generated fixture; no upstream API text is committed. It uses TypeScript's own checker to compare each module's actual export names and callable signature counts with generated TypeDoc reflections.
+
+| Installed declaration input | Markdown pages | Public export entries | Callable export entries / signatures | Re-exports |
+| --- | ---: | ---: | ---: | ---: |
+| Lume SSR, six public entry points | 52 | 48 | 36 / 61 | 15 |
+| mitt, one entry point | 9 | 8 | 1 / 1 | 0 |
+
+Counts are per entry point (aliases repeat); mitt additionally preserves all six method overloads for `Emitter.emit`, `off` and `on`. All direct function overload headings are checked. TypeDoc emits 17 warnings on Lume SSR for referenced but non-exported helper types, including `ResolvedChild`, `JSXPropsArgs` and `DocumentOptions`; mitt emits none. No TypeScript diagnostics or TypeDoc errors. These warnings are not suppressed; the output is not a fully expanded type system.
+
+The installed CLI checks/builds 62 reading pages with a hand-written guide, directory navigation, body search and two license assets. At root and `/project/`, all 71 generated files are deterministic across two builds; all 5,134 local anchor links and 836 fragments pass the independent generated-HTML graph check at each mount. Six GET bodies, six HEAD status/MIME checks and a 404 pass each mount. Reading pages have no script. The Markdown output matches a repeated TypeDoc generation byte-for-byte and needs no conversion. No actual browser, screen-reader or runtime API behavior claim.
+
+The controlled update adds a declaration with a JSDoc `{@link Emitter.emit}` in a copy of mitt's installed types. TypeDoc generates one new Markdown page, including the relative `Emitter.md#emit` link; Lume Docs builds the actual fragment route and adds the new symbol to search. Restoring the original copy and regenerating reproduces every initial Markdown and HTML byte, removes the added page and search result, and the old route returns 404. The original installed dependency was not modified.
+
+Reproduce from this checkout with a separately installed 0.29.0 CLI and an isolated tools project (replace the paths with the actual packed artifacts):
+
+```sh
+mkdir -p /tmp/lume-typedoc-tools
+cd /tmp/lume-typedoc-tools
+npm init -y
+npm install --ignore-scripts --save-exact typedoc@0.28.20 typedoc-plugin-markdown@4.14.1 typescript@5.9.3 mitt@3.0.1 /absolute/lume-ssr-0.3.8.tgz
+cd /absolute/lume-docs
+node examples/external-docs/verify-typedoc.mjs /tmp/lume-typedoc-tools /absolute/consumer/node_modules/lume-docs/src/cli.js
+```
+
+Create the SSR tarball with the ordinary `npm pack --ignore-scripts` command on the pinned commit above. The verifier checks all declaration and license blob IDs, the exact tool versions and mitt's registry integrity. It runs TypeDoc only against copies of the declared inputs, uses Lume Docs' real installed check/build/preview entry points, prints JSON evidence and removes its temporary output. The original runtime, version and dependency graph are unchanged.
