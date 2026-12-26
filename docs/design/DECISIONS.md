@@ -692,3 +692,40 @@ Two real official Python documentation releases gave 970 reading pages, with ove
 ## Separate chunked search remains an experiment
 
 The same 970-page Python projection produced real per-version Pagefind indexes in a disposable static stage. The local browser prototype discovers 10/10 intended pages versus native title search's 4/10 and improves first-visible timing, but first-query response bytes grow 2.55–2.83× and a zero-result native query becomes 35/34 Pagefind matches. Different ranking and tokenization are not a faithful native optimization. Keep native title navigation, the explicit cap and simple defaults; do not add Pagefind, change CSP or write extra files into the managed output. The [chunked search experiment](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/search-partition) records the source-separated prototype and measurements. No runtime, version or dependency change.
+
+## Release promotion is an explicit compatibility decision
+
+[Docusaurus versioning](https://docusaurus.io/docs/versioning) provides a
+built-in snapshot command, versioned sidebars, and configurable latest/next
+paths. [Starlight Versions](https://starlight-versions.vercel.app/getting-started/)
+archives content through its Astro plugin and version collection. Both
+address real versioning needs; neither comparison is a speed or coverage
+benchmark. Lume Docs already supports independent pinned Markdown sources
+and verified route/heading mappings. Avoid another release format,
+automatic source copying, a second configuration entry point, or guessed
+topic equivalence.
+
+The actual Lume.js release from historical main d03d08b and stable 7c25ae3
+(v2.7.0) to d1cb63c (v2.8.0) removes all 47 `/docs/next/` routes when there is
+no further unreleased version. A successful ordinary check/build cannot
+detect that loss. The example opts into 47 reviewed redirects by exact
+source filename; the current stable 2.7 sources remain byte-identical in
+their versioned archive. Reject missing or ambiguous file matches and
+existing source-route collisions instead of guessing destinations.
+The existing manifest omits title anchors and alias IDs, so verify actual
+article IDs from generated HTML. For this promotion there were no missing
+IDs on the chosen destinations. This proves bookmark address compatibility,
+not equivalence of changed language or API behavior.
+
+The existing generator is sufficient: no new API, runtime, dependency,
+config schema, package-version or default-output change. Document the
+[release workflow](../../content/guide/versions.md#promote-a-release-without-losing-bookmarks)
+and reproduce the concrete case with
+[verify-promotion.mjs](../../examples/lume-js-docs/verify-promotion.mjs).
+The workflow checks old/new documents and source hashes without editing
+either original repository. The selected preview route is deliberately
+retired, not silently reassigned to the next future development version.
+The default version picker remains exact-source-file matching with clearly
+labeled introduction fallback; it does not infer renamed files. Existing
+directory redirects preserve dynamic incoming fragments only with JS;
+no-JS readers reach the new page, but not necessarily the original section.

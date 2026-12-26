@@ -62,6 +62,38 @@ browser. It does not test browser layout, interactive demos, a new search
 corpus or the full original site's home page. See the
 [release adoption evidence](../../docs/design/ADOPTERS.md#0201--separate-lumejs-28-release-smoke).
 
+## Preserve preview bookmarks when promoting v2.8.0
+
+The historical and released fixtures above intentionally mirror the original
+site, including its change from a separate `/docs/next/` collection to the
+v2.8.0 latest collection. This additional recipe checks the real release
+transition, rather than changing either fixture's baseline.
+
+Build the historical original website **before fetching v2.8.0**, because its
+version discovery reads local tags. Build the released original website
+separately as described above. With both original output directories and an
+installed Lume Docs CLI available:
+
+```sh
+node examples/lume-js-docs/verify-promotion.mjs \
+  ../lume-js-release28 ../original-site ../original-release28 \
+  ../release28-docs/node_modules/lume-docs/src/cli.js
+```
+
+The verifier explicitly pairs old preview pages to released pages by their
+unchanged source filenames, rejects absent, ambiguous or occupied mappings,
+checks article IDs from parsed HTML (not just the manifest), and adds the
+reviewed route mapping only to a temporary generated configuration. It checks
+both root and subpath builds and asserts the new build changes no existing
+documentation page or source file. It uses the parser already installed in
+the Lume.js checkout. To also navigate one bookmarked fragment per restored
+route in real Chromium, set the absolute `PLAYWRIGHT_CORE` ESM module and
+`CHROMIUM` binary paths. The optional browser test runs the local installed
+preview CLI, blocks external requests, and records JavaScript-disabled
+page and fragment behavior. For a different project, review the exact source
+pairing, destination content and fragment mapping yourself; the example
+does not guess slug renames or promise semantic equivalence.
+
 ## Build
 
 From a Lume Docs checkout:

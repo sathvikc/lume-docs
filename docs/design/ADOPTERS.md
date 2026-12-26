@@ -632,3 +632,50 @@ node examples/external-docs/verify-markdown-parts.mjs \
 ```
 
 The verifier creates and modifies only disposable copied Markdown and generated source/output. It does not need the upstream generator, execute its code, or fetch linked destinations.
+
+## 0.33.1 — Release promotion without losing old preview addresses
+
+The existing pinned historical fixture (403 documentation pages, ten
+versions, 406 generated pages including catalogue and changelog, 46 legacy
+directory redirects) and the separate actual v2.8.0 fixture are unchanged.
+An installed 0.33.1 package reproduced both from their actual upstream
+Markdown and original site route indexes. Review the release-promotion
+example for the exact pins and reproduction commands.
+
+| Check per deployment base | Result |
+| --- | --- |
+| Old / new generated pages | 406 / 406 |
+| Old preview routes missing before promotion redirects | 47 |
+| Explicit reviewed redirect pages added | 47 |
+| Previously existing docs routes retained | 356 |
+| Actual old documentation article IDs found on current destinations | 3,559 |
+| Existing directory redirects retained | 46 |
+| Other existing output files changed by opt-in | only index.html, 404.html, redirects.json |
+| Source documents changed by opt-in | 0 |
+
+Both root and `/lume-js/` builds passed. The root fallback and 404 contain
+the opt-in legacy SPA resolver, so they necessarily change when explicit
+redirect mappings are added. The static verifier also tests negative
+controls using a real old preview page: absent target file, ambiguous
+target file and occupied source route. These are rejected before mapping.
+The old stable source snapshot is byte-identical in its new archive.
+The article-ID audit is limited to documentation pages, not changelog
+anchors, asset URLs, arbitrary hash/query syntax or text semantics.
+
+The actual Lume SSR 0.6.0 site at 4a1ba45bad48ca07f1ddae4762004778d3ffd828
+also passed inspect/check/build with the installed generator at root and
+`/lume-ssr/`: 15 pages, 9 assets, 17 HTML files, 738 local links/assets,
+324 fragments, 29 GET/HEAD byte checks and 404 behavior per base.
+All 91 existing Lume Docs tests passed. The Lume Docs site guides built
+at root and `/lume-docs/` (17 pages, 3 assets).
+
+The existing release verifier independently checked 4,030 actual rendered
+version-choice links, 3,561 upstream heading IDs, 3,996 distinct local URLs,
+2,630 code blocks and all 46 legacy redirects at each deployment base.
+Chromium (headless shell 156.0.8078.4) navigated one real old bookmarked
+fragment for every restored route: 47/47 per base, 94/94 total, without
+external requests or page errors. With JS disabled, the one representative
+direct redirect per base reached the destination page but lost its incoming
+fragment. Preserve the original page instead when that limitation matters.
+No physical-browser, host/CDN routing, exhaustive fragment-navigation or
+semantic equivalence claim is made.
