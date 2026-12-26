@@ -57,7 +57,7 @@ test('watch revisions follow committed builds; ordinary preview and strict HTML 
     }finally{await ordinary.stop();}
     const watched=await start(root,p,true);t.after(watched.stop);
     const first=await raw(p,'GET','/pkg/'), head=await raw(p,'HEAD','/pkg/');
-    assert.match(first.revision,/^[a-f0-9-]{36}$/);assert.equal(head.revision,first.revision);assert.equal(head.text,'');
+    assert.match(first.revision,/^[a-f0-9]{64}$/);assert.equal(head.revision,first.revision);assert.equal(head.text,'');
     assert.equal(strip(first.text),original);assert.equal((first.text.match(/<script data-lume-preview-refresh>/g)??[]).length,1);
     assert.doesNotMatch(first.text,/doNotRun\(\)/);
     assert.equal(await disk('index.html'),original);
@@ -81,6 +81,15 @@ test('watch revisions follow committed builds; ordinary preview and strict HTML 
     const next=await raw(p,'GET','/pkg/');
     assert.notEqual(next.revision,first.revision);assert.equal(strip(next.text),await disk('index.html'));
     assert.match(next.text,/Corrected/);assert.equal((await raw(p,'HEAD','/pkg/missing/')).revision,next.revision);
+    // This separate CLI build changes only config, so the current watcher
+    // pauses rather than issuing its own successful-build notification.
+    await writeFile(path.join(root,'lume.config.mjs'),'export default '+JSON.stringify({...cfg,title:'External title'}));
+    await watched.until(s=>s.includes('Configuration changed'));
+    const external=spawn(process.execPath,[cli,'build'],{cwd:root,stdio:'ignore'});
+    const [code]=await once(external,'exit');assert.equal(code,0);
+    const externalPage=await raw(p,'GET','/pkg/');
+    assert.notEqual(externalPage.revision,next.revision);assert.match(externalPage.text,/External title/);
+    assert.equal(strip(externalPage.text),await disk('index.html'));
     await rename(path.join(root,'dist-docs'),path.join(root,'saved-output'));
     await mkdir(path.join(root,'dist-docs'));await writeFile(path.join(root,'dist-docs/index.html'),'UNOWNED');
     const blocked=await raw(p,'GET','/pkg/');
@@ -91,6 +100,6 @@ test('response decorator fails closed on strict, invalid or non-reading HTML',()
     const normal=Buffer.from('<body><article>Reading</article></body>\n</html>');
     assert.equal(refreshPage(normal,'</script><script>evil()</script>'),normal);
     for(const html of ['<body>ordinary</body>\n</html>','<meta http-equiv="Content-Security-Policy" content="default-src none"><article>Reading</article></body>\n</html>','<article>no closing tag</article>']){
-        const data=Buffer.from(html);assert.equal(refreshPage(data,'a'.repeat(36)),data);
+        const data=Buffer.from(html);assert.equal(refreshPage(data,'a'.repeat(64)),data);
     }
 });

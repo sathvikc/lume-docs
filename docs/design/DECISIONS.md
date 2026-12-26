@@ -738,17 +738,26 @@ no-JS readers reach the new page, but not necessarily the original section.
 local preview updating as a normal docs-author workflow. The installed
 0.33.1 SSR fixture proves a successful watch build previously required
 the author's manual reload. Keep the existing watched build, lock,
-validation and replacement logic; the local server advertises a random
-opaque revision only after a successful build. An ordinary reading page
+validation and replacement logic; the local server advertises an opaque
+revision for the current committed, owned output. An ordinary reading page
 served in explicit watch mode gets fixed, transient reload code. It
 serially polls an ordinary HEAD of its own same-origin URL every 500 ms
 (with a 5-second request timeout) and performs a natural full page reload
 when a new revision is observed. No new endpoint, long-lived connection,
 source read, third-party dependency or generated artifact is needed.
-Capture the revision before asynchronous file access so any response that
-overlaps a later completed build can request an extra refresh, never
-mistake older bytes for that later revision. Existing method, loopback,
-host, path and ownership checks still apply.
+Independent review found a real race: a successful HEAD could be delayed
+into the next build's two-rename directory gap, so its reload mistakenly
+landed on a strict 404 and stayed there. Use the owned directory and its
+unchanged ownership marker identity before and after each watched read.
+A stable read can serve last-good bytes while a build prepares; a missing
+file or changed generation is retried across the existing build lock, up
+to five seconds. Salt and hash the directory/marker identity per server
+session; never label an older read with a newer generation. This also
+covers a separately invoked build, while rollback to the original folder
+and marker keeps the previous revision. Never read staging or backups.
+A prolonged outage returns a strict, script-free 503 with manual recovery,
+not a false 404. Existing method, loopback, host, path and ownership
+checks still apply.
 
 Preserve the generated strict content security policies verbatim: search,
 trusted demos, redirects and all errors are not decorated. They and

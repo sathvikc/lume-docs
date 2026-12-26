@@ -78,3 +78,59 @@ byte-identical output files with baseline and candidate at each of root
 and `/lume-js/`. No refresh script or extra asset was emitted. The full
 suite passed 93/93 tests, including output-lock retry, invalid content,
 unsafe paths and strict-policy response preservation.
+
+## Independent-review race regression
+
+The intermediate 0.34.0 commit
+`080e5f61c2dbf12c6ffb583d14e4437f24fa0ea0` stranded a reading tab if a
+successful first-build HEAD response arrived during the second build's
+actual output-directory rename gap. The second build was valid, not a
+page deletion. The following test holds the first successful revision
+response until that gap. A timing-only Node preload delays the **real**
+first rename by 1.8 seconds after it succeeds; no response, file bytes,
+destination or IO result is mocked. The separate CLI-build variant starts
+its own real build and briefly pauses after acquiring the existing lock
+so the edit and gap are reproducible.
+
+```sh
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node benchmark/watch-refresh/swap-probe.mjs \
+  /absolute/path/to/intermediate/node_modules/lume-docs/src/cli.js control
+
+PLAYWRIGHT_CORE=/absolute/path/to/playwright-core/index.mjs \
+CHROMIUM=/absolute/path/to/chromium \
+node benchmark/watch-refresh/swap-probe.mjs \
+  /absolute/path/to/corrected/node_modules/lume-docs/src/cli.js candidate
+```
+
+Both root control variants reproduced the false 404, no reload helper
+and manual recovery. The corrected package passed all four real-gap
+cases:
+
+| Base | Builder | Latest content visible after held HEAD release |
+| --- | --- | ---: |
+| Root | Watch | 1,891 ms |
+| Root | Separate CLI | 1,850 ms |
+| /pkg/ | Watch | 1,854 ms |
+| /pkg/ | Separate CLI | 1,864 ms |
+
+The browser's GET occurred while the output directory was genuinely
+absent in each case. The latest content and helper remained in the tab.
+Subsequent intentionally invalid builds caused zero reloads. Actual page
+deletion still lands on a strict script-free 404; restoration requires
+manual refresh there. No external requests or browser page errors were
+observed.
+
+The correction retries a missing or changed generation under the existing
+build lock for up to five seconds, and checks owned directory/marker
+identity around file reads. Stable existing pages are available even
+while a build prepares. The opaque, session-salted generation also
+updates for an independent successful build; restoring the original
+directory/marker after a failed rename keeps its original revision. A
+prolonged unavailable output yields a strict 503 with manual recovery,
+not an invented page or pollable production error. These are controlled
+cooperative filesystem and local browser tests, not a hostile-filesystem
+sandbox or an absolute latency guarantee. The historical 406-page Lume.js
+fixture produced all 459 output-file hashes unchanged per base against
+the intermediate package. The final correction also passed all 96 tests.

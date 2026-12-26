@@ -701,3 +701,21 @@ all 459 output-file hashes at each base with the installed candidate.
 All 93 core tests passed. The [reproducible browser experiment](../../benchmark/watch-refresh/README.md)
 records actual local observations, not build-time or background-tab
 performance guarantees. This feature adds no production assets.
+
+### 0.34.0 race correction before publication
+
+Independent review found an actual two-rename commit-window false 404.
+The timing-only installed browser probe reproduced it in both a watched
+and a separately invoked build at root. The correction passed all four
+root/subpath × writer cases: the browser requested during the real
+1.8-second gap and subsequently displayed the latest page with its
+refresh helper intact, in 1.850–1.891 seconds from release of the held
+HEAD. Failed builds still produced zero reloads, genuine deletion remained
+a strict 404, and no external requests occurred. A separate CLI build
+also advances the revision while watch is paused for a config change.
+A real rename rollback keeps the previous generation; prolonged
+unavailability returns a bounded script-free 503. All 96 core tests
+passed. The ordinary real SSR site and versioned browser controls passed
+again with byte-identical production files at both bases. The 406-page
+historical Lume.js fixture retained all 459 output hashes per base against
+the intermediate 0.34.0 package. The development version remains 0.34.0; no publication or dependency change.

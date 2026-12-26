@@ -2,7 +2,7 @@
 export const revisionHeader='X-Lume-Preview-Revision';
 
 export function refreshPage(data,revision){
-    if(!/^[0-9a-f-]{36}$/.test(revision))return data;
+    if(!/^[0-9a-f]{64}$/.test(revision))return data;
     const html=data.toString('utf8');
     // Search, redirects, errors and trusted-demo parents have deliberately
     // restrictive CSP. Do not relax it or touch their HTML. Only inject into

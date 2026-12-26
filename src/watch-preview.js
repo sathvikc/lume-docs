@@ -1,6 +1,5 @@
 import { lstat,readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { randomUUID } from 'node:crypto';
 import { build } from './index.js';
 
 // Poll metadata rather than depend on the platform's recursive watch support.
@@ -53,16 +52,14 @@ export async function watchPreview(raw,c,startServer){
     const snapshot=async()=>JSON.stringify(await Promise.all([
         ...sources.map(file=>fingerprint(file,true)),...[...assets].map(file=>fingerprint(file))
     ]));
-    let revision;
     const report=async()=>{
         const r=await build(raw,c.root);
-        revision=randomUUID();
         console.log('Preview rebuilt: '+r.pages+' pages, '+r.assets+' assets. Open reading pages refresh automatically.');
     };
     // Capture before each build: an edit during building will be noticed on the next poll.
     let previous=await snapshot();
     await report();
-    const server=await startServer(()=>revision);
+    const server=await startServer();
     let timer,stopped=false,configWarned=false,retry=false,delay=500;
     const stop=()=>{stopped=true;clearTimeout(timer);server.close();};
     server.once('close',()=>{stopped=true;clearTimeout(timer);process.off('SIGINT',stop);process.off('SIGTERM',stop);});
