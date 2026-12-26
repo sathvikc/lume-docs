@@ -1,0 +1,41 @@
+import {visit} from 'unist-util-visit';
+
+// Trusted callback receives plain text, never the HTML tree. Only inert
+// text/span nodes are constructed from validated output.
+export async function prepareHighlighting({c,pages}){
+    const highlight=c.theme.highlightCode;
+    if(!highlight)return;
+    for(const page of pages){
+        const blocks=[];
+        visit(page.tree,'element',node=>{
+            if(node.tagName!=='pre')return;
+            const code=node.children.find(n=>n.type==='element'&&n.tagName==='code');
+            const lang=code?.properties?.className?.find(name=>typeof name==='string'&&name.startsWith('language-'))?.slice(9);
+            if(lang&&code.children.every(n=>n.type==='text'))blocks.push({pre:node,code,language:lang});
+        });
+        for(const {pre,code,language} of blocks){
+            const text=code.children.map(n=>n.value).join('');
+            if(!text)continue;
+            try{
+                const tokens=await highlight(Object.freeze({code:text,language,file:page.file,route:page.route,collection:c.label}));
+                if(tokens===undefined)continue;
+                if(!Array.isArray(tokens)||tokens.length>text.length||!tokens.length)throw Error('Expected nonempty text tokens or undefined');
+                let offset=0,colored=false;
+                const children=[];
+                for(const token of tokens){
+                    if(!token||typeof token.text!=='string'||!token.text||!text.startsWith(token.text,offset)||
+                        (token.className!==undefined&&(typeof token.className!=='string'||!/^lume-syntax-[a-z0-9-]{1,64}$/.test(token.className))))
+                        throw Error('Invalid token text or className');
+                    offset+=token.text.length;
+                    const node={type:'text',value:token.text};
+                    if(token.className){colored=true;children.push({type:'element',tagName:'span',properties:{className:[token.className]},children:[node]});}
+                    else children.push(node);
+                }
+                if(offset!==text.length)throw Error('Tokens must preserve the exact code text');
+                if(colored){code.children=children;pre.properties.className=[...(pre.properties.className??[]),'lume-highlighted'];}
+            }catch(error){
+                throw new Error('theme.highlightCode failed for '+page.file+' ('+language+'): '+(error?.message??String(error)),{cause:error});
+            }
+        }
+    }
+}

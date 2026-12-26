@@ -16,6 +16,7 @@ import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js
 import { hasDirectoryNavigation, normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
 import {calloutClasses,convertCallouts} from './callouts.js';
+import {prepareHighlighting} from './highlight.js';
 import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from './theme.js';
 import { createHash } from 'node:crypto';
@@ -397,7 +398,7 @@ async function prepare(config,cwd) {
     if(pages.some(page=>page.copyCode)){reserve('_lume/copy-code.js');reserve('_lume/copy-code.css');}
     const assets=collections.flatMap(group=>[...group.assets.values()]);
     const sitemap=c.sitemap?renderSitemap(c,collections):undefined;
-    for(const group of collections)await preparePageLinks(group,allRoutes);
+    for(const group of collections){await preparePageLinks(group,allRoutes);await prepareHighlighting(group);}
     return {c,pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap,legacy};
 }
 // Directory redirect pages use a script to preserve an incoming old fragment.

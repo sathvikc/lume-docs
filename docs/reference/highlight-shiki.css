@@ -1,0 +1,15 @@
+/* Optional fixed high-contrast panel; applies only to colored blocks. */
+pre.lume-highlighted { background:#010409; color:#fff; }
+.lume-highlighted .lume-syntax-72f088 { color:#72f088; }
+.lume-highlighted .lume-syntax-9198a1 { color:#9198a1; }
+.lume-highlighted .lume-syntax-91cbff { color:#91cbff; }
+.lume-highlighted .lume-syntax-addcff { color:#addcff; }
+.lume-highlighted .lume-syntax-dbb7ff { color:#dbb7ff; }
+.lume-highlighted .lume-syntax-f0f6fc { color:#f0f6fc; }
+.lume-highlighted .lume-syntax-ff9492 { color:#ff9492; }
+.lume-highlighted .lume-syntax-ffb1af { color:#ffb1af; }
+.lume-highlighted .lume-syntax-ffb757 { color:#ffb757; }
+@media (forced-colors:active) {
+  pre.lume-highlighted { background:Canvas; color:CanvasText; }
+  pre.lume-highlighted span[class^="lume-syntax-"] { color:CanvasText; }
+}

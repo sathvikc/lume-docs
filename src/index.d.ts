@@ -31,6 +31,18 @@ export interface PageContext {
     /** Collection label, or undefined for a single-source site. */
     readonly collection: string | undefined;
 }
+export interface CodeContext {
+    readonly code: string;
+    readonly language: string;
+    readonly file: string;
+    readonly route: string;
+    readonly collection: string | undefined;
+}
+export interface CodeToken {
+    text: string;
+    /** Optional single class matching lume-syntax-[a-z0-9-]+. */
+    className?: string | undefined;
+}
 export interface ThemeConfig {
     brand?: string | undefined;
     logo?: string | false | undefined;
@@ -45,6 +57,8 @@ export interface ThemeConfig {
     sourceLink?: boolean | undefined;
     /** Optional copy buttons on ordinary reading pages (secure contexts). */
     copyCode?: boolean | undefined;
+    /** Trusted opt-in build-time tokenization; undefined result leaves a block plain. */
+    highlightCode?: false | ((block: CodeContext) => readonly CodeToken[] | undefined | Promise<readonly CodeToken[] | undefined>) | undefined;
 }
 
 export interface TrustedDemo {

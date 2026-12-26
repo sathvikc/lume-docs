@@ -119,3 +119,12 @@ Tall diagrams may split across pages. If your `images/` directory is reserved fo
 ```
 
 Your trusted custom CSS can override these rules with `@media print`. Review the browser preview, especially for very wide tables, long code, images or trusted demos. Print layout and PDF accessibility depend on the browser; Lume Docs does not create a PDF service or an entire printable book.
+
+
+## Optional syntax highlighting
+
+Code is plain and readable by default. If you want build-time syntax
+colors without browser JavaScript, use a trusted `theme.highlightCode`
+tokenizer and local CSS. The [optional Shiki recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/theme.md#optional-build-time-syntax-highlighting)
+uses an exact installed version and keeps code text and copy behavior
+unchanged. Unsupported languages stay plain.

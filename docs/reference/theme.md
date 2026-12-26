@@ -74,6 +74,40 @@ The built-in theme uses a print-only media rule: ordinary reading pages omit nav
 
 ## Copy fenced code
 
-Set `theme.copyCode: true` to add optional copy buttons; default false, independently overridable for collections. Only ordinary pages with rendered block code get the local script and style, never search, errors, redirects or trusted-demo pages. The script inserts native controls only when a secure context exposes Clipboard.writeText and native Element.checkVisibility works; a direct trusted user activation writes that block's textContent, including rendered newline, whitespace and shell prompt characters. It does not remove line numbers or prompts, interpret Markdown metadata, modify source text, read the clipboard, request permissions or use an insecure fallback. The current renderer does not provide syntax highlighting or line-number widgets. A failed or unavailable browser write leaves manual selection available. Visibility is rechecked before writing and reporting an asynchronous result. The checks cover browser-reported layout, CSS visibility, opacity and skipped content plus hidden elements and closed disclosures; they do not prove arbitrary visual occlusion, clipping or paint coverage.
+Set `theme.copyCode: true` to add optional copy buttons; default false, independently overridable for collections. Only ordinary pages with rendered block code get the local script and style, never search, errors, redirects or trusted-demo pages. The script inserts native controls only when a secure context exposes Clipboard.writeText and native Element.checkVisibility works; a direct trusted user activation writes that block's textContent, including rendered newline, whitespace and shell prompt characters. It does not remove line numbers or prompts, interpret Markdown metadata, modify source text, read the clipboard, request permissions or use an insecure fallback. Syntax highlighting is separately opt-in; line-number widgets are not built in. A failed or unavailable browser write leaves manual selection available. Visibility is rechecked before writing and reporting an asynchronous result. The checks cover browser-reported layout, CSS visibility, opacity and skipped content plus hidden elements and closed disclosures; they do not prove arbitrary visual occlusion, clipping or paint coverage.
 
 The optional interface strings are `copyCode`, `codeCopied`, `copyFailed` in messages; omitted values retain English language/direction metadata. Status is a visible live region and focus stays on the native button. Controls stay within their disclosure, are hidden in print, and are styled by `.lume-copy-controls`. Your custom CSS loads afterward. The script is a fixed local asset, compatible with a host's script-src self policy; a host that blocks it or a reader without JavaScript still sees the same code, with no inactive buttons. Browser Clipboard API support and permission behavior vary. See the [short guide](../../content/guide/theme.md#optional-copy-buttons).
+
+
+## Optional build-time syntax highlighting
+
+Plain code remains the default. Set `theme.highlightCode` to a trusted
+function that receives a frozen `{code, language, file, route, collection}`
+object for a language-marked code block and returns text tokens (or
+`undefined` to keep it plain). Async callbacks work. Each token must
+contain nonempty `text` and may specify a single `className` beginning
+with `lume-syntax-` followed by 1–64 lowercase letters, digits or hyphens.
+Tokens must reconstruct the exact rendered code text, including whitespace
+and final newline. Invalid output fails check and build. The generated
+spans contain only inert text and class attributes; no highlighter HTML,
+scripts, URLs or inline styles are accepted. Inline and unlabelled code
+remain plain. A collection can set `highlightCode: false` to opt out.
+
+For an optional pinned Shiki setup, copy [highlight-shiki.mjs](highlight-shiki.mjs)
+and [highlight-shiki.css](highlight-shiki.css) into your project and install
+`npm install -D --save-exact shiki@4.8.2`. Import the adapter in config:
+
+```js
+import highlightCode from './highlight-shiki.mjs';
+
+export default {
+  theme: { highlightCode, css: 'highlight-shiki.css' }
+};
+```
+
+The example uses a fixed high-contrast dark code panel in either site
+color scheme. Unsupported languages, oversized blocks and tokenizer
+text mismatches remain plain. This is an author-side dependency only;
+Lume Docs has no mandatory highlighter. It does not add browser JS,
+line numbers or language-specific Markdown syntax. Choose a contrasting
+palette if writing your own CSS.
