@@ -1,0 +1,569 @@
+{
+  "browser": "156.0.8078.4",
+  "results": [
+    {
+      "case": "root-historical",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#parameters"
+        },
+        {
+          "versionTarget": "/docs/next/api/core/state/",
+          "article": {
+            "sha": "850c1122e61f07a1cd13c917d4bc4bd7e3b45767d13523249477dc628804194c",
+            "title": "state() | Lume.js main (unreleased)",
+            "canonical": "https://docs.example.invalid/docs/next/api/core/state/"
+          }
+        },
+        {
+          "alias": {
+            "from": "/docs/introduction/",
+            "to": "/docs/",
+            "article": {
+              "sha": "b5c3fcdeb4c50451d138096fbadba2938c3ed983d691f95190569c42aa3f40e2",
+              "title": "Lume.js documentation | Lume.js 2.7.0 (latest)",
+              "canonical": "https://docs.example.invalid/docs/"
+            }
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 5.199999999953434,
+            "domContentLoaded": 22.399999999906868,
+            "bytes": 3209
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 5.800000000046566,
+            "domContentLoaded": 18.899999999906868,
+            "bytes": 3209
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 20
+        }
+      ]
+    },
+    {
+      "case": "root-historical",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#parameters"
+        },
+        {
+          "versionTarget": "/docs/next/api/core/state/",
+          "article": {
+            "sha": "850c1122e61f07a1cd13c917d4bc4bd7e3b45767d13523249477dc628804194c",
+            "title": "state() | Lume.js main (unreleased)",
+            "canonical": "https://docs.example.invalid/docs/next/api/core/state/"
+          }
+        },
+        {
+          "alias": {
+            "from": "/docs/introduction/",
+            "to": "/docs/",
+            "article": {
+              "sha": "b5c3fcdeb4c50451d138096fbadba2938c3ed983d691f95190569c42aa3f40e2",
+              "title": "Lume.js documentation | Lume.js 2.7.0 (latest)",
+              "canonical": "https://docs.example.invalid/docs/"
+            }
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 2.7999999998137355,
+            "domContentLoaded": 20.399999999906868,
+            "bytes": 3209
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 3.199999999953434,
+            "domContentLoaded": 15.699999999953434,
+            "bytes": 3209
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 20
+        }
+      ]
+    },
+    {
+      "case": "sub-historical",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#parameters"
+        },
+        {
+          "versionTarget": "/lume-js/docs/next/api/core/state/",
+          "article": {
+            "sha": "58bd9c669b2d6368c6504df8c932e952d786bf6a1e84a791bf17042ccea4df2e",
+            "title": "state() | Lume.js main (unreleased)",
+            "canonical": "https://docs.example.invalid/lume-js/docs/next/api/core/state/"
+          }
+        },
+        {
+          "alias": {
+            "from": "/docs/introduction/",
+            "to": "/lume-js/docs/",
+            "article": {
+              "sha": "de89df9efa2c3a85a7e6d48abe9c0f9e3591941eaa3712047da0da769fac9b9c",
+              "title": "Lume.js documentation | Lume.js 2.7.0 (latest)",
+              "canonical": "https://docs.example.invalid/lume-js/docs/"
+            }
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 3.1000000000931323,
+            "domContentLoaded": 17.800000000046566,
+            "bytes": 3220
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.300000000046566,
+            "domContentLoaded": 15.300000000046566,
+            "bytes": 3220
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 20
+        }
+      ]
+    },
+    {
+      "case": "sub-historical",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#parameters"
+        },
+        {
+          "versionTarget": "/lume-js/docs/next/api/core/state/",
+          "article": {
+            "sha": "58bd9c669b2d6368c6504df8c932e952d786bf6a1e84a791bf17042ccea4df2e",
+            "title": "state() | Lume.js main (unreleased)",
+            "canonical": "https://docs.example.invalid/lume-js/docs/next/api/core/state/"
+          }
+        },
+        {
+          "alias": {
+            "from": "/docs/introduction/",
+            "to": "/lume-js/docs/",
+            "article": {
+              "sha": "de89df9efa2c3a85a7e6d48abe9c0f9e3591941eaa3712047da0da769fac9b9c",
+              "title": "Lume.js documentation | Lume.js 2.7.0 (latest)",
+              "canonical": "https://docs.example.invalid/lume-js/docs/"
+            }
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 5,
+            "domContentLoaded": 23.399999999906868,
+            "bytes": 3220
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 3.2000000001862645,
+            "domContentLoaded": 19.700000000186265,
+            "bytes": 3220
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 20
+        }
+      ]
+    },
+    {
+      "case": "root-locales",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#user-content-hello-cargo"
+        },
+        {
+          "translation": "/ar/",
+          "article": {
+            "sha": "1a2fb4881e4e111252d6e96b0d5b7fd504257e5639e6a5a93867b08c244619e5",
+            "title": "!Hello, Cargo | Rust العربية",
+            "canonical": "https://docs.example.invalid/ar/"
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 4.900000000139698,
+            "domContentLoaded": 112.60000000009313,
+            "bytes": 6448
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 24
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.7000000001862645,
+            "domContentLoaded": 105.4000000001397,
+            "bytes": 6448
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 23
+        }
+      ]
+    },
+    {
+      "case": "root-locales",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#user-content-hello-cargo"
+        },
+        {
+          "translation": "/ar/",
+          "article": {
+            "sha": "1a2fb4881e4e111252d6e96b0d5b7fd504257e5639e6a5a93867b08c244619e5",
+            "title": "!Hello, Cargo | Rust العربية",
+            "canonical": "https://docs.example.invalid/ar/"
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 3.6000000000931323,
+            "domContentLoaded": 103.4000000001397,
+            "bytes": 6448
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 24
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.2999999998137355,
+            "domContentLoaded": 115.0999999998603,
+            "bytes": 6448
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 23
+        }
+      ]
+    },
+    {
+      "case": "sub-locales",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#user-content-hello-cargo"
+        },
+        {
+          "translation": "/lume-js/ar/",
+          "article": {
+            "sha": "1a2fb4881e4e111252d6e96b0d5b7fd504257e5639e6a5a93867b08c244619e5",
+            "title": "!Hello, Cargo | Rust العربية",
+            "canonical": "https://docs.example.invalid/lume-js/ar/"
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 6.400000000139698,
+            "domContentLoaded": 128.10000000009313,
+            "bytes": 6457
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 24
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 3.5,
+            "domContentLoaded": 89.79999999981374,
+            "bytes": 6457
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 23
+        }
+      ]
+    },
+    {
+      "case": "sub-locales",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#user-content-hello-cargo"
+        },
+        {
+          "translation": "/lume-js/ar/",
+          "article": {
+            "sha": "1a2fb4881e4e111252d6e96b0d5b7fd504257e5639e6a5a93867b08c244619e5",
+            "title": "!Hello, Cargo | Rust العربية",
+            "canonical": "https://docs.example.invalid/lume-js/ar/"
+          }
+        },
+        {
+          "missing": 404
+        },
+        {
+          "clipboard": true
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 4.400000000139698,
+            "domContentLoaded": 110.19999999995343,
+            "bytes": 6457
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 24
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 3.800000000046566,
+            "domContentLoaded": 84,
+            "bytes": 6457
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 23
+        }
+      ]
+    },
+    {
+      "case": "root-own",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#user-content-requirements"
+        },
+        {
+          "missing": 404
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 4.2000000001862645,
+            "domContentLoaded": 15.700000000186265,
+            "bytes": 8297
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 22
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.699999999953434,
+            "domContentLoaded": 15.5,
+            "bytes": 8297
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ]
+    },
+    {
+      "case": "root-own",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#user-content-requirements"
+        },
+        {
+          "missing": 404
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 9.899999999906868,
+            "domContentLoaded": 19.5999999998603,
+            "bytes": 8297
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 22
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.300000000046566,
+            "domContentLoaded": 17.100000000093132,
+            "bytes": 8297
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ]
+    },
+    {
+      "case": "sub-own",
+      "kind": "ssg",
+      "checks": [
+        {
+          "bookmark": "#user-content-requirements"
+        },
+        {
+          "missing": 404
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 3.699999999953434,
+            "domContentLoaded": 18.699999999953434,
+            "bytes": 8305
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 22
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 3.300000000046566,
+            "domContentLoaded": 17.9000000001397,
+            "bytes": 8305
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ]
+    },
+    {
+      "case": "sub-own",
+      "kind": "ssr",
+      "checks": [
+        {
+          "bookmark": "#user-content-requirements"
+        },
+        {
+          "missing": 404
+        }
+      ],
+      "scans": [
+        {
+          "width": 320,
+          "nav": {
+            "responseStart": 5.699999999953434,
+            "domContentLoaded": 23.199999999953434,
+            "bytes": 8305
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 22
+        },
+        {
+          "width": 1280,
+          "nav": {
+            "responseStart": 4.199999999953434,
+            "domContentLoaded": 32.800000000046566,
+            "bytes": 8305
+          },
+          "violations": [],
+          "incomplete": [],
+          "passes": 21
+        }
+      ]
+    }
+  ]
+}

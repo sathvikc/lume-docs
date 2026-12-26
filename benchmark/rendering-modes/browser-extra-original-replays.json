@@ -1,0 +1,340 @@
+{
+  "scope": "sub-historical original harness",
+  "originalCommit": "4e5495a291821bf0e121edc53b7b2aed27b25a65",
+  "peerObservation": {
+    "line": 38,
+    "operation": "version switch, immediate article count after target URL",
+    "expected": 1,
+    "actual": 0,
+    "reproducedLocally": false
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "status": 0,
+      "log": [
+        "sub-historical ssg extra browser pass",
+        "sub-historical ssr extra browser pass"
+      ],
+      "receipt": {
+        "browser": "156.0.8078.4",
+        "results": [
+          {
+            "case": "sub-historical",
+            "kind": "ssg",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 2.7999999998137355,
+                  "domContentLoaded": 15.099999999860302,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 5,
+                  "domContentLoaded": 33.0999999998603,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          },
+          {
+            "case": "sub-historical",
+            "kind": "ssr",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 2.800000000046566,
+                  "domContentLoaded": 14.800000000046566,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 3,
+                  "domContentLoaded": 21,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "status": 0,
+      "log": [
+        "sub-historical ssg extra browser pass",
+        "sub-historical ssr extra browser pass"
+      ],
+      "receipt": {
+        "browser": "156.0.8078.4",
+        "results": [
+          {
+            "case": "sub-historical",
+            "kind": "ssg",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 3.800000000046566,
+                  "domContentLoaded": 20.4000000001397,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 4.699999999953434,
+                  "domContentLoaded": 23.399999999906868,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          },
+          {
+            "case": "sub-historical",
+            "kind": "ssr",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 3.300000000046566,
+                  "domContentLoaded": 19.5999999998603,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 5.400000000139698,
+                  "domContentLoaded": 24.9000000001397,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "status": 0,
+      "log": [
+        "sub-historical ssg extra browser pass",
+        "sub-historical ssr extra browser pass"
+      ],
+      "receipt": {
+        "browser": "156.0.8078.4",
+        "results": [
+          {
+            "case": "sub-historical",
+            "kind": "ssg",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 3.1000000000931323,
+                  "domContentLoaded": 17.200000000186265,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 3.8999999999068677,
+                  "domContentLoaded": 17.5,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          },
+          {
+            "case": "sub-historical",
+            "kind": "ssr",
+            "checks": [
+              {
+                "bookmark": "#parameters"
+              },
+              {
+                "versionTarget": "/lume-js/docs/next/api/core/state/"
+              },
+              {
+                "alias": {
+                  "from": "/docs/introduction/",
+                  "to": "/lume-js/docs/"
+                }
+              },
+              {
+                "missing": 404
+              },
+              {
+                "clipboard": true
+              }
+            ],
+            "scans": [
+              {
+                "width": 320,
+                "nav": {
+                  "responseStart": 5.300000000046566,
+                  "domContentLoaded": 20.199999999953434,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "width": 1280,
+                "nav": {
+                  "responseStart": 5.199999999953434,
+                  "domContentLoaded": 21.799999999813735,
+                  "bytes": 3220
+                },
+                "violations": [],
+                "incomplete": [],
+                "passes": 20
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

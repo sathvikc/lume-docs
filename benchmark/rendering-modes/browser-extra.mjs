@@ -1,6 +1,7 @@
 // Focused actual browser controls, not a conformance or production audit.
 import assert from 'node:assert/strict';
 import {fork} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import path from 'node:path';
@@ -17,6 +18,24 @@ async function start(c,kind){
 }
 const stop=s=>new Promise(resolve=>{s.child.once('exit',()=>{children.delete(s.child);resolve();});s.child.send('stop');});
 const open=async(ctx,s)=>{const page=await ctx.newPage(),errors=[],outside=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith(s.origin+'/')&&!r.url().startsWith('about:'))outside.push(r.url());});return {page,errors,outside};};
+// A URL can be committed before its new reading DOM is ready. Wait for the
+// exact target and visible article rather than assert an instantaneous count.
+// A direct 200 visit independently verifies that the reached article is the
+// intended content: a wrong redirect, missing page or wrong article still fails.
+async function articleAt(page,url){
+ await page.waitForURL(url,{waitUntil:'domcontentloaded'});
+ const article=page.locator('main article');
+ await article.waitFor({state:'visible'});
+ assert.equal(page.url(),url);assert.equal(await article.count(),1);
+ return {sha:createHash('sha256').update(await article.innerHTML()).digest('hex'),
+  title:await page.title(),canonical:await page.locator('link[rel=canonical]').getAttribute('href')};
+}
+async function confirmArticle(page,url){
+ const reached=await articleAt(page,url);
+ const direct=await page.goto(url,{waitUntil:'domcontentloaded'});assert.equal(direct.status(),200);
+ assert.deepEqual(reached,await articleAt(page,url));
+ return reached;
+}
 try{
  for(const c of cases)for(const kind of ['ssg','ssr']){
   const s=await start(c,kind),base=s.origin+c.base,checks=[],scans=[];
@@ -34,17 +53,17 @@ try{
    }
    if(c.mode==='historical'){
     const menu=page.locator('nav.versions details summary');await menu.focus();await menu.press('Enter');
-    const target=page.locator('nav.versions a:not([aria-current])').first(),href=await target.getAttribute('href');await target.focus();await target.press('Enter');await page.waitForURL(s.origin+href);
-    assert.equal(await page.locator('article').count(),1);checks.push({versionTarget:href});
+    const target=page.locator('nav.versions a:not([aria-current])').first(),href=await target.getAttribute('href');await target.focus();await target.press('Enter');
+    checks.push({versionTarget:href,article:await confirmArticle(page,s.origin+href)});
     const aliases=JSON.parse(await readFile(path.join(work,c.name,'ssg/dist-docs/redirects.json'),'utf8'));
     const [from,to]=Object.entries(aliases).find(([a,b])=>!b.includes('#'));
     // The generated static HTML fallback works in both modes. No claim it
     // preserves an incoming fragment; true HTTP redirects are prior research.
-    await page.goto(base+from.slice(1));await page.waitForURL(s.origin+to);
-    assert.equal(await page.locator('article').count(),1);checks.push({alias:{from,to}});
+    await page.goto(base+from.slice(1));
+    checks.push({alias:{from,to,article:await confirmArticle(page,s.origin+to)}});
    }else if(c.mode==='locales'){
-    const target=page.locator('nav.languages a[hreflang="ar"]');const href=await target.getAttribute('href');await target.focus();await target.press('Enter');await page.waitForURL(s.origin+href);
-    assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=alternate][hreflang="ja"]').count(),1);checks.push({translation:href});
+    const target=page.locator('nav.languages a[hreflang="ar"]');const href=await target.getAttribute('href');await target.focus();await target.press('Enter');const article=await confirmArticle(page,s.origin+href);
+    assert.equal(await page.locator('html').getAttribute('dir'),'rtl');assert.equal(await page.locator('link[rel=alternate][hreflang="ja"]').count(),1);checks.push({translation:href,article});
    }
    const missing=await page.goto(base+'missing-proof-route/');assert.equal(missing.status(),404);assert.ok(!await page.locator('body').innerText().then(v=>v.includes('missing-proof-route')));
    checks.push({missing:404});assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);await ctx.close();
