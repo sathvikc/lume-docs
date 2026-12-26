@@ -30,7 +30,7 @@ Raw HTML is disabled except a plain-text `details`/`summary` disclosure with Mar
 
 ## Convert other source formats
 
-Keep the original files separate and convert reviewed pages to ordinary Markdown. Map headings and links, then check the result. Do not execute a foreign generator configuration or silently drop unsupported syntax.
+Keep the original files separate and convert reviewed pages to ordinary Markdown. Map headings and links, then check the result. Do not execute a foreign generator configuration or silently drop unsupported syntax. When publishing converted third-party text, retain applicable licenses, NOTICE and required attribution, and identify your modifications.
 
 The [real reStructuredText migration study](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/ADOPTERS.md#0220-a-real-restructuredtext-migration-without-executing-sphinx) demonstrates four Requests documentation pages and an include-dependent page that is deliberately refused. The [AsciiDoc migration study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/asciidoc-migration) uses Asciidoctor and Pandoc on three real Apache Camel pages. It shows how to keep code languages, notes, tables, old heading IDs and images while replacing interactive tabs with labeled code examples. Include-dependent pages need separate review.
 
