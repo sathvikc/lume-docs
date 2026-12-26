@@ -1,0 +1,181 @@
+{
+  "renderer": "0.51.0",
+  "fontHashes": {
+    "LiberationSerif-Regular.ttf": "9caef765d2e891c10dd73658894f01e660fe0c1c83e0bda7d6edf561d8f623d4",
+    "LiberationSans-Regular.ttf": "bade59d822652f76e6941aa87b40a87c13d1cc70db98ededb5011127efafd1d3",
+    "LiberationMono-Regular.ttf": "5883330d94debd992952cd8f0571b225f478c2d797d3f36c7521b0a5c9bde0f2"
+  },
+  "sources": [
+    {
+      "repo": "rust-lang/book",
+      "commit": "0dc9b6b273e51160f839868c1b8287a4e4221cec",
+      "license": [
+        "25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f",
+        "38634daab005dcffd47d8a68bd958c809fe2b59a"
+      ]
+    },
+    {
+      "repo": "rust-lang/rustc-dev-guide",
+      "commit": "20b304cc79992f6533bfd0342d5555c6b4294afb",
+      "license": [
+        "31aa79387f27e730e33d871925e152e35e428031",
+        "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "ownership",
+      "md": "src/ch04-01-what-is-ownership.md",
+      "mdBlob": "aa8fc61b00c415da53ce62396ee2ff49c4cb2bb6",
+      "svgBlob": "314f53ba12577f5438480df019dd873b3c080197",
+      "name": "trpl04-01.svg",
+      "dimensions": [
+        1600,
+        1120
+      ],
+      "svgBytes": 5284,
+      "pngBytes": 35096,
+      "pngSha256": "70f2fb0d0a1081e663f27fcf364e16ca5a3c797002b5cc68a17d47a184516123",
+      "type": "raw"
+    },
+    {
+      "id": "recursive",
+      "md": "src/ch15-01-box.md",
+      "mdBlob": "723d2c9364b08b57a2f82ca0b1fdc06ca5121e4e",
+      "svgBlob": "bbeef968a282b0e194f93a2fe56a144f6353d217",
+      "name": "trpl15-01.svg",
+      "dimensions": [
+        1600,
+        1120
+      ],
+      "svgBytes": 3145,
+      "pngBytes": 36671,
+      "pngSha256": "bc57a4e7ad3964d638dc92e29eb6b98589c5de566e573c121cd4dbd743b82a87",
+      "type": "raw"
+    },
+    {
+      "id": "async",
+      "md": "src/ch17-00-async-await.md",
+      "mdBlob": "8564b1e41d1c701f6217c1321716625955f8c111",
+      "svgBlob": "483bf7216d1fc2d3ed574ee5f9520587872cea40",
+      "name": "trpl17-01.svg",
+      "dimensions": [
+        1600,
+        430
+      ],
+      "svgBytes": 4901,
+      "pngBytes": 29060,
+      "pngSha256": "581e445b5fbc99c9df0e6719d7cbdf062140829fe92e8e7624fac77d8fe036f0",
+      "type": "raw"
+    },
+    {
+      "id": "control-flow",
+      "md": "src/mir/debugging.md",
+      "mdBlob": "244e06c6f935bd1550e00181a9a63b09419217c0",
+      "svgBlob": "70705ec0430b3bda049d57d4598ea82397b2f7bc",
+      "name": "mir_cfg.svg",
+      "dimensions": [
+        1600,
+        2395
+      ],
+      "svgBytes": 19586,
+      "pngBytes": 199978,
+      "pngSha256": "edbc0f7bccadb30a92607a95b84c230d0cc842713bd58252fd669c007135888c",
+      "type": "markdown"
+    },
+    {
+      "id": "detailed",
+      "md": "src/mir/construction.md",
+      "mdBlob": "d6bc45d5d1a373d8ded21390af2bf07b8fc0fc3c",
+      "svgBlob": "771e9e5dc0a79f5833b0aef10d7011dbba6e5c97",
+      "name": "mir_detailed.svg",
+      "dimensions": [
+        1600,
+        1477
+      ],
+      "svgBytes": 17913,
+      "pngBytes": 122645,
+      "pngSha256": "e43a8284e92eaa700bdfbc547fadabb8337be33b29fc763345e174ad7880ffb8",
+      "type": "link"
+    }
+  ],
+  "mounts": [
+    {
+      "base": "/",
+      "baselineRawMissing": 3,
+      "baselineMarkdownRejected": 2,
+      "sourceInventoryRejections": 6,
+      "negativeChecks": 5,
+      "outputFiles": 16,
+      "checks": [
+        {
+          "javaScriptEnabled": false,
+          "width": 320,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": false,
+          "width": 1280,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": true,
+          "width": 320,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": true,
+          "width": 1280,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        }
+      ]
+    },
+    {
+      "base": "/manual/",
+      "baselineRawMissing": 3,
+      "baselineMarkdownRejected": 2,
+      "sourceInventoryRejections": 6,
+      "negativeChecks": 5,
+      "outputFiles": 16,
+      "checks": [
+        {
+          "javaScriptEnabled": false,
+          "width": 320,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": false,
+          "width": 1280,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": true,
+          "width": 320,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        },
+        {
+          "javaScriptEnabled": true,
+          "width": 1280,
+          "images": 4,
+          "links": 5,
+          "svg404": 6
+        }
+      ]
+    }
+  ]
+}

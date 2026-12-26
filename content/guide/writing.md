@@ -172,6 +172,14 @@ The generated reference is static. It does not make API calls, run the example r
 
 Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Remote images and arbitrary raw HTML are not rendered.
 
+Already have an SVG diagram or logo? Keep the original outside the docs tree and export a PNG with your drawing tool or [resvg](https://github.com/linebender/resvg) before building. For example, with Liberation Serif installed:
+
+```sh
+resvg --width 1600 --background white --serif-family "Liberation Serif" --font-family "Liberation Serif" diagrams/flow.svg docs/images/flow.png
+```
+
+Use the font your diagram needs and adjust the width for its detail. Open the PNG and check that every label and arrow survived; missing fonts can erase labels without stopping conversion. Link to the PNG, not the SVG. Only convert reviewed, trusted source files, not arbitrary uploads. See the [real diagram migration study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/svg-migration) for reproducible settings and limitations.
+
 For source code outside the Markdown tree, use [explicit inert downloads](../examples/index.md#source-downloads). Keep secret or private files outside all publishing inputs.
 
 ## Keep diagrams in sync
