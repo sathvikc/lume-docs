@@ -39,6 +39,7 @@ export interface CodeContext {
     readonly collection: string | undefined;
 }
 export interface CodeToken {
+    /** Exact rendered text; token boundaries must not split a Unicode code point. */
     text: string;
     /** Optional single class matching lume-syntax-[a-z0-9-]+. */
     className?: string | undefined;

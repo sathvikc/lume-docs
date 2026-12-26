@@ -785,3 +785,13 @@ disables an inherited collection callback. The optional author-owned Shiki
 4.8.2 recipe uses a fixed high-contrast code panel with safe fallback for
 unknown colors/languages, large blocks and text normalization; it is not
 a native engine, grammar support guarantee or line-number widget.
+
+### Unicode token boundaries (0.35.0 correction)
+
+Independent review identified a valid-looking UTF-16 slice that split a
+supplementary scalar into two independently serialized spans. Reject
+boundaries between a high and low surrogate before producing any span,
+regardless of style. This is a narrow rendered-text invariant, not a
+change to Markdown source-byte decoding or a claim about grapheme-level
+styling. The installed browser regression proves exact mixed Unicode
+text/copy, rejected split, last-good watched output and correction.

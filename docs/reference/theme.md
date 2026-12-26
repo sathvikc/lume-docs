@@ -88,7 +88,7 @@ object for a language-marked code block and returns text tokens (or
 contain nonempty `text` and may specify a single `className` beginning
 with `lume-syntax-` followed by 1–64 lowercase letters, digits or hyphens.
 Tokens must reconstruct the exact rendered code text, including whitespace
-and final newline. Invalid output fails check and build. The generated
+and final newline. Never split a Unicode surrogate pair across tokens; use code points (for example, iteration with `for...of`) instead of UTF-16 code-unit slicing. Invalid output fails check and build. This protects rendered text, not invalid source-byte encodings. The generated
 spans contain only inert text and class attributes; no highlighter HTML,
 scripts, URLs or inline styles are accepted. Inline and unlabelled code
 remain plain. A collection can set `highlightCode: false` to opt out.

@@ -38,3 +38,26 @@ test('collection can disable inherited highlighting without changing its output'
     await build({collections,theme:{highlightCode:({code})=>[{text:code,className:'lume-syntax-test'}]}},root);
     assert.deepEqual(await readFile(path.join(root,'dist-docs/old/index.html')),old);
 });
+
+test('Unicode scalar boundaries stay intact across colored and plain spans',async t=>{
+    const root=await fixture(t);
+    await writeFile(path.join(root,'docs/index.md'),'# Unicode\n\n```js\nconst x = "😀漢é é𐍈";\n```');
+    const file=path.join(root,'dist-docs/index.html');
+    await build({},root);const baseline=await readFile(file,'utf8');
+    const whole={theme:{highlightCode:({code})=>Array.from(code,text=>({text,className:'lume-syntax-token'}))}};
+    await build(whole,root);
+    const valid=await readFile(file,'utf8');
+    assert.match(valid,/<span class="lume-syntax-token">😀<\/span>/);
+    assert.match(valid,/<span class="lume-syntax-token">𐍈<\/span>/);
+    assert.doesNotMatch(valid,/�/);
+    assert.equal(valid.replace(' class="lume-highlighted"','').replace(/<span class="lume-syntax-token">|<\/span>/g,''),baseline);
+    for(const className of ['lume-syntax-token',undefined]){
+        const bad={theme:{highlightCode:({code})=>{
+            const offset=code.indexOf('😀')+1;
+            return [{text:code.slice(0,offset),className},{text:code.slice(offset),className:'lume-syntax-other'}];
+        }}};
+        await assert.rejects(check(bad,root),/index\.md \(js\).*splits a Unicode surrogate pair/);
+        await assert.rejects(build(bad,root),/complete code point/);
+        assert.equal(await readFile(file,'utf8'),valid);
+    }
+});

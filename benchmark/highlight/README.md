@@ -42,3 +42,29 @@ The published-source Lume.js v2.8 fixture (d1cb63c, ten pinned versions,
 file hashes at root and /lume-js/ with the callback absent. The full
 core suite passed 99 tests; a strict TypeScript 5.9.3 installed-package consumer passed. A custom highlighter must choose accessible
 CSS; the generator validates text/class safety, not arbitrary palettes.
+
+### Unicode boundary regression
+
+Independent review found that separate UTF-16 surrogate halves could pass
+substring equality but serialize as two replacement characters in styled
+spans. The callback now rejects a boundary that divides a surrogate pair,
+even when one token is plain text. The diagnostic includes the file,
+language and instruction to keep the complete code point in one token.
+The contract concerns rendered Unicode code text, not arbitrary invalid
+source-byte encodings; ordinary decoding behavior is unchanged.
+
+Run `unicode-probe.mjs <corrected installed CLI>` using the same
+PLAYWRIGHT_CORE and CHROMIUM environment variables. At root and /pkg/,
+Chromium retained exact mixed ASCII, BMP, combining and supplementary
+characters, delivered exact code to the controlled clipboard write mock,
+rejected a deliberately split emoji through installed check/build and
+watched rebuild, kept previous output bytes and browser navigation intact,
+and recovered automatically after a valid edit. JS-disabled manual
+reading was exact too. Full suite: 100 tests.
+
+The corrected package also repeated the complete SSR browser proof
+(49 exact colored blocks, 7.05:1 minimum, 31 identical default files at
+each base) and both 459-file Lume.js default-output comparisons.
+Pinned Shiki 4.8.2 also returned intact mixed-Unicode tokens in the nine
+tested language grammars (JS, TS, HTML, CSS, JSON, Markdown, Python,
+Rust, Bash); this is not a universal grammar guarantee.

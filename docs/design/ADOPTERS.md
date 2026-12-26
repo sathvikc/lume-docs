@@ -733,3 +733,13 @@ actual 403-source /406-rendered-page Lume.js v2.8 fixture retained all
 dependency or browser script is required. Both actual browser copy-button
 activations delivered exact code to the controlled clipboard mock. All 99
 core tests and strict TypeScript 5.9.3 consumer type checks passed. See [the reproducible probe](../../benchmark/highlight/README.md).
+
+### 0.35.0 Unicode correction before publication
+
+A split supplementary scalar formerly passed text reconstruction by
+UTF-16 code units but produced replacement characters in separate spans.
+The corrected package rejects that boundary with a file/language-specific
+error. Installed Chromium at both root and /pkg/ preserved exact mixed
+Unicode text and controlled copy payloads, rejected the deliberate split
+in check/build/watch, retained last-good output and browser navigation,
+and recovered after correction. All 100 core tests passed.

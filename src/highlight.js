@@ -28,6 +28,12 @@ export async function prepareHighlighting({c,pages}){
                         (className!==undefined&&(typeof className!=='string'||!/^lume-syntax-[a-z0-9-]{1,64}$/.test(className))))
                         throw Error('Invalid token text or className');
                     offset+=value.length;
+                    // UTF-16 substring equality alone is insufficient:
+                    // separate spans serialize separately, so splitting a
+                    // surrogate pair would emit two replacement characters.
+                    const left=text.charCodeAt(offset-1),right=text.charCodeAt(offset);
+                    if(left>=0xD800&&left<=0xDBFF&&right>=0xDC00&&right<=0xDFFF)
+                        throw Error('Token boundary splits a Unicode surrogate pair; keep the complete code point in one token');
                     const node={type:'text',value};
                     if(className){colored=true;children.push({type:'element',tagName:'span',properties:{className:[className]},children:[node]});}
                     else children.push(node);
