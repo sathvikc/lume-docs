@@ -1,0 +1,75 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/",
+    "mode": "localized",
+    "dir": "root-localized"
+  },
+  "kind": "a11y",
+  "rows": [
+    {
+      "version": "baseline",
+      "width": 320,
+      "colorScheme": "light",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "baseline",
+      "width": 320,
+      "colorScheme": "dark",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "baseline",
+      "width": 1280,
+      "colorScheme": "light",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "baseline",
+      "width": 1280,
+      "colorScheme": "dark",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "candidate",
+      "width": 320,
+      "colorScheme": "light",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "candidate",
+      "width": 320,
+      "colorScheme": "dark",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "candidate",
+      "width": 1280,
+      "colorScheme": "light",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    },
+    {
+      "version": "candidate",
+      "width": 1280,
+      "colorScheme": "dark",
+      "violations": [],
+      "passes": 25,
+      "incomplete": []
+    }
+  ]
+}

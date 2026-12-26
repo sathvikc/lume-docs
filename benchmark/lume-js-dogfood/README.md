@@ -126,3 +126,26 @@ The loop-guard cost is gone, but corrections do not establish a universal speedu
 The corrected site rerun [functional receipt](fixed-functional.json) again passes both packages' native and controlled clipboard, keyboard, CSP and default fallback tests. [Corrected sizes](fixed-sizes.json): both 456-file default historical sites are still byte-identical; search-only whole-site raw/gzip/Brotli deltas root +35,267/+13,276/+13,656 B, subpath +35,347/+13,291/+13,715 B. Search plus copy root +180,656/+67,560/+67,415 B, subpath +183,952/+67,730/+67,581 B. The small correction adds only documented query-watch app code and release-note content; the exact upstream browser runtime is unchanged.
 
 Use `refresh-candidate.mjs` to rebuild the same paired fixture input with the corrected installed CLI, then run `browser-performance.mjs ... root-search timing` and `sub-search timing`. The new `history-probe.mjs` is the previous browser probe with an added console assertion; historical script and receipts are unchanged.
+
+### Corrected route transfer, history and accessibility rerun
+
+The corrected installed package is 278,126 B compressed / 885,157 B raw versus baseline 267,089 / 857,501 B. The unchanged public declaration hash and strict TypeScript 5.9.3 NodeNext/Bundler consumer checks pass again. Its SSR build-time vendor and exact browser vendor hashes remain unchanged from the first migration. Benchmark-only files are excluded from the package.
+
+All twelve corrected `fixed-transfer-*.json` groups were rerun with zero outside requests, console warnings/errors and page errors on both cold and warm routes. This is actual loopback Resource Timing with known encoding/cache headers, distinct from whole-site offline compression. Both mounts yield the following corrected gzip cold script bodies:
+
+| Route | Baseline | Corrected |
+| --- | ---: | ---: |
+| Default reading (JS off) | 0 | 0 |
+| Title search | 1,777 B | 11,861 B |
+| Body search | 1,889 B | 11,862 B |
+| Body-words search | 2,266 B | 11,863 B |
+| Localized body search | 1,930 B | 11,862 B |
+| Copy-enabled reading page | 1,012 B | 9,791 B |
+
+Warm title→body actual browser JS transfer (including Resource Timing overhead) is 2,189→3,464 B; shared Lume runtime is cached. Warm cross-copy remains zero on both. The full global distribution remains a material cold enhancement cost; an exact-source tree-shaken experiment belongs to the next step, not a claim about this implementation.
+
+The [corrected history receipt](fixed-history.json) passes all 32 actual scenarios with the added console assertion: exact prior counts, order hashes, status, 128 restorations, 28 keyboard-first cases and all 32 JS-off lists. Zero persisted BFCache observations; no physical browser or CDN claim.
+
+Axe Core 4.11.1 scans the actual baseline and corrected installed pages (search, localized RTL search, clipboard fixture and own counter host) at both bases, 320/1280 CSS pixels, light/dark: 64 scans, zero detected violations or incomplete findings on the selected WCAG 2.0/2.1 A/AA tags. 752 baseline and 748 candidate rule-pass instances; applicability can vary. The scanner is injected with CSP bypass only for scanning, and this is not screen-reader/physical-device/WCAG conformance certification. The real CSP tests are separate and enforce CSP. The opaque iframe's behavior is independently checked by keyboard/pointer and its blocked-fetch test.
+
+Replay corrected browser transfer or Axe mode with the same browser-performance script, selector and `transfer` or `a11y`. The `fixed-axe-*.json` files retain individual scans.
