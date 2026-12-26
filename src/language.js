@@ -11,11 +11,9 @@ export function normalizeLanguage(lang,dir){
     return {lang:lang??'en',dir};
 }
 
-// The pinned renderer owns the document shell and supports lang but not dir.
-// Only extend its opening tag; do not modify the vendor closure or body.
+// The renderer serializes the validated locale attributes itself.
 export function localizedDocument(c,parts){
-    const html=renderDocument({...parts,lang:c.lang});
-    return c.dir===undefined?html:html.replace(/^(<!DOCTYPE html>\n<html lang="[^"]+")>/,(_,opening)=>opening+' dir="'+c.dir+'">');
+    return renderDocument({...parts,lang:c.lang,htmlAttrs:c.dir===undefined?undefined:{dir:c.dir}});
 }
 // Mark generated English text only when its surrounding language or direction differs.
 export function englishLabelProperties(c){

@@ -1,0 +1,139 @@
+{
+  "node": "v24.24.0",
+  "results": [
+    {
+      "label": "versioned",
+      "base": "/",
+      "mode": "default",
+      "files": 456,
+      "changed": [],
+      "outputHash": "f625d32ef43976b16ab9c6bdbc143c1fdc625198c65cb7b1c78c3429c069a7ec",
+      "check": "check: 403 pages, 0 assets",
+      "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+    },
+    {
+      "label": "versioned",
+      "base": "/",
+      "mode": "search",
+      "files": 469,
+      "changed": [],
+      "outputHash": "97e82cb3af0352697d49a058b149a114a7c2465a61623fc8609af96e7b8734b2",
+      "check": "check: 403 pages, 0 assets",
+      "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+    },
+    {
+      "label": "versioned",
+      "base": "/lume-js/",
+      "mode": "default",
+      "files": 456,
+      "changed": [],
+      "outputHash": "0b63bf754d1bed4e3e40dc522dfdd9b65ddc893cd7d80bbb23a95e5c151ebbfb",
+      "check": "check: 403 pages, 0 assets",
+      "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+    },
+    {
+      "label": "versioned",
+      "base": "/lume-js/",
+      "mode": "search",
+      "files": 469,
+      "changed": [],
+      "outputHash": "0689fab01abb99414a1011462d0b7c50a0a6f05c592f96143a413253c2cbdf99",
+      "check": "check: 403 pages, 0 assets",
+      "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+    },
+    {
+      "label": "localized",
+      "base": "/",
+      "mode": "configured",
+      "files": 14,
+      "changed": [],
+      "outputHash": "d23a6e9c935ec98910051feaa69d52e4cb004352300cb6070f97ccea7f8daac3",
+      "check": "check: 3 pages, 0 assets",
+      "warnings": ""
+    },
+    {
+      "label": "localized",
+      "base": "/lume-js/",
+      "mode": "configured",
+      "files": 14,
+      "changed": [],
+      "outputHash": "b8e7edb8842f4d4cf9458dab6aa6bcf409ed27bc17bceeb465022e2e1d1dfa4f",
+      "check": "check: 3 pages, 0 assets",
+      "warnings": ""
+    },
+    {
+      "label": "own frozen",
+      "base": "/",
+      "mode": "configured",
+      "files": 27,
+      "changed": [],
+      "outputHash": "076cb8dc06010482269c66a91ad7ac5cfebfd7df74f1c756ac8f3106c4c8c33b",
+      "check": "check: 17 pages, 3 assets",
+      "warnings": ""
+    },
+    {
+      "label": "own frozen",
+      "base": "/lume-docs/",
+      "mode": "configured",
+      "files": 27,
+      "changed": [],
+      "outputHash": "6250612ecc590b2824dd5807853efc1bcced60efed9cd0fc249f0445ecb2a2eb",
+      "check": "check: 17 pages, 3 assets",
+      "warnings": ""
+    }
+  ],
+  "times": [
+    {
+      "base": "/",
+      "mode": "versioned with search",
+      "samplesMs": {
+        "baseline": [
+          4784,
+          6280,
+          5937,
+          6388,
+          6763,
+          3881
+        ],
+        "candidate": [
+          6482,
+          4494,
+          5357,
+          5609,
+          4297,
+          4111
+        ]
+      },
+      "medianMs": {
+        "baseline": 6108.5,
+        "candidate": 4925.5
+      }
+    },
+    {
+      "base": "/lume-js/",
+      "mode": "versioned with search",
+      "samplesMs": {
+        "baseline": [
+          4084,
+          6139,
+          4615,
+          6357,
+          6041,
+          6141
+        ],
+        "candidate": [
+          6569,
+          6264,
+          5997,
+          6038,
+          6435,
+          6336
+        ]
+      },
+      "medianMs": {
+        "baseline": 6090,
+        "candidate": 6300
+      }
+    }
+  ]
+}

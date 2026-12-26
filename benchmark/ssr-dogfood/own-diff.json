@@ -1,0 +1,20 @@
+[
+  {
+    "base": "/",
+    "files": 27,
+    "changed": [
+      "_search/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  },
+  {
+    "base": "/lume-docs/",
+    "files": 27,
+    "changed": [
+      "_search/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  }
+]

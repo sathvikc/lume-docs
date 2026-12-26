@@ -29,6 +29,7 @@ Test the self-site at both `/` and `/lume-docs/` (set `LUME_DOCS_BASE` for check
 ## Hard constraints
 
 - Ordinary Markdown and standard static files first. No mandatory frontend framework, hosted service or browser hydration.
+- Dogfood Lume SSR at build time using its documented render and escaping APIs. Keep the minimal upstream dependency closure and license byte-identical to the pinned artifact; record its version, commit and hashes in `vendor/ssr/provenance.json`. Do not patch or fork vendored modules. Revisit the pin when an authorized release is available; do not substitute the unrelated registry version.
 - Keep unsafe input out of generated output. Sanitize Markdown, check local links and paths, reject unsupported documents, and never execute arbitrary Markdown. Config, CSS and reviewed local demos are trusted author code.
 - Preserve public routes, heading bookmarks, version boundaries and original code examples. Do not silently fix historical source or benchmark inputs.
 - Validate before replacing only generator-owned output. Never overwrite an unrelated directory or treat local safeguards as an adversarial filesystem sandbox.

@@ -855,3 +855,10 @@ Keep this recipe source-specific and author-time only. Preserve ordinary Markdow
 ## Keep Unicode content separate from source-path migration
 
 Unicode titles, text and heading IDs are already supported. A real repository with many Unicode filenames still needs an explicit, unique ASCII copy map and link rewrite. Do not add native Unicode routes or silently transliterate merely to import a corpus: normalization, case collisions, percent-encoding and host behavior require an explicit contract. Preserve bookmarks through verified same-origin host rules where available, not a guessed cross-origin redirect. [Measured migration](../../benchmark/unicode-path-migration/README.md) uses a narrow pinned author-side fixture; it does not change the runtime or provider exporter.
+
+
+## 0.38.2 — use current Lume SSR to render the static shell
+
+Keep SSR a build-time dependency, not a browser runtime. The approved 0.7.2 source at [22de1ab](https://github.com/sathvikc/lume-ssr/tree/22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c) provides `renderDocument` via its public render subpath and `escapeHtml` via its public utils subpath. The same four-file import closure and MIT license are copied byte-for-byte from the locally packed approval commit. See `vendor/ssr/provenance.json` for source, package and file hashes. The correct upstream release is unpublished; the historical registry 1.0.0 does not provide this API.
+
+Use the new `htmlAttrs` option to serialize the validated document direction instead of postprocessing the opening tag. Head, body and scripts remain trusted serialized HTML slots: Markdown must still be sanitized, local links checked, and authored values escaped before passing them. This is not a sanitizer or a change to static defaults. No new package dependency, renderer fork, client hydration or rendering mode.

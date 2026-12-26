@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.38.2 (development)
+
+- Use Lume SSR 0.7.2 for static document generation, including native language direction attributes. No new browser JavaScript or configuration.
+
 ## 0.38.1 (development)
 
 - Search now restores the query and matching results when you return from a result using browser Back, without adding it to the URL or making a network request.

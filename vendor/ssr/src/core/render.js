@@ -1,6 +1,6 @@
 import { activeBoundaries, evaluate } from './registration.js';
-import { SafeString, escapeHtml } from './utils.js';
-import { isThenable, joinAsync, observeUnused } from './async.js';
+import { SafeString, escapeHtml, formatAttributes } from './utils.js';
+import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
 
 /**
  * Render a component or already serialized HTML. Use h or Fragment for text.
@@ -26,7 +26,7 @@ export function renderToString(component, props = {}) {
         try {
             return renderArray(component, renderToString);
         } catch (error) {
-            observeUnused(component);
+            observeDiscardedPromises(component);
             throw error;
         }
     }
@@ -75,31 +75,49 @@ export function serializeState(state, { id = '__lume_state__' } = {}) {
 }
 
 /**
- * Create a document from trusted HTML slots. Only lang is attribute-escaped.
+ * Create a document from trusted HTML slots and escaped root/body attributes.
  * @param {object} [options]
- * @param {string|SafeString|Promise} [options.head]
- * @param {string|SafeString|Promise} [options.body]
- * @param {string|SafeString|Promise} [options.scripts]
+ * @param {string|SafeString|Promise|Array} [options.head]
+ * @param {string|SafeString|Promise|Array} [options.body]
+ * @param {string|SafeString|Promise|Array} [options.scripts]
  * @param {string} [options.lang='en']
+ * @param {object} [options.htmlAttrs] - Other document-element attributes; lang is set separately
+ * @param {object} [options.bodyAttrs] - Body element attributes
  * @returns {string|Promise<string>}
  */
-export function renderDocument({ head = '', body = '', scripts = '', lang = 'en' } = {}) {
+export function renderDocument({ head = '', body = '', scripts = '', lang = 'en', htmlAttrs, bodyAttrs } = {}) {
     const slots = [head, body, scripts];
-    if (slots.some(isThenable)) {
-        return Promise.all(slots).then(parts => documentHtml(lang, parts));
+    const parts = [];
+    try {
+        for (const slot of slots) parts.push(renderToString(slot));
+        if (parts.some(isThenable)) {
+            return Promise.all(parts).then(resolved => documentHtml(lang, resolved, htmlAttrs, bodyAttrs));
+        }
+        return documentHtml(lang, parts, htmlAttrs, bodyAttrs);
+    } catch (error) {
+        // A later slot can fail synchronously after an earlier one started.
+        observeDiscardedPromises(parts);
+        observeDiscardedPromises(slots);
+        throw error;
     }
-    return documentHtml(lang, slots);
 }
 
-function documentHtml(lang, [head, body, scripts]) {
+function documentHtml(lang, [head, body, scripts], htmlAttrs, bodyAttrs) {
+    // Keep a single lang attribute, including mixed-case names.
+    const otherAttrs = Object.create(null);
+    if (htmlAttrs && typeof htmlAttrs === 'object') {
+        for (const key of Object.keys(htmlAttrs)) {
+            if (key.toLowerCase() !== 'lang') otherAttrs[key] = htmlAttrs[key];
+        }
+    }
     return `<!DOCTYPE html>
-<html lang="${escapeHtml(String(lang))}">
+<html lang="${escapeHtml(String(lang))}"${formatAttributes(otherAttrs)}>
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     ${head}
   </head>
-  <body>
+  <body${formatAttributes(bodyAttrs)}>
     ${body}
     ${scripts}
   </body>

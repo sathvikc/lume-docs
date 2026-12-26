@@ -18,6 +18,8 @@ export function raw(str) {
 }
 
 const ESCAPE_TEST = /[&<>"']/;
+const ESCAPE_NEXT = /[&<>"']/g;
+const ESCAPED = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
 
 /**
  * Escape HTML entities to prevent XSS
@@ -34,6 +36,31 @@ export function escapeHtml(str) {
     if (!ESCAPE_TEST.test(str)) {
         return str;
     }
+    if (str.length >= 256) return escapeLong(str);
+    return escapeDense(str);
+}
+
+function escapeLong(str) {
+    ESCAPE_NEXT.lastIndex = 0;
+    let out = '';
+    let last = 0;
+    let groupStart = 0;
+    let matches = 0;
+    for (let match; (match = ESCAPE_NEXT.exec(str)); ) {
+        const index = match.index;
+        if (index - groupStart >= 64) {
+            groupStart = index;
+            matches = 0;
+        }
+        // A cluster of escaped characters is cheaper to scan one code unit at a time.
+        if (++matches >= 8) return out + escapeDense(str.slice(last));
+        out += str.slice(last, index) + ESCAPED[match[0]];
+        last = index + 1;
+    }
+    return out + str.slice(last);
+}
+
+function escapeDense(str) {
     // Single pass: copy clean spans, splice in entities
     let out = '';
     let last = 0;
@@ -88,7 +115,10 @@ export function formatStyle(styleObj) {
     return Object.entries(styleObj)
         .map(([key, value]) => {
             // Custom property names are case-sensitive, unlike standard CSS names.
-            const kebabKey = escapeHtml(key.startsWith('--') ? key : camelToKebab(key));
+            // Both WebkitLineClamp and webkitLineClamp name -webkit-line-clamp.
+            // cssFloat is the CSSOM alias for the float declaration.
+            const name = key === 'cssFloat' ? 'float' : /^[Ww]ebkit[A-Z]/.test(key) ? '-' + key : key;
+            const kebabKey = escapeHtml(name.startsWith('--') ? name : camelToKebab(name));
             const escapedValue = escapeHtml(String(value));
             return `${kebabKey}: ${escapedValue}`;
         })
@@ -119,9 +149,9 @@ function isValidAttrName(key) {
     return true;
 }
 
-// Enumerated attributes take literal "true"/"false" values; a bare attribute
-// name (the boolean-attribute shorthand) is invalid for these.
-const ENUMERATED_ATTRS = new Set(['draggable', 'spellcheck', 'contenteditable']);
+// These enumerated attributes need explicit keywords, especially to avoid
+// dropping false and silently inheriting the parent's state.
+const ENUMERATED_ATTRS = new Set(['draggable', 'spellcheck', 'contenteditable', 'writingsuggestions']);
 
 /**
  * Format props object to HTML attributes string
@@ -166,13 +196,18 @@ export function formatAttributes(props) {
         }
 
         // Handle boolean attributes
-        // ARIA and enumerated attributes need explicit "true"/"false" values
-        // (a bare `aria-hidden` or `draggable` is invalid HTML).
+        // ARIA and a few enumerated HTML attributes need explicit keywords.
         // Other booleans use the shorthand: present if true, omitted if false.
         if (typeof value === 'boolean') {
             const lower = key.toLowerCase();
             if (lower.startsWith('aria-') || ENUMERATED_ATTRS.has(lower)) {
                 out += ` ${key}="${value}"`;
+            } else if (lower === 'translate') {
+                // Omitting false would inherit the parent's translation mode.
+                out += ` ${key}="${value ? 'yes' : 'no'}"`;
+            } else if (lower === 'autocorrect') {
+                // The boolean IDL property reflects the on/off keywords.
+                out += ` ${key}="${value ? 'on' : 'off'}"`;
             } else if (value && !event) {
                 out += ` ${key}`;
             }
