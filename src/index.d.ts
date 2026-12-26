@@ -155,11 +155,14 @@ export interface SingleSourceConfig extends SiteOptions, SourceOptions {
     source?: string | undefined;
     collections?: undefined;
     translations?: undefined;
+    versionTopics?: undefined;
 }
 export type CollectionSiteConfig = SiteOptions & {
     collections: readonly CollectionConfig[];
     /** Explicit groups of equivalent translated page routes. */
     translations?: readonly (readonly string[])[] | undefined;
+    /** Explicit groups of equivalent topic routes across versions of one language. */
+    versionTopics?: readonly (readonly string[])[] | undefined;
     source?: undefined;
 } & { [Key in keyof SourceOptions]?: undefined };
 export type Config = SingleSourceConfig | CollectionSiteConfig;

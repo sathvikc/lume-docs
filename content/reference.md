@@ -48,6 +48,7 @@ export default {
 | `unavailableLinks` | empty | Explicit pinned exceptions for audited missing historical links. |
 | `collections` | unset | Separate versioned or ordinary site-wide content trees. |
 | `translations` | unset | Explicit groups of equivalent translated page routes. |
+| `versionTopics` | unset | [Connect renamed topics across versions](guide/versions.md#keep-a-renamed-topic-connected). |
 
 Paths must be relative to the project. Sources and output must be separate and symlinks are rejected. A configured entry must resolve to a real page. Read [navigation and routes](guide/navigation.md) for detailed rules.
 

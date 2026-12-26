@@ -1,0 +1,535 @@
+{
+  "source": {
+    "repository": "sathvikc/lume-js",
+    "historicalImportCommit": "d03d08b05336e83635b9eafefc8f39daddde182f",
+    "oldCommit": "7bca6df078e5ee9c5aa72adf80ca2b9432dc4efa",
+    "newCommit": "08d48288c76d80542be4195983814bf21cc4a5c7",
+    "license": "MIT",
+    "licenseBlob": "7d55bc36fffc423bea7e4151dc15100386ec15e6",
+    "renames": [
+      {
+        "old": "docs/api/core/isReactive.md",
+        "new": "docs/api/addons/isReactive.md",
+        "oldBlob": "0c5bfb10146c7eb56089534849e0c67116632066",
+        "newBlob": "4927bf4c15593bb069ccc2e5458dbadddad28926",
+        "similarity": 51
+      },
+      {
+        "old": "docs/api/core/plugins.md",
+        "new": "docs/api/addons/withPlugins.md",
+        "oldBlob": "a18f5d59a7b746638b238487c874d6e668f73787",
+        "newBlob": "602eaa72027c111084791e829343109b6ee433c3",
+        "similarity": 91
+      }
+    ]
+  },
+  "realCorpus": [
+    {
+      "base": "/",
+      "files": 456,
+      "defaultIdentical": true,
+      "changed": [
+        "docs/1.0/api/core/isReactive/index.html",
+        "docs/2.0/api/core/isReactive/index.html",
+        "docs/2.0/api/core/plugins/index.html",
+        "docs/2.1/api/core/isReactive/index.html",
+        "docs/2.1/api/core/plugins/index.html",
+        "docs/2.2/api/core/isReactive/index.html",
+        "docs/2.2/api/core/plugins/index.html",
+        "docs/2.3/api/addons/isReactive/index.html",
+        "docs/2.3/api/addons/withPlugins/index.html",
+        "docs/2.4/api/addons/isReactive/index.html",
+        "docs/2.4/api/addons/withPlugins/index.html",
+        "docs/2.5/api/addons/isReactive/index.html",
+        "docs/2.5/api/addons/withPlugins/index.html",
+        "docs/2.6/api/addons/isReactive/index.html",
+        "docs/2.6/api/addons/withPlugins/index.html",
+        "docs/api/addons/isReactive/index.html",
+        "docs/api/addons/withPlugins/index.html",
+        "docs/next/api/addons/isReactive/index.html",
+        "docs/next/api/addons/withPlugins/index.html"
+      ],
+      "onlyPickerChanged": true,
+      "sourceUnchanged": true,
+      "baselineBrowser": {
+        "browser": "156.0.8078.4",
+        "mode": "baseline",
+        "base": "/",
+        "rows": [
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "label": "2.3.1",
+            "href": "/docs/2.3/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.3/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "label": "2.2.1",
+            "href": "/docs/2.2/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.2/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "label": "2.3.1",
+            "href": "/docs/2.3/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.3/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "2.2.1",
+            "href": "/docs/2.2/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.2/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "1.0.0",
+            "href": "/docs/1.0/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/1.0/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          }
+        ],
+        "menus": []
+      },
+      "enabledBrowser": {
+        "browser": "156.0.8078.4",
+        "mode": "enabled",
+        "base": "/",
+        "rows": [
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "label": "2.3.1",
+            "href": "/docs/2.3/api/addons/isReactive/",
+            "heading": "isReactive(value)",
+            "target": "/docs/2.3/api/addons/isReactive/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "label": "2.2.1",
+            "href": "/docs/2.2/api/core/isReactive/",
+            "heading": "isReactive(value)",
+            "target": "/docs/2.2/api/core/isReactive/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "label": "2.3.1",
+            "href": "/docs/2.3/api/addons/withPlugins/",
+            "heading": "withPlugins API",
+            "target": "/docs/2.3/api/addons/withPlugins/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "2.2.1",
+            "href": "/docs/2.2/api/core/plugins/",
+            "heading": "withPlugins API",
+            "target": "/docs/2.2/api/core/plugins/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "1.0.0",
+            "href": "/docs/1.0/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/1.0/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          }
+        ],
+        "menus": [
+          {
+            "source": "/docs/next/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.6/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.5/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.4/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.1/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.0/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/1.0/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/next/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.6/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.5/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.4/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.1/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.0/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          }
+        ]
+      }
+    },
+    {
+      "base": "/lume-js/",
+      "files": 456,
+      "defaultIdentical": true,
+      "changed": [
+        "docs/1.0/api/core/isReactive/index.html",
+        "docs/2.0/api/core/isReactive/index.html",
+        "docs/2.0/api/core/plugins/index.html",
+        "docs/2.1/api/core/isReactive/index.html",
+        "docs/2.1/api/core/plugins/index.html",
+        "docs/2.2/api/core/isReactive/index.html",
+        "docs/2.2/api/core/plugins/index.html",
+        "docs/2.3/api/addons/isReactive/index.html",
+        "docs/2.3/api/addons/withPlugins/index.html",
+        "docs/2.4/api/addons/isReactive/index.html",
+        "docs/2.4/api/addons/withPlugins/index.html",
+        "docs/2.5/api/addons/isReactive/index.html",
+        "docs/2.5/api/addons/withPlugins/index.html",
+        "docs/2.6/api/addons/isReactive/index.html",
+        "docs/2.6/api/addons/withPlugins/index.html",
+        "docs/api/addons/isReactive/index.html",
+        "docs/api/addons/withPlugins/index.html",
+        "docs/next/api/addons/isReactive/index.html",
+        "docs/next/api/addons/withPlugins/index.html"
+      ],
+      "onlyPickerChanged": true,
+      "sourceUnchanged": true,
+      "baselineBrowser": {
+        "browser": "156.0.8078.4",
+        "mode": "baseline",
+        "base": "/lume-js/",
+        "rows": [
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "label": "2.3.1",
+            "href": "/lume-js/docs/2.3/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.3/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "label": "2.2.1",
+            "href": "/lume-js/docs/2.2/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.2/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "label": "2.3.1",
+            "href": "/lume-js/docs/2.3/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.3/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "2.2.1",
+            "href": "/lume-js/docs/2.2/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/2.2/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "1.0.0",
+            "href": "/lume-js/docs/1.0/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/1.0/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          }
+        ],
+        "menus": []
+      },
+      "enabledBrowser": {
+        "browser": "156.0.8078.4",
+        "mode": "enabled",
+        "base": "/lume-js/",
+        "rows": [
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "label": "2.3.1",
+            "href": "/lume-js/docs/2.3/api/addons/isReactive/",
+            "heading": "isReactive(value)",
+            "target": "/docs/2.3/api/addons/isReactive/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "label": "2.2.1",
+            "href": "/lume-js/docs/2.2/api/core/isReactive/",
+            "heading": "isReactive(value)",
+            "target": "/docs/2.2/api/core/isReactive/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "label": "2.3.1",
+            "href": "/lume-js/docs/2.3/api/addons/withPlugins/",
+            "heading": "withPlugins API",
+            "target": "/docs/2.3/api/addons/withPlugins/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "2.2.1",
+            "href": "/lume-js/docs/2.2/api/core/plugins/",
+            "heading": "withPlugins API",
+            "target": "/docs/2.2/api/core/plugins/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "label": "1.0.0",
+            "href": "/lume-js/docs/1.0/",
+            "heading": "Lume.js Documentation",
+            "target": "/docs/1.0/",
+            "keyboard": true,
+            "noindex": true,
+            "externalRequests": 0
+          }
+        ],
+        "menus": [
+          {
+            "source": "/docs/next/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.6/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.5/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.4/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.3/api/addons/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.2/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.1/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/2.0/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/1.0/api/core/isReactive/",
+            "links": 10,
+            "missing": 0
+          },
+          {
+            "source": "/docs/next/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.6/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.5/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.4/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.3/api/addons/withPlugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.2/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.1/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          },
+          {
+            "source": "/docs/2.0/api/core/plugins/",
+            "links": 10,
+            "missing": 1
+          }
+        ]
+      }
+    }
+  ],
+  "syntheticLanguageControl": {
+    "browser": "156.0.8078.4",
+    "rows": [
+      {
+        "base": "/",
+        "englishRenamed": true,
+        "arabicRenamed": true,
+        "sameReleaseTranslation": true,
+        "missingFallback": true,
+        "reusedFilenameBlocked": true,
+        "noindex": true,
+        "nonversionedExcluded": true,
+        "javaScript": false
+      },
+      {
+        "base": "/project/",
+        "englishRenamed": true,
+        "arabicRenamed": true,
+        "sameReleaseTranslation": true,
+        "missingFallback": true,
+        "reusedFilenameBlocked": true,
+        "noindex": true,
+        "nonversionedExcluded": true,
+        "javaScript": false
+      }
+    ]
+  }
+}

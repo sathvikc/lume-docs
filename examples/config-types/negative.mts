@@ -59,3 +59,10 @@ void wrong;
 defineConfig({inlineSemantics:'yes'});
 // @ts-expect-error collection override does not accept null
 defineConfig({collections:[{label:'One',source:'a',entry:'/a/',inlineSemantics:null}]});
+
+// @ts-expect-error topics require collections
+defineConfig({versionTopics:[['/new/','/old/']]});
+// @ts-expect-error version topics are site-level
+defineConfig({collections:[{label:'New',source:'new',entry:'/new/',versionTopics:[['/new/','/old/']]}]});
+// @ts-expect-error invalid topic route group shape
+defineConfig({collections:[{label:'New',source:'new',entry:'/new/'}],versionTopics:['/new/','/old/']});

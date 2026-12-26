@@ -8,3 +8,6 @@ void collectionConfig;
 function configFromEnvironment(siteUrl,base){return defineConfig({siteUrl,base})}
 void configFromEnvironment;
 export default defineConfig(config);
+
+const topics=defineConfig({collections:[{label:'New',source:'new',entry:'/new/'},{label:'Old',source:'old',entry:'/old/'}],versionTopics:[['/new/guide/','/old/topic/']]});
+void topics;

@@ -15,3 +15,6 @@ export default config;
 
 // @ts-expect-error inline semantics requires boolean
 defineConfig({inlineSemantics:1});
+
+// @ts-expect-error topics require collections
+defineConfig({versionTopics:[['/new/','/old/']]});

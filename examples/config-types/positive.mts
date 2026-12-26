@@ -58,7 +58,7 @@ const undefinedMulti = defineConfig({
     collections:[{label:'One',source:'one',entry:'/one/',versioned:undefined,noindex:undefined,frontmatter:undefined,search:undefined,headingIds:undefined},
         {label:'Two',source:'two',entry:'/two/'}],
     source:undefined,navigation:undefined,headingAliases:undefined,downloads:undefined,snippets:undefined,githubSource:undefined,
-    unavailableLinks:undefined,translations:undefined
+    unavailableLinks:undefined,translations:undefined,versionTopics:undefined
 });
 void [undefinedSingle,undefinedNested,undefinedMulti];
 const checked: Promise<CheckResult> = check(single);
@@ -67,3 +67,6 @@ const normalized: Promise<NormalizedConfig> = normalizeConfig();
 void [checked,built,normalized,defaultMessages.search];
 const message: MessageKey = 'search';
 void message;
+
+const topics = defineConfig({collections:[{label:'New',source:'new',entry:'/new/'},{label:'Old',source:'old',entry:'/old/'}],versionTopics:[['/new/guide/','/old/topic/']]});
+void topics;

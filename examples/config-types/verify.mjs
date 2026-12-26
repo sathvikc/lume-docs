@@ -19,7 +19,7 @@ for(const name of ['typescript','typescript54']){
     for(const ext of ['mjs','mts']){
         const file=resolve('completion.'+ext);
         for(const [fragment,expected] of [
-            ["defineConfig({|})",['title','search','theme','collections','headingAliases','inlineSemantics']],
+            ["defineConfig({|})",['title','search','theme','collections','headingAliases','inlineSemantics','versionTopics']],
             ["defineConfig({theme:{|}})",['brand','logo','pageLinks','links','sourceLink']],
             ["defineConfig({messages:{|}})",keys],
             ["defineConfig({theme:{pageLinks(page){page.|; return []}}})",['file','route','title','collection']]

@@ -5,7 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
-## 0.36.0 (development)
+## 0.37.0 (development)
+
+- Optional [version topic groups](guide/versions.md#keep-a-renamed-topic-connected) keep the version picker on the same documented topic after a source rename. Unconfigured sites remain unchanged.
+
+## 0.36.0
 
 - Opt-in bare keyboard, subscript and superscript tags preserve their meaning in ordinary Markdown without enabling arbitrary HTML. Existing sites are unchanged unless enabled.
 

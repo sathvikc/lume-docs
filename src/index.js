@@ -28,6 +28,7 @@ import { defaultMessages, normalizeMessages, messageText, messageAttribute, mess
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
+import { normalizeVersionTopics, linkVersionTopics, equivalentVersionPage } from './version-topics.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
@@ -85,11 +86,13 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
 export async function normalizeConfig(config={},cwd=process.cwd()) {
     if(config.collections===undefined){
         if(config.translations!==undefined)throw Error('translations requires collections');
+        if(config.versionTopics!==undefined)throw Error('versionTopics requires collections');
         return normalizeSingle(config,cwd);
     }
     if(config.headingAliases!==undefined)throw Error('headingAliases belongs in each collection, not the site config');
     if(config.inlineSemantics!==undefined&&typeof config.inlineSemantics!=='boolean')throw Error('inlineSemantics must be true or false');
     const translations=normalizeTranslations(config.translations);
+    const versionTopics=normalizeVersionTopics(config.versionTopics);
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.snippets!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
@@ -101,6 +104,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     // may not expose another collection's documentation as a download.
     for(const item of config.collections){
         if(item?.translations!==undefined)throw Error('translations belongs in the site config, not a collection');
+        if(item?.versionTopics!==undefined)throw Error('versionTopics belongs in the site config, not a collection');
         if(item?.sitemap!==undefined)throw Error('sitemap belongs in the site config, not a collection');
         if(item?.legacySpa!==undefined)throw Error('legacySpa belongs in the site config, not a collection');
         if(!item||typeof item.label!=='string'||!item.label.trim()||labels.has(item.label)||typeof item.source!=='string'||typeof item.entry!=='string'||
@@ -121,7 +125,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
     }
     const site=normalizeSiteOptions({entry:config.entry??collections[0].entry,redirects:config.redirects,legacySpa:config.legacySpa});
     if(!collections.some(collection=>collection.entry===site.entry))throw Error('Site entry must be a collection entry');
-    return {...collections[0],...site,collections,translations};
+    return {...collections[0],...site,collections,translations,versionTopics};
 }
 const textOf = n => n.type==='text'?n.value:(n.children??[]).map(textOf).join('');
 const routeOf = f => {
@@ -170,7 +174,7 @@ function layout(c,page,pages,collections,legacyScript) {
     const disclosureGroup=compactLanguages?' name="lume-header-navigation"':'';
     const versionGroups=collections.filter(group=>group.c.versioned!==false&&(!c.languageSwitching||group.c.lang===c.lang));
     const versions=c.versioned!==false&&versionGroups.length>1?`<nav ${versionName.name} class="versions${compactLanguages?' language-coexist':''}">${versionName.node}<details${disclosureGroup}><summary>${esc(c.label)}</summary><ul>${versionGroups.map(group=>{
-        const equivalent=group.sourceMap.get('/'+page.file);
+        const equivalent=equivalentVersionPage(page,group);
         const target=equivalent?.route??group.c.entry;
         const suffixAttr=messageAttribute(group.c,'introduction'),suffixText=messageText(group.c,'introduction');
         const suffix=equivalent?'':suffixAttr?` <span${suffixAttr}>${suffixText}</span>`:' '+suffixText;
@@ -381,6 +385,7 @@ async function prepare(config,cwd) {
         collections.push(group);
     }
     linkTranslations(c.translations,collections);
+    linkVersionTopics(c.versionTopics,collections);
     const themeAssets=new Map();
     for(const {c:collection} of collections){
         checkThemeTargets(collection.theme.links,allRoutes);

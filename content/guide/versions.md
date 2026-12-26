@@ -30,7 +30,7 @@ export default {
 
 Each directory needs an `index.md` or an explicitly mapped entry page. Put documentation for each version in its directory; relative links stay in that version. A site route beginning with `/` can point across collections if the target exists.
 
-The version picker links to the equivalent source file in another version, or to that version's introduction if missing. It works without JavaScript. The list opens in the page so it does not cover links or keyboard focus. Use Enter or Space on the version summary to open or close it. Search is scoped to the current collection.
+By default, the version picker links to the equivalent source file in another version, or to that version's introduction if missing. It works without JavaScript. The list opens in the page so it does not cover links or keyboard focus. Use Enter or Space on the version summary to open or close it. Search is scoped to the current collection.
 
 ## Promote a release without losing bookmarks
 
@@ -72,14 +72,24 @@ cannot reserve a route that a future collection uses as a real page.
 
 A directory redirect forwards incoming fragments with JavaScript enabled.
 Without it, the redirect page offers a link and a meta refresh to the new
-page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect also does not change version-picker matching: renamed
-source files still use the target collection's introduction unless their
-source filenames match.
+page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect does not change version-picker matching. To keep readers on a renamed topic across versions, add an explicit correspondence.
 
 The [Lume.js release-promotion verifier](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/lume-js-docs/verify-promotion.mjs)
 reproduces an actual v2.7-to-v2.8 transition with 47 retired preview pages.
 It demonstrates an opt-in release workflow with the existing configuration,
 not an automatic release or source rewrite.
+
+## Keep a renamed topic connected
+
+When the same topic has a different source file path in another version, list its generated page routes together in `versionTopics`:
+
+```js
+versionTopics: [
+  ['/docs/api/addons/isReactive/', '/docs/2.2/api/core/isReactive/']
+]
+```
+
+Use exact routes without the deployment base, one page per versioned collection and one language per group. List every version that should keep this topic connected. A missing group member still links to that version's introduction; other ungrouped topics continue to match source filenames unless that would enter an explicitly grouped topic. Redirects, search pages and title guessing are not used. Without this option, the version picker is unchanged.
 
 ## Site-wide pages
 
