@@ -11,7 +11,7 @@ import { refreshPage,revisionHeader } from './preview-refresh.js';
 import { previewRevision,readWatched } from './preview-files.js';
 const cwd=process.cwd();
 const command=process.argv[2];
-const help='Usage: lume-docs init | build | check | inspect [source] [--json] | preview [port] [--watch]';
+const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch]';
 async function config(){try{await lstat(path.join(cwd,'lume.config.mjs'));}catch(e){if(e.code==='ENOENT')return {};throw e;}return (await import(pathToFileURL(path.join(cwd,'lume.config.mjs')))).default;}
 async function init(){
     const entries=[['lume.config.mjs',"/** @type {import('lume-docs').Config} */\nconst config = { title: 'My project', source: 'docs', base: '/' };\nexport default config;\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
@@ -70,7 +70,13 @@ async function preview(c,port,watch=false){
 try{
     if(command==='--version')console.log(JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
     else if(command==='init')await init();
-    else if(command==='build'||command==='check'){const r=await (command==='build'?build:check)(await config(),cwd);console.log(command+': '+r.pages+' pages, '+r.assets+' assets');for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');}
+    else if(command==='build'||command==='check'){
+        const args=process.argv.slice(3),allLinks=args.includes('--all-links');
+        if(allLinks&&(command!=='check'||args.length!==1))throw Error(help);
+        const raw=await config(),r=command==='build'?await build(raw,cwd):await check(raw,cwd,allLinks?{allLinks:true}:undefined);
+        console.log(command+': '+r.pages+' pages, '+r.assets+' assets');
+        for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');
+    }
     else if(command==='inspect'){
         const args=process.argv.slice(3),sources=args.filter(arg=>arg!=='--json');
         if(sources.length>1||sources.some(arg=>arg.startsWith('-'))||args.filter(arg=>arg==='--json').length>1)throw Error(help);

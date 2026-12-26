@@ -1,5 +1,5 @@
 // @ts-check
-import {defineConfig} from 'lume-docs';
+import {defineConfig,check} from 'lume-docs';
 // @ts-expect-error misspelled nested option
 defineConfig({theme:{brand:'Example',brnad:'Typo'}});
 // @ts-expect-error invalid callback result
@@ -18,3 +18,6 @@ defineConfig({inlineSemantics:1});
 
 // @ts-expect-error topics require collections
 defineConfig({versionTopics:[['/new/','/old/']]});
+
+// @ts-expect-error invalid check option value
+check({},undefined,{allLinks:1});

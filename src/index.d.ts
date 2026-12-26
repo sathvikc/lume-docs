@@ -171,6 +171,10 @@ export interface UsedUnavailableLink extends UnavailableLink {
     collection: string | undefined;
     commit: string;
 }
+export interface CheckOptions {
+    /** Report up to 100 independent link/image errors after prerequisites pass. */
+    allLinks?: boolean | undefined;
+}
 export interface CheckResult {
     pages: number;
     assets: number;
@@ -206,7 +210,7 @@ export interface NormalizedConfig {
 
 /** Returns its argument unchanged; validation is done by check/build. */
 export function defineConfig(config: Config): Config;
-export function check(config?: Config, cwd?: string): Promise<CheckResult>;
+export function check(config?: Config, cwd?: string, options?: CheckOptions): Promise<CheckResult>;
 export function build(config?: Config, cwd?: string): Promise<BuildResult>;
 /** Resolves paths and options for integrations; no content or link validation. */
 export function normalizeConfig(config?: Config, cwd?: string): Promise<NormalizedConfig>;

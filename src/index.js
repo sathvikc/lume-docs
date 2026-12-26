@@ -29,6 +29,7 @@ export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
 import { normalizeVersionTopics, linkVersionTopics, equivalentVersionPage } from './version-topics.js';
+import { linkDiagnostic,isLinkDiagnostic,checkDiagnostics } from './link-diagnostics.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
@@ -305,69 +306,82 @@ function brokenLink(c,page,node,value,reason){
     const location=pos&&Number.isInteger(pos.line)&&Number.isInteger(pos.column)
         ? ':'+(pos.line+page.sourceLineOffset)+':'+pos.column
         : node.data?.sourceField?' (frontmatter '+node.data.sourceField+')':' (generated link; no source position)';
-    return Error('Broken or unsafe URL in '+(c.label?logText(c.label)+' ':'')+page.file+location+': '+diagnosticDestination(value)+' ('+reason+')');
+    return linkDiagnostic('Broken or unsafe URL in '+(c.label?logText(c.label)+' ':'')+page.file+location+': '+diagnosticDestination(value)+' ('+reason+')');
 }
-function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes){
-    const origin='https://docs.invalid';
-    const used=new Set();
+function validateLinkPrerequisites({c,assets,sourceMap},allRoutes){
     for(const [file,route] of c.githubSource?.localRoutes??[]){
         if(sourceMap.has('/'+file)||assets.has('/'+file)||!allRoutes.has(route))throw Error('Invalid githubSource localRoutes target: '+file+' → '+route);
     }
+}
+function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes,diagnostics){
+    const origin='https://docs.invalid';
+    const used=new Set();
+    if(!diagnostics)validateLinkPrerequisites({c,assets,sourceMap},allRoutes);
     for(const page of pages)visit(page.tree,'element',node=>{
-        const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
-        const prop=image?'src':'href', value=node.properties[prop];
-        const fail=reason=>{throw brokenLink(c,page,node,value,reason);};
-        const unavailable=reason=>{
-            const key=page.file+'\0'+value;
-            if(image||!c.unavailableLinks.has(key))fail(reason);
-            used.add(key);
-            node.tagName='span';node.properties={className:['unavailable-link']};
-            node.children.push({type:'text',value:' (not available in this version)'});
-        };
-        if(typeof value!=='string'||!value)fail('missing URL or removed by sanitizer');
-        if(/[\\\u0000-\u0020]/.test(value))fail('invalid URL syntax');
-        if(value.startsWith('//'))fail('protocol-relative URLs are not supported');
-        // GFM uses percent-encoded labels as literal IDs. Both ends are
-        // generated on this page and retain the sanitizer prefix even when
-        // an authored GitHub heading happens to match the unprefixed ID.
-        if(node.properties.dataFootnoteRef!==undefined||node.properties.dataFootnoteBackref!==undefined){
-            const id='user-content-'+value.slice(1);
-            if(!value.startsWith('#')||!page.ids.has(id))fail('generated footnote target not found');
-            node.properties.href=href(c.base,page.route)+'#'+encodeURIComponent(id);
-            return;
+        try{
+            const image=node.tagName==='img';if(!image&&node.tagName!=='a')return;
+            const prop=image?'src':'href', value=node.properties[prop];
+            const fail=reason=>{throw brokenLink(c,page,node,value,reason);};
+            const unavailable=reason=>{
+                const key=page.file+'\0'+value;
+                if(image||!c.unavailableLinks.has(key))fail(reason);
+                used.add(key);
+                node.tagName='span';node.properties={className:['unavailable-link']};
+                node.children.push({type:'text',value:' (not available in this version)'});
+            };
+            if(typeof value!=='string'||!value)fail('missing URL or removed by sanitizer');
+            if(/[\\\u0000-\u0020]/.test(value))fail('invalid URL syntax');
+            if(value.startsWith('//'))fail('protocol-relative URLs are not supported');
+            // GFM uses percent-encoded labels as literal IDs. Both ends are
+            // generated on this page and retain the sanitizer prefix even when
+            // an authored GitHub heading happens to match the unprefixed ID.
+            if(node.properties.dataFootnoteRef!==undefined||node.properties.dataFootnoteBackref!==undefined){
+                const id='user-content-'+value.slice(1);
+                if(!value.startsWith('#')||!page.ids.has(id))fail('generated footnote target not found');
+                node.properties.href=href(c.base,page.route)+'#'+encodeURIComponent(id);
+                return;
+            }
+            let pathname,fragment;
+            if(/^[a-z][a-z\d+.-]*:/i.test(value)){
+                if(image)fail('external images are not supported');
+                let u;try{u=new URL(value);}catch{fail('invalid external URL');}
+                if(!((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'))fail('unsupported or malformed external URL');
+                try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid pinned source path or fragment');}
+                if(!pathname){node.properties[prop]=u.href;return;}
+            } else {
+                if(climbsAboveSource(page.file,value))fail('path climbs above the source directory');
+                let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail('invalid local URL');}
+                if(u.origin!==origin)fail('expected a local URL');
+                if(u.search)fail('query strings are not supported in local links');
+                if(/%2f|%5c/i.test(u.pathname))fail('encoded path separators are not supported');
+                try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid path or fragment encoding');}
+            }
+            const sourceRoute=c.githubSource?.localRoutes.get(pathname.slice(1));
+            const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined)||allRoutes.get(sourceRoute);
+            if(image){
+                if(!assets.has(pathname))fail('image target not found');
+                if(!imageTypes.test(pathname))fail('unsupported image type');
+                if(fragment)fail('image fragments are not supported');
+                node.properties[prop]=href(c.base,assets.get(pathname).route);return;
+            }
+            if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable('heading fragment not found in target page');return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
+            if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}
+            if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
+            unavailable(assets.has(pathname)&&fragment?'asset fragments are not supported':'page or asset target not found');
+        }catch(error){
+            if(!diagnostics||!isLinkDiagnostic(error))throw error;
+            diagnostics.add(error);
         }
-        let pathname,fragment;
-        if(/^[a-z][a-z\d+.-]*:/i.test(value)){
-            if(image)fail('external images are not supported');
-            let u;try{u=new URL(value);}catch{fail('invalid external URL');}
-            if(!((/^https?:\/\/[^/?#]/i.test(value)&&['https:','http:'].includes(u.protocol)&&u.hostname)||u.protocol==='mailto:'))fail('unsupported or malformed external URL');
-            try{pathname=githubPath(c.githubSource,u);if(pathname)fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid pinned source path or fragment');}
-            if(!pathname){node.properties[prop]=u.href;return;}
-        } else {
-            if(climbsAboveSource(page.file,value))fail('path climbs above the source directory');
-            let u;try{u=new URL(value,origin+'/'+page.file);}catch{fail('invalid local URL');}
-            if(u.origin!==origin)fail('expected a local URL');
-            if(u.search)fail('query strings are not supported in local links');
-            if(/%2f|%5c/i.test(u.pathname))fail('encoded path separators are not supported');
-            try{pathname=decodeURIComponent(u.pathname);fragment=decodeURIComponent(u.hash.slice(1));}catch{fail('invalid path or fragment encoding');}
-        }
-        const sourceRoute=c.githubSource?.localRoutes.get(pathname.slice(1));
-        const dest=sourceMap.get(pathname)||routes.get(pathname)||(value.startsWith('/')?allRoutes.get(pathname):undefined)||allRoutes.get(sourceRoute);
-        if(image){
-            if(!assets.has(pathname))fail('image target not found');
-            if(!imageTypes.test(pathname))fail('unsupported image type');
-            if(fragment)fail('image fragments are not supported');
-            node.properties[prop]=href(c.base,assets.get(pathname).route);return;
-        }
-        if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable('heading fragment not found in target page');return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
-        if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}
-        if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
-        unavailable(assets.has(pathname)&&fragment?'asset fragments are not supported':'page or asset target not found');
     });
-    for(const key of c.unavailableLinks.keys())if(!used.has(key))throw Error('Unused unavailable link: '+c.unavailableLinks.get(key).href);
+    for(const key of c.unavailableLinks.keys())if(!used.has(key)){
+        const value=c.unavailableLinks.get(key).href;
+        const error=Error('Unused unavailable link: '+(diagnostics?diagnosticDestination(value):value));
+        if(!diagnostics)throw error;
+        diagnostics.defer(error);
+    }
     return [...used].map(key=>({collection:c.label,commit:c.githubSource.commit,...c.unavailableLinks.get(key)}));
 }
-async function prepare(config,cwd) {
+async function prepare(config,cwd,diagnostics) {
     const c=await normalizeConfig(config,cwd);
     const names=new Set(), allRoutes=new Map(), collections=[];
     const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
@@ -393,7 +407,10 @@ async function prepare(config,cwd) {
             if(!themeAssets.has(asset.route)){reserve(asset.route.slice(1));themeAssets.set(asset.route,asset);}
         }
     }
-    const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes));
+    // Finish all graph prerequisites before the opt-in link-only pass.
+    if(diagnostics)for(const group of collections)validateLinkPrerequisites(group,allRoutes);
+    const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes,diagnostics));
+    diagnostics?.finish();
     const searches=[];
     for(const group of collections)if(group.c.search){
         const route=searchRoute(group.c);
@@ -449,8 +466,8 @@ function notFoundPage(c){
         body:'<main><h1'+attr('pageNotFound')+'>'+title+'</h1>'+anchor(c.entry,messageText(locale,'back'),attr('back'))+search+choices+'</main>'
     });
 }
-export async function check(config={},cwd=process.cwd()) {
-    const {pages,assets,unavailableLinks,themeAssets}=await prepare(config,cwd);
+export async function check(config={},cwd=process.cwd(),options) {
+    const {pages,assets,unavailableLinks,themeAssets}=await prepare(config,cwd,checkDiagnostics(options));
     return {pages:pages.length,assets:assets.length+themeAssets.size,...(unavailableLinks.length?{unavailableLinks}:{})};
 }
 export async function build(config={},cwd=process.cwd()) {

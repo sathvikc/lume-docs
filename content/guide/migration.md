@@ -14,7 +14,7 @@ npx lume-docs inspect docs --json
 
 Use the actual source path, relative to the project. The report flags unsupported files, metadata, HTML, directives and links. It never executes config or fetches URLs.
 
-Adapt the files and config, then run `check`. A clean inventory alone does not prove compatibility.
+Adapt the files and config, then run `check`. For many broken links, run `npx lume-docs check --all-links` to repair them together. A clean inventory alone does not prove compatibility.
 
 ## Supported formats
 

@@ -10,6 +10,7 @@ Run commands in the project directory containing your documentation configuratio
 | `npx lume-docs --version` | Prints the installed package version. |
 | `npx lume-docs init` | Creates a minimal config and Markdown homepage. Refuses overwrite. |
 | `npx lume-docs check` | Validates the site without writing output files. |
+| `npx lume-docs check --all-links` | Report up to 100 link and image problems in one check. |
 | `npx lume-docs build` | Builds and replaces generator-owned output. |
 | `npx lume-docs inspect [source] [--json]` | Reports migration hints without running config or writing files. |
 | `npx lume-docs preview [port] [--watch]` | Serves the last build, or builds, watches and refreshes open reading pages on loopback. |
@@ -33,7 +34,7 @@ Broken or unsafe URL in guide/setup.md:24:8: usage.md#old (heading fragment not 
 
 Versioned sites include the collection label. Reference-style links point to the usage, not their definition. Generated landing-page links identify the frontmatter field instead of guessing a line. Query values and destinations resembling user info are omitted from errors.
 
-Fix the first reported error and run check again. External URLs are not fetched. A failed build or watched rebuild leaves the last valid site intact.
+By default, check stops at the first error. For a migration with multiple broken links, run `npx lume-docs check --all-links` to report up to 100 independent link and image problems, then fix them together. Invalid configuration, unsafe source paths or failed parsing still stop the check first; other validation does not continue past collected errors. External URLs are not fetched. A failed build or watched rebuild leaves the last valid site intact.
 
 ## Preview and output ownership
 

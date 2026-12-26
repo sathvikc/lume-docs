@@ -38,6 +38,8 @@ Optional configuration fields accept explicit undefined where the runtime accept
 
 Asynchronously validates configuration, source content, routes, links, references and generated options. It returns a result with `pages` and `assets` counts (and `unavailableLinks` if explicit pinned exceptions were used). It does not write generated output.
 
+For multiple broken links, use `await check(config, root, { allLinks: true })`. It rejects with an `AggregateError` containing the collected link/image errors (up to 100). Other prerequisite failures still reject immediately; the normal success result is unchanged.
+
 ## build(config, cwd)
 
 Asynchronously validates and generates the site, returning `pages`, `assets` and the resolved `outDir` (plus used unavailable link exceptions, if any).

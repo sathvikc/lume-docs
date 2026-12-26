@@ -1,5 +1,5 @@
 import {build, check, defineConfig, defaultMessages, normalizeConfig} from 'lume-docs';
-import type {Config, CollectionConfig, ThemeLink, PageContext, CheckResult, BuildResult, NormalizedConfig, MessageKey} from 'lume-docs';
+import type {Config, CollectionConfig, ThemeLink, PageContext, CheckResult, CheckOptions, BuildResult, NormalizedConfig, MessageKey} from 'lume-docs';
 
 const demo = {title:'Example',markup:'<p>Example</p>',stylesheet:'p{color:green}',script:'document.title="Example"'};
 const common = {
@@ -70,3 +70,7 @@ void message;
 
 const topics = defineConfig({collections:[{label:'New',source:'new',entry:'/new/'},{label:'Old',source:'old',entry:'/old/'}],versionTopics:[['/new/guide/','/old/topic/']]});
 void topics;
+
+const checkOptions: CheckOptions = {allLinks:true};
+const grouped: Promise<CheckResult> = check(single,undefined,checkOptions);
+void grouped;

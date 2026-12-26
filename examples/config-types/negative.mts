@@ -1,4 +1,4 @@
-import {defineConfig, defaultMessages} from 'lume-docs';
+import {defineConfig, defaultMessages, check} from 'lume-docs';
 import type {Config} from 'lume-docs';
 
 // @ts-expect-error misspelled top-level key
@@ -66,3 +66,8 @@ defineConfig({versionTopics:[['/new/','/old/']]});
 defineConfig({collections:[{label:'New',source:'new',entry:'/new/',versionTopics:[['/new/','/old/']]}]});
 // @ts-expect-error invalid topic route group shape
 defineConfig({collections:[{label:'New',source:'new',entry:'/new/'}],versionTopics:['/new/','/old/']});
+
+// @ts-expect-error grouped links are a check invocation option, not site config
+defineConfig({allLinks:true});
+// @ts-expect-error invalid check option value
+check({},undefined,{allLinks:'yes'});

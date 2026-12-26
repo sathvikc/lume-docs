@@ -5,7 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
-## 0.37.0 (development)
+## 0.38.0 (development)
+
+- `check --all-links` reports multiple broken or unsafe links in one read-only pass. The default check and build still stop at the first error.
+
+## 0.37.0
 
 - Optional [version topic groups](guide/versions.md#keep-a-renamed-topic-connected) keep the version picker on the same documented topic after a source rename. Unconfigured sites remain unchanged.
 

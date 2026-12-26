@@ -1,0 +1,226 @@
+{
+  "source": "d03d08b05336e83635b9eafefc8f39daddde182f",
+  "license": "MIT",
+  "actualPages": 403,
+  "versions": 10,
+  "baseline": [
+    {
+      "base": "/",
+      "mode": "baseline",
+      "controlledFailures": 8,
+      "failedChecks": 8,
+      "checksIncludingFinalSuccess": 9,
+      "order": [
+        {
+          "id": "frontmatter-link",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/README.md (frontmatter hero.actions[0].link): diagnostic-frontmatter-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-page",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/installation.md:3:1: diagnostic-page-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-image",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/security.md:3:1: diagnostic-image-missing.png (image target not found)"
+        },
+        {
+          "id": "missing-fragment",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/faq.md:3:1: installation.md#diagnostic-missing-heading (heading fragment not found in target page)"
+        },
+        {
+          "id": "external-image",
+          "message": "Broken or unsafe URL in 2.6.2 docs/guides/forms.md:3:1: (destination with @ omitted) (external images are not supported)"
+        },
+        {
+          "id": "query",
+          "message": "Broken or unsafe URL in 2.3.1 docs/guides/installation.md:3:1: installation.md?[query omitted]#installation (query strings are not supported in local links)"
+        },
+        {
+          "id": "reference",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/quick-start.md:3:1: diagnostic-reference-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "unsafe",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/faq.md:3:1: (URL unavailable) (missing URL or removed by sanitizer)"
+        }
+      ],
+      "declaredUnavailable": [
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+      ],
+      "files": 456,
+      "outputUnchanged": true,
+      "sourceRestored": true
+    },
+    {
+      "base": "/lume-js/",
+      "mode": "baseline",
+      "controlledFailures": 8,
+      "failedChecks": 8,
+      "checksIncludingFinalSuccess": 9,
+      "order": [
+        {
+          "id": "frontmatter-link",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/README.md (frontmatter hero.actions[0].link): diagnostic-frontmatter-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-page",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/installation.md:3:1: diagnostic-page-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-image",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/security.md:3:1: diagnostic-image-missing.png (image target not found)"
+        },
+        {
+          "id": "missing-fragment",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/faq.md:3:1: installation.md#diagnostic-missing-heading (heading fragment not found in target page)"
+        },
+        {
+          "id": "external-image",
+          "message": "Broken or unsafe URL in 2.6.2 docs/guides/forms.md:3:1: (destination with @ omitted) (external images are not supported)"
+        },
+        {
+          "id": "query",
+          "message": "Broken or unsafe URL in 2.3.1 docs/guides/installation.md:3:1: installation.md?[query omitted]#installation (query strings are not supported in local links)"
+        },
+        {
+          "id": "reference",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/quick-start.md:3:1: diagnostic-reference-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "unsafe",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/faq.md:3:1: (URL unavailable) (missing URL or removed by sanitizer)"
+        }
+      ],
+      "declaredUnavailable": [
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+      ],
+      "files": 456,
+      "outputUnchanged": true,
+      "sourceRestored": true
+    }
+  ],
+  "candidate": [
+    {
+      "base": "/",
+      "mode": "candidate",
+      "controlledFailures": 8,
+      "failedChecks": 1,
+      "checksIncludingFinalSuccess": 2,
+      "order": [
+        {
+          "id": "frontmatter-link",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/README.md (frontmatter hero.actions[0].link): diagnostic-frontmatter-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-page",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/installation.md:3:1: diagnostic-page-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-image",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/security.md:3:1: diagnostic-image-missing.png (image target not found)"
+        },
+        {
+          "id": "missing-fragment",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/faq.md:3:1: installation.md#diagnostic-missing-heading (heading fragment not found in target page)"
+        },
+        {
+          "id": "external-image",
+          "message": "Broken or unsafe URL in 2.6.2 docs/guides/forms.md:3:1: (destination with @ omitted) (external images are not supported)"
+        },
+        {
+          "id": "query",
+          "message": "Broken or unsafe URL in 2.3.1 docs/guides/installation.md:3:1: installation.md?[query omitted]#installation (query strings are not supported in local links)"
+        },
+        {
+          "id": "reference",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/quick-start.md:3:1: diagnostic-reference-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "unsafe",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/faq.md:3:1: (URL unavailable) (missing URL or removed by sanitizer)"
+        }
+      ],
+      "declaredUnavailable": [
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+      ],
+      "files": 456,
+      "outputUnchanged": true,
+      "sourceRestored": true,
+      "malformedPrerequisiteStopped": true,
+      "unsafeSymlinkStopped": true,
+      "buildFirstErrorOnly": true
+    },
+    {
+      "base": "/lume-js/",
+      "mode": "candidate",
+      "controlledFailures": 8,
+      "failedChecks": 1,
+      "checksIncludingFinalSuccess": 2,
+      "order": [
+        {
+          "id": "frontmatter-link",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/README.md (frontmatter hero.actions[0].link): diagnostic-frontmatter-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-page",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/installation.md:3:1: diagnostic-page-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "missing-image",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/security.md:3:1: diagnostic-image-missing.png (image target not found)"
+        },
+        {
+          "id": "missing-fragment",
+          "message": "Broken or unsafe URL in 2.7.0 (latest) docs/guides/faq.md:3:1: installation.md#diagnostic-missing-heading (heading fragment not found in target page)"
+        },
+        {
+          "id": "external-image",
+          "message": "Broken or unsafe URL in 2.6.2 docs/guides/forms.md:3:1: (destination with @ omitted) (external images are not supported)"
+        },
+        {
+          "id": "query",
+          "message": "Broken or unsafe URL in 2.3.1 docs/guides/installation.md:3:1: installation.md?[query omitted]#installation (query strings are not supported in local links)"
+        },
+        {
+          "id": "reference",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/quick-start.md:3:1: diagnostic-reference-missing.md (page or asset target not found)"
+        },
+        {
+          "id": "unsafe",
+          "message": "Broken or unsafe URL in 2.2.1 docs/guides/faq.md:3:1: (URL unavailable) (missing URL or removed by sanitizer)"
+        }
+      ],
+      "declaredUnavailable": [
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)",
+        "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+      ],
+      "files": 456,
+      "outputUnchanged": true,
+      "sourceRestored": true,
+      "malformedPrerequisiteStopped": true,
+      "unsafeSymlinkStopped": true,
+      "buildFirstErrorOnly": true
+    }
+  ],
+  "ordinaryStaticParity": [
+    {
+      "base": "/",
+      "files": 456,
+      "manifestSHA256": "03fd0818a78c505b60415395117d7552e6ddb01d697a4971f0a3ca4864474059",
+      "changedFiles": 0
+    },
+    {
+      "base": "/lume-js/",
+      "files": 456,
+      "manifestSHA256": "56fc40bfaf4fd7d7f03d6239d9ece9947fddff6ef1530409a9922875f2aaec2a",
+      "changedFiles": 0
+    }
+  ]
+}
