@@ -1,0 +1,238 @@
+[
+  {
+    "case": {
+      "base": "/",
+      "mode": "root-title",
+      "dir": "root-title",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "baseline": {
+      "files": 982,
+      "total": {
+        "raw": 64322441,
+        "gzip": 15951418,
+        "br": 15837589
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 982,
+      "total": {
+        "raw": 64312260,
+        "gzip": 15948088,
+        "br": 15834155
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/project/",
+      "mode": "project-title",
+      "dir": "project-title",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "baseline": {
+      "files": 982,
+      "total": {
+        "raw": 68232313,
+        "gzip": 16021332,
+        "br": 15894013
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 982,
+      "total": {
+        "raw": 68222132,
+        "gzip": 16018002,
+        "br": 15890579
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "root-body-guides",
+      "dir": "root-body-guides",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "baseline": {
+      "files": 125,
+      "total": {
+        "raw": 5141713,
+        "gzip": 1525462,
+        "br": 1496415
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    "candidate": {
+      "files": 125,
+      "total": {
+        "raw": 5131532,
+        "gzip": 1522132,
+        "br": 1492982
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/project/",
+      "mode": "project-body-words-guides",
+      "dir": "project-body-words-guides",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "baseline": {
+      "files": 125,
+      "total": {
+        "raw": 5211126,
+        "gzip": 1527726,
+        "br": 1498265
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        }
+      }
+    },
+    "candidate": {
+      "files": 125,
+      "total": {
+        "raw": 5200945,
+        "gzip": 1524397,
+        "br": 1494833
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8621,
+          "gzip": 3245,
+          "br": 3290,
+          "sha": "99cbb353fe73cd31fe9b7d8d7484108f43e89a67ec9beab47224cc7900a687d4"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js"
+    ]
+  }
+]

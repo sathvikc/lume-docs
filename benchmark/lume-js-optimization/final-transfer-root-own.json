@@ -1,0 +1,383 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/",
+    "mode": "own",
+    "dir": "root-own"
+  },
+  "kind": "transfer",
+  "rows": [
+    {
+      "version": "baseline",
+      "encoding": "identity",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 36040,
+          "encodedBodySize": 35740,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 33.5,
+          "duration": 137.79999999981374,
+          "responseEnd": 7.7000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 8063,
+            "encodedBodySize": 7763,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 3732,
+            "encodedBodySize": 3432,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 35740,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 31.799999999813735,
+          "duration": 66.79999999981374,
+          "responseEnd": 1.099999999627471
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7763,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 3432,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "identity",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 22994,
+          "encodedBodySize": 22694,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 29.5,
+          "duration": 78,
+          "responseEnd": 3.400000000372529
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 8063,
+            "encodedBodySize": 7763,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 3732,
+            "encodedBodySize": 3432,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 22694,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 21.200000000186265,
+          "duration": 31.59999999962747,
+          "responseEnd": 3.2000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7763,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 3432,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "encoding": "gzip",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 12146,
+          "encodedBodySize": 11846,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 21.800000000745058,
+          "duration": 58.30000000074506,
+          "responseEnd": 5.400000000372529
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2875,
+            "encodedBodySize": 2575,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 1516,
+            "encodedBodySize": 1216,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 11846,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 15.199999999254942,
+          "duration": 31.299999999813735,
+          "responseEnd": 1
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2575,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 1216,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "gzip",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 8572,
+          "encodedBodySize": 8272,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 20.699999999254942,
+          "duration": 57.19999999925494,
+          "responseEnd": 6.199999999254942
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2875,
+            "encodedBodySize": 2575,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 1516,
+            "encodedBodySize": 1216,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 8272,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 11.200000000186265,
+          "duration": 18.90000000037253,
+          "responseEnd": 1.2000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2575,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 1216,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "encoding": "br",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 12350,
+          "encodedBodySize": 12050,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 26.399999999441206,
+          "duration": 71.5,
+          "responseEnd": 4.2999999998137355
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2866,
+            "encodedBodySize": 2566,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 1486,
+            "encodedBodySize": 1186,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 12050,
+          "decodedBodySize": 35740,
+          "domContentLoadedEventEnd": 13.5,
+          "duration": 25.700000000186265,
+          "responseEnd": 1
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2566,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 1186,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "br",
+      "mode": "own",
+      "route": "examples/counter/",
+      "warmRoute": "examples/counter/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 8615,
+          "encodedBodySize": 8315,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 17.800000000745058,
+          "duration": 56.30000000074506,
+          "responseEnd": 5.300000000745058
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2866,
+            "encodedBodySize": 2566,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 1486,
+            "encodedBodySize": 1186,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 0,
+          "encodedBodySize": 8315,
+          "decodedBodySize": 22694,
+          "domContentLoadedEventEnd": 20.200000000186265,
+          "duration": 40.299999999813735,
+          "responseEnd": 2.7000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2566,
+            "decodedBodySize": 7763
+          },
+          {
+            "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 1186,
+            "decodedBodySize": 3432
+          }
+        ]
+      },
+      "consoleMessages": []
+    }
+  ]
+}

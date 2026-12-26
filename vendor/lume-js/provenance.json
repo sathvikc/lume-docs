@@ -7,6 +7,21 @@
   "tarballSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429",
   "sha256": {
     "LICENSE": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
-    "lume.global.js": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+    "lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+  },
+  "upstreamGlobalSha256": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85",
+  "build": {
+    "esbuild": "0.27.0",
+    "recipe": "scripts/build-lume-ui.mjs",
+    "source": "source modules from verified npm tarball",
+    "exports": [
+      "state",
+      "batch",
+      "bindDom",
+      "repeat",
+      "watch",
+      "on",
+      "stringAttr"
+    ]
   }
 }

@@ -1,0 +1,193 @@
+{
+  "browser": "156.0.8078.4",
+  "results": [
+    {
+      "base": "/",
+      "mode": "clipboard",
+      "version": "baseline",
+      "checks": [
+        {
+          "width": 320,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "width": 1280,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "race": true,
+          "untrustedRefused": true,
+          "hiddenResultSuppressed": true,
+          "missingVisibilityFallback": true,
+          "runtimeFailureFallback": false
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/",
+      "mode": "clipboard",
+      "version": "candidate",
+      "checks": [
+        {
+          "width": 320,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "width": 1280,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "race": true,
+          "untrustedRefused": true,
+          "hiddenResultSuppressed": true,
+          "missingVisibilityFallback": true,
+          "runtimeFailureFallback": true
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/lume-js/",
+      "mode": "clipboard",
+      "version": "baseline",
+      "checks": [
+        {
+          "width": 320,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "width": 1280,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "race": true,
+          "untrustedRefused": true,
+          "hiddenResultSuppressed": true,
+          "missingVisibilityFallback": true,
+          "runtimeFailureFallback": false
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/lume-js/",
+      "mode": "clipboard",
+      "version": "candidate",
+      "checks": [
+        {
+          "width": 320,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "width": 1280,
+          "nativeClipboard": true,
+          "hiddenDisclosure": true,
+          "keyboard": true
+        },
+        {
+          "race": true,
+          "untrustedRefused": true,
+          "hiddenResultSuppressed": true,
+          "missingVisibilityFallback": true,
+          "runtimeFailureFallback": true
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/",
+      "mode": "own",
+      "version": "baseline",
+      "checks": [
+        {
+          "width": 320,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        },
+        {
+          "width": 1280,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/",
+      "mode": "own",
+      "version": "candidate",
+      "checks": [
+        {
+          "width": 320,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        },
+        {
+          "width": 1280,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/lume-docs/",
+      "mode": "own",
+      "version": "baseline",
+      "checks": [
+        {
+          "width": 320,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        },
+        {
+          "width": 1280,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        }
+      ],
+      "noJS": true
+    },
+    {
+      "base": "/lume-docs/",
+      "mode": "own",
+      "version": "candidate",
+      "checks": [
+        {
+          "width": 320,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        },
+        {
+          "width": 1280,
+          "counter": true,
+          "keyboard": true,
+          "cspFetchDenied": true
+        }
+      ],
+      "noJS": true
+    }
+  ]
+}

@@ -1,0 +1,2381 @@
+{
+  "browser": "156.0.8078.4",
+  "rows": [
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 857016,
+          "decodedBodySize": 857016,
+          "transferSize": 857316
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509,
+            "transferSize": 4809
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 796856,
+          "decodedBodySize": 796856,
+          "transferSize": 797156
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 857152,
+          "decodedBodySize": 857152,
+          "transferSize": 857452
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 23539
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385,
+            "transferSize": 8685
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 796992,
+          "decodedBodySize": 796992,
+          "transferSize": 797292
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 857152,
+          "decodedBodySize": 857152,
+          "transferSize": 857452
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 13120
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 8623,
+            "decodedBodySize": 8623,
+            "transferSize": 8923
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 796992,
+          "decodedBodySize": 796992,
+          "transferSize": 797292
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 8623,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 101790,
+          "decodedBodySize": 857016,
+          "transferSize": 102090
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 1777,
+            "decodedBodySize": 4509,
+            "transferSize": 2077
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 95534,
+          "decodedBodySize": 796856,
+          "transferSize": 95834
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 1777,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 101828,
+          "decodedBodySize": 857152,
+          "transferSize": 102128
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 8998
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3163,
+            "decodedBodySize": 8385,
+            "transferSize": 3463
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 95582,
+          "decodedBodySize": 796992,
+          "transferSize": 95882
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3163,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 101828,
+          "decodedBodySize": 857152,
+          "transferSize": 102128
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 5589
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3242,
+            "decodedBodySize": 8623,
+            "transferSize": 3542
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 95582,
+          "decodedBodySize": 796992,
+          "transferSize": 95882
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3242,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 97384,
+          "decodedBodySize": 857016,
+          "transferSize": 97684
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 1733,
+            "decodedBodySize": 4509,
+            "transferSize": 2033
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 91779,
+          "decodedBodySize": 796856,
+          "transferSize": 92079
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 1733,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 97351,
+          "decodedBodySize": 857152,
+          "transferSize": 97651
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 9222
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8385,
+            "transferSize": 3508
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 91923,
+          "decodedBodySize": 796992,
+          "transferSize": 92223
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 97351,
+          "decodedBodySize": 857152,
+          "transferSize": 97651
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 5708
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8623,
+            "transferSize": 3588
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-title",
+      "base": "/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 91923,
+          "decodedBodySize": 796992,
+          "transferSize": 92223
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search.js",
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 905656,
+          "decodedBodySize": 905656,
+          "transferSize": 905956
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509,
+            "transferSize": 4809
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 842104,
+          "decodedBodySize": 842104,
+          "transferSize": 842404
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 905800,
+          "decodedBodySize": 905800,
+          "transferSize": 906100
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 23539
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385,
+            "transferSize": 8685
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 842248,
+          "decodedBodySize": 842248,
+          "transferSize": 842548
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 905800,
+          "decodedBodySize": 905800,
+          "transferSize": 906100
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 13120
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 8623,
+            "decodedBodySize": 8623,
+            "transferSize": 8923
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 842248,
+          "decodedBodySize": 842248,
+          "transferSize": 842548
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 8623,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 102452,
+          "decodedBodySize": 905656,
+          "transferSize": 102752
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 1777,
+            "decodedBodySize": 4509,
+            "transferSize": 2077
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 96232,
+          "decodedBodySize": 842104,
+          "transferSize": 96532
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 1777,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 102496,
+          "decodedBodySize": 905800,
+          "transferSize": 102796
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 8998
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3163,
+            "decodedBodySize": 8385,
+            "transferSize": 3463
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 96280,
+          "decodedBodySize": 842248,
+          "transferSize": 96580
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3163,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 102496,
+          "decodedBodySize": 905800,
+          "transferSize": 102796
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 5589
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3242,
+            "decodedBodySize": 8623,
+            "transferSize": 3542
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 96280,
+          "decodedBodySize": 842248,
+          "transferSize": 96580
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3242,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 97998,
+          "decodedBodySize": 905656,
+          "transferSize": 98298
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 1733,
+            "decodedBodySize": 4509,
+            "transferSize": 2033
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 92349,
+          "decodedBodySize": 842104,
+          "transferSize": 92649
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 1733,
+            "decodedBodySize": 4509,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 98184,
+          "decodedBodySize": 905800,
+          "transferSize": 98484
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 9222
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8385,
+            "transferSize": 3508
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 92340,
+          "decodedBodySize": 842248,
+          "transferSize": 92640
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8385,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 98184,
+          "decodedBodySize": 905800,
+          "transferSize": 98484
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 5708
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8623,
+            "transferSize": 3588
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-title",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 92340,
+          "decodedBodySize": 842248,
+          "transferSize": 92640
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search.js",
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8623,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1138186,
+          "decodedBodySize": 1138186,
+          "transferSize": 1138486
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 4935,
+            "decodedBodySize": 4935,
+            "transferSize": 5235
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1059241,
+          "decodedBodySize": 1059241,
+          "transferSize": 1059541
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 4935,
+            "decodedBodySize": 4935,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "transferSize": 1138622
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 23539
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384,
+            "transferSize": 8684
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "transferSize": 1059677
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "transferSize": 1138622
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 13120
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622,
+            "transferSize": 8922
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "transferSize": 1059677
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316294,
+          "decodedBodySize": 1138186,
+          "transferSize": 316594
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 1889,
+            "decodedBodySize": 4935,
+            "transferSize": 2189
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294661,
+          "decodedBodySize": 1059241,
+          "transferSize": 294961
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 1889,
+            "decodedBodySize": 4935,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316334,
+          "decodedBodySize": 1138322,
+          "transferSize": 316634
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 8998
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3164,
+            "decodedBodySize": 8384,
+            "transferSize": 3464
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294704,
+          "decodedBodySize": 1059377,
+          "transferSize": 295004
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3164,
+            "decodedBodySize": 8384,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316334,
+          "decodedBodySize": 1138322,
+          "transferSize": 316634
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3243,
+            "decodedBodySize": 8622,
+            "transferSize": 3543
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 5589
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294704,
+          "decodedBodySize": 1059377,
+          "transferSize": 295004
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3243,
+            "decodedBodySize": 8622,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306166,
+          "decodedBodySize": 1138186,
+          "transferSize": 306466
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 1864,
+            "decodedBodySize": 4935,
+            "transferSize": 2164
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 285759,
+          "decodedBodySize": 1059241,
+          "transferSize": 286059
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 1864,
+            "decodedBodySize": 4935,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306340,
+          "decodedBodySize": 1138322,
+          "transferSize": 306640
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 9222
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3209,
+            "decodedBodySize": 8384,
+            "transferSize": 3509
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 285712,
+          "decodedBodySize": 1059377,
+          "transferSize": 286012
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3209,
+            "decodedBodySize": 8384,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306340,
+          "decodedBodySize": 1138322,
+          "transferSize": 306640
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 5708
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3290,
+            "decodedBodySize": 8622,
+            "transferSize": 3590
+          }
+        ]
+      }
+    },
+    {
+      "mode": "root-body-guides",
+      "base": "/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 285712,
+          "decodedBodySize": 1059377,
+          "transferSize": 286012
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "encodedBodySize": 3290,
+            "decodedBodySize": 8622,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1144793,
+          "decodedBodySize": 1144793,
+          "transferSize": 1145093
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 6105,
+            "decodedBodySize": 6105,
+            "transferSize": 6405
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1065464,
+          "decodedBodySize": 1065464,
+          "transferSize": 1065764
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 6105,
+            "decodedBodySize": 6105,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1144937,
+          "decodedBodySize": 1144937,
+          "transferSize": 1145237
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 23539
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383,
+            "transferSize": 8683
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1065608,
+          "decodedBodySize": 1065608,
+          "transferSize": 1065908
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1144937,
+          "decodedBodySize": 1144937,
+          "transferSize": 1145237
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 7626
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 13120
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 8621,
+            "decodedBodySize": 8621,
+            "transferSize": 8921
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "identity",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 1065608,
+          "decodedBodySize": 1065608,
+          "transferSize": 1065908
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 8621,
+            "decodedBodySize": 8621,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316513,
+          "decodedBodySize": 1144793,
+          "transferSize": 316813
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 2266,
+            "decodedBodySize": 6105,
+            "transferSize": 2566
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294923,
+          "decodedBodySize": 1065464,
+          "transferSize": 295223
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 2266,
+            "decodedBodySize": 6105,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316557,
+          "decodedBodySize": 1144937,
+          "transferSize": 316857
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 8998
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3165,
+            "decodedBodySize": 8383,
+            "transferSize": 3465
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294962,
+          "decodedBodySize": 1065608,
+          "transferSize": 295262
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3165,
+            "decodedBodySize": 8383,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 316557,
+          "decodedBodySize": 1144937,
+          "transferSize": 316857
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 2729
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 5589
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3245,
+            "decodedBodySize": 8621,
+            "transferSize": 3545
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "gzip",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 294962,
+          "decodedBodySize": 1065608,
+          "transferSize": 295262
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3245,
+            "decodedBodySize": 8621,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306538,
+          "decodedBodySize": 1144793,
+          "transferSize": 306838
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 2267,
+            "decodedBodySize": 6105,
+            "transferSize": 2567
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "prior",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 286127,
+          "decodedBodySize": 1065464,
+          "transferSize": 286427
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 2267,
+            "decodedBodySize": 6105,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306368,
+          "decodedBodySize": 1144937,
+          "transferSize": 306668
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 9222
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8383,
+            "transferSize": 3508
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "baseline",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 285862,
+          "decodedBodySize": 1065608,
+          "transferSize": 286162
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8383,
+            "transferSize": 0
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3140/",
+      "warm": false,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 306368,
+          "decodedBodySize": 1144937,
+          "transferSize": 306668
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 2718
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 5708
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3290,
+            "decodedBodySize": 8621,
+            "transferSize": 3590
+          }
+        ]
+      }
+    },
+    {
+      "mode": "project-body-words-guides",
+      "base": "/project/",
+      "encoding": "br",
+      "version": "candidate",
+      "entry": "/py3130/",
+      "warm": true,
+      "payload": {
+        "nav": {
+          "encodedBodySize": 285862,
+          "decodedBodySize": 1065608,
+          "transferSize": 286162
+        },
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820,
+            "transferSize": 0
+          },
+          {
+            "path": "/project/_lume/search-body-words.js",
+            "encodedBodySize": 3290,
+            "decodedBodySize": 8621,
+            "transferSize": 0
+          }
+        ]
+      }
+    }
+  ]
+}

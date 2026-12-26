@@ -1,0 +1,467 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/lume-js/",
+    "mode": "localized",
+    "dir": "sub-localized"
+  },
+  "kind": "transfer",
+  "rows": [
+    {
+      "version": "baseline",
+      "encoding": "identity",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 16832,
+          "encodedBodySize": 16532,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 110.5,
+          "duration": 110.90000000037253,
+          "responseEnd": 26.40000000037253
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 8683,
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 16766,
+          "encodedBodySize": 16466,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 76.10000000009313,
+          "duration": 76.39999999990687,
+          "responseEnd": 5
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 8682,
+            "encodedBodySize": 8382,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "identity",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 16832,
+          "encodedBodySize": 16532,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 53,
+          "duration": 58.8000000002794,
+          "responseEnd": 7.400000000372529
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 8921,
+            "encodedBodySize": 8621,
+            "decodedBodySize": 8621
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 16766,
+          "encodedBodySize": 16466,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 79.39999999990687,
+          "duration": 79.79999999981374,
+          "responseEnd": 3.599999999627471
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 8920,
+            "encodedBodySize": 8620,
+            "decodedBodySize": 8620
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "encoding": "gzip",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5831,
+          "encodedBodySize": 5531,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 80.6999999997206,
+          "duration": 81.10000000009313,
+          "responseEnd": 9.600000000093132
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 8998,
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3464,
+            "encodedBodySize": 3164,
+            "decodedBodySize": 8383
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5846,
+          "encodedBodySize": 5546,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 44.6999999997206,
+          "duration": 45.299999999813735,
+          "responseEnd": 3.6999999997206032
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 8698,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "gzip",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5831,
+          "encodedBodySize": 5531,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 49.59999999962747,
+          "duration": 50.09999999962747,
+          "responseEnd": 4.599999999627471
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3543,
+            "encodedBodySize": 3243,
+            "decodedBodySize": 8621
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5846,
+          "encodedBodySize": 5546,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 49.39999999990687,
+          "duration": 50.299999999813735,
+          "responseEnd": 8.399999999906868
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3542,
+            "encodedBodySize": 3242,
+            "decodedBodySize": 8620
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "encoding": "br",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5801,
+          "encodedBodySize": 5501,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 81.70000000018626,
+          "duration": 83.39999999990687,
+          "responseEnd": 5.399999999906868
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2718,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3508,
+            "encodedBodySize": 3208,
+            "decodedBodySize": 8383
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 9222,
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5822,
+          "encodedBodySize": 5522,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 93.8000000002794,
+          "duration": 94.20000000018626,
+          "responseEnd": 14.100000000093132
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 8922,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3507,
+            "encodedBodySize": 3207,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "encoding": "br",
+      "mode": "localized",
+      "route": "ar/_search/",
+      "warmRoute": "ja/_search/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5801,
+          "encodedBodySize": 5501,
+          "decodedBodySize": 16532,
+          "domContentLoadedEventEnd": 101,
+          "duration": 102,
+          "responseEnd": 5.400000000372529
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2718,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 5708,
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3588,
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8621
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 5822,
+          "encodedBodySize": 5522,
+          "decodedBodySize": 16466,
+          "domContentLoadedEventEnd": 68.10000000009313,
+          "duration": 68.60000000009313,
+          "responseEnd": 3.1000000000931323
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/lume-js/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 0,
+            "encodedBodySize": 5408,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/lume-js/_lume/search-body-words-localized.js",
+            "initiatorType": "script",
+            "transferSize": 3588,
+            "encodedBodySize": 3288,
+            "decodedBodySize": 8620
+          }
+        ]
+      },
+      "consoleMessages": []
+    }
+  ]
+}

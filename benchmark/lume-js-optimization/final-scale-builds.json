@@ -1,0 +1,70 @@
+[
+  {
+    "case": {
+      "base": "/",
+      "mode": "root-title",
+      "dir": "root-title",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "actions": [
+      "build"
+    ],
+    "files": 982,
+    "diagnosticByteIdentical": true,
+    "outputHash": "eab0f189fe24adc765f61ed994d06e139d06441dea497b302312d8d574c30f93"
+  },
+  {
+    "case": {
+      "base": "/project/",
+      "mode": "project-title",
+      "dir": "project-title",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "actions": [
+      "build"
+    ],
+    "files": 982,
+    "diagnosticByteIdentical": true,
+    "outputHash": "0ead6255b08e704780f46c7e5f3a1a12750477777b2f9ca4a144454846eca12c"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "root-body-guides",
+      "dir": "root-body-guides",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "actions": [
+      "build"
+    ],
+    "files": 125,
+    "diagnosticByteIdentical": true,
+    "outputHash": "e9125eb583ef142a0805abb39b9af260e1e9a2c7758d1bdc269ed84eed126bb0"
+  },
+  {
+    "case": {
+      "base": "/project/",
+      "mode": "project-body-words-guides",
+      "dir": "project-body-words-guides",
+      "entries": [
+        "/py3140/",
+        "/py3130/"
+      ]
+    },
+    "actions": [
+      "build"
+    ],
+    "files": 125,
+    "diagnosticByteIdentical": true,
+    "outputHash": "1721afd6d0d083c5bcd5dbff64592205fa7604de25ef0be9a96fd997219713cd"
+  }
+]

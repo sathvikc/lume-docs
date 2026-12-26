@@ -4,11 +4,14 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {readFile,readdir} from 'node:fs/promises';
 import {searchEntries,rankSearch} from '../src/search-client.js';
-test('browser runtime and MIT license match the exact pinned Lume.js artifact',async()=>{
+test('browser runtime subset and MIT license match the exact recorded build',async()=>{
  const root=new URL('../vendor/lume-js/',import.meta.url);
  const meta=JSON.parse(await readFile(new URL('provenance.json',root),'utf8'));
  assert.deepEqual((await readdir(root)).sort(),['LICENSE','lume.global.js','provenance.json']);
  for(const [file,sha] of Object.entries(meta.sha256))assert.equal(createHash('sha256').update(await readFile(new URL(file,root))).digest('hex'),sha);
+ const ctx=vm.createContext({console,queueMicrotask});
+ vm.runInContext(await readFile(new URL('lume.global.js',root),'utf8'),ctx);
+ assert.deepEqual(Object.keys(ctx.Lume).sort(),[...meta.build.exports].sort());
 });
 test('ranked rows preserve stable identities for Lume keyed updates',()=>{
  const entries=searchEntries([{text:'Repeat',label:'Repeat',blocks:['description']},{text:'Other',label:'Other',blocks:[]}],true);

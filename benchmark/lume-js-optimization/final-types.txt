@@ -1,0 +1,3 @@
+5.9.3: strict JS/TS in NodeNext/Bundler; both JS and TS completion probes passed
+5.4.5: strict JS/TS in NodeNext/Bundler; both JS and TS completion probes passed
+91294c6e4f66283c3b327eb99b508c70fd6594cada6e4b7508c5c8828783a9b0  node_modules/lume-docs/src/index.d.ts

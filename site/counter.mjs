@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 
-// The exact pinned library is embedded in the reviewed, isolated frame.
+// The pinned Lume.js subset is embedded in the reviewed, isolated frame.
 // Keep a sibling vendor/lume-js/lume.global.js when using this source.
 const runtime=readFileSync(new URL('../vendor/lume-js/lume.global.js',import.meta.url),'utf8');
 export default {

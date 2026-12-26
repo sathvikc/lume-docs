@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.39.2 (development)
+
+- Search, code copy and the interactive counter use a smaller shared Lume.js bundle. Ordinary pages and search ranking are unchanged.
+
 ## 0.39.1 (development)
 
 - Search explicitly watches its query state to avoid redundant reactive list updates and loop-guard console errors. Ranking and the static fallback are unchanged.

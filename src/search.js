@@ -51,7 +51,7 @@ export function renderSearch(c,pages){
 }
 
 // Keep each existing search asset's URL. Emit only app code and the selected
-// mode; the shared, exact upstream Lume.js runtime is a separate asset.
+// mode; the shared, reproducibly bundled Lume.js subset is a separate asset.
 export function searchClient(mode,localized){
     const names=[normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,searchNavigation,mountSearch];
     return '(()=>{\n'+names.map(fn=>fn.toString()).join('\n')+'\nmountSearch('+JSON.stringify(mode!=='search')+','+JSON.stringify(mode==='search-body-words')+','+JSON.stringify(localized)+');\n})();\n';

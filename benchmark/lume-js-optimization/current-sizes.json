@@ -1,0 +1,794 @@
+[
+  {
+    "case": {
+      "base": "/",
+      "mode": "default",
+      "dir": "root-default"
+    },
+    "baseline": {
+      "files": 456,
+      "total": {
+        "raw": 5296586,
+        "gzip": 1504327,
+        "br": 1458062
+      },
+      "js": {}
+    },
+    "candidate": {
+      "files": 456,
+      "total": {
+        "raw": 5296586,
+        "gzip": 1504327,
+        "br": 1458062
+      },
+      "js": {}
+    },
+    "changes": []
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "search",
+      "dir": "root-search"
+    },
+    "baseline": {
+      "files": 471,
+      "total": {
+        "raw": 6157185,
+        "gzip": 1718086,
+        "br": 1671574
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 471,
+      "total": {
+        "raw": 6147480,
+        "gzip": 1714915,
+        "br": 1668303
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8621,
+          "gzip": 3245,
+          "br": 3290,
+          "sha": "99cbb353fe73cd31fe9b7d8d7484108f43e89a67ec9beab47224cc7900a687d4"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "copy",
+      "dir": "root-copy"
+    },
+    "baseline": {
+      "files": 473,
+      "total": {
+        "raw": 6521164,
+        "gzip": 1827598,
+        "br": 1786546
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 473,
+      "total": {
+        "raw": 6511459,
+        "gzip": 1824427,
+        "br": 1783275
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8621,
+          "gzip": 3245,
+          "br": 3290,
+          "sha": "99cbb353fe73cd31fe9b7d8d7484108f43e89a67ec9beab47224cc7900a687d4"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "localized",
+      "dir": "root-localized"
+    },
+    "baseline": {
+      "files": 16,
+      "total": {
+        "raw": 152570,
+        "gzip": 52504,
+        "br": 52991
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8383,
+          "gzip": 3164,
+          "br": 3208,
+          "sha": "c31fb3c1fb040aabab987c2fe15ac93be88ad4427e734dd25f0ae363bf70095a"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8382,
+          "gzip": 3162,
+          "br": 3207,
+          "sha": "53fabae0e647541467f54baf2e8055fe6434dba07b811355a5afaea9ccadb1bd"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8384,
+          "gzip": 3163,
+          "br": 3207,
+          "sha": "a7e34f3bf46e0077be5cf5f8953780a5195032bf86a4ccb01c49122e0b0b1274"
+        }
+      }
+    },
+    "candidate": {
+      "files": 16,
+      "total": {
+        "raw": 142865,
+        "gzip": 49334,
+        "br": 49719
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8621,
+          "gzip": 3243,
+          "br": 3288,
+          "sha": "6808277a3970e21934daac594d63de9faec14fdcc28365d9c3b9300750319904"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8620,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "1731fc9e6184e3451d0d555b907455cda062d7e3687de75d3d0b97cc5182deb2"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3288,
+          "sha": "ae21524e0cdfbc37340fe027768087acc82a6749bea1638ef6e2511d4f035ded"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-localized.js",
+      "_lume/search-body-words-localized.js",
+      "_lume/search-localized.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "clipboard",
+      "dir": "root-clipboard"
+    },
+    "baseline": {
+      "files": 10,
+      "total": {
+        "raw": 37913,
+        "gzip": 14531,
+        "br": 14552
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        }
+      }
+    },
+    "candidate": {
+      "files": 10,
+      "total": {
+        "raw": 27494,
+        "gzip": 11122,
+        "br": 11038
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "default",
+      "dir": "sub-default"
+    },
+    "baseline": {
+      "files": 456,
+      "total": {
+        "raw": 5501794,
+        "gzip": 1507984,
+        "br": 1463373
+      },
+      "js": {}
+    },
+    "candidate": {
+      "files": 456,
+      "total": {
+        "raw": 5501794,
+        "gzip": 1507984,
+        "br": 1463373
+      },
+      "js": {}
+    },
+    "changes": []
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "search",
+      "dir": "sub-search"
+    },
+    "baseline": {
+      "files": 471,
+      "total": {
+        "raw": 6394409,
+        "gzip": 1723056,
+        "br": 1677572
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 471,
+      "total": {
+        "raw": 6384704,
+        "gzip": 1719885,
+        "br": 1674301
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8621,
+          "gzip": 3245,
+          "br": 3290,
+          "sha": "99cbb353fe73cd31fe9b7d8d7484108f43e89a67ec9beab47224cc7900a687d4"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "copy",
+      "dir": "sub-copy"
+    },
+    "baseline": {
+      "files": 473,
+      "total": {
+        "raw": 6768036,
+        "gzip": 1833116,
+        "br": 1793771
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "candidate": {
+      "files": 473,
+      "total": {
+        "raw": 6758331,
+        "gzip": 1829945,
+        "br": 1790500
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8621,
+          "gzip": 3245,
+          "br": 3290,
+          "sha": "99cbb353fe73cd31fe9b7d8d7484108f43e89a67ec9beab47224cc7900a687d4"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        },
+        "_lume/search.js": {
+          "raw": 8623,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "02d571cc4a50a5aca79246ec11c992083783cf6b8f711702ae7ee74db07a9043"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "localized",
+      "dir": "sub-localized"
+    },
+    "baseline": {
+      "files": 16,
+      "total": {
+        "raw": 152970,
+        "gzip": 52556,
+        "br": 53031
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8383,
+          "gzip": 3164,
+          "br": 3208,
+          "sha": "c31fb3c1fb040aabab987c2fe15ac93be88ad4427e734dd25f0ae363bf70095a"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8382,
+          "gzip": 3162,
+          "br": 3207,
+          "sha": "53fabae0e647541467f54baf2e8055fe6434dba07b811355a5afaea9ccadb1bd"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8384,
+          "gzip": 3163,
+          "br": 3207,
+          "sha": "a7e34f3bf46e0077be5cf5f8953780a5195032bf86a4ccb01c49122e0b0b1274"
+        }
+      }
+    },
+    "candidate": {
+      "files": 16,
+      "total": {
+        "raw": 143265,
+        "gzip": 49386,
+        "br": 49759
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8621,
+          "gzip": 3243,
+          "br": 3288,
+          "sha": "6808277a3970e21934daac594d63de9faec14fdcc28365d9c3b9300750319904"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8620,
+          "gzip": 3242,
+          "br": 3288,
+          "sha": "1731fc9e6184e3451d0d555b907455cda062d7e3687de75d3d0b97cc5182deb2"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3288,
+          "sha": "ae21524e0cdfbc37340fe027768087acc82a6749bea1638ef6e2511d4f035ded"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js",
+      "_lume/search-body-localized.js",
+      "_lume/search-body-words-localized.js",
+      "_lume/search-localized.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "clipboard",
+      "dir": "sub-clipboard"
+    },
+    "baseline": {
+      "files": 10,
+      "total": {
+        "raw": 37969,
+        "gzip": 14542,
+        "br": 14566
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        }
+      }
+    },
+    "candidate": {
+      "files": 10,
+      "total": {
+        "raw": 27550,
+        "gzip": 11133,
+        "br": 11052
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume.global.js"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "own",
+      "dir": "root-own"
+    },
+    "baseline": {
+      "files": 31,
+      "total": {
+        "raw": 356335,
+        "gzip": 120370,
+        "br": 120408
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    "candidate": {
+      "files": 31,
+      "total": {
+        "raw": 323457,
+        "gzip": 110180,
+        "br": 109877
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        }
+      }
+    },
+    "changes": [
+      "_downloads/site/counter.mjs/source.txt",
+      "_downloads/vendor/lume-js/lume.global.js/source.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body.js",
+      "_search/index.html",
+      "examples/counter/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-docs/",
+      "mode": "own",
+      "dir": "sub-own"
+    },
+    "baseline": {
+      "files": 31,
+      "total": {
+        "raw": 362915,
+        "gzip": 120528,
+        "br": 120684
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    "candidate": {
+      "files": 31,
+      "total": {
+        "raw": 330047,
+        "gzip": 110341,
+        "br": 110183
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "br": 5408,
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8622,
+          "gzip": 3243,
+          "br": 3290,
+          "sha": "cbf14bb516890ecda26ed6ea660e527391e894fb228c8de97acb4bbe2880b213"
+        }
+      }
+    },
+    "changes": [
+      "_downloads/site/counter.mjs/source.txt",
+      "_downloads/vendor/lume-js/lume.global.js/source.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body.js",
+      "_search/index.html",
+      "examples/counter/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  }
+]

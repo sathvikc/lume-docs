@@ -1,0 +1,170 @@
+[
+  {
+    "case": {
+      "base": "/",
+      "mode": "default",
+      "dir": "root-default"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 456,
+    "diagnosticByteIdentical": false,
+    "outputHash": "c96abfa4474fe2f74878a953a628c65bc7ff25050cf85878e8d83ccd221e8a66"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "search",
+      "dir": "root-search"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 471,
+    "diagnosticByteIdentical": true,
+    "outputHash": "a296ceb3c9a32d88898783dbe2ad2e308747099b6372e4a65bb8a7284b8cfa0c"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "copy",
+      "dir": "root-copy"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 473,
+    "diagnosticByteIdentical": false,
+    "outputHash": "c6b1cf74a50e0ea7471552d35c27c7c453897518aa9a9c43ec1f8b988124c756"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "localized",
+      "dir": "root-localized"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 16,
+    "diagnosticByteIdentical": false,
+    "outputHash": "5bab09f0b318499cf3d848dc9d7613803f6825fa22ed96b93bdbc71c7e3f5aca"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "clipboard",
+      "dir": "root-clipboard"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 10,
+    "diagnosticByteIdentical": false,
+    "outputHash": "49aaa0722d9fdaf2a6b348c6525b03b0420d4cbf50580c9687098c8c2e82cff6"
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "default",
+      "dir": "sub-default"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 456,
+    "diagnosticByteIdentical": false,
+    "outputHash": "686a45b2fad77c4d4b15c4904b92fda6fcd8008131e45430c42b64044395d667"
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "search",
+      "dir": "sub-search"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 471,
+    "diagnosticByteIdentical": true,
+    "outputHash": "2b3803f8f570f3d1ebb10a3af6b3c0cbd95a895718d6da1e9159e94737f18769"
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "copy",
+      "dir": "sub-copy"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 473,
+    "diagnosticByteIdentical": false,
+    "outputHash": "7b06203433bea060f681cc701d9412a950fbb6c62b82051e7461291a4b980b60"
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "localized",
+      "dir": "sub-localized"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 16,
+    "diagnosticByteIdentical": false,
+    "outputHash": "30281cd9a19dc0e26d06baf8fc93023e351b06477a64c15b528907733aa7e335"
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "clipboard",
+      "dir": "sub-clipboard"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 10,
+    "diagnosticByteIdentical": false,
+    "outputHash": "b426c948f4c6f786c42282e2800d9fc1abc6022b5b2e087f4f90581ab9d5bbc8"
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "own",
+      "dir": "root-own"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 31,
+    "diagnosticByteIdentical": false,
+    "outputHash": "164d1d3bc2e9b653bdf197c5542a3088b3b4680f03ea8e5e0d50fb969e66d9cb"
+  },
+  {
+    "case": {
+      "base": "/lume-docs/",
+      "mode": "own",
+      "dir": "sub-own"
+    },
+    "actions": [
+      "check",
+      "build"
+    ],
+    "files": 31,
+    "diagnosticByteIdentical": false,
+    "outputHash": "43b6f0b62cdae1240abf02d865f59be11e9baaa9ec8a5559e3950f65f5491099"
+  }
+]

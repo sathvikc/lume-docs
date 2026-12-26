@@ -5,11 +5,11 @@ description: A real local interactive example with a source download and clear b
 
 This page contains a small counter that is enabled by trusted site configuration. Use **Add one** to increment its number and **Reset** to return to zero. The surrounding documentation needs no JavaScript.
 
-[Download the demo source](/_downloads/site/counter.mjs/source.txt), [Lume.js 2.8.0 runtime](/_downloads/vendor/lume-js/lume.global.js/source.txt) and [license](/_downloads/vendor/lume-js/LICENSE/source.txt).
+[Download the demo source](/_downloads/site/counter.mjs/source.txt), [Lume.js 2.8.0 subset](/_downloads/vendor/lume-js/lume.global.js/source.txt) and [license](/_downloads/vendor/lume-js/LICENSE/source.txt).
 
 ## Configure one demo page
 
-Use the downloaded module in your configuration. Save it as `site/counter.mjs` and the exact Lume.js runtime and license in `vendor/lume-js/`. The module combines the reviewed script and pinned runtime; no browser network request is needed.
+Use the downloaded module in your configuration. Save it as `site/counter.mjs` and the downloaded Lume.js subset and license in `vendor/lume-js/`. The module combines the reviewed script and pinned runtime; no browser network request is needed.
 
 ```js
 import counter from './site/counter.mjs';

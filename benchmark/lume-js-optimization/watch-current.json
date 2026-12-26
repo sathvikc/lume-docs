@@ -1,0 +1,92 @@
+[
+  {
+    "label": "current",
+    "base": "/",
+    "files": 470,
+    "startupMs": 5305.4202270000005,
+    "rssInitial": 285480,
+    "edits": [
+      {
+        "edit": 1,
+        "writeToRebuildMs": 1817.7265259999995,
+        "writeToVerifiedHttpMs": 1846.4610439999997,
+        "rssKiB": 329760,
+        "outputHash": "5063746aa22d13733282e16aea9e702bacf3df74d114fd2dbfaa4d768e65d7e0"
+      },
+      {
+        "edit": 2,
+        "writeToRebuildMs": 2246.4544430000005,
+        "writeToVerifiedHttpMs": 2269.710642,
+        "rssKiB": 370780,
+        "outputHash": "e5ef4741156bcf2399d764b8114f0d8208d2b8d7e1152ee2f173dbc89b679aab"
+      },
+      {
+        "edit": 3,
+        "writeToRebuildMs": 1754.0953339999996,
+        "writeToVerifiedHttpMs": 1778.7797599999994,
+        "rssKiB": 413160,
+        "outputHash": "5eeec8b273e9d32e6d425b827e2d6b2863bfad9afd09179ee8ee93abfce1754a"
+      },
+      {
+        "edit": 4,
+        "writeToRebuildMs": 1636.403867000001,
+        "writeToVerifiedHttpMs": 1655.8063410000013,
+        "rssKiB": 423420,
+        "outputHash": "1dc9a2b9bc532cbe207432e727084d22cde02c2aa36f176c34e8f93a055d0888"
+      }
+    ],
+    "repairMs": 1490.4499880000003,
+    "invalidRetained": true,
+    "changedTargetInvalidated": true,
+    "themeChanged": true,
+    "themeOutputHash": "aeae3244165d0e4b31b74e5e81ca0d34a6792004426ae33ddc5e87f47b61b399",
+    "configPaused": true,
+    "restoredExact": true,
+    "initialHash": "abcfcfea13806d71044c704e8b075729dd81f4d004a6022b3c7897e20427acee"
+  },
+  {
+    "label": "current",
+    "base": "/lume-js/",
+    "files": 470,
+    "startupMs": 7431.912068000001,
+    "rssInitial": 289784,
+    "edits": [
+      {
+        "edit": 1,
+        "writeToRebuildMs": 3086.5547760000045,
+        "writeToVerifiedHttpMs": 3116.7223369999992,
+        "rssKiB": 334296,
+        "outputHash": "cf2c06609ce396bd26b469be4a4a061884eff61e36a44fe96bba02200b0a0705"
+      },
+      {
+        "edit": 2,
+        "writeToRebuildMs": 2354.8043499999985,
+        "writeToVerifiedHttpMs": 2376.9669740000027,
+        "rssKiB": 376820,
+        "outputHash": "59e6e76677c628a2429b343d172a9ed0a2b3b38582747bd60f9cfaccb6785f27"
+      },
+      {
+        "edit": 3,
+        "writeToRebuildMs": 3077.1952420000016,
+        "writeToVerifiedHttpMs": 3092.068146999998,
+        "rssKiB": 380464,
+        "outputHash": "0f50c9e843f191bcb1d6828e800889ff2be5904318c7d583361d743dbe1767bd"
+      },
+      {
+        "edit": 4,
+        "writeToRebuildMs": 1759.3358799999987,
+        "writeToVerifiedHttpMs": 1778.7068670000008,
+        "rssKiB": 386952,
+        "outputHash": "8afd84c9354d4c4b104284036cb3d6b49e6c91ccb9d8fc7ea2b91279a223edf8"
+      }
+    ],
+    "repairMs": 2160.292459000004,
+    "invalidRetained": true,
+    "changedTargetInvalidated": true,
+    "themeChanged": true,
+    "themeOutputHash": "506206a4486f03a132ed374985f8c52a5d7d7ea6384bef81a8c1c34f86e9faed",
+    "configPaused": true,
+    "restoredExact": true,
+    "initialHash": "924bf18c3fa8e947ccc916d4128a8810816a49fe71e0f7b8ae187d163dd59fb8"
+  }
+]

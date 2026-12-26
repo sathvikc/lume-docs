@@ -1,0 +1,96 @@
+diff --git a/src/search-client.js b/src/search-client.js
+index 7ef2543..0dbaef3 100644
+--- a/src/search-client.js
++++ b/src/search-client.js
+@@ -48,6 +48,9 @@ export function rankSearch(entries,value,body,segmentTerms){
+     }
+     return result;
+ }
++export function sameSearchOrder(previous,next){
++    return previous.length===next.length&&next.every((item,index)=>item===previous[index]);
++}
+ export function searchStatus(count,body,messages){
+     if(!messages)return {text:count===0?(body?'No matching titles, headings or prose':'No matching titles or headings'):count+' entries'};
+     const {text,lang,dir}=messages[count===0?'empty':'count'];
+@@ -69,9 +72,9 @@ export function mountSearch(body,words,localized){
+     }),body);
+     const segmentTerms=words?searchSegments(list.getAttribute('data-locale')):undefined;
+     const messages=localized?Object.fromEntries(['count','empty'].map(key=>[key,{text:status.getAttribute('data-'+key),lang:status.getAttribute('data-'+key+'-lang'),dir:status.getAttribute('data-'+key+'-dir')}])):undefined;
+-    let navigation;
++    let navigation,previous=entries.map(e=>e.visible);
+     const store=Lume.state({query:input.value,status:status.textContent,statusLang:status.lang||'en',statusDir:status.dir||'ltr',
+-        hideControls:true,items:entries.map(e=>e.visible),clear(){
++        hideControls:true,items:previous,clear(){
+             navigation.clear();
+             store.query='';
+             input.focus();
+@@ -83,7 +86,7 @@ export function mountSearch(body,words,localized){
+         // static order. Every key remains in the list (hidden or visible).
+         element:()=>rows[next++],
+         create:()=>{},
+-        update:(item,row)=>{row.hidden=item.hidden;},
++        update:(item,row)=>{if(row.hidden!==item.hidden)row.hidden=item.hidden;},
+         preserveScroll:null
+     });
+     Lume.bindDom(main,store,{immediate:true,handlers:[Lume.on('click'),Lume.stringAttr('lang'),Lume.stringAttr('dir')]});
+@@ -93,7 +96,7 @@ export function mountSearch(body,words,localized){
+     Lume.watch(store,'query',query=>{
+         const {ordered,count}=rankSearch(entries,query,body,segmentTerms);
+         Lume.batch(()=>{
+-            store.items=ordered;
++            if(!sameSearchOrder(previous,ordered)){store.items=ordered;previous=ordered;}
+             const message=searchStatus(count,body,messages);
+             if(messages){store.statusLang=message.lang;store.statusDir=message.dir;}
+             store.status=message.text;
+diff --git a/src/search.js b/src/search.js
+index 7678ce2..66bb4ea 100644
+--- a/src/search.js
++++ b/src/search.js
+@@ -1,6 +1,6 @@
+ // Local title/heading lookup. The static list is the index and fallback.
+ import { searchNavigation } from './search-navigation.js';
+-import {normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,mountSearch} from './search-client.js';
++import {normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,sameSearchOrder,searchStatus,mountSearch} from './search-client.js';
+ import { renderDocument } from '../vendor/ssr/src/core/render.js';
+ import { languageAttributes, localizedDocument } from './language.js';
+ import {defaultMessages,messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
+@@ -51,9 +51,9 @@ export function renderSearch(c,pages){
+ }
+
+ // Keep each existing search asset's URL. Emit only app code and the selected
+-// mode; the shared, exact upstream Lume.js runtime is a separate asset.
++// mode; the shared, reproducibly bundled Lume.js subset is a separate asset.
+ export function searchClient(mode,localized){
+-    const names=[normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,searchNavigation,mountSearch];
++    const names=[normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,sameSearchOrder,searchStatus,searchNavigation,mountSearch];
+     return '(()=>{\n'+names.map(fn=>fn.toString()).join('\n')+'\nmountSearch('+JSON.stringify(mode!=='search')+','+JSON.stringify(mode==='search-body-words')+','+JSON.stringify(localized)+');\n})();\n';
+ }
+ function searchShell(c,list,count,body,words){
+diff --git a/tests/lume-js-vendor.test.js b/tests/lume-js-vendor.test.js
+index 8f7baed..165c4cc 100644
+--- a/tests/lume-js-vendor.test.js
++++ b/tests/lume-js-vendor.test.js
+@@ -3,17 +3,20 @@ import assert from 'node:assert/strict';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ import {readFile,readdir} from 'node:fs/promises';
+-import {searchEntries,rankSearch} from '../src/search-client.js';
+-test('browser runtime and MIT license match the exact pinned Lume.js artifact',async()=>{
++import {searchEntries,rankSearch,sameSearchOrder} from '../src/search-client.js';
++test('browser runtime subset and MIT license match the exact recorded build',async()=>{
+  const root=new URL('../vendor/lume-js/',import.meta.url);
+  const meta=JSON.parse(await readFile(new URL('provenance.json',root),'utf8'));
+  assert.deepEqual((await readdir(root)).sort(),['LICENSE','lume.global.js','provenance.json']);
+  for(const [file,sha] of Object.entries(meta.sha256))assert.equal(createHash('sha256').update(await readFile(new URL(file,root))).digest('hex'),sha);
++ const ctx=vm.createContext({console,queueMicrotask});
++ vm.runInContext(await readFile(new URL('lume.global.js',root),'utf8'),ctx);
++ assert.deepEqual(Object.keys(ctx.Lume).sort(),[...meta.build.exports].sort());
+ });
+ test('ranked rows preserve stable identities for Lume keyed updates',()=>{
+  const entries=searchEntries([{text:'Repeat',label:'Repeat',blocks:['description']},{text:'Other',label:'Other',blocks:[]}],true);
+  const a=rankSearch(entries,'repeat',true).ordered,b=rankSearch(entries,'REPEAT',true).ordered,c=rankSearch(entries,'',true).ordered;
+- assert.equal(a[0],b[0]);assert.equal(a[1],b[1]);assert.equal(a[0],c[0]);assert.notEqual(a[1],c[1]);
++ assert.equal(sameSearchOrder(a,b),true);assert.equal(sameSearchOrder(a,c),false);assert.equal(sameSearchOrder(a,[...a].reverse()),false);assert.equal(a[0],b[0]);assert.equal(a[1],b[1]);assert.equal(a[0],c[0]);assert.notEqual(a[1],c[1]);
+ });
+
+ test('explicit watched query does not track a synchronous subscriber read during a batch',async()=>{

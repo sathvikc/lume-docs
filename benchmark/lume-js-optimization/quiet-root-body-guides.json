@@ -1,0 +1,2697 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/",
+    "mode": "root-body-guides",
+    "dir": "root-body-guides",
+    "entries": [
+      "/py3140/",
+      "/py3130/"
+    ]
+  },
+  "kind": "timing",
+  "rows": [
+    {
+      "version": "prior",
+      "rep": 0,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 66.20000000018626,
+          "duration": 73.20000000018626,
+          "responseEnd": 31.300000000745058
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 41.5,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 31.59999999962747,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.19999999925494194,
+          "layoutMs": 0.39999999944120646,
+          "twoFrameMs": 38.59999999962747,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 14.900000000372529,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.8000000007450581,
+          "layoutMs": 0.900000000372529,
+          "twoFrameMs": 19,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 46.200000000186265,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5860820,
+        "heapAfter": 7607188,
+        "jsHeapTotalAfter": 16060416,
+        "nodes": 6143,
+        "taskSeconds": 0.261173,
+        "scriptSeconds": 0.030193,
+        "layoutSeconds": 0.041878
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "prior",
+      "rep": 0,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 51.299999999813735,
+          "duration": 57,
+          "responseEnd": 18
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 25.299999999813735,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.599999999627471,
+          "twoFrameMs": 11.700000000186265,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 32.5,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 18,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 12.800000000745058,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 34.89999999944121,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5534844,
+        "heapAfter": 6187176,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.149566,
+        "scriptSeconds": 0.0193,
+        "layoutSeconds": 0.023914
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 0,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 65,
+          "duration": 73.30000000074506,
+          "responseEnd": 26.90000000037253
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.5,
+          "twoFrameMs": 22.100000000558794,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 7.400000000372529,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.10000000055879354,
+          "twoFrameMs": 28.100000000558794,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 14.100000000558794,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 15.299999999813735,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 42.700000000186265,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5854888,
+        "heapAfter": 7567440,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 6143,
+        "taskSeconds": 0.154561,
+        "scriptSeconds": 0.018867,
+        "layoutSeconds": 0.026093
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 0,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 109.5,
+          "duration": 110.40000000037253,
+          "responseEnd": 18.799999999813735
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 20.200000000186265,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 10.599999999627471,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 16.899999999441206,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 31.90000000037253,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 13.5,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 25.799999999813735,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5599788,
+        "heapAfter": 5945988,
+        "jsHeapTotalAfter": 16322560,
+        "nodes": 5770,
+        "taskSeconds": 0.148675,
+        "scriptSeconds": 0.018764,
+        "layoutSeconds": 0.022575
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 0,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 60.700000000186265,
+          "duration": 66.70000000018626,
+          "responseEnd": 16.700000000186265
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.5,
+          "twoFrameMs": 23.5,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.30000000074505806,
+          "layoutMs": 0.8000000007450581,
+          "twoFrameMs": 7.7000000001862645,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 820
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 29.40000000037253,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 1202
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 15.799999999813735,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 1588
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 13.300000000745058,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 1654
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.39999999944120646,
+          "twoFrameMs": 31.09999999962747,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 2438
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5740036,
+        "heapAfter": 7594592,
+        "jsHeapTotalAfter": 16584704,
+        "nodes": 6143,
+        "taskSeconds": 0.155627,
+        "scriptSeconds": 0.026039,
+        "layoutSeconds": 0.025568
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 0,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 77.90000000037253,
+          "duration": 86.20000000018626,
+          "responseEnd": 11
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.19999999925494194,
+          "layoutMs": 1.099999999627471,
+          "twoFrameMs": 39.69999999925494,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 10.300000000745058,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 772
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.40000000037252903,
+          "layoutMs": 0.7999999998137355,
+          "twoFrameMs": 48.5,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 1127
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 14.200000000186265,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 1484
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 8.799999999813735,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 1538
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 65.8999999994412,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 2274
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5495120,
+        "heapAfter": 5912672,
+        "jsHeapTotalAfter": 15536128,
+        "nodes": 5770,
+        "taskSeconds": 0.330218,
+        "scriptSeconds": 0.034545,
+        "layoutSeconds": 0.052212
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 1,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 58.200000000186265,
+          "duration": 67.5,
+          "responseEnd": 5.1000000005587935
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 25.5,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 9.799999999813735,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 3.400000000372529,
+          "layoutMs": 3.6000000005587935,
+          "twoFrameMs": 32.200000000186265,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 16.600000000558794,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 29.300000000745058,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 1.3999999994412065,
+          "layoutMs": 1.599999999627471,
+          "twoFrameMs": 41.799999999813735,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5885856,
+        "heapAfter": 8359612,
+        "jsHeapTotalAfter": 16584704,
+        "nodes": 6143,
+        "taskSeconds": 0.186059,
+        "scriptSeconds": 0.037417,
+        "layoutSeconds": 0.025809
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 1,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 80.19999999925494,
+          "duration": 92.29999999981374,
+          "responseEnd": 10.5
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.6000000005587935,
+          "twoFrameMs": 28.90000000037253,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.599999999627471,
+          "twoFrameMs": 7.2999999998137355,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 35.799999999813735,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 12.300000000745058,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999925494194,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 35.39999999944121,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 46.40000000037253,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5580408,
+        "heapAfter": 6371044,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.205568,
+        "scriptSeconds": 0.026772,
+        "layoutSeconds": 0.037438
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 1,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 71.20000000018626,
+          "duration": 82.09999999962747,
+          "responseEnd": 11.299999999813735
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 1.7999999998137355,
+          "layoutMs": 2.099999999627471,
+          "twoFrameMs": 38.59999999962747,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.7000000001862645,
+          "twoFrameMs": 17.799999999813735,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 820
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 3.1000000005587935,
+          "twoFrameMs": 27.600000000558794,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 1202
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 15.799999999813735,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 1588
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 2.2999999998137355,
+          "twoFrameMs": 12,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 1654
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0,
+          "layoutMs": 1.099999999627471,
+          "twoFrameMs": 42.59999999962747,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 2438
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5744016,
+        "heapAfter": 7614088,
+        "jsHeapTotalAfter": 15536128,
+        "nodes": 6143,
+        "taskSeconds": 0.202341,
+        "scriptSeconds": 0.021472,
+        "layoutSeconds": 0.039329
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 1,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 92.5,
+          "duration": 97.70000000018626,
+          "responseEnd": 5.5
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.5,
+          "layoutMs": 1.099999999627471,
+          "twoFrameMs": 29.299999999813735,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 13.400000000372529,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 772
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 20.399999999441206,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 1127
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 6.6000000005587935,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 1484
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.599999999627471,
+          "twoFrameMs": 12.799999999813735,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 1538
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 29.09999999962747,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 2274
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5444968,
+        "heapAfter": 6159488,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.15871,
+        "scriptSeconds": 0.016638,
+        "layoutSeconds": 0.025791
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "prior",
+      "rep": 1,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 79.5,
+          "duration": 87.79999999981374,
+          "responseEnd": 7.2999999998137355
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 36.799999999813735,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 6.099999999627471,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.5,
+          "twoFrameMs": 29.90000000037253,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 16.300000000745058,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 10.200000000186265,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 45.200000000186265,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5847388,
+        "heapAfter": 7506408,
+        "jsHeapTotalAfter": 15536128,
+        "nodes": 6143,
+        "taskSeconds": 0.20707,
+        "scriptSeconds": 0.024711,
+        "layoutSeconds": 0.0382
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "prior",
+      "rep": 1,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 54,
+          "duration": 61.5,
+          "responseEnd": 5.900000000372529
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 23.40000000037253,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 32.60000000055879,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 26.40000000037253,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 13.700000000186265,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.5,
+          "layoutMs": 0.7000000001862645,
+          "twoFrameMs": 29.799999999813735,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 30.90000000037253,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5605304,
+        "heapAfter": 6142876,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.154866,
+        "scriptSeconds": 0.018617,
+        "layoutSeconds": 0.028604
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 2,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 90.80000000074506,
+          "duration": 160.1000000005588,
+          "responseEnd": 6.800000000745058
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.40000000037252903,
+          "layoutMs": 0.7000000001862645,
+          "twoFrameMs": 36.700000000186265,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 6.2999999998137355,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 820
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 26.299999999813735,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 1202
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 10.100000000558794,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 1588
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 6.2999999998137355,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 1654
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 31.59999999962747,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 2438
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5744256,
+        "heapAfter": 7631780,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 6143,
+        "taskSeconds": 0.190548,
+        "scriptSeconds": 0.021844,
+        "layoutSeconds": 0.03333
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 2,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 51.10000000055879,
+          "duration": 56.40000000037253,
+          "responseEnd": 4.7000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8922,
+            "encodedBodySize": 8622,
+            "decodedBodySize": 8622
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.5,
+          "twoFrameMs": 20.899999999441206,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.30000000074505806,
+          "layoutMs": 0.5,
+          "twoFrameMs": 29.100000000558794,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 772
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 20.90000000037253,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 1127
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 32.30000000074506,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 1484
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 9.099999999627471,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 1538
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.599999999627471,
+          "twoFrameMs": 38.89999999944121,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 2274
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5468300,
+        "heapAfter": 5906460,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.157521,
+        "scriptSeconds": 0.018917,
+        "layoutSeconds": 0.031847
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "prior",
+      "rep": 2,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 59.59999999962747,
+          "duration": 64.79999999981374,
+          "responseEnd": 9.400000000372529
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 22.200000000186265,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 6.2000000001862645,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 27.799999999813735,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 15.100000000558794,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 14.799999999813735,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0,
+          "layoutMs": 0.09999999962747097,
+          "twoFrameMs": 29.299999999813735,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5875788,
+        "heapAfter": 7620788,
+        "jsHeapTotalAfter": 16322560,
+        "nodes": 6143,
+        "taskSeconds": 0.152935,
+        "scriptSeconds": 0.019747,
+        "layoutSeconds": 0.024403
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "prior",
+      "rep": 2,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 104.79999999981374,
+          "duration": 171.40000000037253,
+          "responseEnd": 5.2999999998137355
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 13120,
+            "encodedBodySize": 12820,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.8999999994412065,
+          "twoFrameMs": 63.09999999962747,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.20000000018626451,
+          "twoFrameMs": 14.5,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 2.1000000005587935,
+          "twoFrameMs": 65.90000000037253,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.40000000037252903,
+          "layoutMs": 0.5,
+          "twoFrameMs": 20.59999999962747,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 12.399999999441206,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 77.5,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5593016,
+        "heapAfter": 5880484,
+        "jsHeapTotalAfter": 16322560,
+        "nodes": 5770,
+        "taskSeconds": 0.339025,
+        "scriptSeconds": 0.050298,
+        "layoutSeconds": 0.083661
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 2,
+      "route": "py3140/_search/",
+      "original": {
+        "rows": 820,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1138622,
+          "encodedBodySize": 1138322,
+          "decodedBodySize": 1138322,
+          "domContentLoadedEventEnd": 90.70000000018626,
+          "duration": 97.90000000037253,
+          "responseEnd": 13.800000000745058
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.19999999925494194,
+          "layoutMs": 1.199999999254942,
+          "twoFrameMs": 44.5,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 813
+          },
+          "count": 7,
+          "first": "/py3140/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "e3cf10de92adde5e3cc41d6069bb75ca6a92a8bce4589febadb7da64e81807d6"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 24.5,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1619
+          },
+          "count": 0,
+          "first": null,
+          "hash": "8f3849bba51da7715399c89e198b5990947868cb4c10e4f0230ccc3f81bc4b9c"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.8999999994412065,
+          "twoFrameMs": 35.299999999813735,
+          "status": "382 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 792,
+            "hidden": 2439
+          },
+          "count": 382,
+          "first": "/py3140/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "b559fb3e0e36dd0f74d61dde9c90ab56ff7a5b39fb67bc34fc3b3cb30eff3920"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 20.5,
+          "status": "30 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1578,
+            "hidden": 3246
+          },
+          "count": 30,
+          "first": "/py3140/howto/a-conceptual-overview-of-asyncio/",
+          "hash": "995e6bcde1ef81149284c3b998f692fdc02e327c587cf4cc877f834f444641d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.10000000055879354,
+          "layoutMs": 0.6000000005587935,
+          "twoFrameMs": 14.200000000186265,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1692,
+            "hidden": 4039
+          },
+          "count": 36,
+          "first": "/py3140/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "69086a527474aa3fd9377d93b024926d357ca6db2183c57cac2608f30c47ba85"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.6999999992549419,
+          "twoFrameMs": 58.89999999944121,
+          "status": "820 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1764,
+            "hidden": 4823
+          },
+          "count": 820,
+          "first": "/py3140/",
+          "hash": "dcbc00bc663e99d6000e063ce4d674a9e2737dc84e6242e8aa3eddb2d333864a"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5822920,
+        "heapAfter": 6803432,
+        "jsHeapTotalAfter": 16060416,
+        "nodes": 6143,
+        "taskSeconds": 0.278228,
+        "scriptSeconds": 0.034793,
+        "layoutSeconds": 0.051841
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 2,
+      "route": "py3130/_search/",
+      "original": {
+        "rows": 772,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 1059677,
+          "encodedBodySize": 1059377,
+          "decodedBodySize": 1059377,
+          "domContentLoadedEventEnd": 85.40000000037253,
+          "duration": 98.20000000018626,
+          "responseEnd": 6.599999999627471
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "json",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.40000000037252903,
+          "twoFrameMs": 40.90000000037253,
+          "status": "7 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 14,
+            "hidden": 765
+          },
+          "count": 7,
+          "first": "/py3130/tutorial/inputoutput/#user-content-722-saving-structured-data-with-json",
+          "hash": "b8bb967ecafa54866257eef08349e9c8a1fabca20add1891c36d82b7138da810"
+        },
+        {
+          "q": "json.dumps",
+          "handlerMs": 0.7000000001862645,
+          "layoutMs": 0.900000000372529,
+          "twoFrameMs": 4.800000000745058,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 28,
+            "hidden": 1523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26c3811bc34154843207e488cf07db1ae51c9332f95adb78a571957fe50e7d5a"
+        },
+        {
+          "q": "str",
+          "handlerMs": 0,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 33.799999999813735,
+          "status": "355 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 738,
+            "hidden": 2295
+          },
+          "count": 355,
+          "first": "/py3130/howto/annotations/#user-content-manually-un-stringizing-stringized-annotations",
+          "hash": "c85de53b60ee66944400fc5381c8713ad958f83fecc283363c707215fa927ed1"
+        },
+        {
+          "q": "async",
+          "handlerMs": 0,
+          "layoutMs": 0.19999999925494194,
+          "twoFrameMs": 19.399999999441206,
+          "status": "18 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1460,
+            "hidden": 3059
+          },
+          "count": 18,
+          "first": "/py3130/reference/compound_stmts/#user-content-892-the-async-for-statement",
+          "hash": "99a44e5fd83549aeab59debe4339e36e361cd18c84390522ffab60b15bebfe6c"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.30000000074505806,
+          "twoFrameMs": 11.600000000558794,
+          "status": "36 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1568,
+            "hidden": 3804
+          },
+          "count": 36,
+          "first": "/py3130/reference/simple_stmts/#user-content-711-the-import-statement",
+          "hash": "fc063b6885555e9fb191551bd78420f34890b253bc7088740f2eff3add3f265e"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999962747097,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 62.90000000037253,
+          "status": "772 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1640,
+            "hidden": 4540
+          },
+          "count": 772,
+          "first": "/py3130/",
+          "hash": "6adce87e81e32db774c4ba0fe5d1a6be4b938d9c90268051ee59a434ac09cd19"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 5550852,
+        "heapAfter": 6258912,
+        "jsHeapTotalAfter": 15798272,
+        "nodes": 5770,
+        "taskSeconds": 0.246026,
+        "scriptSeconds": 0.024094,
+        "layoutSeconds": 0.050757
+      },
+      "consoleMessages": []
+    }
+  ]
+}
