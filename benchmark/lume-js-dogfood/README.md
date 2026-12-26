@@ -157,3 +157,14 @@ Replay corrected browser transfer or Axe mode with the same browser-performance 
 The existing [watch-scale probe](../watch-scale/README.md) ran against the same original imported configuration with body search and a reviewed stylesheet opt-in. Four actual saves per base plus invalid link, renamed heading, repair, CSS and config controls. Median save-to-rebuild root 2,327→1,498 ms; subpath 1,353→1,639 ms (mixed). Median save-to-verified-HTTP root 2,369→1,522 ms; subpath 1,385→1,691 ms. Both revisions retain last-good output on invalid changes, invalidate a renamed target correctly, update valid search/source/CSS, pause when config changes, and restore their exact own initial output hash. Candidate 470 vs baseline 468 files because the two shared browser runtime/license files are intentional. This is not a cross-version byte-equality or timing-guarantee claim. [Baseline](fixed-watch-baseline.json) and [corrected](fixed-watch-candidate.json) receipts record all samples.
 
 Replay the paired build script with the prepared fixture directory and both installed CLI paths. For watch, give the **original imported historical root/subpath directories**, before the three-mode search fixture rewrite, to the existing watch-scale probe. It explicitly enables body indexing so the edited prose can be verified in the actual search page. This fixes the earlier baseline fixture mismatch; no watcher implementation change.
+
+### Large real search stress: domain-root title lists
+
+The corpus is the previous [pinned Python 3.13.0 and 3.14.0 HTML archive search projection](../search-scale/README.md), not fabricated repeated rows. Across 968 selected pages and two title lists, actual corrected browser checks retain all 5,653 and 6,077 existing list nodes, exact ordered matches/status and zero console/page errors. Three fresh contexts per version/list, alternating order, six queries each. The [raw root-title receipt](fixed-scale-root-title.json) contains every sample.
+
+| Python title list | Baseline → corrected two-frame median / nearest-rank p95 | Child-list additions/removals over six queries | Sampled post-query JS heap |
+| --- | ---: | ---: | ---: |
+| 3.13.0 (5,653 rows) | 51.7 / 682.6 → 28.5 / 626.2 ms | 22,612 → 8 | 4.06 → 4.91 MB |
+| 3.14.0 (6,077 rows) | 75.9 / 382.2 → 59.2 / 525.6 ms | 24,308 → 12 | 3.45 → 5.17 MB |
+
+The medians and mutation counts improve substantially; one p95 gets worse and heap rises. With 18 steps per mode/version, nearest-rank p95 is the largest observed sample. These local timings do not establish a tail-latency or overall speed win. The sample is JS heap, not total browser/process memory. The complete raw receipt also records initial page timing and script/task/layout counters.
