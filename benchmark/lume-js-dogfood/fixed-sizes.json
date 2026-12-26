@@ -1,0 +1,1604 @@
+[
+  {
+    "case": {
+      "base": "/",
+      "mode": "default",
+      "dir": "root-default"
+    },
+    "baseline": {
+      "files": 456,
+      "total": {
+        "raw": 5296586,
+        "gzip": 1504327,
+        "br": 1458062
+      },
+      "js": {}
+    },
+    "candidate": {
+      "files": 456,
+      "total": {
+        "raw": 5296586,
+        "gzip": 1504327,
+        "br": 1458062
+      },
+      "js": {}
+    },
+    "changes": []
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "search",
+      "dir": "root-search"
+    },
+    "baseline": {
+      "files": 469,
+      "total": {
+        "raw": 6121918,
+        "gzip": 1704810,
+        "br": 1657918
+      },
+      "js": {
+        "_lume/search-body-words.js": {
+          "raw": 6105,
+          "gzip": 2266,
+          "br": 2267,
+          "sha": "b8559fcb0bf0d59592d918ecf0800b1428259dc25c8b7a9f4b4e87ecaecfd5b2"
+        },
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        },
+        "_lume/search.js": {
+          "raw": 4509,
+          "gzip": 1777,
+          "br": 1733,
+          "sha": "e8a26906581aac81b2f5b6665644567a0d707e4c5cab47665daa0de7d4689f13"
+        }
+      }
+    },
+    "candidate": {
+      "files": 471,
+      "total": {
+        "raw": 6157185,
+        "gzip": 1718086,
+        "br": 1671574
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js",
+      "docs/1.0/_search/index.html",
+      "docs/2.0/_search/index.html",
+      "docs/2.1/_search/index.html",
+      "docs/2.2/_search/index.html",
+      "docs/2.3/_search/index.html",
+      "docs/2.4/_search/index.html",
+      "docs/2.5/_search/index.html",
+      "docs/2.6/_search/index.html",
+      "docs/_search/index.html",
+      "docs/next/_search/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "copy",
+      "dir": "root-copy"
+    },
+    "baseline": {
+      "files": 471,
+      "total": {
+        "raw": 6340508,
+        "gzip": 1760038,
+        "br": 1719131
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2370,
+          "gzip": 1012,
+          "br": 999,
+          "sha": "e9432581dfe05236dcbbd1f7992fd82ddb82eab66554c19c5768676ef5b1f960"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 6105,
+          "gzip": 2266,
+          "br": 2267,
+          "sha": "b8559fcb0bf0d59592d918ecf0800b1428259dc25c8b7a9f4b4e87ecaecfd5b2"
+        },
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        },
+        "_lume/search.js": {
+          "raw": 4509,
+          "gzip": 1777,
+          "br": 1733,
+          "sha": "e8a26906581aac81b2f5b6665644567a0d707e4c5cab47665daa0de7d4689f13"
+        }
+      }
+    },
+    "candidate": {
+      "files": 473,
+      "total": {
+        "raw": 6521164,
+        "gzip": 1827598,
+        "br": 1786546
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "changes": [
+      "_lume/copy-code.js",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js",
+      "docs/1.0/_search/index.html",
+      "docs/1.0/api/addons/computed/index.html",
+      "docs/1.0/api/addons/repeat/index.html",
+      "docs/1.0/api/addons/watch/index.html",
+      "docs/1.0/api/core/bindDom/index.html",
+      "docs/1.0/api/core/effect/index.html",
+      "docs/1.0/api/core/isReactive/index.html",
+      "docs/1.0/api/core/state/index.html",
+      "docs/1.0/design/design-decisions/index.html",
+      "docs/1.0/guides/animations/index.html",
+      "docs/1.0/guides/forms/index.html",
+      "docs/1.0/guides/performance/index.html",
+      "docs/1.0/guides/routing/index.html",
+      "docs/1.0/guides/testing/index.html",
+      "docs/1.0/tutorials/build-tic-tac-toe/index.html",
+      "docs/1.0/tutorials/build-todo-app/index.html",
+      "docs/1.0/tutorials/working-with-arrays/index.html",
+      "docs/2.0/_search/index.html",
+      "docs/2.0/api/addons/computed/index.html",
+      "docs/2.0/api/addons/debug/index.html",
+      "docs/2.0/api/addons/repeat/index.html",
+      "docs/2.0/api/addons/watch/index.html",
+      "docs/2.0/api/core/bindDom/index.html",
+      "docs/2.0/api/core/effect/index.html",
+      "docs/2.0/api/core/handlers/index.html",
+      "docs/2.0/api/core/isReactive/index.html",
+      "docs/2.0/api/core/plugins/index.html",
+      "docs/2.0/api/core/state/index.html",
+      "docs/2.0/api/handlers/classToggle/index.html",
+      "docs/2.0/api/handlers/show/index.html",
+      "docs/2.0/api/handlers/stringAttr/index.html",
+      "docs/2.0/design/design-decisions/index.html",
+      "docs/2.0/guides/animations/index.html",
+      "docs/2.0/guides/cleanup-and-dispose/index.html",
+      "docs/2.0/guides/core-concepts/index.html",
+      "docs/2.0/guides/faq/index.html",
+      "docs/2.0/guides/forms/index.html",
+      "docs/2.0/guides/handlers/index.html",
+      "docs/2.0/guides/installation/index.html",
+      "docs/2.0/guides/lists/index.html",
+      "docs/2.0/guides/migration/index.html",
+      "docs/2.0/guides/performance/index.html",
+      "docs/2.0/guides/quick-start/index.html",
+      "docs/2.0/guides/reactivity/index.html",
+      "docs/2.0/guides/routing/index.html",
+      "docs/2.0/guides/ssr-hydration/index.html",
+      "docs/2.0/guides/testing/index.html",
+      "docs/2.0/guides/two-way-binding/index.html",
+      "docs/2.0/index.html",
+      "docs/2.0/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.0/tutorials/build-todo-app/index.html",
+      "docs/2.0/tutorials/working-with-arrays/index.html",
+      "docs/2.1/_search/index.html",
+      "docs/2.1/api/addons/computed/index.html",
+      "docs/2.1/api/addons/debug/index.html",
+      "docs/2.1/api/addons/repeat/index.html",
+      "docs/2.1/api/addons/watch/index.html",
+      "docs/2.1/api/core/bindDom/index.html",
+      "docs/2.1/api/core/effect/index.html",
+      "docs/2.1/api/core/handlers/index.html",
+      "docs/2.1/api/core/isReactive/index.html",
+      "docs/2.1/api/core/plugins/index.html",
+      "docs/2.1/api/core/state/index.html",
+      "docs/2.1/api/handlers/classToggle/index.html",
+      "docs/2.1/api/handlers/show/index.html",
+      "docs/2.1/api/handlers/stringAttr/index.html",
+      "docs/2.1/design/design-decisions/index.html",
+      "docs/2.1/guides/animations/index.html",
+      "docs/2.1/guides/cleanup-and-dispose/index.html",
+      "docs/2.1/guides/core-concepts/index.html",
+      "docs/2.1/guides/faq/index.html",
+      "docs/2.1/guides/forms/index.html",
+      "docs/2.1/guides/handlers/index.html",
+      "docs/2.1/guides/installation/index.html",
+      "docs/2.1/guides/lists/index.html",
+      "docs/2.1/guides/migration/index.html",
+      "docs/2.1/guides/performance/index.html",
+      "docs/2.1/guides/quick-start/index.html",
+      "docs/2.1/guides/reactivity/index.html",
+      "docs/2.1/guides/routing/index.html",
+      "docs/2.1/guides/ssr-hydration/index.html",
+      "docs/2.1/guides/testing/index.html",
+      "docs/2.1/guides/two-way-binding/index.html",
+      "docs/2.1/index.html",
+      "docs/2.1/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.1/tutorials/build-todo-app/index.html",
+      "docs/2.1/tutorials/working-with-arrays/index.html",
+      "docs/2.2/_search/index.html",
+      "docs/2.2/api/addons/computed/index.html",
+      "docs/2.2/api/addons/createCleanupGroup/index.html",
+      "docs/2.2/api/addons/debug/index.html",
+      "docs/2.2/api/addons/hydrateState/index.html",
+      "docs/2.2/api/addons/repeat/index.html",
+      "docs/2.2/api/addons/watch/index.html",
+      "docs/2.2/api/core/bindDom/index.html",
+      "docs/2.2/api/core/effect/index.html",
+      "docs/2.2/api/core/handlers/index.html",
+      "docs/2.2/api/core/isReactive/index.html",
+      "docs/2.2/api/core/plugins/index.html",
+      "docs/2.2/api/core/state/index.html",
+      "docs/2.2/api/handlers/ariaAttr/index.html",
+      "docs/2.2/api/handlers/boolAttr/index.html",
+      "docs/2.2/api/handlers/className/index.html",
+      "docs/2.2/api/handlers/classToggle/index.html",
+      "docs/2.2/api/handlers/htmlAttrs/index.html",
+      "docs/2.2/api/handlers/show/index.html",
+      "docs/2.2/api/handlers/stringAttr/index.html",
+      "docs/2.2/design/design-decisions/index.html",
+      "docs/2.2/guides/animations/index.html",
+      "docs/2.2/guides/choosing-reactive-primitives/index.html",
+      "docs/2.2/guides/cleanup-and-dispose/index.html",
+      "docs/2.2/guides/core-concepts/index.html",
+      "docs/2.2/guides/faq/index.html",
+      "docs/2.2/guides/forms/index.html",
+      "docs/2.2/guides/handlers/index.html",
+      "docs/2.2/guides/installation/index.html",
+      "docs/2.2/guides/lists/index.html",
+      "docs/2.2/guides/migration/index.html",
+      "docs/2.2/guides/performance/index.html",
+      "docs/2.2/guides/quick-start/index.html",
+      "docs/2.2/guides/reactivity/index.html",
+      "docs/2.2/guides/routing/index.html",
+      "docs/2.2/guides/ssr-hydration/index.html",
+      "docs/2.2/guides/testing/index.html",
+      "docs/2.2/guides/two-way-binding/index.html",
+      "docs/2.2/index.html",
+      "docs/2.2/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.2/tutorials/build-todo-app/index.html",
+      "docs/2.2/tutorials/working-with-arrays/index.html",
+      "docs/2.3/_search/index.html",
+      "docs/2.3/api/addons/computed/index.html",
+      "docs/2.3/api/addons/createCleanupGroup/index.html",
+      "docs/2.3/api/addons/debug/index.html",
+      "docs/2.3/api/addons/hydrateState/index.html",
+      "docs/2.3/api/addons/isReactive/index.html",
+      "docs/2.3/api/addons/persist/index.html",
+      "docs/2.3/api/addons/repeat/index.html",
+      "docs/2.3/api/addons/watch/index.html",
+      "docs/2.3/api/addons/withPlugins/index.html",
+      "docs/2.3/api/core/batch/index.html",
+      "docs/2.3/api/core/bindDom/index.html",
+      "docs/2.3/api/core/effect/index.html",
+      "docs/2.3/api/core/handlers/index.html",
+      "docs/2.3/api/core/state/index.html",
+      "docs/2.3/api/handlers/ariaAttr/index.html",
+      "docs/2.3/api/handlers/boolAttr/index.html",
+      "docs/2.3/api/handlers/className/index.html",
+      "docs/2.3/api/handlers/classToggle/index.html",
+      "docs/2.3/api/handlers/htmlAttrs/index.html",
+      "docs/2.3/api/handlers/on/index.html",
+      "docs/2.3/api/handlers/show/index.html",
+      "docs/2.3/api/handlers/stringAttr/index.html",
+      "docs/2.3/design/design-decisions/index.html",
+      "docs/2.3/guides/animations/index.html",
+      "docs/2.3/guides/choosing-reactive-primitives/index.html",
+      "docs/2.3/guides/cleanup-and-dispose/index.html",
+      "docs/2.3/guides/core-concepts/index.html",
+      "docs/2.3/guides/faq/index.html",
+      "docs/2.3/guides/forms/index.html",
+      "docs/2.3/guides/handlers/index.html",
+      "docs/2.3/guides/installation/index.html",
+      "docs/2.3/guides/lists/index.html",
+      "docs/2.3/guides/migration/index.html",
+      "docs/2.3/guides/performance/index.html",
+      "docs/2.3/guides/quick-start/index.html",
+      "docs/2.3/guides/reactivity/index.html",
+      "docs/2.3/guides/routing/index.html",
+      "docs/2.3/guides/ssr-hydration/index.html",
+      "docs/2.3/guides/testing/index.html",
+      "docs/2.3/guides/two-way-binding/index.html",
+      "docs/2.3/guides/universal-core/index.html",
+      "docs/2.3/index.html",
+      "docs/2.3/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.3/tutorials/build-todo-app/index.html",
+      "docs/2.3/tutorials/working-with-arrays/index.html",
+      "docs/2.4/_search/index.html",
+      "docs/2.4/api/addons/computed/index.html",
+      "docs/2.4/api/addons/createCleanupGroup/index.html",
+      "docs/2.4/api/addons/debug/index.html",
+      "docs/2.4/api/addons/hydrateState/index.html",
+      "docs/2.4/api/addons/isReactive/index.html",
+      "docs/2.4/api/addons/persist/index.html",
+      "docs/2.4/api/addons/repeat/index.html",
+      "docs/2.4/api/addons/watch/index.html",
+      "docs/2.4/api/addons/withPlugins/index.html",
+      "docs/2.4/api/core/batch/index.html",
+      "docs/2.4/api/core/bindDom/index.html",
+      "docs/2.4/api/core/effect/index.html",
+      "docs/2.4/api/core/handlers/index.html",
+      "docs/2.4/api/core/state/index.html",
+      "docs/2.4/api/handlers/ariaAttr/index.html",
+      "docs/2.4/api/handlers/boolAttr/index.html",
+      "docs/2.4/api/handlers/className/index.html",
+      "docs/2.4/api/handlers/classToggle/index.html",
+      "docs/2.4/api/handlers/htmlAttrs/index.html",
+      "docs/2.4/api/handlers/on/index.html",
+      "docs/2.4/api/handlers/show/index.html",
+      "docs/2.4/api/handlers/stringAttr/index.html",
+      "docs/2.4/design/design-decisions/index.html",
+      "docs/2.4/guides/animations/index.html",
+      "docs/2.4/guides/choosing-reactive-primitives/index.html",
+      "docs/2.4/guides/cleanup-and-dispose/index.html",
+      "docs/2.4/guides/core-concepts/index.html",
+      "docs/2.4/guides/faq/index.html",
+      "docs/2.4/guides/forms/index.html",
+      "docs/2.4/guides/handlers/index.html",
+      "docs/2.4/guides/installation/index.html",
+      "docs/2.4/guides/lists/index.html",
+      "docs/2.4/guides/migration/index.html",
+      "docs/2.4/guides/performance/index.html",
+      "docs/2.4/guides/quick-start/index.html",
+      "docs/2.4/guides/reactivity/index.html",
+      "docs/2.4/guides/routing/index.html",
+      "docs/2.4/guides/ssr-hydration/index.html",
+      "docs/2.4/guides/testing/index.html",
+      "docs/2.4/guides/two-way-binding/index.html",
+      "docs/2.4/guides/universal-core/index.html",
+      "docs/2.4/index.html",
+      "docs/2.4/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.4/tutorials/build-todo-app/index.html",
+      "docs/2.4/tutorials/working-with-arrays/index.html",
+      "docs/2.5/_search/index.html",
+      "docs/2.5/api/addons/computed/index.html",
+      "docs/2.5/api/addons/createCleanupGroup/index.html",
+      "docs/2.5/api/addons/debug/index.html",
+      "docs/2.5/api/addons/hydrateState/index.html",
+      "docs/2.5/api/addons/isReactive/index.html",
+      "docs/2.5/api/addons/persist/index.html",
+      "docs/2.5/api/addons/repeat/index.html",
+      "docs/2.5/api/addons/watch/index.html",
+      "docs/2.5/api/addons/withPlugins/index.html",
+      "docs/2.5/api/core/batch/index.html",
+      "docs/2.5/api/core/bindDom/index.html",
+      "docs/2.5/api/core/effect/index.html",
+      "docs/2.5/api/core/handlers/index.html",
+      "docs/2.5/api/core/state/index.html",
+      "docs/2.5/api/handlers/ariaAttr/index.html",
+      "docs/2.5/api/handlers/boolAttr/index.html",
+      "docs/2.5/api/handlers/className/index.html",
+      "docs/2.5/api/handlers/classToggle/index.html",
+      "docs/2.5/api/handlers/htmlAttrs/index.html",
+      "docs/2.5/api/handlers/on/index.html",
+      "docs/2.5/api/handlers/show/index.html",
+      "docs/2.5/api/handlers/stringAttr/index.html",
+      "docs/2.5/design/design-decisions/index.html",
+      "docs/2.5/guides/animations/index.html",
+      "docs/2.5/guides/choosing-reactive-primitives/index.html",
+      "docs/2.5/guides/cleanup-and-dispose/index.html",
+      "docs/2.5/guides/core-concepts/index.html",
+      "docs/2.5/guides/faq/index.html",
+      "docs/2.5/guides/forms/index.html",
+      "docs/2.5/guides/handlers/index.html",
+      "docs/2.5/guides/installation/index.html",
+      "docs/2.5/guides/lists/index.html",
+      "docs/2.5/guides/migration/index.html",
+      "docs/2.5/guides/performance/index.html",
+      "docs/2.5/guides/quick-start/index.html",
+      "docs/2.5/guides/reactivity/index.html",
+      "docs/2.5/guides/routing/index.html",
+      "docs/2.5/guides/security/index.html",
+      "docs/2.5/guides/ssr-hydration/index.html",
+      "docs/2.5/guides/testing/index.html",
+      "docs/2.5/guides/two-way-binding/index.html",
+      "docs/2.5/guides/universal-core/index.html",
+      "docs/2.5/index.html",
+      "docs/2.5/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.5/tutorials/build-todo-app/index.html",
+      "docs/2.5/tutorials/working-with-arrays/index.html",
+      "docs/2.6/_search/index.html",
+      "docs/2.6/api/addons/bindLive/index.html",
+      "docs/2.6/api/addons/computed/index.html",
+      "docs/2.6/api/addons/createCleanupGroup/index.html",
+      "docs/2.6/api/addons/debug/index.html",
+      "docs/2.6/api/addons/hydrateState/index.html",
+      "docs/2.6/api/addons/isReactive/index.html",
+      "docs/2.6/api/addons/persist/index.html",
+      "docs/2.6/api/addons/repeat/index.html",
+      "docs/2.6/api/addons/watch/index.html",
+      "docs/2.6/api/addons/withPlugins/index.html",
+      "docs/2.6/api/core/batch/index.html",
+      "docs/2.6/api/core/bindDom/index.html",
+      "docs/2.6/api/core/effect/index.html",
+      "docs/2.6/api/core/handlers/index.html",
+      "docs/2.6/api/core/state/index.html",
+      "docs/2.6/api/handlers/ariaAttr/index.html",
+      "docs/2.6/api/handlers/boolAttr/index.html",
+      "docs/2.6/api/handlers/className/index.html",
+      "docs/2.6/api/handlers/classToggle/index.html",
+      "docs/2.6/api/handlers/htmlAttrs/index.html",
+      "docs/2.6/api/handlers/on/index.html",
+      "docs/2.6/api/handlers/show/index.html",
+      "docs/2.6/api/handlers/stringAttr/index.html",
+      "docs/2.6/design/design-decisions/index.html",
+      "docs/2.6/guides/animations/index.html",
+      "docs/2.6/guides/choosing-reactive-primitives/index.html",
+      "docs/2.6/guides/cleanup-and-dispose/index.html",
+      "docs/2.6/guides/core-concepts/index.html",
+      "docs/2.6/guides/faq/index.html",
+      "docs/2.6/guides/forms/index.html",
+      "docs/2.6/guides/handlers/index.html",
+      "docs/2.6/guides/installation/index.html",
+      "docs/2.6/guides/lists/index.html",
+      "docs/2.6/guides/migration/index.html",
+      "docs/2.6/guides/performance/index.html",
+      "docs/2.6/guides/quick-start/index.html",
+      "docs/2.6/guides/reactivity/index.html",
+      "docs/2.6/guides/routing/index.html",
+      "docs/2.6/guides/security/index.html",
+      "docs/2.6/guides/ssr-hydration/index.html",
+      "docs/2.6/guides/testing/index.html",
+      "docs/2.6/guides/two-way-binding/index.html",
+      "docs/2.6/guides/universal-core/index.html",
+      "docs/2.6/index.html",
+      "docs/2.6/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.6/tutorials/build-todo-app/index.html",
+      "docs/2.6/tutorials/working-with-arrays/index.html",
+      "docs/_search/index.html",
+      "docs/api/addons/bindLive/index.html",
+      "docs/api/addons/computed/index.html",
+      "docs/api/addons/createCleanupGroup/index.html",
+      "docs/api/addons/debug/index.html",
+      "docs/api/addons/hydrateState/index.html",
+      "docs/api/addons/isReactive/index.html",
+      "docs/api/addons/persist/index.html",
+      "docs/api/addons/repeat/index.html",
+      "docs/api/addons/watch/index.html",
+      "docs/api/addons/withPlugins/index.html",
+      "docs/api/core/batch/index.html",
+      "docs/api/core/bindDom/index.html",
+      "docs/api/core/effect/index.html",
+      "docs/api/core/handlers/index.html",
+      "docs/api/core/state/index.html",
+      "docs/api/handlers/ariaAttr/index.html",
+      "docs/api/handlers/boolAttr/index.html",
+      "docs/api/handlers/className/index.html",
+      "docs/api/handlers/classToggle/index.html",
+      "docs/api/handlers/htmlAttrs/index.html",
+      "docs/api/handlers/on/index.html",
+      "docs/api/handlers/show/index.html",
+      "docs/api/handlers/stringAttr/index.html",
+      "docs/design/design-decisions/index.html",
+      "docs/guides/animations/index.html",
+      "docs/guides/choosing-reactive-primitives/index.html",
+      "docs/guides/cleanup-and-dispose/index.html",
+      "docs/guides/core-concepts/index.html",
+      "docs/guides/faq/index.html",
+      "docs/guides/forms/index.html",
+      "docs/guides/handlers/index.html",
+      "docs/guides/installation/index.html",
+      "docs/guides/lists/index.html",
+      "docs/guides/migration/index.html",
+      "docs/guides/performance/index.html",
+      "docs/guides/quick-start/index.html",
+      "docs/guides/reactivity/index.html",
+      "docs/guides/routing/index.html",
+      "docs/guides/security/index.html",
+      "docs/guides/ssr-hydration/index.html",
+      "docs/guides/testing/index.html",
+      "docs/guides/two-way-binding/index.html",
+      "docs/guides/universal-core/index.html",
+      "docs/index.html",
+      "docs/next/_search/index.html",
+      "docs/next/api/addons/bindLive/index.html",
+      "docs/next/api/addons/computed/index.html",
+      "docs/next/api/addons/createCleanupGroup/index.html",
+      "docs/next/api/addons/debug/index.html",
+      "docs/next/api/addons/hydrateState/index.html",
+      "docs/next/api/addons/isReactive/index.html",
+      "docs/next/api/addons/persist/index.html",
+      "docs/next/api/addons/repeat/index.html",
+      "docs/next/api/addons/watch/index.html",
+      "docs/next/api/addons/withPlugins/index.html",
+      "docs/next/api/core/batch/index.html",
+      "docs/next/api/core/bindDom/index.html",
+      "docs/next/api/core/effect/index.html",
+      "docs/next/api/core/handlers/index.html",
+      "docs/next/api/core/state/index.html",
+      "docs/next/api/handlers/ariaAttr/index.html",
+      "docs/next/api/handlers/boolAttr/index.html",
+      "docs/next/api/handlers/className/index.html",
+      "docs/next/api/handlers/classToggle/index.html",
+      "docs/next/api/handlers/htmlAttrs/index.html",
+      "docs/next/api/handlers/on/index.html",
+      "docs/next/api/handlers/show/index.html",
+      "docs/next/api/handlers/stringAttr/index.html",
+      "docs/next/design/design-decisions/index.html",
+      "docs/next/guides/animations/index.html",
+      "docs/next/guides/choosing-reactive-primitives/index.html",
+      "docs/next/guides/cleanup-and-dispose/index.html",
+      "docs/next/guides/core-concepts/index.html",
+      "docs/next/guides/faq/index.html",
+      "docs/next/guides/forms/index.html",
+      "docs/next/guides/handlers/index.html",
+      "docs/next/guides/installation/index.html",
+      "docs/next/guides/lists/index.html",
+      "docs/next/guides/migration/index.html",
+      "docs/next/guides/performance/index.html",
+      "docs/next/guides/quick-start/index.html",
+      "docs/next/guides/reactivity/index.html",
+      "docs/next/guides/routing/index.html",
+      "docs/next/guides/security/index.html",
+      "docs/next/guides/ssr-hydration/index.html",
+      "docs/next/guides/testing/index.html",
+      "docs/next/guides/two-way-binding/index.html",
+      "docs/next/guides/universal-core/index.html",
+      "docs/next/index.html",
+      "docs/next/tutorials/build-tic-tac-toe/index.html",
+      "docs/next/tutorials/build-todo-app/index.html",
+      "docs/next/tutorials/working-with-arrays/index.html",
+      "docs/tutorials/build-tic-tac-toe/index.html",
+      "docs/tutorials/build-todo-app/index.html",
+      "docs/tutorials/working-with-arrays/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "localized",
+      "dir": "root-localized"
+    },
+    "baseline": {
+      "files": 14,
+      "total": {
+        "raw": 118739,
+        "gzip": 39546,
+        "br": 39681
+      },
+      "js": {
+        "_lume/search-body-localized.js": {
+          "raw": 5137,
+          "gzip": 1930,
+          "br": 1909,
+          "sha": "e03ba2e7af445a451cdf945dfd676a6b8b00047e40b3075aa09c639284ff4760"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 6307,
+          "gzip": 2308,
+          "br": 2311,
+          "sha": "8e5c3c06ba0a707890476047da20511309e699bd51e7182ba23e7dfed96c67f6"
+        },
+        "_lume/search-localized.js": {
+          "raw": 4718,
+          "gzip": 1830,
+          "br": 1787,
+          "sha": "64d68c21175fc0b970fe91b48e291d666bd30c111b3308362c6d25754433f424"
+        }
+      }
+    },
+    "candidate": {
+      "files": 16,
+      "total": {
+        "raw": 152570,
+        "gzip": 52504,
+        "br": 52991
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8383,
+          "gzip": 3164,
+          "br": 3208,
+          "sha": "c31fb3c1fb040aabab987c2fe15ac93be88ad4427e734dd25f0ae363bf70095a"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8382,
+          "gzip": 3162,
+          "br": 3207,
+          "sha": "53fabae0e647541467f54baf2e8055fe6434dba07b811355a5afaea9ccadb1bd"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8384,
+          "gzip": 3163,
+          "br": 3207,
+          "sha": "a7e34f3bf46e0077be5cf5f8953780a5195032bf86a4ccb01c49122e0b0b1274"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-localized.js",
+      "_lume/search-body-words-localized.js",
+      "_lume/search-localized.js",
+      "ar/_search/index.html",
+      "ja-title/_search/index.html",
+      "ja/_search/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "clipboard",
+      "dir": "root-clipboard"
+    },
+    "baseline": {
+      "files": 8,
+      "total": {
+        "raw": 12981,
+        "gzip": 4966,
+        "br": 4768
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2370,
+          "gzip": 1012,
+          "br": 999,
+          "sha": "e9432581dfe05236dcbbd1f7992fd82ddb82eab66554c19c5768676ef5b1f960"
+        }
+      }
+    },
+    "candidate": {
+      "files": 10,
+      "total": {
+        "raw": 37913,
+        "gzip": 14531,
+        "br": 14552
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        }
+      }
+    },
+    "changes": [
+      "_lume/copy-code.js",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "default",
+      "dir": "sub-default"
+    },
+    "baseline": {
+      "files": 456,
+      "total": {
+        "raw": 5501794,
+        "gzip": 1507984,
+        "br": 1463373
+      },
+      "js": {}
+    },
+    "candidate": {
+      "files": 456,
+      "total": {
+        "raw": 5501794,
+        "gzip": 1507984,
+        "br": 1463373
+      },
+      "js": {}
+    },
+    "changes": []
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "search",
+      "dir": "sub-search"
+    },
+    "baseline": {
+      "files": 469,
+      "total": {
+        "raw": 6359062,
+        "gzip": 1709765,
+        "br": 1663857
+      },
+      "js": {
+        "_lume/search-body-words.js": {
+          "raw": 6105,
+          "gzip": 2266,
+          "br": 2267,
+          "sha": "b8559fcb0bf0d59592d918ecf0800b1428259dc25c8b7a9f4b4e87ecaecfd5b2"
+        },
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        },
+        "_lume/search.js": {
+          "raw": 4509,
+          "gzip": 1777,
+          "br": 1733,
+          "sha": "e8a26906581aac81b2f5b6665644567a0d707e4c5cab47665daa0de7d4689f13"
+        }
+      }
+    },
+    "candidate": {
+      "files": 471,
+      "total": {
+        "raw": 6394409,
+        "gzip": 1723056,
+        "br": 1677572
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js",
+      "docs/1.0/_search/index.html",
+      "docs/2.0/_search/index.html",
+      "docs/2.1/_search/index.html",
+      "docs/2.2/_search/index.html",
+      "docs/2.3/_search/index.html",
+      "docs/2.4/_search/index.html",
+      "docs/2.5/_search/index.html",
+      "docs/2.6/_search/index.html",
+      "docs/_search/index.html",
+      "docs/next/_search/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "copy",
+      "dir": "sub-copy"
+    },
+    "baseline": {
+      "files": 471,
+      "total": {
+        "raw": 6584084,
+        "gzip": 1765386,
+        "br": 1726190
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2370,
+          "gzip": 1012,
+          "br": 999,
+          "sha": "e9432581dfe05236dcbbd1f7992fd82ddb82eab66554c19c5768676ef5b1f960"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 6105,
+          "gzip": 2266,
+          "br": 2267,
+          "sha": "b8559fcb0bf0d59592d918ecf0800b1428259dc25c8b7a9f4b4e87ecaecfd5b2"
+        },
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        },
+        "_lume/search.js": {
+          "raw": 4509,
+          "gzip": 1777,
+          "br": 1733,
+          "sha": "e8a26906581aac81b2f5b6665644567a0d707e4c5cab47665daa0de7d4689f13"
+        }
+      }
+    },
+    "candidate": {
+      "files": 473,
+      "total": {
+        "raw": 6768036,
+        "gzip": 1833116,
+        "br": 1793771
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-words.js": {
+          "raw": 8383,
+          "gzip": 3165,
+          "br": 3208,
+          "sha": "51daeee4a640cea426ff6a25b218ce4fac0f4aef3d95467c9cdefd23bae9694c"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        },
+        "_lume/search.js": {
+          "raw": 8385,
+          "gzip": 3163,
+          "br": 3208,
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5"
+        }
+      }
+    },
+    "changes": [
+      "_lume/copy-code.js",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-words.js",
+      "_lume/search-body.js",
+      "_lume/search.js",
+      "docs/1.0/_search/index.html",
+      "docs/1.0/api/addons/computed/index.html",
+      "docs/1.0/api/addons/repeat/index.html",
+      "docs/1.0/api/addons/watch/index.html",
+      "docs/1.0/api/core/bindDom/index.html",
+      "docs/1.0/api/core/effect/index.html",
+      "docs/1.0/api/core/isReactive/index.html",
+      "docs/1.0/api/core/state/index.html",
+      "docs/1.0/design/design-decisions/index.html",
+      "docs/1.0/guides/animations/index.html",
+      "docs/1.0/guides/forms/index.html",
+      "docs/1.0/guides/performance/index.html",
+      "docs/1.0/guides/routing/index.html",
+      "docs/1.0/guides/testing/index.html",
+      "docs/1.0/tutorials/build-tic-tac-toe/index.html",
+      "docs/1.0/tutorials/build-todo-app/index.html",
+      "docs/1.0/tutorials/working-with-arrays/index.html",
+      "docs/2.0/_search/index.html",
+      "docs/2.0/api/addons/computed/index.html",
+      "docs/2.0/api/addons/debug/index.html",
+      "docs/2.0/api/addons/repeat/index.html",
+      "docs/2.0/api/addons/watch/index.html",
+      "docs/2.0/api/core/bindDom/index.html",
+      "docs/2.0/api/core/effect/index.html",
+      "docs/2.0/api/core/handlers/index.html",
+      "docs/2.0/api/core/isReactive/index.html",
+      "docs/2.0/api/core/plugins/index.html",
+      "docs/2.0/api/core/state/index.html",
+      "docs/2.0/api/handlers/classToggle/index.html",
+      "docs/2.0/api/handlers/show/index.html",
+      "docs/2.0/api/handlers/stringAttr/index.html",
+      "docs/2.0/design/design-decisions/index.html",
+      "docs/2.0/guides/animations/index.html",
+      "docs/2.0/guides/cleanup-and-dispose/index.html",
+      "docs/2.0/guides/core-concepts/index.html",
+      "docs/2.0/guides/faq/index.html",
+      "docs/2.0/guides/forms/index.html",
+      "docs/2.0/guides/handlers/index.html",
+      "docs/2.0/guides/installation/index.html",
+      "docs/2.0/guides/lists/index.html",
+      "docs/2.0/guides/migration/index.html",
+      "docs/2.0/guides/performance/index.html",
+      "docs/2.0/guides/quick-start/index.html",
+      "docs/2.0/guides/reactivity/index.html",
+      "docs/2.0/guides/routing/index.html",
+      "docs/2.0/guides/ssr-hydration/index.html",
+      "docs/2.0/guides/testing/index.html",
+      "docs/2.0/guides/two-way-binding/index.html",
+      "docs/2.0/index.html",
+      "docs/2.0/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.0/tutorials/build-todo-app/index.html",
+      "docs/2.0/tutorials/working-with-arrays/index.html",
+      "docs/2.1/_search/index.html",
+      "docs/2.1/api/addons/computed/index.html",
+      "docs/2.1/api/addons/debug/index.html",
+      "docs/2.1/api/addons/repeat/index.html",
+      "docs/2.1/api/addons/watch/index.html",
+      "docs/2.1/api/core/bindDom/index.html",
+      "docs/2.1/api/core/effect/index.html",
+      "docs/2.1/api/core/handlers/index.html",
+      "docs/2.1/api/core/isReactive/index.html",
+      "docs/2.1/api/core/plugins/index.html",
+      "docs/2.1/api/core/state/index.html",
+      "docs/2.1/api/handlers/classToggle/index.html",
+      "docs/2.1/api/handlers/show/index.html",
+      "docs/2.1/api/handlers/stringAttr/index.html",
+      "docs/2.1/design/design-decisions/index.html",
+      "docs/2.1/guides/animations/index.html",
+      "docs/2.1/guides/cleanup-and-dispose/index.html",
+      "docs/2.1/guides/core-concepts/index.html",
+      "docs/2.1/guides/faq/index.html",
+      "docs/2.1/guides/forms/index.html",
+      "docs/2.1/guides/handlers/index.html",
+      "docs/2.1/guides/installation/index.html",
+      "docs/2.1/guides/lists/index.html",
+      "docs/2.1/guides/migration/index.html",
+      "docs/2.1/guides/performance/index.html",
+      "docs/2.1/guides/quick-start/index.html",
+      "docs/2.1/guides/reactivity/index.html",
+      "docs/2.1/guides/routing/index.html",
+      "docs/2.1/guides/ssr-hydration/index.html",
+      "docs/2.1/guides/testing/index.html",
+      "docs/2.1/guides/two-way-binding/index.html",
+      "docs/2.1/index.html",
+      "docs/2.1/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.1/tutorials/build-todo-app/index.html",
+      "docs/2.1/tutorials/working-with-arrays/index.html",
+      "docs/2.2/_search/index.html",
+      "docs/2.2/api/addons/computed/index.html",
+      "docs/2.2/api/addons/createCleanupGroup/index.html",
+      "docs/2.2/api/addons/debug/index.html",
+      "docs/2.2/api/addons/hydrateState/index.html",
+      "docs/2.2/api/addons/repeat/index.html",
+      "docs/2.2/api/addons/watch/index.html",
+      "docs/2.2/api/core/bindDom/index.html",
+      "docs/2.2/api/core/effect/index.html",
+      "docs/2.2/api/core/handlers/index.html",
+      "docs/2.2/api/core/isReactive/index.html",
+      "docs/2.2/api/core/plugins/index.html",
+      "docs/2.2/api/core/state/index.html",
+      "docs/2.2/api/handlers/ariaAttr/index.html",
+      "docs/2.2/api/handlers/boolAttr/index.html",
+      "docs/2.2/api/handlers/className/index.html",
+      "docs/2.2/api/handlers/classToggle/index.html",
+      "docs/2.2/api/handlers/htmlAttrs/index.html",
+      "docs/2.2/api/handlers/show/index.html",
+      "docs/2.2/api/handlers/stringAttr/index.html",
+      "docs/2.2/design/design-decisions/index.html",
+      "docs/2.2/guides/animations/index.html",
+      "docs/2.2/guides/choosing-reactive-primitives/index.html",
+      "docs/2.2/guides/cleanup-and-dispose/index.html",
+      "docs/2.2/guides/core-concepts/index.html",
+      "docs/2.2/guides/faq/index.html",
+      "docs/2.2/guides/forms/index.html",
+      "docs/2.2/guides/handlers/index.html",
+      "docs/2.2/guides/installation/index.html",
+      "docs/2.2/guides/lists/index.html",
+      "docs/2.2/guides/migration/index.html",
+      "docs/2.2/guides/performance/index.html",
+      "docs/2.2/guides/quick-start/index.html",
+      "docs/2.2/guides/reactivity/index.html",
+      "docs/2.2/guides/routing/index.html",
+      "docs/2.2/guides/ssr-hydration/index.html",
+      "docs/2.2/guides/testing/index.html",
+      "docs/2.2/guides/two-way-binding/index.html",
+      "docs/2.2/index.html",
+      "docs/2.2/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.2/tutorials/build-todo-app/index.html",
+      "docs/2.2/tutorials/working-with-arrays/index.html",
+      "docs/2.3/_search/index.html",
+      "docs/2.3/api/addons/computed/index.html",
+      "docs/2.3/api/addons/createCleanupGroup/index.html",
+      "docs/2.3/api/addons/debug/index.html",
+      "docs/2.3/api/addons/hydrateState/index.html",
+      "docs/2.3/api/addons/isReactive/index.html",
+      "docs/2.3/api/addons/persist/index.html",
+      "docs/2.3/api/addons/repeat/index.html",
+      "docs/2.3/api/addons/watch/index.html",
+      "docs/2.3/api/addons/withPlugins/index.html",
+      "docs/2.3/api/core/batch/index.html",
+      "docs/2.3/api/core/bindDom/index.html",
+      "docs/2.3/api/core/effect/index.html",
+      "docs/2.3/api/core/handlers/index.html",
+      "docs/2.3/api/core/state/index.html",
+      "docs/2.3/api/handlers/ariaAttr/index.html",
+      "docs/2.3/api/handlers/boolAttr/index.html",
+      "docs/2.3/api/handlers/className/index.html",
+      "docs/2.3/api/handlers/classToggle/index.html",
+      "docs/2.3/api/handlers/htmlAttrs/index.html",
+      "docs/2.3/api/handlers/on/index.html",
+      "docs/2.3/api/handlers/show/index.html",
+      "docs/2.3/api/handlers/stringAttr/index.html",
+      "docs/2.3/design/design-decisions/index.html",
+      "docs/2.3/guides/animations/index.html",
+      "docs/2.3/guides/choosing-reactive-primitives/index.html",
+      "docs/2.3/guides/cleanup-and-dispose/index.html",
+      "docs/2.3/guides/core-concepts/index.html",
+      "docs/2.3/guides/faq/index.html",
+      "docs/2.3/guides/forms/index.html",
+      "docs/2.3/guides/handlers/index.html",
+      "docs/2.3/guides/installation/index.html",
+      "docs/2.3/guides/lists/index.html",
+      "docs/2.3/guides/migration/index.html",
+      "docs/2.3/guides/performance/index.html",
+      "docs/2.3/guides/quick-start/index.html",
+      "docs/2.3/guides/reactivity/index.html",
+      "docs/2.3/guides/routing/index.html",
+      "docs/2.3/guides/ssr-hydration/index.html",
+      "docs/2.3/guides/testing/index.html",
+      "docs/2.3/guides/two-way-binding/index.html",
+      "docs/2.3/guides/universal-core/index.html",
+      "docs/2.3/index.html",
+      "docs/2.3/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.3/tutorials/build-todo-app/index.html",
+      "docs/2.3/tutorials/working-with-arrays/index.html",
+      "docs/2.4/_search/index.html",
+      "docs/2.4/api/addons/computed/index.html",
+      "docs/2.4/api/addons/createCleanupGroup/index.html",
+      "docs/2.4/api/addons/debug/index.html",
+      "docs/2.4/api/addons/hydrateState/index.html",
+      "docs/2.4/api/addons/isReactive/index.html",
+      "docs/2.4/api/addons/persist/index.html",
+      "docs/2.4/api/addons/repeat/index.html",
+      "docs/2.4/api/addons/watch/index.html",
+      "docs/2.4/api/addons/withPlugins/index.html",
+      "docs/2.4/api/core/batch/index.html",
+      "docs/2.4/api/core/bindDom/index.html",
+      "docs/2.4/api/core/effect/index.html",
+      "docs/2.4/api/core/handlers/index.html",
+      "docs/2.4/api/core/state/index.html",
+      "docs/2.4/api/handlers/ariaAttr/index.html",
+      "docs/2.4/api/handlers/boolAttr/index.html",
+      "docs/2.4/api/handlers/className/index.html",
+      "docs/2.4/api/handlers/classToggle/index.html",
+      "docs/2.4/api/handlers/htmlAttrs/index.html",
+      "docs/2.4/api/handlers/on/index.html",
+      "docs/2.4/api/handlers/show/index.html",
+      "docs/2.4/api/handlers/stringAttr/index.html",
+      "docs/2.4/design/design-decisions/index.html",
+      "docs/2.4/guides/animations/index.html",
+      "docs/2.4/guides/choosing-reactive-primitives/index.html",
+      "docs/2.4/guides/cleanup-and-dispose/index.html",
+      "docs/2.4/guides/core-concepts/index.html",
+      "docs/2.4/guides/faq/index.html",
+      "docs/2.4/guides/forms/index.html",
+      "docs/2.4/guides/handlers/index.html",
+      "docs/2.4/guides/installation/index.html",
+      "docs/2.4/guides/lists/index.html",
+      "docs/2.4/guides/migration/index.html",
+      "docs/2.4/guides/performance/index.html",
+      "docs/2.4/guides/quick-start/index.html",
+      "docs/2.4/guides/reactivity/index.html",
+      "docs/2.4/guides/routing/index.html",
+      "docs/2.4/guides/ssr-hydration/index.html",
+      "docs/2.4/guides/testing/index.html",
+      "docs/2.4/guides/two-way-binding/index.html",
+      "docs/2.4/guides/universal-core/index.html",
+      "docs/2.4/index.html",
+      "docs/2.4/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.4/tutorials/build-todo-app/index.html",
+      "docs/2.4/tutorials/working-with-arrays/index.html",
+      "docs/2.5/_search/index.html",
+      "docs/2.5/api/addons/computed/index.html",
+      "docs/2.5/api/addons/createCleanupGroup/index.html",
+      "docs/2.5/api/addons/debug/index.html",
+      "docs/2.5/api/addons/hydrateState/index.html",
+      "docs/2.5/api/addons/isReactive/index.html",
+      "docs/2.5/api/addons/persist/index.html",
+      "docs/2.5/api/addons/repeat/index.html",
+      "docs/2.5/api/addons/watch/index.html",
+      "docs/2.5/api/addons/withPlugins/index.html",
+      "docs/2.5/api/core/batch/index.html",
+      "docs/2.5/api/core/bindDom/index.html",
+      "docs/2.5/api/core/effect/index.html",
+      "docs/2.5/api/core/handlers/index.html",
+      "docs/2.5/api/core/state/index.html",
+      "docs/2.5/api/handlers/ariaAttr/index.html",
+      "docs/2.5/api/handlers/boolAttr/index.html",
+      "docs/2.5/api/handlers/className/index.html",
+      "docs/2.5/api/handlers/classToggle/index.html",
+      "docs/2.5/api/handlers/htmlAttrs/index.html",
+      "docs/2.5/api/handlers/on/index.html",
+      "docs/2.5/api/handlers/show/index.html",
+      "docs/2.5/api/handlers/stringAttr/index.html",
+      "docs/2.5/design/design-decisions/index.html",
+      "docs/2.5/guides/animations/index.html",
+      "docs/2.5/guides/choosing-reactive-primitives/index.html",
+      "docs/2.5/guides/cleanup-and-dispose/index.html",
+      "docs/2.5/guides/core-concepts/index.html",
+      "docs/2.5/guides/faq/index.html",
+      "docs/2.5/guides/forms/index.html",
+      "docs/2.5/guides/handlers/index.html",
+      "docs/2.5/guides/installation/index.html",
+      "docs/2.5/guides/lists/index.html",
+      "docs/2.5/guides/migration/index.html",
+      "docs/2.5/guides/performance/index.html",
+      "docs/2.5/guides/quick-start/index.html",
+      "docs/2.5/guides/reactivity/index.html",
+      "docs/2.5/guides/routing/index.html",
+      "docs/2.5/guides/security/index.html",
+      "docs/2.5/guides/ssr-hydration/index.html",
+      "docs/2.5/guides/testing/index.html",
+      "docs/2.5/guides/two-way-binding/index.html",
+      "docs/2.5/guides/universal-core/index.html",
+      "docs/2.5/index.html",
+      "docs/2.5/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.5/tutorials/build-todo-app/index.html",
+      "docs/2.5/tutorials/working-with-arrays/index.html",
+      "docs/2.6/_search/index.html",
+      "docs/2.6/api/addons/bindLive/index.html",
+      "docs/2.6/api/addons/computed/index.html",
+      "docs/2.6/api/addons/createCleanupGroup/index.html",
+      "docs/2.6/api/addons/debug/index.html",
+      "docs/2.6/api/addons/hydrateState/index.html",
+      "docs/2.6/api/addons/isReactive/index.html",
+      "docs/2.6/api/addons/persist/index.html",
+      "docs/2.6/api/addons/repeat/index.html",
+      "docs/2.6/api/addons/watch/index.html",
+      "docs/2.6/api/addons/withPlugins/index.html",
+      "docs/2.6/api/core/batch/index.html",
+      "docs/2.6/api/core/bindDom/index.html",
+      "docs/2.6/api/core/effect/index.html",
+      "docs/2.6/api/core/handlers/index.html",
+      "docs/2.6/api/core/state/index.html",
+      "docs/2.6/api/handlers/ariaAttr/index.html",
+      "docs/2.6/api/handlers/boolAttr/index.html",
+      "docs/2.6/api/handlers/className/index.html",
+      "docs/2.6/api/handlers/classToggle/index.html",
+      "docs/2.6/api/handlers/htmlAttrs/index.html",
+      "docs/2.6/api/handlers/on/index.html",
+      "docs/2.6/api/handlers/show/index.html",
+      "docs/2.6/api/handlers/stringAttr/index.html",
+      "docs/2.6/design/design-decisions/index.html",
+      "docs/2.6/guides/animations/index.html",
+      "docs/2.6/guides/choosing-reactive-primitives/index.html",
+      "docs/2.6/guides/cleanup-and-dispose/index.html",
+      "docs/2.6/guides/core-concepts/index.html",
+      "docs/2.6/guides/faq/index.html",
+      "docs/2.6/guides/forms/index.html",
+      "docs/2.6/guides/handlers/index.html",
+      "docs/2.6/guides/installation/index.html",
+      "docs/2.6/guides/lists/index.html",
+      "docs/2.6/guides/migration/index.html",
+      "docs/2.6/guides/performance/index.html",
+      "docs/2.6/guides/quick-start/index.html",
+      "docs/2.6/guides/reactivity/index.html",
+      "docs/2.6/guides/routing/index.html",
+      "docs/2.6/guides/security/index.html",
+      "docs/2.6/guides/ssr-hydration/index.html",
+      "docs/2.6/guides/testing/index.html",
+      "docs/2.6/guides/two-way-binding/index.html",
+      "docs/2.6/guides/universal-core/index.html",
+      "docs/2.6/index.html",
+      "docs/2.6/tutorials/build-tic-tac-toe/index.html",
+      "docs/2.6/tutorials/build-todo-app/index.html",
+      "docs/2.6/tutorials/working-with-arrays/index.html",
+      "docs/_search/index.html",
+      "docs/api/addons/bindLive/index.html",
+      "docs/api/addons/computed/index.html",
+      "docs/api/addons/createCleanupGroup/index.html",
+      "docs/api/addons/debug/index.html",
+      "docs/api/addons/hydrateState/index.html",
+      "docs/api/addons/isReactive/index.html",
+      "docs/api/addons/persist/index.html",
+      "docs/api/addons/repeat/index.html",
+      "docs/api/addons/watch/index.html",
+      "docs/api/addons/withPlugins/index.html",
+      "docs/api/core/batch/index.html",
+      "docs/api/core/bindDom/index.html",
+      "docs/api/core/effect/index.html",
+      "docs/api/core/handlers/index.html",
+      "docs/api/core/state/index.html",
+      "docs/api/handlers/ariaAttr/index.html",
+      "docs/api/handlers/boolAttr/index.html",
+      "docs/api/handlers/className/index.html",
+      "docs/api/handlers/classToggle/index.html",
+      "docs/api/handlers/htmlAttrs/index.html",
+      "docs/api/handlers/on/index.html",
+      "docs/api/handlers/show/index.html",
+      "docs/api/handlers/stringAttr/index.html",
+      "docs/design/design-decisions/index.html",
+      "docs/guides/animations/index.html",
+      "docs/guides/choosing-reactive-primitives/index.html",
+      "docs/guides/cleanup-and-dispose/index.html",
+      "docs/guides/core-concepts/index.html",
+      "docs/guides/faq/index.html",
+      "docs/guides/forms/index.html",
+      "docs/guides/handlers/index.html",
+      "docs/guides/installation/index.html",
+      "docs/guides/lists/index.html",
+      "docs/guides/migration/index.html",
+      "docs/guides/performance/index.html",
+      "docs/guides/quick-start/index.html",
+      "docs/guides/reactivity/index.html",
+      "docs/guides/routing/index.html",
+      "docs/guides/security/index.html",
+      "docs/guides/ssr-hydration/index.html",
+      "docs/guides/testing/index.html",
+      "docs/guides/two-way-binding/index.html",
+      "docs/guides/universal-core/index.html",
+      "docs/index.html",
+      "docs/next/_search/index.html",
+      "docs/next/api/addons/bindLive/index.html",
+      "docs/next/api/addons/computed/index.html",
+      "docs/next/api/addons/createCleanupGroup/index.html",
+      "docs/next/api/addons/debug/index.html",
+      "docs/next/api/addons/hydrateState/index.html",
+      "docs/next/api/addons/isReactive/index.html",
+      "docs/next/api/addons/persist/index.html",
+      "docs/next/api/addons/repeat/index.html",
+      "docs/next/api/addons/watch/index.html",
+      "docs/next/api/addons/withPlugins/index.html",
+      "docs/next/api/core/batch/index.html",
+      "docs/next/api/core/bindDom/index.html",
+      "docs/next/api/core/effect/index.html",
+      "docs/next/api/core/handlers/index.html",
+      "docs/next/api/core/state/index.html",
+      "docs/next/api/handlers/ariaAttr/index.html",
+      "docs/next/api/handlers/boolAttr/index.html",
+      "docs/next/api/handlers/className/index.html",
+      "docs/next/api/handlers/classToggle/index.html",
+      "docs/next/api/handlers/htmlAttrs/index.html",
+      "docs/next/api/handlers/on/index.html",
+      "docs/next/api/handlers/show/index.html",
+      "docs/next/api/handlers/stringAttr/index.html",
+      "docs/next/design/design-decisions/index.html",
+      "docs/next/guides/animations/index.html",
+      "docs/next/guides/choosing-reactive-primitives/index.html",
+      "docs/next/guides/cleanup-and-dispose/index.html",
+      "docs/next/guides/core-concepts/index.html",
+      "docs/next/guides/faq/index.html",
+      "docs/next/guides/forms/index.html",
+      "docs/next/guides/handlers/index.html",
+      "docs/next/guides/installation/index.html",
+      "docs/next/guides/lists/index.html",
+      "docs/next/guides/migration/index.html",
+      "docs/next/guides/performance/index.html",
+      "docs/next/guides/quick-start/index.html",
+      "docs/next/guides/reactivity/index.html",
+      "docs/next/guides/routing/index.html",
+      "docs/next/guides/security/index.html",
+      "docs/next/guides/ssr-hydration/index.html",
+      "docs/next/guides/testing/index.html",
+      "docs/next/guides/two-way-binding/index.html",
+      "docs/next/guides/universal-core/index.html",
+      "docs/next/index.html",
+      "docs/next/tutorials/build-tic-tac-toe/index.html",
+      "docs/next/tutorials/build-todo-app/index.html",
+      "docs/next/tutorials/working-with-arrays/index.html",
+      "docs/tutorials/build-tic-tac-toe/index.html",
+      "docs/tutorials/build-todo-app/index.html",
+      "docs/tutorials/working-with-arrays/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "localized",
+      "dir": "sub-localized"
+    },
+    "baseline": {
+      "files": 14,
+      "total": {
+        "raw": 119115,
+        "gzip": 39592,
+        "br": 39715
+      },
+      "js": {
+        "_lume/search-body-localized.js": {
+          "raw": 5137,
+          "gzip": 1930,
+          "br": 1909,
+          "sha": "e03ba2e7af445a451cdf945dfd676a6b8b00047e40b3075aa09c639284ff4760"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 6307,
+          "gzip": 2308,
+          "br": 2311,
+          "sha": "8e5c3c06ba0a707890476047da20511309e699bd51e7182ba23e7dfed96c67f6"
+        },
+        "_lume/search-localized.js": {
+          "raw": 4718,
+          "gzip": 1830,
+          "br": 1787,
+          "sha": "64d68c21175fc0b970fe91b48e291d666bd30c111b3308362c6d25754433f424"
+        }
+      }
+    },
+    "candidate": {
+      "files": 16,
+      "total": {
+        "raw": 152970,
+        "gzip": 52556,
+        "br": 53031
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body-localized.js": {
+          "raw": 8383,
+          "gzip": 3164,
+          "br": 3208,
+          "sha": "c31fb3c1fb040aabab987c2fe15ac93be88ad4427e734dd25f0ae363bf70095a"
+        },
+        "_lume/search-body-words-localized.js": {
+          "raw": 8382,
+          "gzip": 3162,
+          "br": 3207,
+          "sha": "53fabae0e647541467f54baf2e8055fe6434dba07b811355a5afaea9ccadb1bd"
+        },
+        "_lume/search-localized.js": {
+          "raw": 8384,
+          "gzip": 3163,
+          "br": 3207,
+          "sha": "a7e34f3bf46e0077be5cf5f8953780a5195032bf86a4ccb01c49122e0b0b1274"
+        }
+      }
+    },
+    "changes": [
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body-localized.js",
+      "_lume/search-body-words-localized.js",
+      "_lume/search-localized.js",
+      "ar/_search/index.html",
+      "ja-title/_search/index.html",
+      "ja/_search/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-js/",
+      "mode": "clipboard",
+      "dir": "sub-clipboard"
+    },
+    "baseline": {
+      "files": 8,
+      "total": {
+        "raw": 13029,
+        "gzip": 4978,
+        "br": 4776
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2370,
+          "gzip": 1012,
+          "br": 999,
+          "sha": "e9432581dfe05236dcbbd1f7992fd82ddb82eab66554c19c5768676ef5b1f960"
+        }
+      }
+    },
+    "candidate": {
+      "files": 10,
+      "total": {
+        "raw": 37969,
+        "gzip": 14542,
+        "br": 14566
+      },
+      "js": {
+        "_lume/copy-code.js": {
+          "raw": 2637,
+          "gzip": 1093,
+          "br": 1101,
+          "sha": "ce543a7fcc28f75f5c6ddcb91fb25bef2c3f328f78ee7ec66523ce0cbf1fe49c"
+        },
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        }
+      }
+    },
+    "changes": [
+      "_lume/copy-code.js",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/",
+      "mode": "own",
+      "dir": "root-own"
+    },
+    "baseline": {
+      "files": 27,
+      "total": {
+        "raw": 273833,
+        "gzip": 90779,
+        "br": 90046
+      },
+      "js": {
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        }
+      }
+    },
+    "candidate": {
+      "files": 31,
+      "total": {
+        "raw": 356335,
+        "gzip": 120370,
+        "br": 120408
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    "changes": [
+      "_downloads/site/counter.mjs/source.txt",
+      "_downloads/vendor/lume-js/LICENSE/source.txt",
+      "_downloads/vendor/lume-js/lume.global.js/source.txt",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body.js",
+      "_search/index.html",
+      "examples/counter/index.html",
+      "guide/search/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  },
+  {
+    "case": {
+      "base": "/lume-docs/",
+      "mode": "own",
+      "dir": "sub-own"
+    },
+    "baseline": {
+      "files": 27,
+      "total": {
+        "raw": 280363,
+        "gzip": 90929,
+        "br": 90326
+      },
+      "js": {
+        "_lume/search-body.js": {
+          "raw": 4935,
+          "gzip": 1889,
+          "br": 1864,
+          "sha": "99449eeeed472692e3a59f05e225990ac2c2780c38f8692eecbeb25d2c238417"
+        }
+      }
+    },
+    "candidate": {
+      "files": 31,
+      "total": {
+        "raw": 362915,
+        "gzip": 120528,
+        "br": 120684
+      },
+      "js": {
+        "_lume/lume.global.js": {
+          "raw": 23239,
+          "gzip": 8698,
+          "br": 8922,
+          "sha": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "br": 3209,
+          "sha": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    "changes": [
+      "_downloads/site/counter.mjs/source.txt",
+      "_downloads/vendor/lume-js/LICENSE/source.txt",
+      "_downloads/vendor/lume-js/lume.global.js/source.txt",
+      "_lume/lume-license.txt",
+      "_lume/lume.global.js",
+      "_lume/search-body.js",
+      "_search/index.html",
+      "examples/counter/index.html",
+      "guide/search/index.html",
+      "manifest.json",
+      "release-notes/index.html"
+    ]
+  }
+]

@@ -22,9 +22,9 @@ const payload=async page=>page.evaluate(()=>({
  resources:performance.getEntriesByType('resource').map(({name,initiatorType,transferSize,encodedBodySize,decodedBodySize})=>({path:new URL(name).pathname,initiatorType,transferSize,encodedBodySize,decodedBodySize}))
 }));
 async function openPage(context,origin,url){
- const page=await context.newPage(),outside=[],errors=[];
- page.on('request',r=>{if(!r.url().startsWith(origin+'/'))outside.push(r.url());});page.on('pageerror',e=>errors.push(e.message));
- await page.goto(url);return {page,outside,errors};
+ const page=await context.newPage(),outside=[],errors=[],consoleMessages=[];
+ page.on('request',r=>{if(!r.url().startsWith(origin+'/'))outside.push(r.url());});page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(['warning','error'].includes(m.type()))consoleMessages.push(m.text());});
+ await page.goto(url);return {page,outside,errors,consoleMessages};
 }
 async function runSearch(server,spec,version,rep){
  const context=await browser.newContext({viewport:{width:320,height:800}});
@@ -39,7 +39,7 @@ async function runSearch(server,spec,version,rep){
    }
   });
  });
- const {page,outside,errors}=await openPage(context,server.origin,server.origin+c.base+spec.route);
+ const {page,outside,errors,consoleMessages}=await openPage(context,server.origin,server.origin+c.base+spec.route);
  const session=await context.newCDPSession(page);await session.send('Performance.enable');
  try{
   await page.locator('#search-controls').waitFor({state:'visible'});
@@ -59,7 +59,7 @@ async function runSearch(server,spec,version,rep){
   }
   const after=await metrics(session);
   const cdp={heapBefore:before.JSHeapUsedSize,heapAfter:after.JSHeapUsedSize,jsHeapTotalAfter:after.JSHeapTotalSize,nodes:after.Nodes,taskSeconds:after.TaskDuration,scriptSeconds:after.ScriptDuration,layoutSeconds:after.LayoutDuration};
-  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);return {version,rep,route:spec.route,original,initial,queries,cdp};
+  assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(consoleMessages,[]);return {version,rep,route:spec.route,original,initial,queries,cdp,consoleMessages};
  }finally{await context.close();}
 }
 async function transfers(server,version,encoding){
@@ -67,7 +67,7 @@ async function transfers(server,version,encoding){
  const plan=mode==='search'?routes.map(r=>r.route):mode==='default'?['docs/']:mode==='copy'?['docs/api/core/state/']:mode==='own'?['examples/counter/']:mode==='clipboard'?['']:['ar/_search/'];
  for(const route of plan){
   const context=await browser.newContext({javaScriptEnabled:mode!=='default'});
-  const {page,outside,errors}=await openPage(context,server.origin,server.origin+c.base+route);
+  const {page,outside,errors,consoleMessages}=await openPage(context,server.origin,server.origin+c.base+route);
   try{
    if(route.includes('_search/'))await page.locator('#search-controls').waitFor({state:'visible'});
    if(mode==='default')assert.equal(await page.locator('script').count(),0);
@@ -75,7 +75,8 @@ async function transfers(server,version,encoding){
    const warmRoute=mode==='search'?(route==='docs/next/_search/'?'docs/_search/':'docs/next/_search/'):mode==='copy'?'docs/api/core/effect/':mode==='localized'?'ja/_search/':mode==='default'?'docs/api/core/state/':route;
    await page.goto(server.origin+c.base+warmRoute);
    const warm=await payload(page);
-   rows.push({version,encoding,mode,route,warmRoute,cold,warm});
+   assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(consoleMessages,[]);
+   rows.push({version,encoding,mode,route,warmRoute,cold,warm,consoleMessages});
   }finally{await context.close();}
  }
  return rows;

@@ -1,0 +1,2630 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/",
+    "mode": "search",
+    "dir": "root-search"
+  },
+  "kind": "timing",
+  "rows": [
+    {
+      "version": "baseline",
+      "rep": 0,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41597,
+          "encodedBodySize": 41297,
+          "decodedBodySize": 41297,
+          "domContentLoadedEventEnd": 95,
+          "duration": 96.69999999995343,
+          "responseEnd": 19.199999999953434
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 4809,
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 4.5,
+          "layoutMs": 6.699999999953434,
+          "twoFrameMs": 10.800000000046566,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 1.4000000001396984,
+          "layoutMs": 2.300000000046566,
+          "twoFrameMs": 4.600000000093132,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 686
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 2,
+          "layoutMs": 2.5999999998603016,
+          "twoFrameMs": 4.5,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1042
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.6000000000931323,
+          "layoutMs": 1.1000000000931323,
+          "twoFrameMs": 3.199999999953434,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1398
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 2.199999999953434,
+          "twoFrameMs": 20.5,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1754
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 18.199999999953434,
+          "twoFrameMs": 24.399999999906868,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 2109
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2362868,
+        "heapAfter": 3212408,
+        "jsHeapTotalAfter": 8458240,
+        "nodes": 2479,
+        "taskSeconds": 0.115551,
+        "scriptSeconds": 0.010785,
+        "layoutSeconds": 0.012806
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 0,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222134,
+          "encodedBodySize": 221834,
+          "decodedBodySize": 221834,
+          "domContentLoadedEventEnd": 122,
+          "duration": 123.10000000009313,
+          "responseEnd": 34.199999999953434
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 5235,
+            "encodedBodySize": 4935,
+            "decodedBodySize": 4935
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 5.900000000139698,
+          "layoutMs": 9.400000000139698,
+          "twoFrameMs": 22.800000000046566,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 716,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 4,
+          "layoutMs": 10.399999999906868,
+          "twoFrameMs": 17.5999999998603,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1432,
+            "hidden": 657
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 3.6000000000931323,
+          "layoutMs": 5.699999999953434,
+          "twoFrameMs": 9.100000000093132,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2148,
+            "hidden": 1008
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 3,
+          "layoutMs": 3.4000000001396984,
+          "twoFrameMs": 37.10000000009313,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1366
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 2.5,
+          "layoutMs": 4.600000000093132,
+          "twoFrameMs": 21.9000000001397,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1724
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 23.399999999906868,
+          "twoFrameMs": 29,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 2082
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2351292,
+        "heapAfter": 2861304,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2649,
+        "taskSeconds": 0.154062,
+        "scriptSeconds": 0.022683,
+        "layoutSeconds": 0.025431
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 0,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213670,
+          "encodedBodySize": 213370,
+          "decodedBodySize": 213370,
+          "domContentLoadedEventEnd": 89.80000000004657,
+          "duration": 90.4000000001397,
+          "responseEnd": 9
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 6405,
+            "encodedBodySize": 6105,
+            "decodedBodySize": 6105
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 3.300000000046566,
+          "layoutMs": 5.5,
+          "twoFrameMs": 24,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 708,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 2.199999999953434,
+          "layoutMs": 6.399999999906868,
+          "twoFrameMs": 14.800000000046566,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1416,
+            "hidden": 612
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 1.8000000000465661,
+          "layoutMs": 4.800000000046566,
+          "twoFrameMs": 11.100000000093132,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2124,
+            "hidden": 952
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 5.100000000093132,
+          "layoutMs": 6.199999999953434,
+          "twoFrameMs": 13.800000000046566,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1306
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 1,
+          "layoutMs": 2.3999999999068677,
+          "twoFrameMs": 32.699999999953434,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1660
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.7000000001862645,
+          "layoutMs": 28.4000000001397,
+          "twoFrameMs": 33.200000000186265,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 2014
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2332516,
+        "heapAfter": 2676000,
+        "jsHeapTotalAfter": 8720384,
+        "nodes": 2659,
+        "taskSeconds": 0.147041,
+        "scriptSeconds": 0.014688,
+        "layoutSeconds": 0.028262
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 0,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41733,
+          "encodedBodySize": 41433,
+          "decodedBodySize": 41433,
+          "domContentLoadedEventEnd": 55.60000000009313,
+          "duration": 59.200000000186265,
+          "responseEnd": 9.300000000046566
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 8685,
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 0.10000000009313226,
+          "layoutMs": 0.5,
+          "twoFrameMs": 11.100000000093132,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.5999999998603016,
+          "layoutMs": 0.6999999999534339,
+          "twoFrameMs": 13,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 1,
+          "layoutMs": 1.6999999999534339,
+          "twoFrameMs": 26.699999999953434,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 0.6999999999534339,
+          "twoFrameMs": 23,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 5.699999999953434,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 524
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5,
+          "twoFrameMs": 16.200000000186265,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 879
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2268596,
+        "heapAfter": 2471520,
+        "jsHeapTotalAfter": 7671808,
+        "nodes": 2463,
+        "taskSeconds": 0.121236,
+        "scriptSeconds": 0.007741,
+        "layoutSeconds": 0.00945
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 0,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222270,
+          "encodedBodySize": 221970,
+          "decodedBodySize": 221970,
+          "domContentLoadedEventEnd": 99.60000000009313,
+          "duration": 100.4000000001397,
+          "responseEnd": 35.5
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.6000000000931323,
+          "twoFrameMs": 34.10000000009313,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 86,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 0.6999999999534339,
+          "layoutMs": 1.1999999999534339,
+          "twoFrameMs": 21.800000000046566,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 344,
+            "hidden": 651
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 0.6000000000931323,
+          "twoFrameMs": 11.899999999906868,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 572,
+            "hidden": 996
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.4000000001396984,
+          "twoFrameMs": 18.100000000093132,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.10000000009313226,
+          "layoutMs": 0.30000000004656613,
+          "twoFrameMs": 21.5,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5999999998603016,
+          "twoFrameMs": 35.800000000046566,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1705
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2653460,
+        "heapAfter": 3859616,
+        "jsHeapTotalAfter": 8720384,
+        "nodes": 2637,
+        "taskSeconds": 0.149356,
+        "scriptSeconds": 0.014852,
+        "layoutSeconds": 0.031779
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 0,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213806,
+          "encodedBodySize": 213506,
+          "decodedBodySize": 213506,
+          "domContentLoadedEventEnd": 53.5,
+          "duration": 57.200000000186265,
+          "responseEnd": 5.7000000001862645
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 8683,
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.7000000001862645,
+          "twoFrameMs": 30.700000000186265,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 94,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.6999999999534339,
+          "twoFrameMs": 28.100000000093132,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 226,
+            "hidden": 606
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5,
+          "twoFrameMs": 15.199999999953434,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 502,
+            "hidden": 940
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.6000000000931323,
+          "twoFrameMs": 32.5,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.09999999986030161,
+          "layoutMs": 0.2999999998137355,
+          "twoFrameMs": 21.799999999813735,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 1.1000000000931323,
+          "layoutMs": 1.4000000001396984,
+          "twoFrameMs": 45.4000000001397,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1633
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2656316,
+        "heapAfter": 3881472,
+        "jsHeapTotalAfter": 8458240,
+        "nodes": 2609,
+        "taskSeconds": 0.173419,
+        "scriptSeconds": 0.016567,
+        "layoutSeconds": 0.035877
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 1,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41733,
+          "encodedBodySize": 41433,
+          "decodedBodySize": 41433,
+          "domContentLoadedEventEnd": 133.5,
+          "duration": 134,
+          "responseEnd": 10.300000000046566
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 8685,
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.5,
+          "twoFrameMs": 14,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 1.4000000001396984,
+          "layoutMs": 2.4000000001396984,
+          "twoFrameMs": 9.700000000186265,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 15.899999999906868,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.10000000009313226,
+          "layoutMs": 0.30000000004656613,
+          "twoFrameMs": 16,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.4000000001396984,
+          "layoutMs": 0.6000000000931323,
+          "twoFrameMs": 16.100000000093132,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 524
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.09999999986030161,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 29.199999999953434,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 879
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2276896,
+        "heapAfter": 2504008,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2463,
+        "taskSeconds": 0.137903,
+        "scriptSeconds": 0.007255,
+        "layoutSeconds": 0.012002
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 1,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222270,
+          "encodedBodySize": 221970,
+          "decodedBodySize": 221970,
+          "domContentLoadedEventEnd": 106.30000000004657,
+          "duration": 108.80000000004657,
+          "responseEnd": 11.399999999906868
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.8000000000465661,
+          "twoFrameMs": 61,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 86,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 1.3999999999068677,
+          "layoutMs": 2,
+          "twoFrameMs": 31.199999999953434,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 344,
+            "hidden": 651
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5,
+          "twoFrameMs": 14.200000000186265,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 572,
+            "hidden": 996
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 17,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.30000000004656613,
+          "twoFrameMs": 15.800000000046566,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.5,
+          "twoFrameMs": 24,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1705
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2441100,
+        "heapAfter": 3868268,
+        "jsHeapTotalAfter": 8720384,
+        "nodes": 2637,
+        "taskSeconds": 0.205484,
+        "scriptSeconds": 0.047388,
+        "layoutSeconds": 0.020957
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 1,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213806,
+          "encodedBodySize": 213506,
+          "decodedBodySize": 213506,
+          "domContentLoadedEventEnd": 82,
+          "duration": 83.5,
+          "responseEnd": 2.9000000001396984
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 8683,
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.8999999999068677,
+          "twoFrameMs": 16,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 94,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 0.8999999999068677,
+          "twoFrameMs": 16.5,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 226,
+            "hidden": 606
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 2.1000000000931323,
+          "twoFrameMs": 14.399999999906868,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 502,
+            "hidden": 940
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.20000000018626451,
+          "layoutMs": 0.4000000001396984,
+          "twoFrameMs": 16.100000000093132,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 18.800000000046566,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.5,
+          "twoFrameMs": 19.0999999998603,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1633
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2654772,
+        "heapAfter": 3899024,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2609,
+        "taskSeconds": 0.128341,
+        "scriptSeconds": 0.015373,
+        "layoutSeconds": 0.015126
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 1,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41597,
+          "encodedBodySize": 41297,
+          "decodedBodySize": 41297,
+          "domContentLoadedEventEnd": 63.699999999953434,
+          "duration": 64.19999999995343,
+          "responseEnd": 2.5
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 4809,
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 2.3999999999068677,
+          "layoutMs": 3.5999999998603016,
+          "twoFrameMs": 6.699999999953434,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.8000000000465661,
+          "layoutMs": 1.3000000000465661,
+          "twoFrameMs": 18.9000000001397,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 686
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 1,
+          "layoutMs": 2.1000000000931323,
+          "twoFrameMs": 21.800000000046566,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1042
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.4000000001396984,
+          "layoutMs": 1.2000000001862645,
+          "twoFrameMs": 22.300000000046566,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1398
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.5,
+          "layoutMs": 2.300000000046566,
+          "twoFrameMs": 21.600000000093132,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1754
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.4000000001396984,
+          "layoutMs": 9.699999999953434,
+          "twoFrameMs": 14.199999999953434,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 2109
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2363160,
+        "heapAfter": 3182216,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2479,
+        "taskSeconds": 0.076553,
+        "scriptSeconds": 0.005766,
+        "layoutSeconds": 0.009381
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 1,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222134,
+          "encodedBodySize": 221834,
+          "decodedBodySize": 221834,
+          "domContentLoadedEventEnd": 54.5,
+          "duration": 56.0999999998603,
+          "responseEnd": 3.8999999999068677
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 5235,
+            "encodedBodySize": 4935,
+            "decodedBodySize": 4935
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 8.399999999906868,
+          "layoutMs": 14.699999999953434,
+          "twoFrameMs": 18.0999999998603,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 716,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 2.199999999953434,
+          "layoutMs": 6,
+          "twoFrameMs": 12.800000000046566,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1432,
+            "hidden": 657
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 1.9000000001396984,
+          "layoutMs": 3.2000000001862645,
+          "twoFrameMs": 13,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2148,
+            "hidden": 1008
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 1.8999999999068677,
+          "layoutMs": 2.5999999998603016,
+          "twoFrameMs": 19,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1366
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 1.8999999999068677,
+          "layoutMs": 3.0999999998603016,
+          "twoFrameMs": 15.899999999906868,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1724
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 11.600000000093132,
+          "twoFrameMs": 25.300000000046566,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 2082
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2373152,
+        "heapAfter": 2803212,
+        "jsHeapTotalAfter": 8982528,
+        "nodes": 2649,
+        "taskSeconds": 0.134045,
+        "scriptSeconds": 0.016924,
+        "layoutSeconds": 0.014137
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 1,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213670,
+          "encodedBodySize": 213370,
+          "decodedBodySize": 213370,
+          "domContentLoadedEventEnd": 73.60000000009313,
+          "duration": 74.5,
+          "responseEnd": 10.800000000046566
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 6405,
+            "encodedBodySize": 6105,
+            "decodedBodySize": 6105
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 6.800000000046566,
+          "layoutMs": 11.300000000046566,
+          "twoFrameMs": 29.600000000093132,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 708,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 2.699999999953434,
+          "layoutMs": 7,
+          "twoFrameMs": 16.5999999998603,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1416,
+            "hidden": 612
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 2.300000000046566,
+          "layoutMs": 4.400000000139698,
+          "twoFrameMs": 7.600000000093132,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2124,
+            "hidden": 952
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 2.1000000000931323,
+          "layoutMs": 2.6000000000931323,
+          "twoFrameMs": 20.399999999906868,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1306
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.8999999999068677,
+          "layoutMs": 1.5,
+          "twoFrameMs": 14.599999999860302,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1660
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.4000000001396984,
+          "layoutMs": 12.400000000139698,
+          "twoFrameMs": 23.600000000093132,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 2014
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2371860,
+        "heapAfter": 2685328,
+        "jsHeapTotalAfter": 8720384,
+        "nodes": 2659,
+        "taskSeconds": 0.125003,
+        "scriptSeconds": 0.016038,
+        "layoutSeconds": 0.015264
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 2,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41597,
+          "encodedBodySize": 41297,
+          "decodedBodySize": 41297,
+          "domContentLoadedEventEnd": 170.39999999990687,
+          "duration": 170.80000000004657,
+          "responseEnd": 22.199999999953434
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 4809,
+            "encodedBodySize": 4509,
+            "decodedBodySize": 4509
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 2.5999999998603016,
+          "layoutMs": 3.699999999953434,
+          "twoFrameMs": 12.699999999953434,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 1.6000000000931323,
+          "layoutMs": 3.3999999999068677,
+          "twoFrameMs": 22.5,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 712,
+            "hidden": 686
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 1,
+          "layoutMs": 1.6000000000931323,
+          "twoFrameMs": 17.4000000001397,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1042
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.5,
+          "layoutMs": 1,
+          "twoFrameMs": 16.600000000093132,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1398
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.4000000001396984,
+          "layoutMs": 1,
+          "twoFrameMs": 20.100000000093132,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 1754
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 18.100000000093132,
+          "twoFrameMs": 25,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1424,
+            "hidden": 2109
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2363160,
+        "heapAfter": 3168068,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2479,
+        "taskSeconds": 0.11167,
+        "scriptSeconds": 0.006839,
+        "layoutSeconds": 0.015423
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 2,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222134,
+          "encodedBodySize": 221834,
+          "decodedBodySize": 221834,
+          "domContentLoadedEventEnd": 40.60000000009313,
+          "duration": 50.300000000046566,
+          "responseEnd": 3
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 5235,
+            "encodedBodySize": 4935,
+            "decodedBodySize": 4935
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 6.2999999998137355,
+          "layoutMs": 10.699999999953434,
+          "twoFrameMs": 17.5999999998603,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 716,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 4.199999999953434,
+          "layoutMs": 9.100000000093132,
+          "twoFrameMs": 14.199999999953434,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1432,
+            "hidden": 657
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 2,
+          "layoutMs": 4.099999999860302,
+          "twoFrameMs": 8.299999999813735,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2148,
+            "hidden": 1008
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 3.800000000046566,
+          "layoutMs": 5.300000000046566,
+          "twoFrameMs": 11.899999999906868,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1366
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.6999999999534339,
+          "layoutMs": 1.1000000000931323,
+          "twoFrameMs": 16.300000000046566,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 1724
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 1.4000000001396984,
+          "layoutMs": 15.600000000093132,
+          "twoFrameMs": 26.300000000046566,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2864,
+            "hidden": 2082
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2356836,
+        "heapAfter": 2836272,
+        "jsHeapTotalAfter": 8982528,
+        "nodes": 2649,
+        "taskSeconds": 0.167727,
+        "scriptSeconds": 0.015934,
+        "layoutSeconds": 0.017042
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "baseline",
+      "rep": 2,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213670,
+          "encodedBodySize": 213370,
+          "decodedBodySize": 213370,
+          "domContentLoadedEventEnd": 93.60000000009313,
+          "duration": 101.10000000009313,
+          "responseEnd": 17.9000000001397
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 6405,
+            "encodedBodySize": 6105,
+            "decodedBodySize": 6105
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 4.600000000093132,
+          "layoutMs": 10.100000000093132,
+          "twoFrameMs": 16.4000000001397,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 708,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 6.599999999860302,
+          "layoutMs": 10,
+          "twoFrameMs": 19.299999999813735,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 1416,
+            "hidden": 612
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 1.8999999999068677,
+          "layoutMs": 4,
+          "twoFrameMs": 39.89999999990687,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2124,
+            "hidden": 952
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 2.5999999998603016,
+          "layoutMs": 3.0999999998603016,
+          "twoFrameMs": 8.899999999906868,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1306
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.8999999999068677,
+          "layoutMs": 1.3000000000465661,
+          "twoFrameMs": 13.699999999953434,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 1660
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.5,
+          "layoutMs": 16.600000000093132,
+          "twoFrameMs": 21.800000000046566,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2832,
+            "hidden": 2014
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2351144,
+        "heapAfter": 2712740,
+        "jsHeapTotalAfter": 8720384,
+        "nodes": 2659,
+        "taskSeconds": 0.148288,
+        "scriptSeconds": 0.017429,
+        "layoutSeconds": 0.015295
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 2,
+      "route": "docs/_search/",
+      "original": {
+        "rows": 356,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 41733,
+          "encodedBodySize": 41433,
+          "decodedBodySize": 41433,
+          "domContentLoadedEventEnd": 69.60000000009313,
+          "duration": 78.80000000004657,
+          "responseEnd": 5.5
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search.js",
+            "initiatorType": "script",
+            "transferSize": 8685,
+            "encodedBodySize": 8385,
+            "decodedBodySize": 8385
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "repeat()",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.6999999999534339,
+          "twoFrameMs": 18.300000000046566,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.5,
+          "layoutMs": 1,
+          "twoFrameMs": 16.899999999906868,
+          "status": "13 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 2,
+            "hidden": 343
+          },
+          "count": 13,
+          "first": "/docs/api/addons/repeat/",
+          "hash": "7b0ba3d118cf924304a002845f06523a870a103a339b17603f7892399b4217b5"
+        },
+        {
+          "q": "setup",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 19.699999999953434,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 20.399999999906868,
+          "status": "No matching titles or headings",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 523
+          },
+          "count": 0,
+          "first": null,
+          "hash": "5545d6cd6768e57381c91a4a36ed739dea27d7d485a929d1e0e9b15da1dea18f"
+        },
+        {
+          "q": "<object data>",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5,
+          "twoFrameMs": 15.400000000139698,
+          "status": "1 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 524
+          },
+          "count": 1,
+          "first": "/docs/design/design-decisions/#stringattr-url-filtering-covers-object-data-2026-10",
+          "hash": "bcffa912fe754584aec4e791342e181030199475c8057ddf47e86606a577ed40"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.2999999998137355,
+          "layoutMs": 0.5,
+          "twoFrameMs": 31.199999999953434,
+          "status": "356 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 4,
+            "hidden": 879
+          },
+          "count": 356,
+          "first": "/docs/",
+          "hash": "895869e02bc9d89fb6c631ce893796631e1e7425c8bdf55b3853c1e5af4f01db"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2274064,
+        "heapAfter": 2472164,
+        "jsHeapTotalAfter": 8196096,
+        "nodes": 2463,
+        "taskSeconds": 0.103751,
+        "scriptSeconds": 0.006648,
+        "layoutSeconds": 0.009365
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 2,
+      "route": "docs/next/_search/",
+      "original": {
+        "rows": 358,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 222270,
+          "encodedBodySize": 221970,
+          "decodedBodySize": 221970,
+          "domContentLoadedEventEnd": 98.0999999998603,
+          "duration": 98.69999999995343,
+          "responseEnd": 6.099999999860302
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body.js",
+            "initiatorType": "script",
+            "transferSize": 8684,
+            "encodedBodySize": 8384,
+            "decodedBodySize": 8384
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "computed",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.6000000000931323,
+          "twoFrameMs": 30.100000000093132,
+          "status": "43 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 86,
+            "hidden": 315
+          },
+          "count": 43,
+          "first": "/docs/next/api/addons/computed/",
+          "hash": "eb446eeaadce16c99b55ebb9c65d3be15de20759572f0f1e51f57de94bad8b68"
+        },
+        {
+          "q": "state",
+          "handlerMs": 0.5,
+          "layoutMs": 1,
+          "twoFrameMs": 19.100000000093132,
+          "status": "109 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 344,
+            "hidden": 651
+          },
+          "count": 109,
+          "first": "/docs/next/guides/testing/#state",
+          "hash": "d2035dca74d98c3f8bf64ee359df7b139feb9bdecf71493cc2414b4c2c67b7fb"
+        },
+        {
+          "q": "computed watch",
+          "handlerMs": 1.5,
+          "layoutMs": 1.9000000001396984,
+          "twoFrameMs": 14.400000000139698,
+          "status": "17 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 572,
+            "hidden": 996
+          },
+          "count": 17,
+          "first": "/docs/next/guides/choosing-reactive-primitives/",
+          "hash": "f9c672708b116c8eb1e49f57ea85e3a39e0ad17abd40152257b43c20710d5b35"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 20.800000000046566,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 23,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1347
+          },
+          "count": 0,
+          "first": null,
+          "hash": "26caf973f6c4fcecba9c52bc9c2a5f818ee560f310c2a8285596be9304f3db38"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.30000000004656613,
+          "layoutMs": 0.5,
+          "twoFrameMs": 33.200000000186265,
+          "status": "358 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 606,
+            "hidden": 1705
+          },
+          "count": 358,
+          "first": "/docs/next/",
+          "hash": "d75b62c39b5870d8f5f0b3545f8eb246e76d7562b150a09b35d8d7dfc78a3500"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2651448,
+        "heapAfter": 3783152,
+        "jsHeapTotalAfter": 8458240,
+        "nodes": 2637,
+        "taskSeconds": 0.145613,
+        "scriptSeconds": 0.022335,
+        "layoutSeconds": 0.022238
+      },
+      "consoleMessages": []
+    },
+    {
+      "version": "candidate",
+      "rep": 2,
+      "route": "docs/2.6/_search/",
+      "original": {
+        "rows": 354,
+        "identity": true,
+        "mutations": {
+          "child": 0,
+          "hidden": 0
+        }
+      },
+      "initial": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 213806,
+          "encodedBodySize": 213506,
+          "decodedBodySize": 213506,
+          "domContentLoadedEventEnd": 130.5,
+          "duration": 131.19999999995343,
+          "responseEnd": 3.9000000001396984
+        },
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "initiatorType": "script",
+            "transferSize": 23539,
+            "encodedBodySize": 23239,
+            "decodedBodySize": 23239
+          },
+          {
+            "path": "/_lume/search-body-words.js",
+            "initiatorType": "script",
+            "transferSize": 8683,
+            "encodedBodySize": 8383,
+            "decodedBodySize": 8383
+          }
+        ]
+      },
+      "queries": [
+        {
+          "q": "state()",
+          "handlerMs": 1.5999999998603016,
+          "layoutMs": 2,
+          "twoFrameMs": 23.0999999998603,
+          "status": "48 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 94,
+            "hidden": 306
+          },
+          "count": 48,
+          "first": "/docs/2.6/api/core/state/",
+          "hash": "f737a9633e878fca6602ecfd9702f5b0b496858f6d42315c0a6163b7a86f217d"
+        },
+        {
+          "q": "state",
+          "handlerMs": 1.6999999999534339,
+          "layoutMs": 1.9000000001396984,
+          "twoFrameMs": 13.900000000139698,
+          "status": "106 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 226,
+            "hidden": 606
+          },
+          "count": 106,
+          "first": "/docs/2.6/guides/testing/#state",
+          "hash": "4ffb54dfdb49a3954d385098b50e98113d78886cad5479f9dac3c4d14e2ef15a"
+        },
+        {
+          "q": "repeat",
+          "handlerMs": 0.8999999999068677,
+          "layoutMs": 1.1999999999534339,
+          "twoFrameMs": 15.899999999906868,
+          "status": "53 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 502,
+            "hidden": 940
+          },
+          "count": 53,
+          "first": "/docs/2.6/api/addons/repeat/",
+          "hash": "fa7b1f950ac290363eba66b007513c4a4a71a6e4f0f7647ee786451b1abc89d0"
+        },
+        {
+          "q": "not found",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 0.39999999990686774,
+          "twoFrameMs": 22.199999999953434,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "<script>",
+          "handlerMs": 0.19999999995343387,
+          "layoutMs": 1.8000000000465661,
+          "twoFrameMs": 18.699999999953434,
+          "status": "No matching titles, headings or prose",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1279
+          },
+          "count": 0,
+          "first": null,
+          "hash": "27f658db339ff02b84f79940ba7855913e362548b64eab985abe37f068dab154"
+        },
+        {
+          "q": "",
+          "handlerMs": 0.39999999990686774,
+          "layoutMs": 0.6999999999534339,
+          "twoFrameMs": 16.899999999906868,
+          "status": "354 entries",
+          "sameNodes": true,
+          "mutations": {
+            "child": 608,
+            "hidden": 1633
+          },
+          "count": 354,
+          "first": "/docs/2.6/",
+          "hash": "72cad1b6f12cf54bc47a6f97f3eb19a3fb0dc9769f329ec7d0a1eed52616d245"
+        }
+      ],
+      "cdp": {
+        "heapBefore": 2645400,
+        "heapAfter": 3742176,
+        "jsHeapTotalAfter": 8458240,
+        "nodes": 2609,
+        "taskSeconds": 0.137248,
+        "scriptSeconds": 0.01519,
+        "layoutSeconds": 0.019507
+      },
+      "consoleMessages": []
+    }
+  ]
+}

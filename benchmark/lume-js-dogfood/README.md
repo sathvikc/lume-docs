@@ -110,3 +110,19 @@ The first candidate's [full-process build receipt](build-performance.json), six 
 The application now uses explicit `Lume.watch(store, 'query', ...)` for the known query key, not auto-tracking around the synchronous batch. The pinned upstream bundle is unchanged. The regression test exercises the same exact-runtime subscription pattern: two watched calls and three reads (including initial delivery), no warnings, correct result. All 123 tests and both own-site build/check mounts pass.
 
 The [corrected actual Chrome console receipt](console-fixed.json) verifies baseline and corrected installed title-search page, initial render, typing and Clear: zero console warnings/errors and zero uncaught page errors; counts match. The corrected installed package used for that receipt SHA256 is `891153e1af5aa1c5d0a12ea73af9b11593fbf225be0b9801de696a2437b37cad`. This is a correctness checkpoint; the comprehensive corrected performance, transfer, scale and accessibility reruns are separate. The earlier failed timing receipts remain historical and must not be conflated with 0.39.1.
+
+### Corrected 0.39.1 search timing and output (first rerun)
+
+The [root](fixed-timing-root-search.json) and [subpath](fixed-timing-sub-search.json) repeats use the exact same six query sequences and three alternating context pairs. Every ordered list/hash, count, status and underlying row identity match the baseline. The updated probe asserts zero console warnings/errors as well as zero uncaught page errors and outside requests.
+
+| Mode | Root baseline → corrected median / p95 (ms) | Subpath baseline → corrected median / p95 (ms) |
+| --- | ---: | ---: |
+| Title | 18.2 / 25.0 → 16.2 / 31.2 | 19.0 / 46.9 → 18.1 / 28.8 |
+| Body | 17.6 / 37.1 → 21.7 / 61.0 | 16.4 / 56.4 → 21.0 / 26.3 |
+| Body-words | 17.9 / 39.9 → 18.8 / 45.4 | 17.1 / 31.5 → 18.8 / 72.2 |
+
+The loop-guard cost is gone, but corrections do not establish a universal speedup. Root title sampled post-query JS heap falls 3.18→2.47 MB, whereas body and words increase to 3.86–3.88 MB from 2.69–2.84 MB. Subpath trends are similar. Counted child moves remain 1,424→4 (title), 2,864→606 (body) and 2,832→608 (words). Initial load and task/CPU samples are mixed. This is a local two-frame proxy, not INP or a physical-phone measurement.
+
+The corrected site rerun [functional receipt](fixed-functional.json) again passes both packages' native and controlled clipboard, keyboard, CSP and default fallback tests. [Corrected sizes](fixed-sizes.json): both 456-file default historical sites are still byte-identical; search-only whole-site raw/gzip/Brotli deltas root +35,267/+13,276/+13,656 B, subpath +35,347/+13,291/+13,715 B. Search plus copy root +180,656/+67,560/+67,415 B, subpath +183,952/+67,730/+67,581 B. The small correction adds only documented query-watch app code and release-note content; the exact upstream browser runtime is unchanged.
+
+Use `refresh-candidate.mjs` to rebuild the same paired fixture input with the corrected installed CLI, then run `browser-performance.mjs ... root-search timing` and `sub-search timing`. The new `history-probe.mjs` is the previous browser probe with an added console assertion; historical script and receipts are unchanged.
