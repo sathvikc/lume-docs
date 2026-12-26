@@ -1,0 +1,30 @@
+[
+  {
+    "base": "/",
+    "javaScriptEnabled": false,
+    "linkNavigation": true,
+    "encodedBodyExact": true,
+    "missingStatus": 404
+  },
+  {
+    "base": "/",
+    "javaScriptEnabled": true,
+    "linkNavigation": true,
+    "encodedBodyExact": true,
+    "missingStatus": 404
+  },
+  {
+    "base": "/project/",
+    "javaScriptEnabled": false,
+    "linkNavigation": true,
+    "encodedBodyExact": true,
+    "missingStatus": 404
+  },
+  {
+    "base": "/project/",
+    "javaScriptEnabled": true,
+    "linkNavigation": true,
+    "encodedBodyExact": true,
+    "missingStatus": 404
+  }
+]

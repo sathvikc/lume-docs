@@ -17,7 +17,9 @@ function outputKey(url,base,files){
     if(!raw.startsWith(base)||/%2f|%5c/i.test(raw))return;
     let rel;
     try{rel=decodeURIComponent(raw.slice(base.length));}catch{return;}
-    if(rel.split('/').some((s,i,a)=>s?(!safeSegment.test(s)||s.endsWith('.')):i!==a.length-1))return;
+    // A Markdown basename such as foo..md can emit foo./. The exact map
+    // may contain that key, but dot-start segments and separators stay invalid.
+    if(rel.split('/').some((s,i,a)=>s?!safeSegment.test(s):i!==a.length-1))return;
     const key=rel===''||rel.endsWith('/')?rel+'index.html':rel;
     // Like static preview, directory routes also accept their slashless
     // spelling and exact index.html file path. No case folding.

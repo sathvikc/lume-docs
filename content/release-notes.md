@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.40.1 (development)
+
+- Request-time serving now accepts existing generated routes such as `/foo./` from `foo..md`, while still rejecting hidden and traversal paths.
+
 ## 0.40.0 (development)
 
 - Optional `serve` renders the same validated documentation on request over loopback, without writing static output. Static build and preview are still the defaults.

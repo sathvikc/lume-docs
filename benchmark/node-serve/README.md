@@ -47,7 +47,7 @@ Actual Chromium tests: 32 paired reading scenarios (64 navigations) with JavaScr
 
 ## Local cost comparison
 
-[Raw timing and size observations](performance.json): three fresh alternating pairs per historical mount, one actual static build per trial. Each fresh server receives an initial request followed by 60 warm sequential identity requests (20 distributed real reading routes repeated three times). Exact URL and body SHA controls. Static is a simple local exact-file-map server, not a production CDN. Startup includes Node process/import, preparation and binding. Medians across three trials, with median/p95 of warm request timings calculated per trial before taking median. Small shared-host sample, not a throughput or tail guarantee.
+[Raw timing and size observations](performance.json): three fresh alternating pairs per historical mount, one actual static build per trial. Each fresh server receives an initial request followed by 60 warm sequential identity requests (20 distributed real reading routes repeated three times). Exact URL and body SHA controls. Static is a simple local exact-file-map server, not a production CDN. Startup includes Node process/import, preparation and binding. Medians across three trials for process-level metrics; warm request median/nearest-rank p95 use the pooled 180 observations per mode and mount. Small shared-host sample, not a throughput or tail guarantee.
 
 | Metric | Root static | Root request-time | Project static | Project request-time |
 | --- | ---: | ---: | ---: | ---: |

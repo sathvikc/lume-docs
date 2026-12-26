@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,readdir,rm,stat} from 'node:fs/promises';
 import {request} from 'node:http';
-import {connect} from 'node:net';
+import {connect,createServer} from 'node:net';
 import {spawn} from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
@@ -128,4 +128,49 @@ test('known renderers execute only on matching requests and failures are fixed 5
  const failure=await raw(handle.url,'/broken/');assert.equal(failure.status,500);assert.doesNotMatch(failure.body.toString(),/private|source\.md|secret-marker/);
  assert.equal((await raw(handle.url,'/')).status,200);assert.equal(renders,3);
  await handle.close();assert.equal(files.size,0);
+});
+
+
+test('automatic trailing-dot routes match build and preview without admitting hidden or traversal paths',async t=>{
+ for(const base of ['/','/project/']){
+    const {root,write}=await fixture(t);
+    await write('lume.config.mjs','export default '+JSON.stringify({base}));
+    await write('docs/index.md','# Intro\n\n[Trailing dot](foo..md) [Two dots](bar...md) [Hyphen](hyphen-.md) [Underscore](underscore_.md) [File](asset..txt)');
+    for(const f of ['foo..md','bar...md','hyphen-.md','underscore_.md'])await write('docs/'+f,'# '+f+'\n\nKnown reading page');
+    await write('docs/asset..txt','public dotted asset');
+    await write('docs/.hidden.md','# Private hidden marker');
+    await build({base},root);
+    const out=path.join(root,'dist-docs'),entry=await readFile(path.join(out,'index.html'),'utf8');
+    for(const p of ['foo./','bar../','hyphen-/','underscore_/','asset..txt'])assert.ok(entry.includes('href="'+base+p+'"'),p);
+    const socket=createServer();await new Promise(resolve=>socket.listen(0,'127.0.0.1',resolve));
+    const port=socket.address().port;await new Promise(resolve=>socket.close(resolve));
+    const preview=spawn(process.execPath,[cli,'preview',String(port)],{cwd:root,stdio:['ignore','pipe','pipe']});
+    t.after(()=>preview.kill());
+    const previewUrl=await new Promise((resolve,reject)=>{
+        let log='',errors='';const timer=setTimeout(()=>reject(Error('Preview startup timeout '+errors)),10000);
+        preview.stderr.on('data',d=>errors+=d);preview.stdout.on('data',d=>{log+=d;if(log.includes('Preview: ')){clearTimeout(timer);resolve('http://127.0.0.1:'+port);}});
+        preview.once('exit',code=>{clearTimeout(timer);reject(Error('Preview exited '+code+' '+errors));});
+    });
+    const handle=await serve({base},root,{port:0});t.after(()=>handle.close());
+    for(const [file,targets] of [
+        ['foo./index.html',['foo./','foo.','foo./index.html','foo%2e/','foo%2E/index.html']],
+        ['bar../index.html',['bar../','bar%2e%2e/']],
+        ['hyphen-/index.html',['hyphen-/']],['underscore_/index.html',['underscore_/']],
+        ['asset..txt',['asset..txt','asset%2e%2etxt']]
+    ]){
+        const expected=await readFile(path.join(out,file));
+        for(const target of targets)for(const url of [previewUrl,handle.url]){
+            const get=await raw(url,base+target),head=await raw(url,base+target,{method:'HEAD'});
+            assert.equal(get.status,200,base+target+' '+url);assert.deepEqual(get.body,expected);
+            assert.equal(head.status,200);assert.equal(head.headers['content-type'],get.headers['content-type']);assert.equal(head.body.length,0);
+            if(url===handle.url)assert.equal(head.headers['content-length'],String(expected.length));
+        }
+    }
+    const fallback=await readFile(path.join(out,'404.html'));
+    for(const p of ['unknown./','foo.../','unknown%2e/']){const get=await raw(handle.url,base+p);assert.equal(get.status,404);assert.deepEqual(get.body,fallback);}
+    for(const p of ['.hidden/','%2ehidden/','.nojekyll','foo./../','foo./%2e%2e/','%2e/','%2e%2e/','foo.%2findex.html','foo.%5cindex.html','foo%252e/','foo.%252findex.html','foo.%00/','foo.%0a/','foo.//index.html','foo./.hidden/']){
+        for(const method of ['GET','HEAD']){const response=await raw(handle.url,base+p,{method});assert.equal(response.status,404,p);if(method==='HEAD')assert.equal(response.body.length,0);else{assert.notDeepEqual(response.body,fallback,p);assert.doesNotMatch(response.body.toString(),/Private hidden marker|Known reading page/);}}
+    }
+    await handle.close();preview.kill();await new Promise(resolve=>preview.once('exit',resolve));
+ }
 });
