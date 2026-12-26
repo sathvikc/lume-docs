@@ -84,3 +84,23 @@ node benchmark/lume-js-dogfood/browser-performance.mjs /tmp/lumejs-paired \
 ```
 
 Repeat with the case names in `cases.json`. Axe is only needed in the separate A11y mode. Search-history replay follows [the previous actual browser probe](../search-history/README.md), then [the prior receipt comparison](../ssr-dogfood/verify-history.mjs) with candidate-versioned and candidate-localized outputs.
+
+## Interaction timing: this implementation is not ready
+
+This measured first migration preserves functional output and reduces child moves, but regresses actual interaction latency and heap use. Three fresh contexts per version/mode/base, alternating order, six controlled query steps each, real Chrome at 320 CSS px. The timing receipts retain every query, actual ordered-list hash, same-node identity check, mutation counts, sampled CDP heap/task/script metrics and navigation timings.
+
+Two-animation-frame elapsed median / nearest-rank p95 (milliseconds; browser-frame proxy, not INP):
+
+| Mode | Root baseline → candidate | Subpath baseline → candidate |
+| --- | ---: | ---: |
+| Title | 18.0 / 40.8 → 25.4 / 58.2 | 16.2 / 31.3 → 23.2 / 56.6 |
+| Body | 17.4 / 31.4 → 47.9 / 89.1 | 20.6 / 33.7 → 71.0 / 108.7 |
+| Body-words | 16.5 / 55.5 → 57.4 / 104.1 | 20.6 / 25.0 → 51.4 / 99.8 |
+
+For example, root title child-list mutation counts over six queries fall from 1,424 to 4; sampled post-query JS heap grows from 3.17 to 3.63 MB, and root body from 2.79 to 3.92 MB. The apparently faster synchronous input handler/forced-layout measurement is misleading because Lume.js schedules reactive updates separately. It does not mean the visible result update is faster. See [root](timing-root-search.json) and [subpath](timing-sub-search.json) receipts. No speed improvement is established.
+
+**Blocking observation:** the [minimal reproduction](effect-batch-repro.mjs) using the exact vendored upstream 2.8.0 bundle shows an auto-tracked effect that writes an array inside a synchronous batch, while a subscriber reads the array, runs 100 times before the loop guard (initial run and one change: 200 effect calls, 201 subscriber reads, two console errors). See [exact observed output](effect-batch-repro.json). The result value is correct, which is why output parity alone missed this. The synchronous subscriber read enters the effect's tracking scope; an explicit watched source key is a possible application-level remedy. This is not yet an upstream defect claim. No vendor edits are warranted. Actual generated-page console confirmation and a targeted application-level correction/rebenchmark are needed before approval; the prior browser probes checked uncaught page errors, not console errors. Do not treat this checkpoint as production-ready or publish it.
+
+The [actual console reproduction](console-repro.json) confirms the error on the generated candidate title-search page: one loop-guard console error on initial rendering, a second when typing `repeat()`, a third on Clear; baseline zero. Both show the correct count and neither emits an uncaught page error. The issue is confirmed as an application-level release blocker. A separate correction must use an explicitly watched source key and repeat these browser checks, not erase this historical negative receipt.
+
+The first candidate's [full-process build receipt](build-performance.json), six alternating pairs on each base with search enabled, shows mixed whole-process elapsed medians: root 6,036→5,121 ms; subpath 4,848→6,170 ms. Sampled RSS medians root 271.4→264.2 MiB, subpath 274.4→258.2 MiB. These are 25 ms samples, not exact peak allocation; CPU ticks are sampled process ticks, not a hardware-cycle or cross-machine comparison. No build speed claim. The first watch probe used the existing already-search-configured fixture and failed even on baseline because it expected the latest title-only search page to include edited body text. That was a fixture mismatch, not a product defect; rerun the probe using the original imported configuration so it explicitly enables body search.

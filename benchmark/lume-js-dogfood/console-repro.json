@@ -1,0 +1,34 @@
+{
+  "browser": "156.0.8078.4",
+  "observations": [
+    {
+      "version": "baseline",
+      "initial": 0,
+      "typed": 0,
+      "cleared": 0,
+      "messages": [],
+      "errors": []
+    },
+    {
+      "version": "candidate",
+      "initial": 1,
+      "typed": 2,
+      "cleared": 3,
+      "messages": [
+        {
+          "type": "error",
+          "text": "[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on."
+        },
+        {
+          "type": "error",
+          "text": "[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on."
+        },
+        {
+          "type": "error",
+          "text": "[Lume.js effect] Maximum re-runs reached (100). Likely an infinite loop: an effect or computed is mutating state it depends on."
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
