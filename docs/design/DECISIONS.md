@@ -795,3 +795,11 @@ regardless of style. This is a narrow rendered-text invariant, not a
 change to Markdown source-byte decoding or a claim about grapheme-level
 styling. The installed browser regression proves exact mixed Unicode
 text/copy, rejected split, last-good watched output and correction.
+
+### 0.35.0 — optional host HTTP redirect export
+
+**Decision:** Keep the generated HTML fallbacks and ordinary configuration unchanged. Package a small read-only post-build example that exports the existing `redirects.json` into exact Cloudflare Pages or forced Netlify rules. Source routes acquire the configured base once; destination routes already include it. Verify targets against the generated manifest and each source against its generated redirect fallback. The maintainer chooses a supported HTTP host and stages its rules separately; no automatic host config, new generator option or runtime dependency.
+
+**Reason:** The earlier real release-promotion proof kept old routes and IDs but a script-disabled browser lost the incoming fragment through HTML meta refresh. RFC 9110 specifies inheritance of the incoming fragment for a 3xx Location with no fragment; a fixed fragment in Location takes precedence. Actual local Chromium confirms this for the pinned 47 retired preview routes, 46 legacy routes and three extra heading-alias/Unicode controls at both bases.
+
+**Alternatives and tradeoff:** Retaining the old page works for file-only hosts but may duplicate content or tie new releases to old paths; a JavaScript redirect does not satisfy no-JavaScript reading. A new generator adapter or automatic provider setting is unnecessary because the checked route map already exists. The recipe preserves default artifacts, but requires a separate publication step and actual host verification. CDN matching, normalization, destination-fragment interpretation and query handling are not inferred from the local server. Version remains 0.35.0. See the [user recipe](../reference/http-redirects.md) and [proof](../../benchmark/http-redirects/README.md).

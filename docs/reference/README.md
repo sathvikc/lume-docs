@@ -9,6 +9,7 @@ Start with the [quick start](../../content/guide/install.md) and [configuration 
 - [Configuration and publishing details](configuration.md)
 - [Migration details](migration.md)
 - [Navigation and versioning details](navigation.md)
+- [Preserve bookmarks with host HTTP redirects](http-redirects.md)
 - [Theme customization details](theme.md)
 - [Search and current status details](search.md)
 - [Example publishing details](examples.md)

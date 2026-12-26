@@ -22,6 +22,7 @@
     "content",
     "examples/lume-ssr-docs",
     "examples/lume-js-docs",
+    "examples/http-redirects/export.mjs",
     "README.md",
     "LICENSE"
   ],

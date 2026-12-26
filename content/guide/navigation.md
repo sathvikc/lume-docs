@@ -69,7 +69,7 @@ redirects: {
 }
 ```
 
-Targets can include a valid local heading fragment if needed. Redirects cannot override a real page or point offsite. A generated redirect gives readers a script-free destination link.
+Targets can include a valid local heading fragment if needed. Redirects cannot override a real page or point offsite. A generated redirect gives readers a script-free destination link. For a host that supports actual HTTP redirects, the [optional host-rule recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) preserves incoming route-only bookmarks even without JavaScript.
 
 ## Keep old heading bookmarks
 

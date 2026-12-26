@@ -72,9 +72,7 @@ cannot reserve a route that a future collection uses as a real page.
 
 A directory redirect forwards incoming fragments with JavaScript enabled.
 Without it, the redirect page offers a link and a meta refresh to the new
-page, but does not guarantee preservation of the incoming fragment. Keep the
-old page at its existing route if no-JavaScript fragment continuity is a
-requirement. A redirect also does not change version-picker matching: renamed
+page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect also does not change version-picker matching: renamed
 source files still use the target collection's introduction unless their
 source filenames match.
 

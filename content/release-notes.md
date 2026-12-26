@@ -8,6 +8,7 @@ These are development milestones on the evolution branch. They are not a claim t
 ## 0.35.0 (development)
 
 - Optional build-time code tokenization with safe text/class spans and a pinned Shiki recipe. Defaults and browser JavaScript remain unchanged.
+- [Optional host HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) preserves incoming bookmarks on real same-origin redirects; use only on hosts with redirect support. Existing static fallback pages stay intact.
 
 ## 0.34.0
 

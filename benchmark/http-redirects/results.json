@@ -1,0 +1,65 @@
+{
+  "baseline": "811cec725705282e6c8a09472779b48aeca98bc8",
+  "node": "24.24.0",
+  "browser": "Chrome for Testing headless shell 156.0.8078.4",
+  "historicalLumeJs": "d03d08b05336e83635b9eafefc8f39daddde182f",
+  "releasedLumeJs": "d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd",
+  "results": [
+    {
+      "base": "/",
+      "actualArticleIds": 358,
+      "defaultFiles": 459,
+      "promotedFiles": 506,
+      "sourceUnchanged": true,
+      "exactRules": 93,
+      "real": {
+        "moved": 47,
+        "legacy": 46,
+        "fixed": 1,
+        "raw": 93,
+        "actualQueryAndFragmentPreserved": 93,
+        "htmlFallbackReachedPage": true,
+        "htmlFallbackPreservedIncomingFragment": false,
+        "htmlFallbackPreservedQuery": false
+      },
+      "alias": {
+        "moved": 0,
+        "legacy": 0,
+        "fixed": 2,
+        "raw": 3,
+        "actualQueryAndFragmentPreserved": 3,
+        "htmlFallbackReachedPage": true,
+        "htmlFallbackPreservedIncomingFragment": false,
+        "htmlFallbackPreservedQuery": false
+      }
+    },
+    {
+      "base": "/lume-js/",
+      "actualArticleIds": 358,
+      "defaultFiles": 459,
+      "promotedFiles": 506,
+      "sourceUnchanged": true,
+      "exactRules": 93,
+      "real": {
+        "moved": 47,
+        "legacy": 46,
+        "fixed": 1,
+        "raw": 93,
+        "actualQueryAndFragmentPreserved": 93,
+        "htmlFallbackReachedPage": true,
+        "htmlFallbackPreservedIncomingFragment": false,
+        "htmlFallbackPreservedQuery": false
+      },
+      "alias": {
+        "moved": 0,
+        "legacy": 0,
+        "fixed": 2,
+        "raw": 3,
+        "actualQueryAndFragmentPreserved": 3,
+        "htmlFallbackReachedPage": true,
+        "htmlFallbackPreservedIncomingFragment": false,
+        "htmlFallbackPreservedQuery": false
+      }
+    }
+  ]
+}
