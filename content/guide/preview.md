@@ -29,7 +29,7 @@ This local Node server validates and loads your project once, then renders readi
 
 The server binds to loopback only. It is useful for trying request-time rendering, not a public production host, live data or authentication service. Use `build` for ordinary publishing; static files avoid the server's startup, memory and per-request work.
 
-Use `npx lume-docs serve 4180` for another local port, or port 0 to choose a free one.
+Use `npx lume-docs serve 4180` for another local port, or port 0 to choose a free one. For repeated requests to selected pages, the [Node API](../reference/api.md#serveconfig-cwd-options) can also prerender exact routes at startup without changing the static build.
 
 ## Build before publishing
 

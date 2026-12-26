@@ -544,15 +544,23 @@ export async function build(config={},cwd=process.cwd()) {
 // Optional loopback Node delivery. Prepare and validate before listening;
 // source files, theme hooks and asset IO are not request-time capabilities.
 export async function serve(config={},cwd=process.cwd(),options={}){
-    if(!options||typeof options!=='object'||Array.isArray(options)||Object.keys(options).some(key=>key!=='port'))
-        throw Error('serve options accept only port');
+    if(!options||typeof options!=='object'||Array.isArray(options)||Object.keys(options).some(key=>key!=='port'&&key!=='prerender'))
+        throw Error('serve options accept only port and prerender');
     const port=options.port===undefined?4173:options.port;
     if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid port');
+    const requested=options.prerender===undefined?[]:options.prerender;
+    if(!Array.isArray(requested)||[...requested].some(route=>typeof route!=='string'))throw Error('prerender must list exact reading routes');
+    const prerender=new Set(requested);
+    if(prerender.size!==requested.length)throw Error('Duplicate prerender route');
     const prepared=await prepare(config,cwd);
     const {c,pages,assets,collections,themeAssets,unavailableLinks,legacy}=prepared;
+    const known=new Set(pages.map(page=>page.route));
+    for(const route of prerender)if(!known.has(route))throw Error('Unknown prerender reading route: '+JSON.stringify(route));
     const files=new Map();
-    for(const group of collections)for(const page of group.pages)
-        files.set(page.route.slice(1)+'index.html',()=>Buffer.from(layout(group.c,page,group.pages,collections,page.route==='/'?legacy?.script:undefined)));
+    for(const group of collections)for(const page of group.pages){
+        const render=()=>Buffer.from(layout(group.c,page,group.pages,collections,page.route==='/'?legacy?.script:undefined));
+        files.set(page.route.slice(1)+'index.html',prerender.has(page.route)?render():render);
+    }
     const write=async(file,data)=>{
         if(file!==marker&&file!=='.nojekyll')files.set(file,Buffer.from(data));
     };

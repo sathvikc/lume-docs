@@ -11,13 +11,14 @@ const [work,packageDir,playwright,chrome,axe]=process.argv.slice(2).map(p=>path.
 const cases=JSON.parse(await readFile(path.join(work,'cases.json'),'utf8'));
 const {chromium}=await import(pathToFileURL(playwright));
 const browser=await chromium.launch({executablePath:chrome,headless:true,chromiumSandbox:true});
-const production=process.env.LUME_DOCS_BENCH_PRODUCTION==='1';
-const serverFile=fileURLToPath(new URL(production?'../node-serve/server.mjs':'./server.mjs',import.meta.url));
+const hybrid=process.env.LUME_DOCS_BENCH_PRERENDER==='1';
+const production=hybrid||process.env.LUME_DOCS_BENCH_PRODUCTION==='1';
+const serverFile=fileURLToPath(new URL(hybrid?'../prerender/server.mjs':production?'../node-serve/server.mjs':'./server.mjs',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const empty=Buffer.alloc(0);
 const children=new Set();
 const open=async(c,kind)=>{
- const project=path.join(work,c.name,kind),started=performance.now(),child=fork(serverFile,[kind,project,packageDir,c.base],{stdio:['ignore','ignore','pipe','ipc']});
+ const project=path.join(work,c.name,kind),started=performance.now(),child=fork(serverFile,[hybrid&&kind==='ssr'?'hybrid':kind,project,packageDir,c.base],{stdio:['ignore','ignore','pipe','ipc']});
  children.add(child);let err='';child.stderr.on('data',b=>err+=b);
  const ready=await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Server startup timeout '+err)),120000);child.once('message',m=>{clearTimeout(timer);resolve(m);});child.once('exit',code=>{clearTimeout(timer);reject(Error('Server exited '+code+' '+err));});});
  assert.equal(ready.type,'ready');

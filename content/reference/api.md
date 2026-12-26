@@ -79,7 +79,18 @@ await site.close();
 
 The result includes the local entry URL, page and asset counts, any used unavailable-link exceptions, and an idempotent async `close()` method. The optional port defaults to 4173; 0 chooses a free port. Explicit close ends remaining connections and releases the retained generation.
 
-No output directory is created, read for serving, or replaced. Ordinary page layout runs on demand; source parsing, link checks, theme callbacks, assets and search preparation occur before listening. Restart to see source changes. This is loopback only, not a production server integration or private-content service.
+For repeated requests to known pages, optionally render just those pages once at startup:
+
+```js
+const site = await serve(config, process.cwd(), {
+    port: 4180,
+    prerender: ['/docs/', '/docs/2.7/']
+});
+```
+
+List exact reading routes without the deployment base, using their generated trailing slash. Unknown routes, duplicates, aliases and wildcards are rejected before listening. Omit the list for ordinary request-time rendering. Selected HTML bytes stay in memory until close; unselected pages still render on request. This is startup prerendering, not prebuilt static files or revalidation.
+
+No output directory is created, read for serving, or replaced. Ordinary unselected page layout runs on demand; source parsing, link checks, theme callbacks, assets and search preparation occur before listening. Restart to see source changes. This is loopback only, not a production server integration or private-content service.
 
 ## defaultMessages
 

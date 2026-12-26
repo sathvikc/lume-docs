@@ -75,5 +75,5 @@ const checkOptions: CheckOptions = {allLinks:true};
 const grouped: Promise<CheckResult> = check(single,undefined,checkOptions);
 void grouped;
 
-const serving: Promise<ServeResult> = serve(single, undefined, {port:0});
+const serving: Promise<ServeResult> = serve(single, undefined, {port:0,prerender:Object.freeze(['/'])});
 void serving.then(site=>site.close());

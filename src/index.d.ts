@@ -218,6 +218,8 @@ export function normalizeConfig(config?: Config, cwd?: string): Promise<Normaliz
 export interface ServeOptions {
     /** Loopback port, default 4173. Use zero to choose a free port. */
     port?: number | undefined;
+    /** Exact reading routes, without base, rendered once at startup. Default none. */
+    prerender?: readonly string[] | undefined;
 }
 export interface ServeResult extends CheckResult {
     /** Local URL including the configured base and entry. */

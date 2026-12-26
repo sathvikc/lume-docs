@@ -1,0 +1,14 @@
+✔ serve shares exact build outputs and retains a validated snapshot without output writes or request-time IO (517.231697ms)
+✔ serve admits only known mounted public paths, rejects methods/bodies and isolates request headers (52.388517ms)
+✔ serve validates before binding, reports invalid/occupied port, and CLI is explicit and loopback only (509.514613ms)
+✔ known renderers execute only on matching requests and failures are fixed 500 responses (7.322249ms)
+✔ automatic trailing-dot routes match build and preview without admitting hidden or traversal paths (1577.748383ms)
+✔ explicit startup prerender selects exact reading routes only and preserves HTTP output (178.809559ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3259.205899

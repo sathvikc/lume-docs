@@ -21,7 +21,7 @@ for(const name of ['typescript','typescript54']){
         for(const [fragment,expected] of [
             ["defineConfig({|})",['title','search','theme','collections','headingAliases','inlineSemantics','versionTopics']],
             ["check({},undefined,{|})",['allLinks']],
-            ["serve({},undefined,{|})",['port']],
+            ["serve({},undefined,{|})",['port','prerender']],
             ["defineConfig({theme:{|}})",['brand','logo','pageLinks','links','sourceLink']],
             ["defineConfig({messages:{|}})",keys],
             ["defineConfig({theme:{pageLinks(page){page.|; return []}}})",['file','route','title','collection']]

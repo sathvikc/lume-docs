@@ -174,3 +174,32 @@ test('automatic trailing-dot routes match build and preview without admitting hi
     await handle.close();preview.kill();await new Promise(resolve=>preview.once('exit',resolve));
  }
 });
+
+test('explicit startup prerender selects exact reading routes only and preserves HTTP output',async t=>{
+ const {root,write}=await fixture(t);
+ await write('docs/foo..md','# Dotted page');
+ const config={base:'/project/',search:true,redirects:{'/old/':'/guide/'}};
+ await build(config,root);
+ const baseline=await files(path.join(root,'dist-docs'));
+ for(const bad of ['/',null,{},[null],new Array(1),['/guide/','/guide/']])
+    await assert.rejects(serve(config,root,{port:0,prerender:bad}),/prerender/i);
+ for(const bad of ['/project/guide/','/guide','/old/','/_search/','/missing/','/%67uide/','/*','/../','/foo%2e/'])
+    await assert.rejects(serve(config,root,{port:0,prerender:[bad]}),/Unknown prerender/);
+ const selected=['/','/foo./'];
+ const handle=await serve(config,root,{port:0,prerender:Object.freeze(selected)});t.after(()=>handle.close());
+ for(const [file,bytes] of baseline.filter(([file])=>!file.startsWith('.'))){
+    const url=publicPath(config.base,file);
+    for(const method of ['GET','HEAD']){
+        const response=await raw(handle.url,url,{method});
+        assert.equal(response.status,file==='404.html'?404:200,file);
+        assert.equal(response.headers['content-length'],String(bytes.length));
+        assert.deepEqual(response.body,method==='HEAD'?Buffer.alloc(0):bytes);
+    }
+ }
+ for(const name of ['foo./','foo%2e/','foo.','foo./index.html']){
+    const response=await raw(handle.url,config.base+name);assert.equal(response.status,200);
+    assert.deepEqual(response.body,baseline.find(([f])=>f==='foo./index.html')[1]);
+ }
+ for(const name of ['foo./../','foo.%252findex.html','.hidden/','foo.../'])assert.equal((await raw(handle.url,config.base+name)).status,404);
+ await handle.close();
+});

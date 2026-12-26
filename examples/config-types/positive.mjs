@@ -14,4 +14,4 @@ void topics;
 
 void check(config,undefined,{allLinks:true});
 
-void serve(config,undefined,{port:0}).then(site=>site.close());
+void serve(config,undefined,{port:0,prerender:Object.freeze(['/'])}).then(site=>site.close());

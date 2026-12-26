@@ -1,0 +1,26 @@
+[
+  {
+    "case": "root-historical",
+    "publicFiles": 472,
+    "fullFiles": 474,
+    "publicHashesExactAgainst0400": true
+  },
+  {
+    "case": "sub-historical",
+    "publicFiles": 472,
+    "fullFiles": 474,
+    "publicHashesExactAgainst0400": true
+  },
+  {
+    "case": "root-locales",
+    "publicFiles": 17,
+    "fullFiles": 19,
+    "publicHashesExactAgainst0400": true
+  },
+  {
+    "case": "sub-locales",
+    "publicFiles": 17,
+    "fullFiles": 19,
+    "publicHashesExactAgainst0400": true
+  }
+]

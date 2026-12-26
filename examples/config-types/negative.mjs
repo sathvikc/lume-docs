@@ -24,3 +24,8 @@ check({},undefined,{allLinks:1});
 
 // @ts-expect-error serve has no public host option
 serve({},undefined,{host:'0.0.0.0'});
+
+// @ts-expect-error prerender accepts a route list, not a string
+serve({},undefined,{prerender:'/'});
+// @ts-expect-error each route must be a string
+serve({},undefined,{prerender:[1]});
