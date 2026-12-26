@@ -1,0 +1,593 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "mode": "controls-only-warm-offline",
+  "result": [
+    {
+      "case": "root-historical",
+      "base": "/",
+      "selected": [
+        "/docs/api/core/state/",
+        "/docs/api/core/effect/",
+        "/docs/2.6/api/core/state/",
+        "/docs/next/api/core/state/"
+      ],
+      "sizes": {
+        "fullRoutes": [
+          [
+            "/docs/api/core/state/",
+            {
+              "identity": 10281,
+              "gzip": 3209,
+              "brotli": 2633
+            }
+          ],
+          [
+            "/docs/api/core/effect/",
+            {
+              "identity": 10284,
+              "gzip": 3212,
+              "brotli": 2633
+            }
+          ],
+          [
+            "/docs/2.6/api/core/state/",
+            {
+              "identity": 11430,
+              "gzip": 3501,
+              "brotli": 2869
+            }
+          ],
+          [
+            "/docs/next/api/core/state/",
+            {
+              "identity": 10615,
+              "gzip": 3227,
+              "brotli": 2644
+            }
+          ]
+        ],
+        "miniRoutes": [
+          [
+            "/docs/api/core/state/",
+            {
+              "identity": 5464,
+              "gzip": 2178,
+              "brotli": 1748
+            }
+          ],
+          [
+            "/docs/api/core/effect/",
+            {
+              "identity": 5361,
+              "gzip": 2175,
+              "brotli": 1752
+            }
+          ],
+          [
+            "/docs/2.6/api/core/state/",
+            {
+              "identity": 5483,
+              "gzip": 2183,
+              "brotli": 1755
+            }
+          ],
+          [
+            "/docs/next/api/core/state/",
+            {
+              "identity": 5502,
+              "gzip": 2184,
+              "brotli": 1755
+            }
+          ]
+        ],
+        "csrRoutes": [
+          [
+            "/docs/api/core/state/",
+            {
+              "identity": 1010,
+              "gzip": 456,
+              "brotli": 306
+            }
+          ],
+          [
+            "/docs/api/core/effect/",
+            {
+              "identity": 1010,
+              "gzip": 456,
+              "brotli": 306
+            }
+          ],
+          [
+            "/docs/2.6/api/core/state/",
+            {
+              "identity": 1010,
+              "gzip": 456,
+              "brotli": 306
+            }
+          ],
+          [
+            "/docs/next/api/core/state/",
+            {
+              "identity": 1010,
+              "gzip": 456,
+              "brotli": 306
+            }
+          ]
+        ],
+        "payloads": [
+          {
+            "identity": 5646,
+            "gzip": 1967,
+            "brotli": 1653
+          },
+          {
+            "identity": 5277,
+            "gzip": 1949,
+            "brotli": 1646
+          },
+          {
+            "identity": 5665,
+            "gzip": 1968,
+            "brotli": 1653
+          },
+          {
+            "identity": 5684,
+            "gzip": 1971,
+            "brotli": 1655
+          }
+        ],
+        "css": {
+          "identity": 326,
+          "gzip": 237,
+          "brotli": 173
+        },
+        "runtime": {
+          "identity": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "viewer": {
+          "identity": 5250,
+          "gzip": 2147,
+          "brotli": 1825
+        }
+      },
+      "walks": []
+    },
+    {
+      "case": "sub-historical",
+      "base": "/lume-js/",
+      "selected": [
+        "/lume-js/docs/api/core/state/",
+        "/lume-js/docs/api/core/effect/",
+        "/lume-js/docs/2.6/api/core/state/",
+        "/lume-js/docs/next/api/core/state/"
+      ],
+      "sizes": {
+        "fullRoutes": [
+          [
+            "/lume-js/docs/api/core/state/",
+            {
+              "identity": 10833,
+              "gzip": 3220,
+              "brotli": 2640
+            }
+          ],
+          [
+            "/lume-js/docs/api/core/effect/",
+            {
+              "identity": 10828,
+              "gzip": 3221,
+              "brotli": 2643
+            }
+          ],
+          [
+            "/lume-js/docs/2.6/api/core/state/",
+            {
+              "identity": 12006,
+              "gzip": 3517,
+              "brotli": 2878
+            }
+          ],
+          [
+            "/lume-js/docs/next/api/core/state/",
+            {
+              "identity": 11167,
+              "gzip": 3240,
+              "brotli": 2654
+            }
+          ]
+        ],
+        "miniRoutes": [
+          [
+            "/lume-js/docs/api/core/state/",
+            {
+              "identity": 5560,
+              "gzip": 2183,
+              "brotli": 1756
+            }
+          ],
+          [
+            "/lume-js/docs/api/core/effect/",
+            {
+              "identity": 5449,
+              "gzip": 2182,
+              "brotli": 1757
+            }
+          ],
+          [
+            "/lume-js/docs/2.6/api/core/state/",
+            {
+              "identity": 5579,
+              "gzip": 2190,
+              "brotli": 1760
+            }
+          ],
+          [
+            "/lume-js/docs/next/api/core/state/",
+            {
+              "identity": 5598,
+              "gzip": 2190,
+              "brotli": 1759
+            }
+          ]
+        ],
+        "csrRoutes": [
+          [
+            "/lume-js/docs/api/core/state/",
+            {
+              "identity": 1098,
+              "gzip": 465,
+              "brotli": 317
+            }
+          ],
+          [
+            "/lume-js/docs/api/core/effect/",
+            {
+              "identity": 1098,
+              "gzip": 465,
+              "brotli": 317
+            }
+          ],
+          [
+            "/lume-js/docs/2.6/api/core/state/",
+            {
+              "identity": 1098,
+              "gzip": 465,
+              "brotli": 317
+            }
+          ],
+          [
+            "/lume-js/docs/next/api/core/state/",
+            {
+              "identity": 1098,
+              "gzip": 465,
+              "brotli": 317
+            }
+          ]
+        ],
+        "payloads": [
+          {
+            "identity": 5702,
+            "gzip": 1972,
+            "brotli": 1658
+          },
+          {
+            "identity": 5325,
+            "gzip": 1952,
+            "brotli": 1646
+          },
+          {
+            "identity": 5721,
+            "gzip": 1972,
+            "brotli": 1656
+          },
+          {
+            "identity": 5740,
+            "gzip": 1975,
+            "brotli": 1658
+          }
+        ],
+        "css": {
+          "identity": 326,
+          "gzip": 237,
+          "brotli": 173
+        },
+        "runtime": {
+          "identity": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "viewer": {
+          "identity": 5250,
+          "gzip": 2147,
+          "brotli": 1825
+        }
+      },
+      "walks": []
+    },
+    {
+      "case": "root-locales",
+      "base": "/",
+      "selected": [
+        "/ja/",
+        "/ar/"
+      ],
+      "sizes": {
+        "fullRoutes": [
+          [
+            "/ja/",
+            {
+              "identity": 19402,
+              "gzip": 6111,
+              "brotli": 5157
+            }
+          ],
+          [
+            "/ar/",
+            {
+              "identity": 20313,
+              "gzip": 6448,
+              "brotli": 5280
+            }
+          ]
+        ],
+        "miniRoutes": [
+          [
+            "/ja/",
+            {
+              "identity": 17526,
+              "gzip": 5646,
+              "brotli": 4783
+            }
+          ],
+          [
+            "/ar/",
+            {
+              "identity": 17465,
+              "gzip": 5721,
+              "brotli": 4708
+            }
+          ]
+        ],
+        "csrRoutes": [
+          [
+            "/ja/",
+            {
+              "identity": 782,
+              "gzip": 446,
+              "brotli": 273
+            }
+          ],
+          [
+            "/ar/",
+            {
+              "identity": 782,
+              "gzip": 446,
+              "brotli": 276
+            }
+          ]
+        ],
+        "payloads": [
+          {
+            "identity": 18477,
+            "gzip": 5398,
+            "brotli": 4725
+          },
+          {
+            "identity": 18489,
+            "gzip": 5512,
+            "brotli": 4666
+          }
+        ],
+        "css": {
+          "identity": 326,
+          "gzip": 237,
+          "brotli": 173
+        },
+        "runtime": {
+          "identity": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "viewer": {
+          "identity": 5250,
+          "gzip": 2147,
+          "brotli": 1825
+        }
+      },
+      "walks": []
+    },
+    {
+      "case": "sub-locales",
+      "base": "/lume-js/",
+      "selected": [
+        "/lume-js/ja/",
+        "/lume-js/ar/"
+      ],
+      "sizes": {
+        "fullRoutes": [
+          [
+            "/lume-js/ja/",
+            {
+              "identity": 19474,
+              "gzip": 6120,
+              "brotli": 5181
+            }
+          ],
+          [
+            "/lume-js/ar/",
+            {
+              "identity": 20409,
+              "gzip": 6457,
+              "brotli": 5288
+            }
+          ]
+        ],
+        "miniRoutes": [
+          [
+            "/lume-js/ja/",
+            {
+              "identity": 17558,
+              "gzip": 5656,
+              "brotli": 4849
+            }
+          ],
+          [
+            "/lume-js/ar/",
+            {
+              "identity": 17497,
+              "gzip": 5730,
+              "brotli": 4725
+            }
+          ]
+        ],
+        "csrRoutes": [
+          [
+            "/lume-js/ja/",
+            {
+              "identity": 838,
+              "gzip": 457,
+              "brotli": 282
+            }
+          ],
+          [
+            "/lume-js/ar/",
+            {
+              "identity": 838,
+              "gzip": 456,
+              "brotli": 284
+            }
+          ]
+        ],
+        "payloads": [
+          {
+            "identity": 18485,
+            "gzip": 5406,
+            "brotli": 4725
+          },
+          {
+            "identity": 18497,
+            "gzip": 5519,
+            "brotli": 4693
+          }
+        ],
+        "css": {
+          "identity": 326,
+          "gzip": 237,
+          "brotli": 173
+        },
+        "runtime": {
+          "identity": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "viewer": {
+          "identity": 5250,
+          "gzip": 2147,
+          "brotli": 1825
+        }
+      },
+      "walks": []
+    }
+  ],
+  "control": [
+    {
+      "case": "root-historical",
+      "keyboardFocus": true,
+      "history": true,
+      "bookmark": "effect",
+      "axeViolations": [],
+      "axeIncomplete": [],
+      "missing404": true,
+      "csrNoJSArticle": false,
+      "staticNoJSArticle": true,
+      "activePayloadRefusals": 3,
+      "offlineWarmRevisit": [
+        {
+          "mode": "mini-static",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        },
+        {
+          "mode": "csr",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        }
+      ]
+    },
+    {
+      "case": "sub-historical",
+      "keyboardFocus": true,
+      "history": true,
+      "bookmark": "effect",
+      "axeViolations": [],
+      "axeIncomplete": [],
+      "missing404": true,
+      "csrNoJSArticle": false,
+      "staticNoJSArticle": true,
+      "activePayloadRefusals": 3,
+      "offlineWarmRevisit": [
+        {
+          "mode": "mini-static",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        },
+        {
+          "mode": "csr",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        }
+      ]
+    },
+    {
+      "case": "root-locales",
+      "keyboardFocus": true,
+      "history": true,
+      "bookmark": "user-content-hello-cargo",
+      "axeViolations": [],
+      "axeIncomplete": [],
+      "missing404": true,
+      "csrNoJSArticle": false,
+      "staticNoJSArticle": true,
+      "activePayloadRefusals": 3,
+      "offlineWarmRevisit": [
+        {
+          "mode": "mini-static",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        },
+        {
+          "mode": "csr",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        }
+      ]
+    },
+    {
+      "case": "sub-locales",
+      "keyboardFocus": true,
+      "history": true,
+      "bookmark": "user-content-hello-cargo",
+      "axeViolations": [],
+      "axeIncomplete": [],
+      "missing404": true,
+      "csrNoJSArticle": false,
+      "staticNoJSArticle": true,
+      "activePayloadRefusals": 3,
+      "offlineWarmRevisit": [
+        {
+          "mode": "mini-static",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        },
+        {
+          "mode": "csr",
+          "warmRevisitReadable": true,
+          "requestsWhileOffline": 0
+        }
+      ]
+    }
+  ]
+}

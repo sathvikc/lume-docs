@@ -1,0 +1,1110 @@
+[
+  {
+    "case": "root-historical",
+    "modes": {
+      "mini-static": {
+        "journeyMedian": {
+          "requests": 5,
+          "identity": 22136,
+          "gzip": 8957,
+          "brotli": 7183,
+          "bodyBytes": 7183
+        },
+        "coldMedian": {
+          "requests": 2,
+          "identity": 5790,
+          "gzip": 2415,
+          "brotli": 1921,
+          "bodyBytes": 1921
+        },
+        "initialMedianMs": 141.66358899999977,
+        "warmMedianMs": 189.58887850000065,
+        "heapEndMedianBytes": 15696020,
+        "taskEndMedianSeconds": 0.072005,
+        "scriptEndMedianSeconds": 0,
+        "journeyTaskProxyMedianSeconds": 0.6044930000000001,
+        "journeyScriptProxyMedianSeconds": 0,
+        "journeys": [
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22136,
+              "gzip": 8957,
+              "brotli": 7183,
+              "bodyBytes": 7183
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5790,
+              "gzip": 2415,
+              "brotli": 1921,
+              "bodyBytes": 1921
+            },
+            "encodedWithHeaders": 9471,
+            "cachedResponses": 11,
+            "initialMs": 320.508695,
+            "warmMs": [
+              252.44857299999967,
+              261.86134200000015,
+              296.27039500000046,
+              349.88100900000063
+            ],
+            "heapEndBytes": 15658552,
+            "taskEndSeconds": 0.161176,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.9195760000000001,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22136,
+              "gzip": 8957,
+              "brotli": 7183,
+              "bodyBytes": 7183
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5790,
+              "gzip": 2415,
+              "brotli": 1921,
+              "bodyBytes": 1921
+            },
+            "encodedWithHeaders": 9471,
+            "cachedResponses": 11,
+            "initialMs": 139.88423599999987,
+            "warmMs": [
+              122.94808399999965,
+              149.84699600000022,
+              160.24137599999995,
+              159.48527699999977
+            ],
+            "heapEndBytes": 15716076,
+            "taskEndSeconds": 0.055996,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.48375,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22136,
+              "gzip": 8957,
+              "brotli": 7183,
+              "bodyBytes": 7183
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5790,
+              "gzip": 2415,
+              "brotli": 1921,
+              "bodyBytes": 1921
+            },
+            "encodedWithHeaders": 9471,
+            "cachedResponses": 11,
+            "initialMs": 141.66358899999977,
+            "warmMs": [
+              160.63004,
+              203.00415700000121,
+              240.8252049999992,
+              176.17360000000008
+            ],
+            "heapEndBytes": 15696020,
+            "taskEndSeconds": 0.072005,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.6044930000000001,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "csr": {
+        "journeyMedian": {
+          "requests": 8,
+          "identity": 41678,
+          "gzip": 15984,
+          "brotli": 13709,
+          "bodyBytes": 13709
+        },
+        "coldMedian": {
+          "requests": 5,
+          "identity": 25052,
+          "gzip": 10096,
+          "brotli": 8755,
+          "bodyBytes": 8755
+        },
+        "initialMedianMs": 217.67705899999964,
+        "warmMedianMs": 99.37333200000012,
+        "heapEndMedianBytes": 3967428,
+        "taskEndMedianSeconds": 0.386667,
+        "scriptEndMedianSeconds": 0.0326,
+        "journeyTaskProxyMedianSeconds": 0.38656599999999997,
+        "journeyScriptProxyMedianSeconds": 0.0326,
+        "journeys": [
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41678,
+              "gzip": 15984,
+              "brotli": 13709,
+              "bodyBytes": 13709
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25052,
+              "gzip": 10096,
+              "brotli": 8755,
+              "bodyBytes": 8755
+            },
+            "encodedWithHeaders": 17350,
+            "cachedResponses": 0,
+            "initialMs": 223.5873219999994,
+            "warmMs": [
+              151.14398400000027,
+              183.43184999999994,
+              135.49574399999983,
+              102.99540900000011
+            ],
+            "heapEndBytes": 3976472,
+            "taskEndSeconds": 0.569886,
+            "scriptEndSeconds": 0.0326,
+            "journeyTaskProxySeconds": 0.569685,
+            "journeyScriptProxySeconds": 0.0326,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41678,
+              "gzip": 15984,
+              "brotli": 13709,
+              "bodyBytes": 13709
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25052,
+              "gzip": 10096,
+              "brotli": 8755,
+              "bodyBytes": 8755
+            },
+            "encodedWithHeaders": 17350,
+            "cachedResponses": 0,
+            "initialMs": 217.67705899999964,
+            "warmMs": [
+              95.75125500000013,
+              104.61994100000084,
+              64.03265199999987,
+              83.31551900000159
+            ],
+            "heapEndBytes": 3967428,
+            "taskEndSeconds": 0.386667,
+            "scriptEndSeconds": 0.036762,
+            "journeyTaskProxySeconds": 0.38656599999999997,
+            "journeyScriptProxySeconds": 0.036762,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41678,
+              "gzip": 15984,
+              "brotli": 13709,
+              "bodyBytes": 13709
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25052,
+              "gzip": 10096,
+              "brotli": 8755,
+              "bodyBytes": 8755
+            },
+            "encodedWithHeaders": 17350,
+            "cachedResponses": 0,
+            "initialMs": 166.330836000001,
+            "warmMs": [
+              61.361423000000286,
+              121.70024699999885,
+              64.1210460000002,
+              92.83041700000103
+            ],
+            "heapEndBytes": 3930560,
+            "taskEndSeconds": 0.294877,
+            "scriptEndSeconds": 0.019554,
+            "journeyTaskProxySeconds": 0.294816,
+            "journeyScriptProxySeconds": 0.019554,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "sub-historical",
+    "modes": {
+      "mini-static": {
+        "journeyMedian": {
+          "requests": 5,
+          "identity": 22512,
+          "gzip": 8982,
+          "brotli": 7205,
+          "bodyBytes": 7205
+        },
+        "coldMedian": {
+          "requests": 2,
+          "identity": 5886,
+          "gzip": 2420,
+          "brotli": 1929,
+          "bodyBytes": 1929
+        },
+        "initialMedianMs": 137.37664099999893,
+        "warmMedianMs": 150.31603599999835,
+        "heapEndMedianBytes": 15720076,
+        "taskEndMedianSeconds": 0.055968,
+        "scriptEndMedianSeconds": 0,
+        "journeyTaskProxyMedianSeconds": 0.497098,
+        "journeyScriptProxyMedianSeconds": 0,
+        "journeys": [
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22512,
+              "gzip": 8982,
+              "brotli": 7205,
+              "bodyBytes": 7205
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5886,
+              "gzip": 2420,
+              "brotli": 1929,
+              "bodyBytes": 1929
+            },
+            "encodedWithHeaders": 9493,
+            "cachedResponses": 11,
+            "initialMs": 137.37664099999893,
+            "warmMs": [
+              150.39192299999922,
+              152.39386899999954,
+              150.24014899999747,
+              156.5315359999986
+            ],
+            "heapEndBytes": 15656192,
+            "taskEndSeconds": 0.068624,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.497098,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22512,
+              "gzip": 8982,
+              "brotli": 7205,
+              "bodyBytes": 7205
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5886,
+              "gzip": 2420,
+              "brotli": 1929,
+              "bodyBytes": 1929
+            },
+            "encodedWithHeaders": 9493,
+            "cachedResponses": 11,
+            "initialMs": 98.08852800000022,
+            "warmMs": [
+              118.36446199999773,
+              93.67763700000069,
+              176.8455670000003,
+              123.4552139999978
+            ],
+            "heapEndBytes": 15720076,
+            "taskEndSeconds": 0.049378,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.44310700000000003,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 5,
+              "identity": 22512,
+              "gzip": 8982,
+              "brotli": 7205,
+              "bodyBytes": 7205
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 5886,
+              "gzip": 2420,
+              "brotli": 1929,
+              "bodyBytes": 1929
+            },
+            "encodedWithHeaders": 9493,
+            "cachedResponses": 11,
+            "initialMs": 202.44768900000054,
+            "warmMs": [
+              165.49473000000216,
+              141.5587400000004,
+              92.59799399999974,
+              159.4408549999971
+            ],
+            "heapEndBytes": 15720124,
+            "taskEndSeconds": 0.055968,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.531587,
+            "journeyScriptProxySeconds": 0.000064,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "csr": {
+        "journeyMedian": {
+          "requests": 8,
+          "identity": 41982,
+          "gzip": 16009,
+          "brotli": 13731,
+          "bodyBytes": 13731
+        },
+        "coldMedian": {
+          "requests": 5,
+          "identity": 25196,
+          "gzip": 10110,
+          "brotli": 8771,
+          "bodyBytes": 8771
+        },
+        "initialMedianMs": 277.53604300000006,
+        "warmMedianMs": 90.67661999999837,
+        "heapEndMedianBytes": 4054348,
+        "taskEndMedianSeconds": 0.438379,
+        "scriptEndMedianSeconds": 0.029819,
+        "journeyTaskProxyMedianSeconds": 0.43829,
+        "journeyScriptProxyMedianSeconds": 0.029819,
+        "journeys": [
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41982,
+              "gzip": 16009,
+              "brotli": 13731,
+              "bodyBytes": 13731
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25196,
+              "gzip": 10110,
+              "brotli": 8771,
+              "bodyBytes": 8771
+            },
+            "encodedWithHeaders": 17372,
+            "cachedResponses": 0,
+            "initialMs": 311.9512739999991,
+            "warmMs": [
+              221.3359789999995,
+              136.4812320000019,
+              195.65205600000263,
+              141.79383000000234
+            ],
+            "heapEndBytes": 4054348,
+            "taskEndSeconds": 0.667615,
+            "scriptEndSeconds": 0.056676,
+            "journeyTaskProxySeconds": 0.667553,
+            "journeyScriptProxySeconds": 0.056676,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41982,
+              "gzip": 16009,
+              "brotli": 13731,
+              "bodyBytes": 13731
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25196,
+              "gzip": 10110,
+              "brotli": 8771,
+              "bodyBytes": 8771
+            },
+            "encodedWithHeaders": 17372,
+            "cachedResponses": 0,
+            "initialMs": 277.53604300000006,
+            "warmMs": [
+              84.35779399999956,
+              86.98481099999844,
+              141.1609669999998,
+              94.36842899999829
+            ],
+            "heapEndBytes": 4055444,
+            "taskEndSeconds": 0.438379,
+            "scriptEndSeconds": 0.029819,
+            "journeyTaskProxySeconds": 0.43829,
+            "journeyScriptProxySeconds": 0.029819,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 8,
+              "identity": 41982,
+              "gzip": 16009,
+              "brotli": 13731,
+              "bodyBytes": 13731
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 25196,
+              "gzip": 10110,
+              "brotli": 8771,
+              "bodyBytes": 8771
+            },
+            "encodedWithHeaders": 17372,
+            "cachedResponses": 0,
+            "initialMs": 101.02727900000173,
+            "warmMs": [
+              53.98961699999927,
+              55.44958499999848,
+              52.77500599999985,
+              52.34959099999833
+            ],
+            "heapEndBytes": 3947884,
+            "taskEndSeconds": 0.230962,
+            "scriptEndSeconds": 0.019048,
+            "journeyTaskProxySeconds": 0.230903,
+            "journeyScriptProxySeconds": 0.019048,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "root-locales",
+    "modes": {
+      "mini-static": {
+        "journeyMedian": {
+          "requests": 3,
+          "identity": 35317,
+          "gzip": 11604,
+          "brotli": 9664,
+          "bodyBytes": 9664
+        },
+        "coldMedian": {
+          "requests": 2,
+          "identity": 17852,
+          "gzip": 5883,
+          "brotli": 4956,
+          "bodyBytes": 4956
+        },
+        "initialMedianMs": 416.23698499999955,
+        "warmMedianMs": 229.3068394999991,
+        "heapEndMedianBytes": 7717928,
+        "taskEndMedianSeconds": 0.089951,
+        "scriptEndMedianSeconds": 0,
+        "journeyTaskProxyMedianSeconds": 0.737806,
+        "journeyScriptProxyMedianSeconds": 0,
+        "journeys": [
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35317,
+              "gzip": 11604,
+              "brotli": 9664,
+              "bodyBytes": 9664
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17852,
+              "gzip": 5883,
+              "brotli": 4956,
+              "bodyBytes": 4956
+            },
+            "encodedWithHeaders": 11036,
+            "cachedResponses": 5,
+            "initialMs": 416.23698499999955,
+            "warmMs": [
+              301.9579479999993,
+              202.3831859999991
+            ],
+            "heapEndBytes": 7687968,
+            "taskEndSeconds": 0.089951,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.737806,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35317,
+              "gzip": 11604,
+              "brotli": 9664,
+              "bodyBytes": 9664
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17852,
+              "gzip": 5883,
+              "brotli": 4956,
+              "bodyBytes": 4956
+            },
+            "encodedWithHeaders": 11036,
+            "cachedResponses": 5,
+            "initialMs": 730.3120080000008,
+            "warmMs": [
+              259.3799709999985,
+              251.33091400000194
+            ],
+            "heapEndBytes": 7738044,
+            "taskEndSeconds": 0.123031,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 1.040048,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35317,
+              "gzip": 11604,
+              "brotli": 9664,
+              "bodyBytes": 9664
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17852,
+              "gzip": 5883,
+              "brotli": 4956,
+              "bodyBytes": 4956
+            },
+            "encodedWithHeaders": 11036,
+            "cachedResponses": 5,
+            "initialMs": 310.29893699999957,
+            "warmMs": [
+              151.92165000000386,
+              207.2827649999963
+            ],
+            "heapEndBytes": 7717928,
+            "taskEndSeconds": 0.077105,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.525122,
+            "journeyScriptProxySeconds": 0.000035,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "csr": {
+        "journeyMedian": {
+          "requests": 6,
+          "identity": 56144,
+          "gzip": 19029,
+          "brotli": 16460,
+          "bodyBytes": 16460
+        },
+        "coldMedian": {
+          "requests": 5,
+          "identity": 37655,
+          "gzip": 13517,
+          "brotli": 11794,
+          "bodyBytes": 11794
+        },
+        "initialMedianMs": 413.33723199999804,
+        "warmMedianMs": 118.64293649999854,
+        "heapEndMedianBytes": 3283984,
+        "taskEndMedianSeconds": 0.53717,
+        "scriptEndMedianSeconds": 0.016353,
+        "journeyTaskProxyMedianSeconds": 0.537119,
+        "journeyScriptProxyMedianSeconds": 0.016353,
+        "journeys": [
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56144,
+              "gzip": 19029,
+              "brotli": 16460,
+              "bodyBytes": 16460
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37655,
+              "gzip": 13517,
+              "brotli": 11794,
+              "bodyBytes": 11794
+            },
+            "encodedWithHeaders": 19201,
+            "cachedResponses": 0,
+            "initialMs": 413.33723199999804,
+            "warmMs": [
+              75.72319700000298,
+              126.35338799999954
+            ],
+            "heapEndBytes": 3283984,
+            "taskEndSeconds": 0.53717,
+            "scriptEndSeconds": 0.016353,
+            "journeyTaskProxySeconds": 0.537119,
+            "journeyScriptProxySeconds": 0.016353,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56144,
+              "gzip": 19029,
+              "brotli": 16460,
+              "bodyBytes": 16460
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37655,
+              "gzip": 13517,
+              "brotli": 11794,
+              "bodyBytes": 11794
+            },
+            "encodedWithHeaders": 19201,
+            "cachedResponses": 0,
+            "initialMs": 532.4509730000027,
+            "warmMs": [
+              163.1918939999996,
+              298.4662299999982
+            ],
+            "heapEndBytes": 3241956,
+            "taskEndSeconds": 0.85524,
+            "scriptEndSeconds": 0.032102,
+            "journeyTaskProxySeconds": 0.854739,
+            "journeyScriptProxySeconds": 0.032102,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56144,
+              "gzip": 19029,
+              "brotli": 16460,
+              "bodyBytes": 16460
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37655,
+              "gzip": 13517,
+              "brotli": 11794,
+              "bodyBytes": 11794
+            },
+            "encodedWithHeaders": 19201,
+            "cachedResponses": 0,
+            "initialMs": 387.1864130000031,
+            "warmMs": [
+              96.59681600000113,
+              110.93248499999754
+            ],
+            "heapEndBytes": 3296344,
+            "taskEndSeconds": 0.484207,
+            "scriptEndSeconds": 0.015446,
+            "journeyTaskProxySeconds": 0.484165,
+            "journeyScriptProxySeconds": 0.015446,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "case": "sub-locales",
+    "modes": {
+      "mini-static": {
+        "journeyMedian": {
+          "requests": 3,
+          "identity": 35381,
+          "gzip": 11623,
+          "brotli": 9747,
+          "bodyBytes": 9747
+        },
+        "coldMedian": {
+          "requests": 2,
+          "identity": 17884,
+          "gzip": 5893,
+          "brotli": 5022,
+          "bodyBytes": 5022
+        },
+        "initialMedianMs": 267.7478489999994,
+        "warmMedianMs": 210.30070049999995,
+        "heapEndMedianBytes": 7707484,
+        "taskEndMedianSeconds": 0.129533,
+        "scriptEndMedianSeconds": 0,
+        "journeyTaskProxyMedianSeconds": 0.479982,
+        "journeyScriptProxyMedianSeconds": 0,
+        "journeys": [
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35381,
+              "gzip": 11623,
+              "brotli": 9747,
+              "bodyBytes": 9747
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17884,
+              "gzip": 5893,
+              "brotli": 5022,
+              "bodyBytes": 5022
+            },
+            "encodedWithHeaders": 11119,
+            "cachedResponses": 5,
+            "initialMs": 267.7478489999994,
+            "warmMs": [
+              164.13728500000434,
+              141.52389000000403
+            ],
+            "heapEndBytes": 7730780,
+            "taskEndSeconds": 0.067031,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.43916,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35381,
+              "gzip": 11623,
+              "brotli": 9747,
+              "bodyBytes": 9747
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17884,
+              "gzip": 5893,
+              "brotli": 5022,
+              "bodyBytes": 5022
+            },
+            "encodedWithHeaders": 11119,
+            "cachedResponses": 5,
+            "initialMs": 391.13288399999874,
+            "warmMs": [
+              232.1726920000001,
+              355.19623400000273
+            ],
+            "heapEndBytes": 7699672,
+            "taskEndSeconds": 0.171898,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.774747,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 3,
+              "identity": 35381,
+              "gzip": 11623,
+              "brotli": 9747,
+              "bodyBytes": 9747
+            },
+            "cold": {
+              "requests": 2,
+              "identity": 17884,
+              "gzip": 5893,
+              "brotli": 5022,
+              "bodyBytes": 5022
+            },
+            "encodedWithHeaders": 11119,
+            "cachedResponses": 5,
+            "initialMs": 166.89878400000453,
+            "warmMs": [
+              188.4287089999998,
+              255.67408299999806
+            ],
+            "heapEndBytes": 7707484,
+            "taskEndSeconds": 0.129533,
+            "scriptEndSeconds": 0,
+            "journeyTaskProxySeconds": 0.479982,
+            "journeyScriptProxySeconds": 0,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "csr": {
+        "journeyMedian": {
+          "requests": 6,
+          "identity": 56216,
+          "gzip": 19055,
+          "brotli": 16496,
+          "bodyBytes": 16496
+        },
+        "coldMedian": {
+          "requests": 5,
+          "identity": 37719,
+          "gzip": 13536,
+          "brotli": 11803,
+          "bodyBytes": 11803
+        },
+        "initialMedianMs": 406.79429900000105,
+        "warmMedianMs": 171.87769599999956,
+        "heapEndMedianBytes": 3252700,
+        "taskEndMedianSeconds": 0.627443,
+        "scriptEndMedianSeconds": 0.021104,
+        "journeyTaskProxyMedianSeconds": 0.6273989999999999,
+        "journeyScriptProxyMedianSeconds": 0.021104,
+        "journeys": [
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56216,
+              "gzip": 19055,
+              "brotli": 16496,
+              "bodyBytes": 16496
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37719,
+              "gzip": 13536,
+              "brotli": 11803,
+              "bodyBytes": 11803
+            },
+            "encodedWithHeaders": 19237,
+            "cachedResponses": 0,
+            "initialMs": 367.0582839999988,
+            "warmMs": [
+              152.84497000000556,
+              207.7853499999983
+            ],
+            "heapEndBytes": 3252700,
+            "taskEndSeconds": 0.627443,
+            "scriptEndSeconds": 0.050434,
+            "journeyTaskProxySeconds": 0.6273989999999999,
+            "journeyScriptProxySeconds": 0.050434,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56216,
+              "gzip": 19055,
+              "brotli": 16496,
+              "bodyBytes": 16496
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37719,
+              "gzip": 13536,
+              "brotli": 11803,
+              "bodyBytes": 11803
+            },
+            "encodedWithHeaders": 19237,
+            "cachedResponses": 0,
+            "initialMs": 613.1358400000026,
+            "warmMs": [
+              106.10901999999624,
+              185.8597230000014
+            ],
+            "heapEndBytes": 3283432,
+            "taskEndSeconds": 0.679294,
+            "scriptEndSeconds": 0.020967,
+            "journeyTaskProxySeconds": 0.679163,
+            "journeyScriptProxySeconds": 0.020967,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "total": {
+              "requests": 6,
+              "identity": 56216,
+              "gzip": 19055,
+              "brotli": 16496,
+              "bodyBytes": 16496
+            },
+            "cold": {
+              "requests": 5,
+              "identity": 37719,
+              "gzip": 13536,
+              "brotli": 11803,
+              "bodyBytes": 11803
+            },
+            "encodedWithHeaders": 19237,
+            "cachedResponses": 0,
+            "initialMs": 406.79429900000105,
+            "warmMs": [
+              194.65340699999797,
+              157.89566899999772
+            ],
+            "heapEndBytes": 3242240,
+            "taskEndSeconds": 0.565282,
+            "scriptEndSeconds": 0.021104,
+            "journeyTaskProxySeconds": 0.5651919999999999,
+            "journeyScriptProxySeconds": 0.021104,
+            "copyControls": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
