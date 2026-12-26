@@ -12,7 +12,7 @@ Run commands in the project directory containing your documentation configuratio
 | `npx lume-docs check` | Validates the site without writing output files. |
 | `npx lume-docs build` | Builds and replaces generator-owned output. |
 | `npx lume-docs inspect [source] [--json]` | Reports migration hints without running config or writing files. |
-| `npx lume-docs preview [port] [--watch]` | Serves the last build, or builds and watches for changes on loopback. |
+| `npx lume-docs preview [port] [--watch]` | Serves the last build, or builds, watches and refreshes open reading pages on loopback. |
 
 ## Inspect an existing directory
 

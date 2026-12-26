@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.34.0
+
+- Watched preview automatically reloads ordinary open reading pages after successful rebuilds. Failed builds keep the last valid site; strict-CSP pages and browsers without JavaScript still use manual refresh. The reload helper is never written to generated site files.
+
 ## 0.33.1
 
 - Code-copy controls require native visibility checks and suppress delayed status updates when the code or button becomes hidden. Unsupported browsers keep manual selection.

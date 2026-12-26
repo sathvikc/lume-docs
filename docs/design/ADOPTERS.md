@@ -679,3 +679,25 @@ direct redirect per base reached the destination page but lost its incoming
 fragment. Preserve the original page instead when that limitation matters.
 No physical-browser, host/CDN routing, exhaustive fragment-navigation or
 semantic equivalence claim is made.
+
+## 0.34.0 — real watched authoring with no static output change
+
+The installed 0.33.1/0.34.0 comparison used the real Lume SSR 0.6.0 docs
+site pinned at 4a1ba45bad48ca07f1ddae4762004778d3ffd828. Both bases preserved
+all 31 baseline output-file hashes. Foreground browser edits were visible
+in 2.066 s at root and 1.378 s at the project subpath in the recorded
+run; repairs after intentionally broken links were visible in 0.917 s and
+1.344 s. Two simultaneous reading tabs, repeated saves and existing
+bookmarked query/fragment navigation passed. A failed build produced no
+reloads and no output changes; search and JavaScript-disabled readers
+remained manual. The baseline did not update automatically. No external
+requests or page errors were observed.
+
+The separate versioned controls check successful addition, deletion and
+the archived version selector's introduction fallback. A deleted open
+page reaches the strict generated 404; manual reload is needed after
+restoration. The complete historical 406-page Lume.js build also retained
+all 459 output-file hashes at each base with the installed candidate.
+All 93 core tests passed. The [reproducible browser experiment](../../benchmark/watch-refresh/README.md)
+records actual local observations, not build-time or background-tab
+performance guarantees. This feature adds no production assets.

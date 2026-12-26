@@ -11,6 +11,7 @@ import {runInNewContext} from 'node:vm';
 import {legacyDestination} from '../src/legacy-spa.js';
 import { build,check } from '../src/index.js';
 import { fingerprintPath } from '../src/watch-preview.js';
+const withoutRefresh=html=>html.replace(/<script data-lume-preview-refresh>[\s\S]*?<\/script>\n/,'');
 async function fixture(t){
     const root=await mkdtemp(path.join(os.tmpdir(),'lume-docs-'));
     t.after(()=>rm(root,{recursive:true,force:true}));
@@ -346,7 +347,7 @@ test('watched preview builds initially, updates safely, keeps last good output a
     await until(()=>logs.includes('Preview: http://127.0.0.1:4198/project/'));
     const page=async()=>{const r=await fetch('http://127.0.0.1:4198/project/');assert.equal(r.status,200);return r.text();};
     const initial=await page();assert.match(initial,/Home &amp; hello/);
-    const prod=await readFile(path.join(root,'dist-docs/index.html'),'utf8');assert.equal(initial,prod);
+    const prod=await readFile(path.join(root,'dist-docs/index.html'),'utf8');assert.equal(withoutRefresh(initial),prod);assert.match(initial,/<script data-lume-preview-refresh>/);
     const lock=path.join(root,'.lume-build-lock');
     await mkdir(lock);
     await set('index.md','# Updated\n\n[Guide](guide/setup.md)');
@@ -447,7 +448,7 @@ test('watch snapshot rejects symlinked source and theme ancestors without inspec
     }
     await until(()=>logs.includes('Preview: http://127.0.0.1:4199/'));
     const page=async()=>(await fetch('http://127.0.0.1:4199/')).text();
-    assert.equal(await page(),good);
+    assert.equal(withoutRefresh(await page()),good);
     const initial=await fingerprintPath(root,source,true);
     await mkdir(path.join(outside,'docs'),{recursive:true});
     await mkdir(path.join(outside,'styles'),{recursive:true});
@@ -461,7 +462,7 @@ test('watch snapshot rejects symlinked source and theme ancestors without inspec
     assert.notDeepEqual(blocked,initial);
     assert.deepEqual(blocked,blockedTheme); // stopped at the same first blocked ancestor
     await until(()=>logs.includes('Preview rebuild failed'));
-    assert.equal(await page(),good);
+    assert.equal(withoutRefresh(await page()),good);
     assert.doesNotMatch(JSON.stringify(blocked),/SYNTHETIC-OUTSIDE-SENTINEL|outside/);
     await writeFile(sentinel,'# outside changed');
     await writeFile(path.join(outside,'styles/theme.css'),'body{color:orange}');
@@ -471,7 +472,7 @@ test('watch snapshot rejects symlinked source and theme ancestors without inspec
     assert.equal(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),good);
     await new Promise(r=>setTimeout(r,1200));
     assert.equal(logs.match(/Preview rebuild failed/g)?.length,1);
-    assert.equal(await page(),good);
+    assert.equal(withoutRefresh(await page()),good);
     await rm(ancestor);await rename(path.join(root,'saved'),ancestor);
     assert.notDeepEqual(await fingerprintPath(root,source,true),blocked);
     await writeFile(path.join(source,'index.md'),'# Local restored');

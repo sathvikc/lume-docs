@@ -7,6 +7,7 @@ import { build,check,normalizeConfig } from './index.js';
 import { ownedOutput } from './output.js';
 import { inspectSource, printInspection } from './inspect.js';
 import { watchPreview } from './watch-preview.js';
+import { refreshPage,revisionHeader } from './preview-refresh.js';
 const cwd=process.cwd();
 const command=process.argv[2];
 const help='Usage: lume-docs init | build | check | inspect [source] [--json] | preview [port] [--watch]';
@@ -18,13 +19,17 @@ async function init(){
     for(const [f,content] of entries)await writeFile(path.join(cwd,f),content,{flag:'wx'});
     console.log('Created lume.config.mjs and docs/index.md');
 }
-async function preview(c,port){
+async function preview(c,port,watchRevision){
     if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
     const root=await realpath(c.outDir);
     if(root!==c.outDir||!await ownedOutput(root))throw new Error('Invalid build output');
     const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.xml':'application/xml; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
     const server=createServer(async(req,res)=>{
         let localRequest=false;
+        // Capture before async filesystem reads: a response begun before a
+        // newer build may prompt one extra reload, never label stale HTML
+        // with that newer revision.
+        const revision=watchRevision?.();
         try{
             if(!['GET','HEAD'].includes(req.method)||!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)||!await ownedOutput(root))throw Error();
             const p=req.url.split('?')[0];if(!p.startsWith(c.base)||/%2f|%5c/i.test(p))throw Error();
@@ -35,17 +40,27 @@ async function preview(c,port){
             localRequest=true;
             if((await lstat(full)).isDirectory())full=path.join(full,'index.html');
             if(await realpath(full)!==full||!(await lstat(full)).isFile())throw Error();
-            const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+            const extension=path.extname(full), html=extension==='.html';
+            const headers={'Content-Type':mime[extension]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+            if(revision&&html)headers[revisionHeader]=revision;
+            // Polling uses an ordinary HEAD of the current page. After the
+            // same ownership/path checks it needs no full HTML read.
+            if(revision&&html&&req.method==='HEAD'){res.writeHead(200,headers);res.end();return;}
+            const data=await readFile(full);
+            res.writeHead(200,headers);res.end(req.method==='HEAD'?undefined:revision&&html?refreshPage(data,revision):data);
         }catch{
             let fallback='<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>';
             // A valid local miss uses the same fixed generated error page as
             // static hosting. Invalid requests keep the constant fallback.
             // Never resolve a request-derived error path or symlinked fallback.
+            let generatedFallback=false;
             if(localRequest)try{
                 const file=path.join(root,'404.html');
-                if(await ownedOutput(root)&&await realpath(file)===file&&(await lstat(file)).isFile())fallback=await readFile(file);
+                if(await ownedOutput(root)&&await realpath(file)===file&&(await lstat(file)).isFile()){fallback=await readFile(file);generatedFallback=true;}
             }catch{}
-            res.writeHead(404,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
+            const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+            if(revision&&generatedFallback&&req.method==='HEAD')headers[revisionHeader]=revision;
+            res.writeHead(404,headers);
             res.end(req.method==='HEAD'?undefined:fallback);
         }
     });
@@ -69,7 +84,7 @@ try{
         const port=Number(ports[0]??4173);
         if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
         const raw=await config(), c=await normalizeConfig(raw,cwd);
-        if(watch)await watchPreview(raw,c,()=>preview(c,port));
+        if(watch)await watchPreview(raw,c,revision=>preview(c,port,revision));
         else await preview(c,port);
     }
     else {console.log(help);if(command&&command!=='--help')process.exitCode=1;}

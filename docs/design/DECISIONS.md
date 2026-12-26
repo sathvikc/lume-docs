@@ -729,3 +729,34 @@ The default version picker remains exact-source-file matching with clearly
 labeled introduction fallback; it does not infer renamed files. Existing
 directory redirects preserve dynamic incoming fragments only with JS;
 no-JS readers reach the new page, but not necessarily the original section.
+
+## 0.34.0: automatic watched-preview refresh, without deployment changes
+
+[Starlight](https://starlight.astro.build/getting-started/),
+[VitePress](https://vitepress.dev/guide/getting-started) and
+[MkDocs](https://www.mkdocs.org/getting-started/) all establish automatic
+local preview updating as a normal docs-author workflow. The installed
+0.33.1 SSR fixture proves a successful watch build previously required
+the author's manual reload. Keep the existing watched build, lock,
+validation and replacement logic; the local server advertises a random
+opaque revision only after a successful build. An ordinary reading page
+served in explicit watch mode gets fixed, transient reload code. It
+serially polls an ordinary HEAD of its own same-origin URL every 500 ms
+(with a 5-second request timeout) and performs a natural full page reload
+when a new revision is observed. No new endpoint, long-lived connection,
+source read, third-party dependency or generated artifact is needed.
+Capture the revision before asynchronous file access so any response that
+overlaps a later completed build can request an extra refresh, never
+mistake older bytes for that later revision. Existing method, loopback,
+host, path and ownership checks still apply.
+
+Preserve the generated strict content security policies verbatim: search,
+trusted demos, redirects and all errors are not decorated. They and
+JS-disabled browsers use manual refresh. A valid deletion can automatically
+land an already open ordinary page on the generated 404, but the strict
+404 does not poll; manually reload it after restoring the file. This is
+development-only full-page reloading, not a promise of component state
+retention, instantaneous HMR or cross-machine access. Generated files and
+ordinary preview output remain unchanged for equivalent sources/config.
+See the [watch experiment](../../benchmark/watch-refresh/README.md) for
+the pinned installed-browser proof.
