@@ -1,0 +1,219 @@
+{
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "result": [
+    {
+      "base": "root",
+      "mode": "versioned search",
+      "data": {
+        "baseline": [
+          {
+            "ms": 5275.227172,
+            "sampledPeakRssKiB": 273884,
+            "sampledCpuTicks": 797,
+            "samples": 208,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4680.778536,
+            "sampledPeakRssKiB": 266052,
+            "sampledCpuTicks": 691,
+            "samples": 184,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 6213.474789999997,
+            "sampledPeakRssKiB": 266892,
+            "sampledCpuTicks": 844,
+            "samples": 245,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5455.5349089999945,
+            "sampledPeakRssKiB": 261240,
+            "sampledCpuTicks": 741,
+            "samples": 213,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4385.719300000004,
+            "sampledPeakRssKiB": 287156,
+            "sampledCpuTicks": 733,
+            "samples": 173,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 6409.554019000003,
+            "sampledPeakRssKiB": 276020,
+            "sampledCpuTicks": 796,
+            "samples": 252,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          }
+        ],
+        "candidate": [
+          {
+            "ms": 5503.353840000001,
+            "sampledPeakRssKiB": 261936,
+            "sampledCpuTicks": 729,
+            "samples": 216,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4542.418096000001,
+            "sampledPeakRssKiB": 280020,
+            "sampledCpuTicks": 669,
+            "samples": 178,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 6767.200355000001,
+            "sampledPeakRssKiB": 275996,
+            "sampledCpuTicks": 902,
+            "samples": 266,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4047.9507890000023,
+            "sampledPeakRssKiB": 278412,
+            "sampledCpuTicks": 633,
+            "samples": 159,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 6947.020835000003,
+            "sampledPeakRssKiB": 257852,
+            "sampledCpuTicks": 905,
+            "samples": 268,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5607.909667,
+            "sampledPeakRssKiB": 279408,
+            "sampledCpuTicks": 750,
+            "samples": 217,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          }
+        ]
+      }
+    },
+    {
+      "base": "sub",
+      "mode": "versioned search",
+      "data": {
+        "baseline": [
+          {
+            "ms": 5037.841885000002,
+            "sampledPeakRssKiB": 275124,
+            "sampledCpuTicks": 682,
+            "samples": 194,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5975.019767999998,
+            "sampledPeakRssKiB": 275732,
+            "sampledCpuTicks": 812,
+            "samples": 235,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4945.655544999987,
+            "sampledPeakRssKiB": 274360,
+            "sampledCpuTicks": 724,
+            "samples": 194,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4381.64065500001,
+            "sampledPeakRssKiB": 276960,
+            "sampledCpuTicks": 685,
+            "samples": 170,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5109.001827999993,
+            "sampledPeakRssKiB": 281484,
+            "sampledCpuTicks": 713,
+            "samples": 201,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4235.403437000001,
+            "sampledPeakRssKiB": 287188,
+            "sampledCpuTicks": 661,
+            "samples": 167,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          }
+        ],
+        "candidate": [
+          {
+            "ms": 4578.746668000007,
+            "sampledPeakRssKiB": 280432,
+            "sampledCpuTicks": 713,
+            "samples": 180,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5014.019423999998,
+            "sampledPeakRssKiB": 282644,
+            "sampledCpuTicks": 713,
+            "samples": 197,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4287.771934999997,
+            "sampledPeakRssKiB": 280820,
+            "sampledCpuTicks": 653,
+            "samples": 166,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 5961.126484000008,
+            "sampledPeakRssKiB": 280560,
+            "sampledCpuTicks": 769,
+            "samples": 235,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 4929.5062869999965,
+            "sampledPeakRssKiB": 279956,
+            "sampledCpuTicks": 744,
+            "samples": 193,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          },
+          {
+            "ms": 7731.074313000005,
+            "sampledPeakRssKiB": 272836,
+            "sampledCpuTicks": 939,
+            "samples": 300,
+            "output": "build: 403 pages, 0 assets",
+            "warnings": "Unavailable source link: 1.0.0 docs/README.md → getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md → getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)"
+          }
+        ]
+      }
+    }
+  ]
+}
