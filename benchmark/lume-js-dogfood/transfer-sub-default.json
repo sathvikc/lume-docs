@@ -1,0 +1,293 @@
+{
+  "browser": "156.0.8078.4",
+  "case": {
+    "base": "/lume-js/",
+    "mode": "default",
+    "dir": "sub-default"
+  },
+  "kind": "transfer",
+  "rows": [
+    {
+      "version": "baseline",
+      "encoding": "identity",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 15602,
+          "encodedBodySize": 15302,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 33.0999999998603,
+          "duration": 40.299999999813735,
+          "responseEnd": 14.099999999860302
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 10981,
+          "encodedBodySize": 10681,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 24.5,
+          "duration": 24.600000000093132,
+          "responseEnd": 3.800000000046566
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    },
+    {
+      "version": "candidate",
+      "encoding": "identity",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 15602,
+          "encodedBodySize": 15302,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 60.4000000001397,
+          "duration": 63.699999999953434,
+          "responseEnd": 7.400000000139698
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 7626,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 10981,
+          "encodedBodySize": 10681,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 21.200000000186265,
+          "duration": 22.9000000001397,
+          "responseEnd": 4.900000000139698
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 7326,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    },
+    {
+      "version": "baseline",
+      "encoding": "gzip",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 4055,
+          "encodedBodySize": 3755,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 29.399999999906868,
+          "duration": 31.600000000093132,
+          "responseEnd": 6.899999999906868
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 3470,
+          "encodedBodySize": 3170,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 20.100000000093132,
+          "duration": 21.600000000093132,
+          "responseEnd": 5.400000000139698
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    },
+    {
+      "version": "candidate",
+      "encoding": "gzip",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 4055,
+          "encodedBodySize": 3755,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 24.5999999998603,
+          "duration": 30.799999999813735,
+          "responseEnd": 7
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 3470,
+          "encodedBodySize": 3170,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 25.0999999998603,
+          "duration": 27.299999999813735,
+          "responseEnd": 3.8999999999068677
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    },
+    {
+      "version": "baseline",
+      "encoding": "br",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 4054,
+          "encodedBodySize": 3754,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 23.300000000046566,
+          "duration": 28.199999999953434,
+          "responseEnd": 5.5
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2718,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 3471,
+          "encodedBodySize": 3171,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 25.800000000046566,
+          "duration": 27,
+          "responseEnd": 5.599999999860302
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    },
+    {
+      "version": "candidate",
+      "encoding": "br",
+      "mode": "default",
+      "route": "docs/",
+      "warmRoute": "docs/api/core/state/",
+      "cold": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 4054,
+          "encodedBodySize": 3754,
+          "decodedBodySize": 15302,
+          "domContentLoadedEventEnd": 35.39999999990687,
+          "duration": 40.0999999998603,
+          "responseEnd": 6.699999999953434
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 2718,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          }
+        ]
+      },
+      "warm": {
+        "nav": {
+          "type": "navigate",
+          "transferSize": 3471,
+          "encodedBodySize": 3171,
+          "decodedBodySize": 10681,
+          "domContentLoadedEventEnd": 28.399999999906868,
+          "duration": 30.399999999906868,
+          "responseEnd": 5
+        },
+        "resources": [
+          {
+            "path": "/lume-js/_lume/site.css",
+            "initiatorType": "link",
+            "transferSize": 0,
+            "encodedBodySize": 2418,
+            "decodedBodySize": 7326
+          }
+        ]
+      }
+    }
+  ]
+}
