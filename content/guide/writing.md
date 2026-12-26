@@ -178,7 +178,7 @@ Already have an SVG diagram or logo? Keep the original outside the docs tree and
 resvg --width 1600 --background white --serif-family "Liberation Serif" --font-family "Liberation Serif" diagrams/flow.svg docs/images/flow.png
 ```
 
-Use the font your diagram needs and adjust the width for its detail. Open the PNG and check that every label and arrow survived; missing fonts can erase labels without stopping conversion. Link to the PNG, not the SVG. Only convert reviewed, trusted source files, not arbitrary uploads. See the [real diagram migration study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/svg-migration) for reproducible settings and limitations.
+Use the font your diagram needs and adjust the width for its detail. Open the PNG and check that every label and arrow survived; missing fonts can erase labels without stopping conversion. Link to the PNG, not the SVG. Only convert reviewed, trusted source files, not arbitrary uploads. When publishing a converted third-party diagram, retain its applicable license and required attribution. See the [real diagram migration study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/svg-migration) for reproducible settings and limitations.
 
 For source code outside the Markdown tree, use [explicit inert downloads](../examples/index.md#source-downloads). Keep secret or private files outside all publishing inputs.
 
