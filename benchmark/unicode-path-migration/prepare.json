@@ -1,0 +1,684 @@
+{
+  "sourceCommit": "4da223bd0a25eeedc247696b1de51deafb58563e",
+  "license": "Apache-2.0",
+  "inventory": {
+    "markdown": 308,
+    "nonAscii": 232
+  },
+  "pins": {
+    "support_model.md": "525aa74a5cf114a75b0bcba3872cf856fc8cd5ab",
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md": "17aa5e5e2968bc87627bfa0fc543c1d80c3ac579",
+    "models/BaiChuan/03-Baichuan2-7B-chat接入LangChain框架.md": "53f04af75054211ad14a672125a637be73906e41",
+    "models/Atom/02-Atom-7B-Chat Lora 微调.md": "f184a461f446778aafd671e238cd333858327f12",
+    "models/Atom/03-Atom-7B-Chat 接入langchain搭建知识库助手.md": "71a3e6f292a9cac6ad21b91cab22d0133b108295",
+    "models/BaiChuan/images/image1.png": "c697ecf252c46212786d37efd9b253f0f8d7cf62",
+    "models/Atom/images/image-1.png": "db65d8e2d537d30e297fba79e23edfb5f5d58872"
+  },
+  "corrections": [
+    {
+      "from": "support_model.md",
+      "original": "./BaiChuan/01-Baichuan2-7B-chat%2BFastApi%2B%E9%83%A8%E7%BD%B2%E8%B0%83%E7%94%A8.md",
+      "missing": "BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md",
+      "reviewedTarget": "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md"
+    },
+    {
+      "from": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+      "original": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.py",
+      "missing": "models/Atom/02-Atom-7B-Chat Lora 微调/train.py",
+      "reviewedTarget": "models/Atom/02-Atom-7B-Chat-Lora/train.py"
+    },
+    {
+      "from": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+      "original": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.sh",
+      "missing": "models/Atom/02-Atom-7B-Chat Lora 微调/train.sh",
+      "reviewedTarget": "models/Atom/02-Atom-7B-Chat-Lora/train.sh"
+    }
+  ],
+  "controls": [
+    "NFC/NFD collision",
+    "ASCII case collision",
+    "source case collision",
+    "target parent collision",
+    "source traversal",
+    "destination traversal",
+    "percent literal source",
+    "import %2Fguide.md",
+    "import %5cguide.md",
+    "import %2e%2e/guide.md",
+    "import %252fguide.md",
+    "import %E0%A4.md",
+    "import %00.md",
+    "import ../../guide.md",
+    "import //host/guide.md",
+    "import guide.md?q=x",
+    "import a\\b.md",
+    "host /%2fguide.md",
+    "host /%5cguide.md",
+    "host /%2e%2e/guide.md",
+    "host /%252fguide.md",
+    "host /%E0%A4.md",
+    "host /%00.md",
+    "host /../guide.md",
+    "host //guide.md",
+    "host /a\\b.md",
+    "built-in exporter //中文/",
+    "built-in exporter //%E4%B8%AD%E6%96%87/",
+    "built-in exporter /manual//中文/",
+    "built-in exporter /manual//%E4%B8%AD%E6%96%87/"
+  ],
+  "mounts": [
+    {
+      "base": "/",
+      "pages": [
+        {
+          "from": "support_model.md",
+          "to": "index.md",
+          "code": [],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "已支持模型列表"
+            },
+            {
+              "depth": 2,
+              "text": "目录"
+            },
+            {
+              "depth": 2,
+              "text": "已支持模型列表"
+            },
+            {
+              "depth": 3,
+              "text": "Baichuan 百川智能"
+            },
+            {
+              "depth": 3,
+              "text": "Atom (llama2)"
+            }
+          ],
+          "local": [
+            {
+              "raw": "./BaiChuan/01-Baichuan2-7B-chat%2BFastApi%2B%E9%83%A8%E7%BD%B2%E8%B0%83%E7%94%A8.md",
+              "target": "baichuan/fastapi.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/BaiChuan/03-Baichuan2-7B-chat%E6%8E%A5%E5%85%A5LangChain%E6%A1%86%E6%9E%B6.md",
+              "target": "baichuan/langchain.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/Atom/02-Atom-7B-Chat%20Lora%20微调.md",
+              "target": "atom/lora.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/Atom/03-Atom-7B-Chat%20接入langchain搭建知识库助手.md",
+              "target": "atom/langchain.md",
+              "fragment": ""
+            }
+          ],
+          "external": [
+            {
+              "raw": "./models/BaiChuan/02-Baichuan-7B-chat%2BWebDemo.md",
+              "target": "models/BaiChuan/02-Baichuan-7B-chat+WebDemo.md"
+            },
+            {
+              "raw": "./models/BaiChuan/04-Baichuan2-7B-chat%2Blora%2B%E5%BE%AE%E8%B0%83.md",
+              "target": "models/BaiChuan/04-Baichuan2-7B-chat+lora+微调.md"
+            },
+            {
+              "raw": "./models/Atom/01-Atom-7B-chat-WebDemo.md",
+              "target": "models/Atom/01-Atom-7B-chat-WebDemo.md"
+            },
+            {
+              "raw": "./models/Atom/04-Atom-7B-chat%20全量微调.md",
+              "target": "models/Atom/04-Atom-7B-chat 全量微调.md"
+            }
+          ],
+          "images": [],
+          "route": "/",
+          "ids": [
+            {
+              "id": "目录",
+              "text": "目录"
+            },
+            {
+              "id": "已支持模型列表-1",
+              "text": "已支持模型列表"
+            },
+            {
+              "id": "baichuan-百川智能",
+              "text": "Baichuan 百川智能"
+            },
+            {
+              "id": "atom-llama2",
+              "text": "Atom (llama2)"
+            }
+          ]
+        },
+        {
+          "from": "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md",
+          "to": "baichuan/fastapi.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "04cf63f7b7755f89c68e462cac606302f8f6603f38e08e1f9bcda602c225f2a3",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Baichuan2-7B-chat FastApi 部署调用"
+            },
+            {
+              "depth": 2,
+              "text": "Baichuan2 介绍"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image1.png",
+              "target": "assets/baichuan-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/baichuan/fastapi/",
+          "ids": [
+            {
+              "id": "baichuan2-介绍",
+              "text": "Baichuan2 介绍"
+            },
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            }
+          ]
+        },
+        {
+          "from": "models/BaiChuan/03-Baichuan2-7B-chat接入LangChain框架.md",
+          "to": "baichuan/langchain.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "c6cbda74a2863ecc6eee71a510f7fbbcb5b1fe1c7534f6357e39899c634e27da",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Baichuan2-7B-chat langchain 接入"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            },
+            {
+              "depth": 2,
+              "text": "安装依赖"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image1.png",
+              "target": "assets/baichuan-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/baichuan/langchain/",
+          "ids": [
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            },
+            {
+              "id": "安装依赖",
+              "text": "安装依赖"
+            }
+          ]
+        },
+        {
+          "from": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+          "to": "atom/lora.md",
+          "code": [
+            {
+              "lang": "bash",
+              "hash": "ce209c9ff98b03beb07a900363e35c542ca6d912495d15b421511a063736439a",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Atom-7B-Chat 的 Lora 指令微调"
+            },
+            {
+              "depth": 2,
+              "text": "概述"
+            },
+            {
+              "depth": 2,
+              "text": "环境配置"
+            }
+          ],
+          "local": [],
+          "external": [
+            {
+              "raw": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.py",
+              "target": "models/Atom/02-Atom-7B-Chat-Lora/train.py"
+            },
+            {
+              "raw": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.sh",
+              "target": "models/Atom/02-Atom-7B-Chat-Lora/train.sh"
+            },
+            {
+              "raw": "../../dataset/huanhuan.jsonl",
+              "target": "dataset/huanhuan.jsonl"
+            },
+            {
+              "raw": "../../models",
+              "target": "models"
+            }
+          ],
+          "images": [],
+          "route": "/atom/lora/",
+          "ids": [
+            {
+              "id": "概述",
+              "text": "概述"
+            },
+            {
+              "id": "环境配置",
+              "text": "环境配置"
+            }
+          ]
+        },
+        {
+          "from": "models/Atom/03-Atom-7B-Chat 接入langchain搭建知识库助手.md",
+          "to": "atom/langchain.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "24d2389e46fb6f3918a6048425864edc0beb1553277560803c7582b695f068a5",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Atom-7B-Chat 接入langchain搭建知识库助手"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image-1.png",
+              "target": "assets/atom-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/atom/langchain/",
+          "ids": [
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            }
+          ]
+        }
+      ],
+      "oldRoutes": [
+        {
+          "old": "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md",
+          "to": "/baichuan/fastapi/",
+          "fragment": "baichuan2-介绍"
+        },
+        {
+          "old": "models/BaiChuan/03-Baichuan2-7B-chat接入LangChain框架.md",
+          "to": "/baichuan/langchain/",
+          "fragment": "环境准备"
+        },
+        {
+          "old": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+          "to": "/atom/lora/",
+          "fragment": "概述"
+        },
+        {
+          "old": "models/Atom/03-Atom-7B-Chat 接入langchain搭建知识库助手.md",
+          "to": "/atom/langchain/",
+          "fragment": "环境准备"
+        }
+      ],
+      "outputFiles": 15,
+      "assetHashes": {
+        "assets/baichuan-environment.png": "d3a0f646b0ab7d6e537acdc1ee21cd1af458b41b746870e5013413b4045362f1",
+        "assets/atom-environment.png": "8619970a7a905ae9f1feff7fad8d67bd4946f2c736f0bcddc38480b5b4da3683",
+        "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    },
+    {
+      "base": "/manual/",
+      "pages": [
+        {
+          "from": "support_model.md",
+          "to": "index.md",
+          "code": [],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "已支持模型列表"
+            },
+            {
+              "depth": 2,
+              "text": "目录"
+            },
+            {
+              "depth": 2,
+              "text": "已支持模型列表"
+            },
+            {
+              "depth": 3,
+              "text": "Baichuan 百川智能"
+            },
+            {
+              "depth": 3,
+              "text": "Atom (llama2)"
+            }
+          ],
+          "local": [
+            {
+              "raw": "./BaiChuan/01-Baichuan2-7B-chat%2BFastApi%2B%E9%83%A8%E7%BD%B2%E8%B0%83%E7%94%A8.md",
+              "target": "baichuan/fastapi.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/BaiChuan/03-Baichuan2-7B-chat%E6%8E%A5%E5%85%A5LangChain%E6%A1%86%E6%9E%B6.md",
+              "target": "baichuan/langchain.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/Atom/02-Atom-7B-Chat%20Lora%20微调.md",
+              "target": "atom/lora.md",
+              "fragment": ""
+            },
+            {
+              "raw": "./models/Atom/03-Atom-7B-Chat%20接入langchain搭建知识库助手.md",
+              "target": "atom/langchain.md",
+              "fragment": ""
+            }
+          ],
+          "external": [
+            {
+              "raw": "./models/BaiChuan/02-Baichuan-7B-chat%2BWebDemo.md",
+              "target": "models/BaiChuan/02-Baichuan-7B-chat+WebDemo.md"
+            },
+            {
+              "raw": "./models/BaiChuan/04-Baichuan2-7B-chat%2Blora%2B%E5%BE%AE%E8%B0%83.md",
+              "target": "models/BaiChuan/04-Baichuan2-7B-chat+lora+微调.md"
+            },
+            {
+              "raw": "./models/Atom/01-Atom-7B-chat-WebDemo.md",
+              "target": "models/Atom/01-Atom-7B-chat-WebDemo.md"
+            },
+            {
+              "raw": "./models/Atom/04-Atom-7B-chat%20全量微调.md",
+              "target": "models/Atom/04-Atom-7B-chat 全量微调.md"
+            }
+          ],
+          "images": [],
+          "route": "/",
+          "ids": [
+            {
+              "id": "目录",
+              "text": "目录"
+            },
+            {
+              "id": "已支持模型列表-1",
+              "text": "已支持模型列表"
+            },
+            {
+              "id": "baichuan-百川智能",
+              "text": "Baichuan 百川智能"
+            },
+            {
+              "id": "atom-llama2",
+              "text": "Atom (llama2)"
+            }
+          ]
+        },
+        {
+          "from": "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md",
+          "to": "baichuan/fastapi.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "04cf63f7b7755f89c68e462cac606302f8f6603f38e08e1f9bcda602c225f2a3",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Baichuan2-7B-chat FastApi 部署调用"
+            },
+            {
+              "depth": 2,
+              "text": "Baichuan2 介绍"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image1.png",
+              "target": "assets/baichuan-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/baichuan/fastapi/",
+          "ids": [
+            {
+              "id": "baichuan2-介绍",
+              "text": "Baichuan2 介绍"
+            },
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            }
+          ]
+        },
+        {
+          "from": "models/BaiChuan/03-Baichuan2-7B-chat接入LangChain框架.md",
+          "to": "baichuan/langchain.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "c6cbda74a2863ecc6eee71a510f7fbbcb5b1fe1c7534f6357e39899c634e27da",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Baichuan2-7B-chat langchain 接入"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            },
+            {
+              "depth": 2,
+              "text": "安装依赖"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image1.png",
+              "target": "assets/baichuan-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/baichuan/langchain/",
+          "ids": [
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            },
+            {
+              "id": "安装依赖",
+              "text": "安装依赖"
+            }
+          ]
+        },
+        {
+          "from": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+          "to": "atom/lora.md",
+          "code": [
+            {
+              "lang": "bash",
+              "hash": "ce209c9ff98b03beb07a900363e35c542ca6d912495d15b421511a063736439a",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Atom-7B-Chat 的 Lora 指令微调"
+            },
+            {
+              "depth": 2,
+              "text": "概述"
+            },
+            {
+              "depth": 2,
+              "text": "环境配置"
+            }
+          ],
+          "local": [],
+          "external": [
+            {
+              "raw": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.py",
+              "target": "models/Atom/02-Atom-7B-Chat-Lora/train.py"
+            },
+            {
+              "raw": "../Atom/02-Atom-7B-Chat%20Lora%20微调/train.sh",
+              "target": "models/Atom/02-Atom-7B-Chat-Lora/train.sh"
+            },
+            {
+              "raw": "../../dataset/huanhuan.jsonl",
+              "target": "dataset/huanhuan.jsonl"
+            },
+            {
+              "raw": "../../models",
+              "target": "models"
+            }
+          ],
+          "images": [],
+          "route": "/atom/lora/",
+          "ids": [
+            {
+              "id": "概述",
+              "text": "概述"
+            },
+            {
+              "id": "环境配置",
+              "text": "环境配置"
+            }
+          ]
+        },
+        {
+          "from": "models/Atom/03-Atom-7B-Chat 接入langchain搭建知识库助手.md",
+          "to": "atom/langchain.md",
+          "code": [
+            {
+              "lang": "shell",
+              "hash": "24d2389e46fb6f3918a6048425864edc0beb1553277560803c7582b695f068a5",
+              "meta": null
+            }
+          ],
+          "headings": [
+            {
+              "depth": 1,
+              "text": "Atom-7B-Chat 接入langchain搭建知识库助手"
+            },
+            {
+              "depth": 2,
+              "text": "环境准备"
+            }
+          ],
+          "local": [],
+          "external": [],
+          "images": [
+            {
+              "raw": "images/image-1.png",
+              "target": "assets/atom-environment.png",
+              "fragment": "",
+              "alt": "Alt text"
+            }
+          ],
+          "route": "/atom/langchain/",
+          "ids": [
+            {
+              "id": "环境准备",
+              "text": "环境准备"
+            }
+          ]
+        }
+      ],
+      "oldRoutes": [
+        {
+          "old": "models/BaiChuan/01-Baichuan2-7B-chat+FastApi+部署调用.md",
+          "to": "/baichuan/fastapi/",
+          "fragment": "baichuan2-介绍"
+        },
+        {
+          "old": "models/BaiChuan/03-Baichuan2-7B-chat接入LangChain框架.md",
+          "to": "/baichuan/langchain/",
+          "fragment": "环境准备"
+        },
+        {
+          "old": "models/Atom/02-Atom-7B-Chat Lora 微调.md",
+          "to": "/atom/lora/",
+          "fragment": "概述"
+        },
+        {
+          "old": "models/Atom/03-Atom-7B-Chat 接入langchain搭建知识库助手.md",
+          "to": "/atom/langchain/",
+          "fragment": "环境准备"
+        }
+      ],
+      "outputFiles": 15,
+      "assetHashes": {
+        "assets/baichuan-environment.png": "d3a0f646b0ab7d6e537acdc1ee21cd1af458b41b746870e5013413b4045362f1",
+        "assets/atom-environment.png": "8619970a7a905ae9f1feff7fad8d67bd4946f2c736f0bcddc38480b5b4da3683",
+        "LICENSE.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    }
+  ]
+}

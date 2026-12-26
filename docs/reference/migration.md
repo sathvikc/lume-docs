@@ -19,6 +19,17 @@ This read-only report is useful before writing a Lume config. It never loads `lu
 
 File-like Markdown references are compared with files actually selected. Missing source targets, unsafe URL forms and unsupported images are flagged. The report provides paths and one-based source lines for findings. Code-fence bodies and inline code are not searched. Directives/HTML hidden in other syntax, nested metadata, generated routes, heading/anchor fidelity, site configuration, plugins, and the meaning of a rendered page are not validated. No findings does not mean a successful import. Use `check` after adapting files and configuring Lume; review the actual resulting site before publishing. See the [compatibility evidence and boundaries](../../docs/design/COMPATIBILITY.md).
 
+## Non-ASCII filenames and old URLs
+
+The source-path and configured-route grammars deliberately use ASCII segments. An unsupported filename fails even with an explicit navigation route. Unicode content and GitHub-compatible heading IDs are independent of this restriction.
+
+1. Preserve the original source outside the collection. Record reviewed, unique ASCII filenames and asset paths; check case, normalization and file/directory collisions.
+2. Rewrite relative Markdown link destinations against that exact map. Decode each URL segment once; do not treat a plus as a space or accept encoded separators or traversal. Review links to omitted files separately rather than silently dropping them.
+3. Inspect and check the copied source. Verify published headings, code, assets and links in the generated site.
+4. If you control the old HTTP origin, configure exact server-side redirects for old URLs. The built-in route redirects and existing provider exporter intentionally reject Unicode and percent-encoded path segments. Verify your actual host's handling of encoded paths. A redirect whose Location has no fragment allows the browser to inherit the incoming fragment ([RFC 9110 §10.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.2)); a retired heading still needs its own alias. A different origin or an old hash-based route cannot be fixed by these HTTP rules alone.
+
+The [pinned Chinese documentation study](../../benchmark/unicode-path-migration/README.md) includes a reproducible, reviewed five-page copy and a loopback-only redirect verifier. It is not a generic filename importer or provider configuration. Original repositories with many such paths still need an explicit map; no automatic rename, Unicode route support or hosted redirect compatibility is claimed.
+
 ## Import existing GitHub docs
 
 If your Markdown files are copied unchanged from a GitHub repository, set `githubSource` to map existing branch links to the local pages or to the exact pinned source. Keep the original repository-relative file layout inside `source`.

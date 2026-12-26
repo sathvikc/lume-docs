@@ -53,6 +53,14 @@ Use the real full commit SHA. Included links stay local. Omitted files can link 
 
 For audited historical missing links, use `unavailableLinks` with a pinned source. A visible unavailable note replaces the broken link; unused exceptions fail.
 
+## Migrate filenames with non-ASCII characters
+
+Source filenames and route segments must use the supported ASCII path grammar. Page titles, Markdown text and heading IDs can still use Chinese, Japanese, Arabic or accented characters.
+
+Keep a separate original-to-ASCII filename map, copy the files to your new source directory and rewrite their local links. Do not blindly transliterate names: different originals can map to the same destination. If old URLs contained Unicode or encoded spaces, configure and test exact redirects separately on your own host. The built-in redirects and HTTP export recipe do not cover those paths.
+
+See the [tested migration workflow](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/unicode-path-migration).
+
 ## Preserve public URLs
 
 Use [navigation and redirects](navigation.md) to keep URLs. Choose `headingIds: 'github'` only to preserve old bookmarks. Keep the default safe mode if adding your own browser scripts. `headingOverrides` preserves one old ID when splitting a document. Use [heading aliases](navigation.md#keep-old-heading-bookmarks) to keep both the old and the new heading bookmark. Keys and targets are checked.

@@ -1,0 +1,107 @@
+{
+  "browser": "156.0.8078.4",
+  "mounts": [
+    {
+      "base": "/",
+      "rawNegative": 13,
+      "exactRequests": 12,
+      "contexts": [
+        {
+          "javascriptEnabled": false,
+          "width": 320,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": false,
+          "width": 1280,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": true,
+          "width": 320,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": true,
+          "width": 1280,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        }
+      ]
+    },
+    {
+      "base": "/manual/",
+      "rawNegative": 14,
+      "exactRequests": 12,
+      "contexts": [
+        {
+          "javascriptEnabled": false,
+          "width": 320,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": false,
+          "width": 1280,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": true,
+          "width": 320,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        },
+        {
+          "javascriptEnabled": true,
+          "width": 1280,
+          "pages": 5,
+          "code": 4,
+          "headings": 11,
+          "images": 3,
+          "bookmarks": 8,
+          "crosslinks": 6,
+          "search": 3
+        }
+      ]
+    }
+  ]
+}
