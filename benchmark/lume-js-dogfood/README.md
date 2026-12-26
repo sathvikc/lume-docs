@@ -168,3 +168,37 @@ The corpus is the previous [pinned Python 3.13.0 and 3.14.0 HTML archive search 
 | 3.14.0 (6,077 rows) | 75.9 / 382.2 → 59.2 / 525.6 ms | 24,308 → 12 | 3.45 → 5.17 MB |
 
 The medians and mutation counts improve substantially; one p95 gets worse and heap rises. With 18 steps per mode/version, nearest-rank p95 is the largest observed sample. These local timings do not establish a tail-latency or overall speed win. The sample is JS heap, not total browser/process memory. The complete raw receipt also records initial page timing and script/task/layout counters.
+
+### Complete large-corpus stress: subpath title and prose guide modes
+
+The remaining [subpath title](fixed-scale-project-title.json), [root body guides](fixed-scale-root-body-guides.json) and [subpath body-words guides](fixed-scale-project-body-words-guides.json) repeat the same pinned real projections and actual query sequences. The two complete title collections contain 968 pages across two releases; the two body guide collections contain 111 actual pages and 772/820 indexed entries. The selected guide categories are the same prior search-scale recipe; no invented duplication. Across all four scale fixtures there are 48 fresh browser contexts (24 baseline, 24 corrected), 288 measured query steps, 144 paired exact ordered-result/status comparisons, with all original nodes retained and zero console/page errors or outside requests. The probes intentionally use JavaScript event dispatch to measure handler/frame work; actual trusted keyboard/pointer navigation and history are tested separately.
+
+| Mode and list | Rows | Baseline → corrected two-frame median / p95 (ms) | Sampled JS heap (MB) | Child-list additions/removals |
+| --- | ---: | ---: | ---: | ---: |
+| Subpath title 3.13 | 5,653 | 64.6 / 420.3 → 49.0 / 698.8 | 3.36 → 4.96 | 22,612 → 8 |
+| Subpath title 3.14 | 6,077 | 73.6 / 525.8 → 42.8 / 497.0 | 3.46 → 5.20 | 24,308 → 12 |
+| Root body 3.13 | 772 | 24.9 / 76.0 → 30.0 / 110.1 | 6.26 → 6.12 | 9,264 → 1,640 |
+| Root body 3.14 | 820 | 26.9 / 107.2 → 31.8 / 57.9 | 7.19 → 8.24 | 9,840 → 1,764 |
+| Subpath words 3.13 | 772 | 23.3 / 73.2 → 29.2 / 78.7 | 6.22 → 6.22 | 9,264 → 1,640 |
+| Subpath words 3.14 | 820 | 29.1 / 87.6 → 33.6 / 128.3 | 7.12 → 7.55 | 9,840 → 1,764 |
+
+Together with the root-title receipt, all four large title median measurements improve, but only two of four p95 values improve. The body/word guide medians worsen in all four cases, with mixed p95 and heap. The corrected Lume.js engine avoids most child-list additions/removals without an across-the-board user-perceived speed win. That is a useful stress-test result, not an assertion that one implementation always beats another.
+
+Replay with the same pinned archives/author-side projection (see [previous Python source instructions](../search-scale/README.md)), then:
+
+```sh
+node benchmark/lume-js-dogfood/prepare-scale.mjs /path/to/python-projection \
+  /path/to/baseline/node_modules/lume-docs/src/cli.js \
+  /path/to/corrected/node_modules/lume-docs/src/cli.js /tmp/lumejs-scale
+node benchmark/lume-js-dogfood/browser-performance.mjs /tmp/lumejs-scale \
+  /path/to/playwright-core/index.mjs /path/to/chrome-headless-shell \
+  /path/to/axe.min.js root-title timing
+```
+
+Repeat with `project-title`, `root-body-guides`, `project-body-words-guides`. The scale preparation script accepts individual case names after its output path for independent runs. Full-site compressed size and actual cache-aware route transfer are measured on the 403-page real Lume.js corpus above; scale traces additionally contain identity-encoded navigation/resource and initial readiness data, not separate Python full-site compression or CDN timing.
+
+## Decision after corrected benchmark
+
+The dogfooding migration is functionally verified and fully preserves the JavaScript-free default. The exact upstream bundle and genuine keyed-list management offer a clear architectural benefit, but optional cold transfer increases materially, and performance results are mixed after removing the effect loop. Keep the release unmerged/unpublished for independent review. Before adding rendering modes, assess a smaller reproducible shared build from exact upstream sources and an application-level no-op update guard with the same real fixtures. Do not patch Lume.js or replace it with a handwritten reactive engine. The separately recorded effect/subscriber reproduction is an upstream API/design question, not permission to modify the upstream library.
+
+Final documented 0.39.1 package SHA256 `24606177753cd1f25aa10c3affee089fe220cdd075daa55231314ade9bd6f3b6`, 278,672 B compressed. The evidence-tested 0.39.1 artifact remains `891153e1af5aa1c5d0a12ea73af9b11593fbf225be0b9801de696a2437b37cad`. The two independently installed directories differ only in the packed `docs/design/ADOPTERS.md` evidence summary; all runtime, public types and content bytes match. Final installed candidate check/build passed on both updated own-site mounts. Benchmark files are excluded from the package. No tagging, publishing or deployment.
