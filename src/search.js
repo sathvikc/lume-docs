@@ -1,4 +1,5 @@
 // Local title/heading lookup. The static list is the index and fallback.
+import { searchNavigation } from './search-navigation.js';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { languageAttributes, localizedDocument } from './language.js';
 import {defaultMessages,messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
@@ -48,7 +49,7 @@ export function renderSearch(c,pages){
     return searchShell(c,list,rows.length,body,words);
 }
 
-// Retain the measured, byte-identical default clients. The localized variant
+// The localized variant
 // changes only their single status assignment, consuming escaped data attributes
 // rather than interpolating translated text into executable JavaScript.
 export function localizedSearchClient(source){
@@ -58,6 +59,11 @@ export function localizedSearchClient(source){
         status.setAttribute('lang',status.getAttribute('data-'+key+'-lang'));
         status.setAttribute('dir',status.getAttribute('data-'+key+'-dir'));
         status.textContent=status.getAttribute('data-'+key).replace('{count}',()=>String(count));`);
+}
+// Keep the shared navigation helper private to each existing search asset.
+export function searchClient(source,localized){
+    const body=localized?localizedSearchClient(source):source;
+    return '(()=>{\n'+searchNavigation.toString()+'\n'+body+'\n})();\n';
 }
 function searchShell(c,list,count,body,words){
     const localized=c.messages!==undefined;

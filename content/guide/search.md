@@ -20,6 +20,12 @@ The search page lists all indexed links, even without JavaScript. Type words to 
 
 It matches literal words without regard to case. Exact title/heading matches appear first (API parentheses are optional); remaining results keep reading order. Clear restores the list.
 
+## Return to your search
+
+Open a result and use the browser's Back button to return to the same query and results. Lume Docs saves the query only when you follow a result in the same tab; Clear or editing removes that saved query. A new search starts with the full list.
+
+The query stays in the browser's history entry, never in the URL or a request. It is not a shareable search link, and browsers may retain history locally.
+
 ## Body search
 
 Body mode adds sanitized prose to the search page. All terms must match one block (paragraph, list item or table row). Title/heading results stay first, then shorter matching prose blocks.

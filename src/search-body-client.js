@@ -1,4 +1,4 @@
-// Optional prose lookup; retain the existing title-only client byte-for-byte.
+// Optional prose lookup; title and heading matches stay first.
 (() => {
     const controls=document.getElementById('search-controls');
     const input=document.getElementById('search-query');
@@ -36,7 +36,6 @@
         const count=exact.length+titles.length+body.length;
         status.textContent=count===0?'No matching titles, headings or prose':count+' entries';
     }
-    input.addEventListener('input',filter);
-    document.getElementById('search-clear').addEventListener('click',()=>{input.value='';filter();input.focus();});
+    searchNavigation(input,list,filter);
     controls.hidden=false;
 })();

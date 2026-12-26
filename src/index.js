@@ -23,7 +23,7 @@ import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from './theme.js';
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
-import { searchRoute, renderSearch, searchAsset, localizedSearchClient } from './search.js';
+import { searchRoute, renderSearch, searchAsset, searchClient } from './search.js';
 import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale, message, statusLocale } from './messages.js';
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
@@ -495,7 +495,7 @@ export async function build(config={},cwd=process.cwd()) {
         for(const asset of new Set(searches.map(s=>s.asset))){
             const localized=asset.endsWith('-localized'),name=localized?asset.slice(0,-10):asset;
             const source=await readFile(fileURLToPath(new URL('./'+name+'-client.js',import.meta.url)));
-            await write('_lume/'+asset+'.js',localized?localizedSearchClient(source.toString('utf8')):source);
+            await write('_lume/'+asset+'.js',searchClient(source.toString('utf8'),localized));
         }
         if(pages.some(page=>page.copyCode))for(const name of ['copy-code.js','copy-code.css'])
             await write('_lume/'+name,await readFile(fileURLToPath(new URL('./'+name,import.meta.url))));

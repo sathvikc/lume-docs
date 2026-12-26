@@ -59,7 +59,6 @@
         }
         status.textContent=count===0?'No matching titles, headings or prose':count+' entries';
     }
-    input.addEventListener('input',filter);
-    document.getElementById('search-clear').addEventListener('click',()=>{input.value='';filter();input.focus();});
+    searchNavigation(input,list,filter);
     controls.hidden=false;
 })();

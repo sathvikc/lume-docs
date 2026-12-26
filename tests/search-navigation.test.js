@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {searchNavigation} from '../src/search-navigation.js';
+
+// Exercise the shared helper's state contract and degraded browser mode.
+// Real browser history and focus are tested by the separate installed probe.
+function model(body,state=null,nav='back_forward',restricted=false){
+    const source=`
+    const history={state:${JSON.stringify(state)},writes:[],replaceState(...args){
+        if(${restricted})throw Error('Not allowed');
+        this.writes.push(args);this.state=args[0];
+    }};
+    const location={pathname:'/docs/_search/'};
+    const performance={getEntriesByType:()=>[{type:${JSON.stringify(nav)}}]};
+    const listeners={},addEventListener=(name,fn)=>listeners[name]=fn;
+    const input={value:'',focus(){this.focused=true;},addEventListener(name,fn){this[name]=fn;}};
+    const clear={addEventListener(name,fn){this[name]=fn;}};
+    const document={body:{},getElementById:()=>clear};document.activeElement=document.body;
+    const link={target:'',hasAttribute:()=>false,getAttribute:()=>'/docs/page/#part',closest:selector=>selector==='a'?link:row,focus(){document.activeElement=this;}};
+    const row={hidden:false,querySelector:()=>link};
+    const list={children:[row],contains:()=>true,addEventListener(name,fn){this[name]=fn;}};
+    const filtered=[],filter=()=>filtered.push(input.value);
+    const click=(options={})=>list.click({target:link,button:0,detail:0,...options});
+    ${searchNavigation.toString()}
+    searchNavigation(input,list,filter);
+    ${body}
+    `;
+    return JSON.parse(vm.runInNewContext(source));
+}
+const path='/docs/_search/';
+test('only ordinary result activation stores a bounded history entry; editing and clearing remove it',()=>{
+    const result=model(`
+        input.value='repeat() & +';input.input();click({ctrlKey:true});click({button:1});
+        const typing=history.writes.length;
+        click({detail:1});const mouse=history.state;
+        click();const keyboard=history.state;
+        input.value='other';input.input();input.value='again';input.input();
+        const edits=history.writes.length;
+        click();clear.click();
+        JSON.stringify({typing,mouse,keyboard,edits,final:history.state,focused:input.focused,
+            writes:history.writes.map(a=>a.length),filtered});
+    `,{custom:'keep'});
+    assert.equal(result.typing,0);
+    assert.deepEqual(result.mouse,{custom:'keep',lumeDocsSearch:{path,query:'repeat() & +'}});
+    assert.deepEqual(result.keyboard,{custom:'keep',lumeDocsSearch:{path,query:'repeat() & +',link:'/docs/page/#part'}});
+    assert.equal(result.edits,3);assert.deepEqual(result.final,{custom:'keep'});
+    assert.equal(result.focused,true);assert.ok(result.writes.every(n=>n===2));
+});
+test('cold and cached traversal restore the query, keyboard focus only on traversal',()=>{
+    const saved={lumeDocsSearch:{path,query:'日本語',link:'/docs/page/#part'}};
+    for(const nav of ['back_forward','reload']){
+        const value=model(`
+            const initial=[...filtered];input.value='';listeners.pageshow({persisted:false});
+            JSON.stringify({initial,query:input.value,filtered,focused:document.activeElement===link});
+        `,saved,nav);
+        assert.deepEqual(value.initial,['日本語']);assert.equal(value.query,'日本語');
+        assert.equal(value.focused,nav==='back_forward');
+    }
+    assert.deepEqual(model(`
+        input.value='';listeners.pageshow({persisted:true});
+        JSON.stringify({query:input.value,focused:document.activeElement===link});
+    `,saved,'navigate'),{query:'日本語',focused:true});
+});
+test('unrecognized state and restricted history leave ordinary search usable',()=>{
+    for(const saved of [
+        {lumeDocsSearch:{path:'/other/_search/',query:'wrong'}},
+        {lumeDocsSearch:{path,query:'x'.repeat(129)}},
+        {lumeDocsSearch:{path,query:{bad:true}}},
+        {lumeDocsSearch:{path,query:'   '}},
+        'opaque'
+    ]){
+        const r=model(`JSON.stringify({query:input.value,filtered})`,saved);
+        assert.deepEqual(r,{query:'',filtered:[]});
+    }
+    const r=model(`
+        input.value='شيء';input.input();click();clear.click();
+        JSON.stringify({filtered,focused:input.focused,writes:history.writes.length});
+    `,null,'navigate',true);
+    assert.deepEqual(r,{filtered:['شيء',''],focused:true,writes:0});
+});
