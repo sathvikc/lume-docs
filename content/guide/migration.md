@@ -26,7 +26,7 @@ Adapt the files and config, then run `check`. A clean inventory alone does not p
 | MDX, reStructuredText, AsciiDoc, notebooks | Not parsed. Convert the relevant source deliberately. |
 | Framework-specific plugins and components | Not interpreted. Replace with portable Markdown or use a separately reviewed integration. |
 
-Raw HTML is disabled except a plain-text `details`/`summary` disclosure with Markdown children. Do not expect another generator's HTML, styles or scripts to work unchanged.
+Raw HTML is disabled except a plain-text `details`/`summary` disclosure with Markdown children and opt-in bare `kbd`, `sub` and `sup` inline pairs (see [writing pages](writing.md#optional-keyboard-keys-and-subscripts)). Do not expect another generator's HTML, styles or scripts to work unchanged.
 
 ## Convert other source formats
 

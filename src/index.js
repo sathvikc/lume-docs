@@ -15,6 +15,7 @@ import { marker, markerText, ownedOutput, replaceOutput } from './output.js';
 import { normalizeGithubSource, sourceUrl, githubPath } from './github-source.js';
 import { hasDirectoryNavigation, normalizeSiteOptions, resolveRedirects } from './site-options.js';
 import details from './details.js';
+import {preserveInlineSemantics} from './inline-semantics.js';
 import {calloutClasses,convertCallouts} from './callouts.js';
 import {prepareHighlighting} from './highlight.js';
 import {watchMarkdown,cachedMarkdown} from './watch-markdown.js';
@@ -68,6 +69,8 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
     if(config.frontmatter!==undefined&&typeof config.frontmatter!=='boolean')throw Error('frontmatter must be true or false');
     if(config.search!==undefined&&typeof config.search!=='boolean'&&config.search!=='body'&&config.search!=='body-words')throw Error('search must be true, false, body or body-words');
     const callouts=normalizeCallouts(config.callouts);
+    if(config.inlineSemantics!==undefined&&typeof config.inlineSemantics!=='boolean')throw Error('inlineSemantics must be true or false');
+    const inlineSemantics=config.inlineSemantics??false;
     const language=normalizeLanguage(config.lang,config.dir),messages=normalizeMessages(config.messages);
     const frontmatter=config.frontmatter??false;
     const theme=await prepareTheme(config.theme, {root,outDir,safePath,contains});
@@ -75,7 +78,7 @@ async function normalizeSingle(config={}, cwd=process.cwd(), sourceRoots) {
         sources:sourceRoots??[await canonicalIfPresent(source)],entry:options.entry,safePath,contains});
     const snippets=config.snippets===undefined?undefined:await prepareSnippets(config.snippets,{root,outDir:await canonicalIfPresent(outDir),
         sources:sourceRoots??[await canonicalIfPresent(source)],safePath,contains});
-    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,snippets,frontmatter,callouts,...language,messages,search:config.search??false,...options};
+    return {root,source,outDir,base,title,siteUrl,sitemap:config.sitemap??false,githubSource,theme,downloads,snippets,frontmatter,callouts,inlineSemantics,...language,messages,search:config.search??false,...options};
 }
 // Collections share one output, but each has its own source namespace,
 // navigation and immutable provenance. A single source remains the default.
@@ -85,12 +88,13 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         return normalizeSingle(config,cwd);
     }
     if(config.headingAliases!==undefined)throw Error('headingAliases belongs in each collection, not the site config');
+    if(config.inlineSemantics!==undefined&&typeof config.inlineSemantics!=='boolean')throw Error('inlineSemantics must be true or false');
     const translations=normalizeTranslations(config.translations);
     if(!Array.isArray(config.collections)||config.collections.length<2||
         config.downloads!==undefined||config.snippets!==undefined||config.source!==undefined||config.navigation!==undefined||config.githubSource!==undefined||config.unavailableLinks!==undefined)
         throw Error('collections requires at least two independent source configurations');
     const siteLanguage=normalizeLanguage(config.lang,config.dir),siteMessages=normalizeMessages(config.messages);
-    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),search:config.search,lang:config.lang,dir:config.dir};
+    const shared={base:config.base,title:config.title,outDir:config.outDir,siteUrl:config.siteUrl,sitemap:config.sitemap,headingIds:config.headingIds,frontmatter:config.frontmatter,callouts:normalizeCallouts(config.callouts),inlineSemantics:config.inlineSemantics,search:config.search,lang:config.lang,dir:config.dir};
     const labels=new Set(), collections=[], sourceRoots=[];
     const root=await realpath(cwd);
     // Resolve every source before reading any declared download. A collection
@@ -111,7 +115,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
         const inherited=locale.lang===siteLanguage.lang&&(locale.dir??'ltr')===(siteLanguage.dir??'ltr')?siteMessages:undefined;
         const messages=siteMessages===undefined&&overrides===undefined?undefined:{...inherited,...overrides};
         const collection=await normalizeSingle({...shared,source:item.source,entry:item.entry,navigation:item.navigation,
-            githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,headingAliases:item.headingAliases,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
+            githubSource:item.githubSource,downloads:item.downloads,snippets:item.snippets,search:item.search??config.search,frontmatter:item.frontmatter??config.frontmatter,callouts:item.callouts===undefined?shared.callouts:item.callouts,inlineSemantics:item.inlineSemantics===undefined?shared.inlineSemantics:item.inlineSemantics,lang:locale.lang,dir:locale.dir,messages,headingIds:item.headingIds??config.headingIds,unavailableLinks:item.unavailableLinks,headingAliases:item.headingAliases,theme:mergeTheme(config.theme,item.theme)},cwd,sourceRoots);
         if(collections.some(other=>other.entry.toLowerCase()===collection.entry.toLowerCase()))throw Error('Collection entries must be distinct');
         collections.push({...collection,label:item.label,noindex:item.noindex??false,versioned:item.versioned??true,languageSwitching:translations!==undefined,assetPrefix:collection.entry+'_assets/'});
     }
@@ -224,8 +228,9 @@ async function collect(c,reserve,cache) {
                 const tail=markdown.children.slice(-4);
                 if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
                 if(c.callouts)convertCallouts(markdown,metadata.body,c);
+                if(c.inlineSemantics)preserveInlineSemantics(markdown);
                 return markdownParser.run(markdown);
-            });
+            },c.inlineSemantics);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;

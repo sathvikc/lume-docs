@@ -41,7 +41,7 @@ function inspectMarkdown(input,file,files){
     const definitions=new Map();
     visit(tree,'definition',node=>{if(!definitions.has(node.identifier))definitions.set(node.identifier,node.url);});
     visit(tree,node=>{
-        if(node.type==='html'&&!comment.test(node.value.trim()))add('raw-html',line(node),'Raw HTML or component markup is not rendered. Convert to supported Markdown.');
+        if(node.type==='html'&&!comment.test(node.value.trim()))add('raw-html',line(node),'Raw HTML or component markup needs review. Only documented restricted patterns can render; arbitrary HTML is not supported.');
         if(node.type==='code'&&/^\{[\w-]+\}$/.test(node.lang??''))add('possible-directive',line(node),'Possible directive fence; Lume treats this as code, not a directive.');
         if(node.type==='text'&&node.position){
             const {start,end}=node.position;

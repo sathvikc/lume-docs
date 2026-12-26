@@ -5,7 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
-## 0.35.2 (development)
+## 0.36.0 (development)
+
+- Opt-in bare keyboard, subscript and superscript tags preserve their meaning in ordinary Markdown without enabling arbitrary HTML. Existing sites are unchanged unless enabled.
+
+## 0.35.2
 
 - Watched preview reuses unchanged plain Markdown parsing on larger sites. Every rebuild still validates links and stages the full output. No setup change.
 

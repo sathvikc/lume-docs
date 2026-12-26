@@ -31,6 +31,7 @@ export default {
 | `sitemap` | false | Emit sitemap when `siteUrl` is supplied. |
 | `frontmatter` | false | Enable supported YAML metadata on pages. |
 | `callouts` | false | Enable five GitHub-style alert markers. |
+| `inlineSemantics` | false | Preserve bare matched kbd, sub and sup inline tags. |
 | `lang` | `'en'` | Language of the documentation content, such as `'fr-CA'`. |
 | `dir` | unset | Explicit content direction: `'ltr'` or `'rtl'`. |
 | `messages` | English | Optional interface labels, with English fallback. |
@@ -52,7 +53,7 @@ Paths must be relative to the project. Sources and output must be separate and s
 
 ## Collections
 
-Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads, code snippet allowlists and heading aliases belong to individual collections. Collections can inherit or override search, metadata, callouts, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply. Omit inherited options to use the site setting. Explicit undefined is generally treated as omission, but a collection theme property with undefined can override a site theme property. Inside a collection, `frontmatter: null`, `search: null` and `headingIds: null` also inherit the corresponding site setting. Use the documented values at site level.
+Use `collections` instead of one `source` when you have at least two independent documentation snapshots or distinct site sections. They have their own label, source, entry, navigation, pinned source and optional unavailability exceptions. Source downloads, code snippet allowlists and heading aliases belong to individual collections. Collections can inherit or override search, metadata, callouts, inline semantics, language, direction, messages, heading mode and theme. Site-wide URL base, output, sitemap and redirects still apply. Omit inherited options to use the site setting. Explicit undefined is generally treated as omission, but a collection theme property with undefined can override a site theme property. Inside a collection, `frontmatter: null`, `search: null` and `headingIds: null` also inherit the corresponding site setting. Use the documented values at site level.
 
 For details and a working configuration see [documentation versions](guide/versions.md).
 

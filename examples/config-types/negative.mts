@@ -54,3 +54,8 @@ defaultMessages.serach;
 // @ts-expect-error satisfies retains typo check
 const wrong = {title:'Example',theme:{link:[]}} satisfies Config;
 void wrong;
+
+// @ts-expect-error inline semantics requires boolean
+defineConfig({inlineSemantics:'yes'});
+// @ts-expect-error collection override does not accept null
+defineConfig({collections:[{label:'One',source:'a',entry:'/a/',inlineSemantics:null}]});

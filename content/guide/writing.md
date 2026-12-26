@@ -11,6 +11,17 @@ Use ASCII letters, digits, underscores, hyphens and periods in file names. A pag
 
 Markdown and GFM work: headings, lists, tables, task lists, fenced code, footnotes and local images. Code displays as text, never executes.
 
+## Optional keyboard keys and subscripts
+
+Set `inlineSemantics: true` to preserve these three bare HTML-style inline tags in otherwise ordinary Markdown:
+
+```markdown
+Press <kbd>Ctrl</kbd>+<kbd>C</kbd>.
+Water is H<sub>2</sub>O. Ten squared is 10<sup>2</sup>.
+```
+
+Use exact lowercase matched pairs without attributes. Their contents can include ordinary inline Markdown, and nested pairs work up to 16 levels within the same inline parent. The browser renders native keyboard, subscript and superscript elements; no script or special stylesheet is required. Code examples and escaped tags remain literal. Arbitrary HTML, malformed pairs, attributes, and whole raw HTML blocks are not enabled. The option defaults to false.
+
 ## Optional callouts
 
 Set `callouts: true` in your site config to turn GitHub-style alert blockquotes into readable, labeled notes:

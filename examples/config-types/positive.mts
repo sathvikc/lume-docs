@@ -6,7 +6,7 @@ const common = {
     title:'Example', base:'/project/', outDir:'dist-docs', entry:'/',
     siteUrl:'https://example.com/project/', sitemap:true, legacySpa:false,
     redirects:{'/old/':'/guide/#new-heading'}, lang:'en', dir:'ltr',
-    frontmatter:true, callouts:true, search:'body-words', headingIds:'github',
+    frontmatter:true, callouts:true, inlineSemantics:true, search:'body-words', headingIds:'github',
     messages:{search:'Find',searchCount:'{count} results'},
     theme:{brand:'Example',logo:false,css:['theme.css'],links:[{text:'Home',href:'/',lang:'en',dir:'ltr'}],
         announcement:'Hello',footer:'Footer',toc:true,pager:false,sourceLink:true,
@@ -25,7 +25,7 @@ const single = {
     unavailableLinks:[{file:'index.md',href:'old.md'}]
 } satisfies Config;
 const first = {
-    label:'English',source:'en',entry:'/en/',lang:'en',versioned:false,frontmatter:null,search:null,headingIds:null,
+    label:'English',source:'en',entry:'/en/',lang:'en',versioned:false,frontmatter:null,inlineSemantics:false,search:null,headingIds:null,
     navigation:[{title:'Docs',directory:'.'}],noindex:false,
     theme:{css:'theme.css',pageLinks:({route})=>[{text:'Link',href:route}]}
 } satisfies CollectionConfig;
@@ -42,7 +42,7 @@ void configFromEnvironment;
 const environmentUrl: string | undefined = undefined;
 const undefinedSingle = defineConfig({
     title:undefined,source:undefined,base:undefined,entry:undefined,outDir:undefined,siteUrl:environmentUrl,sitemap:undefined,
-    legacySpa:undefined,redirects:undefined,frontmatter:undefined,callouts:undefined,lang:undefined,dir:undefined,messages:undefined,
+    legacySpa:undefined,redirects:undefined,frontmatter:undefined,callouts:undefined,inlineSemantics:undefined,lang:undefined,dir:undefined,messages:undefined,
     search:undefined,headingIds:undefined,headingAliases:undefined,githubSource:undefined,unavailableLinks:undefined,
     downloads:undefined,snippets:undefined,navigation:undefined,theme:undefined,collections:undefined,translations:undefined
 });

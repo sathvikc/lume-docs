@@ -107,6 +107,8 @@ export interface Snippet {
 interface SharedOptions {
     frontmatter?: boolean | undefined;
     callouts?: boolean | undefined;
+    /** Preserve exact bare kbd, sub and sup pairs in inline Markdown. */
+    inlineSemantics?: boolean | undefined;
     /** HTML language tag; defaults to en. */
     lang?: string | undefined;
     dir?: Direction | undefined;
@@ -191,6 +193,7 @@ export interface NormalizedConfig {
     search: SearchMode;
     frontmatter: boolean;
     callouts: boolean;
+    inlineSemantics: boolean;
     collections?: (Omit<NormalizedConfig, 'collections'> & {
         label: string;
         noindex: boolean;

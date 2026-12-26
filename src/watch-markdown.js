@@ -16,8 +16,8 @@ export function makeWatchMarkdownCache(maxEntries=512,maxBytes=24*1024*1024){
             }
             used.clear();
         },
-        async parse(body,stripFooter,create){
-            const key=(stripFooter?'1':'0')+body,hit=entries.get(key);
+        async parse(body,stripFooter,create,inlineSemantics=false){
+            const key=(stripFooter?'1':'0')+(inlineSemantics?'1':'0')+body,hit=entries.get(key);
             if(hit){
                 used.add(key);
                 // The later heading and URL passes mutate the tree. Never
@@ -41,6 +41,6 @@ export function enableWatchMarkdown(config){
 }
 export function disableWatchMarkdown(config){sessions.delete(config);}
 export function watchMarkdown(config){return sessions.get(config);}
-export function cachedMarkdown(cache,body,stripFooter,create){
-    return cache?cache.parse(body,stripFooter,create):create();
+export function cachedMarkdown(cache,body,stripFooter,create,inlineSemantics=false){
+    return cache?cache.parse(body,stripFooter,create,inlineSemantics):create();
 }

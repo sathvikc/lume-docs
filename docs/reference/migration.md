@@ -12,7 +12,7 @@ npx lume-docs inspect docs --json      # deterministic inventory for scripts
 
 This read-only report is useful before writing a Lume config. It never loads `lume.config.mjs`, another generator's config, includes or executable source, and never fetches a link or writes files. Select each collection separately. It uses the same safe relative paths, supported suffixes, hidden-entry skip and symlink refusal as the build. An unsupported filename, symlink or unreadable source is an error; findings themselves do not set a nonzero exit status.
 
-- **Markdown candidate:** `.md` (case-insensitive). The report flags possible leading YAML metadata, invalid or ignored top-level keys in that mode, possible directive/import markers outside code examples, and raw HTML that is not rendered. These are review hints, not a dialect parser.
+- **Markdown candidate:** `.md` (case-insensitive). The report flags possible leading YAML metadata, invalid or ignored top-level keys in that mode, possible directive/import markers outside code examples, and raw HTML that requires review (including restricted patterns that may work with an explicit option). Inspect does not execute or load config. These are review hints, not a dialect parser.
 - **Asset:** a recognized raster, PDF or text suffix. Content is not decoded.
 - **Unsupported document/file:** other suffixes, including MDX, other Markdown suffixes, reStructuredText, AsciiDoc and notebooks. Their bodies are not parsed.
 - **Unscanned Markdown:** invalid UTF-8, possible malformed/draft metadata, parser failure, or exceeded scan limits (2 MiB per file, 64 MiB total). The inventory refuses more than 20,000 nonhidden entries. Hidden and special entries are counted where encountered, not traversed.

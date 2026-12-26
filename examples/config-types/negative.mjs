@@ -12,3 +12,6 @@ defineConfig({messages:{search:undefined}});
 // @ts-expect-error invalid search value
 const config={search:'invalid'};
 export default config;
+
+// @ts-expect-error inline semantics requires boolean
+defineConfig({inlineSemantics:1});
