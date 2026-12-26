@@ -869,3 +869,10 @@ Use the new `htmlAttrs` option to serialize the validated document direction ins
 Use the exact official Lume.js 2.8.0 global distribution and MIT license (npm release gitHead d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd, see `vendor/lume-js/provenance.json`). Emit the shared script only if search or code copy actually needs it; no new npm dependency and no mandatory JavaScript for reading. The own counter embeds the same exact upstream script in its existing CSP-hashed isolated frame.
 
 Search keeps the static link list and pure ranking algorithm, while Lume state, bindings, effect and repeat adopt and update the same keyed nodes. Copy uses an inert template for mounting controls, Lume state and handlers for interaction, and the native Clipboard API. URL/History, focus, visibility and local preview HTTP polling remain small native platform adapters, not separate UI engines. Author-supplied trustedDemo code remains explicit trusted configuration. No change to the core static rendering architecture. No modifications to the vendored library.
+
+
+## 0.39.1 — watch the query explicitly
+
+The first Lume.js search migration used an auto-tracked effect that wrote a new result array inside a synchronous batch. The repeat subscriber reads the written array during that same tracking scope, causing 100 re-runs before the loop guard. The final ordered list was correct, but Chrome logged an error on each query and frame latency regressed. A minimal reproduction against the exact upstream bundle and real-page console/timing observations are recorded in [the migration evidence](../../benchmark/lume-js-dogfood/README.md).
+
+Use the documented explicit `watch(store, 'query', ...)` primitive for the single known input. The list is still rendered by Lume repeat, and input, status and events use Lume bindings. No custom reactive engine, no vendor edit, no change to search ranking or history. This addresses an application-level dependency-tracking mistake; the upstream reproduction is evidence, not a claim that all nested tracking is a library defect.

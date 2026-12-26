@@ -1,0 +1,21 @@
+{
+  "browser": "156.0.8078.4",
+  "observations": [
+    {
+      "version": "baseline",
+      "initial": 0,
+      "typed": 0,
+      "cleared": 0,
+      "messages": [],
+      "errors": []
+    },
+    {
+      "version": "candidate",
+      "initial": 0,
+      "typed": 0,
+      "cleared": 0,
+      "messages": [],
+      "errors": []
+    }
+  ]
+}

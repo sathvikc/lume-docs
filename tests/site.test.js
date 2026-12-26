@@ -1071,6 +1071,8 @@ test('installed search client prioritizes exact matching destination labels and 
     await build({search:true},root);
     const source=await readFile(path.join(root,'dist-docs/_lume/search.js'),'utf8');
     assert.match(source,/Lume\.repeat\(list,store,'items'/);
+    assert.match(source,/Lume\.watch\(store,'query'/);
+    assert.doesNotMatch(source,/Lume\.effect\(/);
     const row=(title,heading='')=>({text:title+(heading?' › '+heading:''),label:heading||title,blocks:[]});
     const rows=[row('Guide'),row('Guide','repeat(): use a list'),row('Guide','Setup: safety'),row('repeat()'),row('repeat()','Setup'),row('repeat()','Run'),row('Other','<script>')];
     const entries=searchEntries(rows,false);

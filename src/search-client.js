@@ -87,8 +87,11 @@ export function mountSearch(body,words,localized){
         preserveScroll:null
     });
     Lume.bindDom(main,store,{immediate:true,handlers:[Lume.on('click'),Lume.stringAttr('lang'),Lume.stringAttr('dir')]});
-    Lume.effect(()=>{
-        const {ordered,count}=rankSearch(entries,store.query,body,segmentTerms);
+    // The query is the explicit source. A synchronous batch notifies repeat's
+    // subscriber, which reads items; an auto-tracked effect would also track
+    // that read and repeatedly write its own dependency.
+    Lume.watch(store,'query',query=>{
+        const {ordered,count}=rankSearch(entries,query,body,segmentTerms);
         Lume.batch(()=>{
             store.items=ordered;
             const message=searchStatus(count,body,messages);
