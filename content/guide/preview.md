@@ -11,7 +11,7 @@ npx lume-docs preview --watch
 
 Watch builds and serves the site locally, then rebuilds when Markdown, configured assets or linked code example files change. Open reading pages automatically reload after a successful rebuild. This is a normal full-page reload, not hot module replacement. Search, trusted demos, redirects and error pages keep their stricter security policies; refresh those manually. Without JavaScript, refresh any page manually. The reload helper is served only by watched preview and is never written to the static files.
 
-If a file is invalid, the last good build stays available. Fix the error shown in the terminal. Preview briefly waits rather than showing a false missing page while a completed build replaces its output. If it reports that preview is temporarily unavailable, refresh after the build finishes. Restart preview after changing config or its imports.
+Watch reuses parsed plain Markdown when its text has not changed, within a small in-memory cache. It still checks every page and link before replacing the site. If a file is invalid, the last good build stays available. Fix the error shown in the terminal. Preview briefly waits rather than showing a false missing page while a completed build replaces its output. If it reports that preview is temporarily unavailable, refresh after the build finishes. Restart preview after changing config or its imports.
 
 To use a different port:
 

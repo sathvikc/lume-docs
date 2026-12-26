@@ -17,6 +17,7 @@ import { hasDirectoryNavigation, normalizeSiteOptions, resolveRedirects } from '
 import details from './details.js';
 import {calloutClasses,convertCallouts} from './callouts.js';
 import {prepareHighlighting} from './highlight.js';
+import {watchMarkdown,cachedMarkdown} from './watch-markdown.js';
 import {demoPolicy,demoFrame} from './trusted-demo.js';
 import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from './theme.js';
 import { createHash } from 'node:crypto';
@@ -198,7 +199,7 @@ function layout(c,page,pages,collections,legacyScript) {
         body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
-async function collect(c,reserve) {
+async function collect(c,reserve,cache) {
     const files=await inventory(c.source);
     for(const file of c.headingAliases.keys())if(!files.includes(file))throw Error('Unused headingAliases file: '+file);
     const pages=[],assets=new Map(),sourceMap=new Map(),routes=new Map();
@@ -213,14 +214,18 @@ async function collect(c,reserve) {
             const metadata=c.frontmatter?readFrontmatter(input,file):{body:input};
             const sourceLineOffset=input.slice(0,input.length-metadata.body.length).split('\n').length-1;
             const markdownParser=c.callouts?calloutParser:parser;
-            const markdown=markdownParser.parse(metadata.body);
-            includeSnippets(markdown,c.snippets,file);
-            // The existing Lume.js manifest also generates a GitHub reading
-            // footer. Omit only the exact terminal marked paragraph.
-            const tail=markdown.children.slice(-4);
-            if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
-            if(c.callouts)convertCallouts(markdown,metadata.body,c);
-            const tree=await markdownParser.run(markdown);
+            // Snippets and callout labels depend on external inputs. Keep
+            // those paths uncached; still validate every page after parsing.
+            const tree=await cachedMarkdown(!c.callouts&&c.snippets===undefined?cache:undefined,metadata.body,c.pageOptions.size>0,async()=>{
+                const markdown=markdownParser.parse(metadata.body);
+                includeSnippets(markdown,c.snippets,file);
+                // The existing Lume.js manifest also generates a GitHub reading
+                // footer. Omit only the exact terminal marked paragraph.
+                const tail=markdown.children.slice(-4);
+                if(c.pageOptions.size&&tail.length===4&&tail[0].type==='thematicBreak'&&tail[1].type==='html'&&tail[1].value.trim()==='<!-- lume:nav -->'&&tail[2].type==='paragraph'&&tail[3].type==='html'&&tail[3].value.trim()==='<!-- /lume:nav -->')markdown.children.splice(-4);
+                if(c.callouts)convertCallouts(markdown,metadata.body,c);
+                return markdownParser.run(markdown);
+            });
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
@@ -360,7 +365,7 @@ async function prepare(config,cwd) {
     for(const name of ['_lume/site.css',marker,'.nojekyll','404.html','manifest.json','redirects.json'])reserve(name);
     if(c.sitemap)reserve('sitemap.xml');
     for(const collection of c.collections??[c]){
-        const group=await collect(collection,reserve);
+        const group=await collect(collection,reserve,watchMarkdown(config));
         const belongs=route=>{
             if(!c.collections)return;
             const owner=[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()));

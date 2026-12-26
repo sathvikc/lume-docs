@@ -5,7 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
-## 0.35.1 (development)
+## 0.35.2 (development)
+
+- Watched preview reuses unchanged plain Markdown parsing on larger sites. Every rebuild still validates links and stages the full output. No setup change.
+
+## 0.35.1
 
 - The version picker opens in the page rather than covering navigation. Keyboard users can see where focus moves, even with JavaScript disabled. Custom themes can still style the native disclosure.
 

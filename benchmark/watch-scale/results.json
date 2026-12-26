@@ -1,0 +1,238 @@
+{
+  "node": "24.24.0",
+  "architecture": "x86_64 Linux",
+  "source": "d03d08b05336e83635b9eafefc8f39daddde182f",
+  "actualPages": 403,
+  "versions": 10,
+  "runOrder": [
+    "candidate",
+    "baseline"
+  ],
+  "baseline": [
+    {
+      "label": "baseline",
+      "base": "/",
+      "files": 468,
+      "startupMs": 5089.686524,
+      "rssInitial": 277092,
+      "edits": [
+        {
+          "edit": 1,
+          "writeToRebuildMs": 3391.4984569999997,
+          "writeToVerifiedHttpMs": 3428.6869779999997,
+          "rssKiB": 357084,
+          "outputHash": "c906c9ddfc3c8c83afa4ee0539ef06e5949b02bc983381d319c6a10c1142ab8d"
+        },
+        {
+          "edit": 2,
+          "writeToRebuildMs": 3499.4329450000005,
+          "writeToVerifiedHttpMs": 3520.225464000001,
+          "rssKiB": 417204,
+          "outputHash": "bf6691e671c41cb2a5bce264e1c9927f1e4a06de3504f6b16976149f9f4d770d"
+        },
+        {
+          "edit": 3,
+          "writeToRebuildMs": 2804.428629,
+          "writeToVerifiedHttpMs": 2833.948516999999,
+          "rssKiB": 425204,
+          "outputHash": "eb562257d2659c63c755d25313f205796b4b49f2648414e37a7373e6bf9fc7e6"
+        },
+        {
+          "edit": 4,
+          "writeToRebuildMs": 2857.134331000001,
+          "writeToVerifiedHttpMs": 2875.602404000001,
+          "rssKiB": 432136,
+          "outputHash": "f25645cbe211fac892a6923caf579cbedd07373a4ff5429c88078c1605439f01"
+        }
+      ],
+      "repairMs": 3094.441974999998,
+      "invalidRetained": true,
+      "changedTargetInvalidated": true,
+      "themeChanged": true,
+      "themeOutputHash": "5825573bfb33162ee3e5f54c4b22cb3985a261c67727d9bb04a48890328f3a07",
+      "configPaused": true,
+      "restoredExact": true,
+      "initialHash": "aa37852583e66bc93786fc36e429efa9669eb951bcf2010811ffc382f9a99034"
+    },
+    {
+      "label": "baseline",
+      "base": "/lume-js/",
+      "files": 468,
+      "startupMs": 5041.9251980000045,
+      "rssInitial": 293012,
+      "edits": [
+        {
+          "edit": 1,
+          "writeToRebuildMs": 4014.5982960000038,
+          "writeToVerifiedHttpMs": 4033.674070000001,
+          "rssKiB": 379236,
+          "outputHash": "a0762666443c169135f0bcebe2764ca25772929400f6bc0ab64f6b48b93aae85"
+        },
+        {
+          "edit": 2,
+          "writeToRebuildMs": 3535.313012999999,
+          "writeToVerifiedHttpMs": 3550.7849390000047,
+          "rssKiB": 397352,
+          "outputHash": "6a9a0cba04f38034a7f72b6fdf9b8f192160292b88f882622a8fd4ee21107c47"
+        },
+        {
+          "edit": 3,
+          "writeToRebuildMs": 2892.1732730000003,
+          "writeToVerifiedHttpMs": 2906.130828000001,
+          "rssKiB": 398120,
+          "outputHash": "2551268c3dd26e89bd019b50835a528c11d08e5c82fdd5dc655fa0e5f3d1223e"
+        },
+        {
+          "edit": 4,
+          "writeToRebuildMs": 2485.8088700000008,
+          "writeToVerifiedHttpMs": 2500.5077660000024,
+          "rssKiB": 404404,
+          "outputHash": "6cd1d739d119d2beaabdbbd6f0bc1d6a43b03daa73efd3474eb4b382ad4a8099"
+        }
+      ],
+      "repairMs": 3109.621834999998,
+      "invalidRetained": true,
+      "changedTargetInvalidated": true,
+      "themeChanged": true,
+      "themeOutputHash": "70e113db3f482f36b6519b581e63b39905fd991cc29a93811d975d8a39fd9cf4",
+      "configPaused": true,
+      "restoredExact": true,
+      "initialHash": "26173157c736460900143aebda856adc6b8aeb8c4a1cbd34364c25c325aad8b2"
+    }
+  ],
+  "candidate": [
+    {
+      "label": "candidate",
+      "base": "/",
+      "files": 468,
+      "startupMs": 4071.2834760000005,
+      "rssInitial": 287380,
+      "edits": [
+        {
+          "edit": 1,
+          "writeToRebuildMs": 1764.9997860000003,
+          "writeToVerifiedHttpMs": 1785.5041420000007,
+          "rssKiB": 331336,
+          "outputHash": "c906c9ddfc3c8c83afa4ee0539ef06e5949b02bc983381d319c6a10c1142ab8d"
+        },
+        {
+          "edit": 2,
+          "writeToRebuildMs": 1407.4924900000005,
+          "writeToVerifiedHttpMs": 1432.847595000001,
+          "rssKiB": 372000,
+          "outputHash": "bf6691e671c41cb2a5bce264e1c9927f1e4a06de3504f6b16976149f9f4d770d"
+        },
+        {
+          "edit": 3,
+          "writeToRebuildMs": 1940.638159,
+          "writeToVerifiedHttpMs": 1977.2004399999987,
+          "rssKiB": 414588,
+          "outputHash": "eb562257d2659c63c755d25313f205796b4b49f2648414e37a7373e6bf9fc7e6"
+        },
+        {
+          "edit": 4,
+          "writeToRebuildMs": 1797.2359390000001,
+          "writeToVerifiedHttpMs": 1829.811834,
+          "rssKiB": 428636,
+          "outputHash": "f25645cbe211fac892a6923caf579cbedd07373a4ff5429c88078c1605439f01"
+        }
+      ],
+      "repairMs": 1423.6923259999985,
+      "invalidRetained": true,
+      "changedTargetInvalidated": true,
+      "themeChanged": true,
+      "themeOutputHash": "5825573bfb33162ee3e5f54c4b22cb3985a261c67727d9bb04a48890328f3a07",
+      "configPaused": true,
+      "restoredExact": true,
+      "initialHash": "aa37852583e66bc93786fc36e429efa9669eb951bcf2010811ffc382f9a99034"
+    },
+    {
+      "label": "candidate",
+      "base": "/lume-js/",
+      "files": 468,
+      "startupMs": 3009.5270530000016,
+      "rssInitial": 294296,
+      "edits": [
+        {
+          "edit": 1,
+          "writeToRebuildMs": 1209.4657030000017,
+          "writeToVerifiedHttpMs": 1223.9980560000004,
+          "rssKiB": 340280,
+          "outputHash": "a0762666443c169135f0bcebe2764ca25772929400f6bc0ab64f6b48b93aae85"
+        },
+        {
+          "edit": 2,
+          "writeToRebuildMs": 1034.042738,
+          "writeToVerifiedHttpMs": 1055.5245050000012,
+          "rssKiB": 381468,
+          "outputHash": "6a9a0cba04f38034a7f72b6fdf9b8f192160292b88f882622a8fd4ee21107c47"
+        },
+        {
+          "edit": 3,
+          "writeToRebuildMs": 1474.0420430000013,
+          "writeToVerifiedHttpMs": 1498.3988329999993,
+          "rssKiB": 423360,
+          "outputHash": "2551268c3dd26e89bd019b50835a528c11d08e5c82fdd5dc655fa0e5f3d1223e"
+        },
+        {
+          "edit": 4,
+          "writeToRebuildMs": 1658.151353000001,
+          "writeToVerifiedHttpMs": 1671.2859800000006,
+          "rssKiB": 437000,
+          "outputHash": "6cd1d739d119d2beaabdbbd6f0bc1d6a43b03daa73efd3474eb4b382ad4a8099"
+        }
+      ],
+      "repairMs": 1626.4856540000037,
+      "invalidRetained": true,
+      "changedTargetInvalidated": true,
+      "themeChanged": true,
+      "themeOutputHash": "70e113db3f482f36b6519b581e63b39905fd991cc29a93811d975d8a39fd9cf4",
+      "configPaused": true,
+      "restoredExact": true,
+      "initialHash": "26173157c736460900143aebda856adc6b8aeb8c4a1cbd34364c25c325aad8b2"
+    }
+  ],
+  "browser": {
+    "browser": "156.0.8078.4",
+    "rows": [
+      {
+        "base": "/",
+        "visibleMs": 1872.0134170000001,
+        "repairMs": 1338.0459840000003,
+        "hashAndQuery": true,
+        "archiveUnchanged": true,
+        "manualSearch": true,
+        "noJsManual": true,
+        "failedReloads": 0,
+        "pageErrors": 0,
+        "externalRequests": 0
+      },
+      {
+        "base": "/lume-js/",
+        "visibleMs": 2921.046777000003,
+        "repairMs": 1896.1779109999989,
+        "hashAndQuery": true,
+        "archiveUnchanged": true,
+        "manualSearch": true,
+        "noJsManual": true,
+        "failedReloads": 0,
+        "pageErrors": 0,
+        "externalRequests": 0
+      }
+    ]
+  },
+  "ordinaryStaticParity": [
+    {
+      "base": "/",
+      "files": 456,
+      "manifestSHA256": "03fd0818a78c505b60415395117d7552e6ddb01d697a4971f0a3ca4864474059",
+      "changedFiles": 0
+    },
+    {
+      "base": "/lume-js/",
+      "files": 456,
+      "manifestSHA256": "56fc40bfaf4fd7d7f03d6239d9ece9947fddff6ef1530409a9922875f2aaec2a",
+      "changedFiles": 0
+    }
+  ]
+}

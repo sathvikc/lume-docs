@@ -1,6 +1,7 @@
 import { lstat,readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { build } from './index.js';
+import { enableWatchMarkdown,disableWatchMarkdown,watchMarkdown } from './watch-markdown.js';
 
 // Poll metadata rather than depend on the platform's recursive watch support.
 // Do not descend into symlinks or scan the repository, output, or node_modules.
@@ -37,6 +38,7 @@ export async function fingerprintPath(root,file,tree=false){
 }
 export async function watchPreview(raw,c,startServer){
     raw=raw??{};
+    enableWatchMarkdown(raw);
     const sources=(c.collections??[c]).map(group=>group.source);
     const assets=new Set((c.collections??[c]).flatMap(group=>group.downloads.map(asset=>asset.source)));
     for(const group of c.collections??[c])for(const snippet of group.snippets?.values()??[])assets.add(snippet.source);
@@ -53,7 +55,9 @@ export async function watchPreview(raw,c,startServer){
         ...sources.map(file=>fingerprint(file,true)),...[...assets].map(file=>fingerprint(file))
     ]));
     const report=async()=>{
+        const cache=watchMarkdown(raw);cache?.begin();
         const r=await build(raw,c.root);
+        cache?.finish();
         console.log('Preview rebuilt: '+r.pages+' pages, '+r.assets+' assets. Open reading pages refresh automatically.');
     };
     // Capture before each build: an edit during building will be noticed on the next poll.
@@ -62,7 +66,7 @@ export async function watchPreview(raw,c,startServer){
     const server=await startServer();
     let timer,stopped=false,configWarned=false,retry=false,delay=500;
     const stop=()=>{stopped=true;clearTimeout(timer);server.close();};
-    server.once('close',()=>{stopped=true;clearTimeout(timer);process.off('SIGINT',stop);process.off('SIGTERM',stop);});
+    server.once('close',()=>{disableWatchMarkdown(raw);stopped=true;clearTimeout(timer);process.off('SIGINT',stop);process.off('SIGTERM',stop);});
     process.once('SIGINT',stop);process.once('SIGTERM',stop);
     async function poll(){
         try{
