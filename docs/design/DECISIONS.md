@@ -891,3 +891,8 @@ Keep SSG as the product default. Request-time SSR is a delivery choice, not a ne
 ### 0.40.0: opt-in Node request-time delivery
 
 Keep `build` and `preview` unchanged. The optional `serve` command and typed API validate one public source generation before listening on loopback. Extract the existing non-reading emission into one internal function used by both delivery paths; only known reading routes retain a layout closure instead of written HTML. Shared assets, search, redirects and error page are materialized at startup. No per-request source IO, author callbacks, new browser runtime, network source loader or cache. Explicit port choice, GET/HEAD, fixed errors and private/no-store are the small local contract. Do not advertise a public production host or a speed gain. See [server reference](../reference/serve.md) and [measured adoption](../../benchmark/node-serve/README.md).
+
+
+## 0.41.1 — keep the default viewport with Lume SSR 0.8.0
+
+The [approved renderer](https://github.com/sathvikc/lume-ssr/tree/b94009949937201f5140b0eb110042f7ffd2b7d1) adds an optional viewport string or omission for standalone applications. Docs uses its existing responsive width=device-width and initial scale defaults on reading pages, search, redirects and errors. A separate sandboxed demo retains its own fixed viewport. There is no demonstrated Docs safe-area or full-screen PWA adopter requiring an arbitrary override, and disabling zoom would undermine readability. Keep the existing default, no new Docs setting. The four-module closure and license are copied from the exact locally packed upstream version; only render.js changes. See [pin](../../vendor/ssr/provenance.json).

@@ -1,0 +1,18 @@
+[
+  {
+    "base": "/",
+    "files": 456,
+    "hash": "c96abfa4474fe2f74878a953a628c65bc7ff25050cf85878e8d83ccd221e8a66",
+    "oldReport": "build: 403 pages, 0 assets",
+    "newReport": "build: 403 pages, 0 assets",
+    "exact": true
+  },
+  {
+    "base": "/lume-js/",
+    "files": 456,
+    "hash": "686a45b2fad77c4d4b15c4904b92fda6fcd8008131e45430c42b64044395d667",
+    "oldReport": "build: 403 pages, 0 assets",
+    "newReport": "build: 403 pages, 0 assets",
+    "exact": true
+  }
+]

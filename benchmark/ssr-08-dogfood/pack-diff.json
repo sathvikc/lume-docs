@@ -1,0 +1,36 @@
+{
+  "baselineFiles": 117,
+  "candidateFiles": 117,
+  "changed": [
+    {
+      "file": "content/release-notes.md",
+      "baselineSha": "037df5d04a23e5bda556cee85dc291d0fd0b30a4558c15b29700dd2f72c7727c",
+      "candidateSha": "75c5fa1e2ae7dd0447a29baa725b7a48c4f77be89451889251a330821721cdb0"
+    },
+    {
+      "file": "docs/design/DECISIONS.md",
+      "baselineSha": "01cb4320718c531fd81d7ac3f1de56d3136bd9b0465ecbe1099e4fb89f0c0459",
+      "candidateSha": "939b16435855713dc3642b9fc3a416babf03cd28f9024a56af9fd61a7296a09b"
+    },
+    {
+      "file": "docs/reference/search.md",
+      "baselineSha": "40d2991b1c2a6d7be3776a6fa76e34fb837832282edf7eca0ba323046861be77",
+      "candidateSha": "b8eff35762cf79feea0ff8899be8244f6a9919583f4dbd719afd342ea16ce4b2"
+    },
+    {
+      "file": "package.json",
+      "baselineSha": "6cdf84b8212dc50bcc2eb00627f9590be10f75ca07300e6301d8a7a40ea0b0af",
+      "candidateSha": "d9ca44534d07e13d046057cf0f6b8fac754bb1d955b5781d22a6512d0ca98506"
+    },
+    {
+      "file": "vendor/ssr/provenance.json",
+      "baselineSha": "1bed4affb196a0228a87937e0019f2092e8ae0b938c2e9c0eed56bc6d6801a04",
+      "candidateSha": "74555c2c8322d6b40864cd438068d4613595a46f06e620b46f295f46a51a0ebe"
+    },
+    {
+      "file": "vendor/ssr/src/core/render.js",
+      "baselineSha": "5c42f1fd72870553c588ce85077a72ace225a9018fee2bca4f73c1f3f827b4e3",
+      "candidateSha": "58c917c2cb547a23bf5e4fa119a60e584b6cf31c1b578f8276a3a970457ec862"
+    }
+  ]
+}

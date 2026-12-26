@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/sathvikc/lume-ssr",
-  "version": "0.7.2",
-  "commit": "22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c",
-  "tarballSha256": "2cb5b1dc600af2a31f58435c1fa736fb7f42c1eb6458ab3dda0349d30f82e696",
+  "version": "0.8.0",
+  "commit": "b94009949937201f5140b0eb110042f7ffd2b7d1",
+  "tarballSha256": "4d00ba9b4737983985febc8826357e9ca31f93b5868d53ad674337820e9923b4",
   "exports": {
     "./render": "src/core/render.js",
     "./utils": "src/core/utils.js"
@@ -11,7 +11,7 @@
     "LICENSE": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
     "src/core/async.js": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
     "src/core/registration.js": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
-    "src/core/render.js": "5c42f1fd72870553c588ce85077a72ace225a9018fee2bca4f73c1f3f827b4e3",
+    "src/core/render.js": "58c917c2cb547a23bf5e4fa119a60e584b6cf31c1b578f8276a3a970457ec862",
     "src/core/utils.js": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782"
   }
 }

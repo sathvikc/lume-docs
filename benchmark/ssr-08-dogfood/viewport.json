@@ -1,0 +1,119 @@
+{
+  "directDefaultExact": 3,
+  "directCustomQuote": true,
+  "directOmission": true,
+  "results": [
+    {
+      "case": "root-own",
+      "prerender": false,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-own",
+      "prerender": false,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-own",
+      "prerender": true,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-own",
+      "prerender": true,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-own",
+      "prerender": false,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-own",
+      "prerender": false,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-own",
+      "prerender": true,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-own",
+      "prerender": true,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-locales",
+      "prerender": false,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-locales",
+      "prerender": false,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-locales",
+      "prerender": true,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "root-locales",
+      "prerender": true,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-locales",
+      "prerender": false,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-locales",
+      "prerender": false,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-locales",
+      "prerender": true,
+      "javaScriptEnabled": true,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    },
+    {
+      "case": "sub-locales",
+      "prerender": true,
+      "javaScriptEnabled": false,
+      "bodyExact": true,
+      "viewport": "width=device-width, initial-scale=1.0"
+    }
+  ]
+}

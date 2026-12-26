@@ -6,7 +6,7 @@
 
 The product documentation site is generated from [content/](../../content/) with its own [configuration](https://github.com/sathvikc/lume-docs/blob/89b2aaf6686bf974023d76be8dade50747b3336e/lume.config.mjs) and [theme](https://github.com/sathvikc/lume-docs/blob/89b2aaf6686bf974023d76be8dade50747b3336e/site/theme.css). Run `npm ci`, `npm run check`, `npm run build` and `npm run preview` from this checkout, or `npm run preview -- --watch` for editing. Set `LUME_DOCS_BASE=/lume-docs/` consistently when building and previewing to test a project subpath. The site opts into local body search and shows one reviewed counter example. Its source and generated output are separate from the historical migration fixtures. General plugin lifecycles and full theme replacement are not implemented. Watched preview can reload ordinary reading pages after successful builds; restrictive CSP pages retain manual refresh. See [the research blueprint](../../docs/design/BLUEPRINT.md) for historical product decisions.
 
-Lume SSR 0.7.2 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; the renderer is used only during generation. See [the exact pin](../../vendor/ssr/provenance.json) and [the decision record](../../docs/design/DECISIONS.md#0382--use-current-lume-ssr-to-render-the-static-shell).
+Lume SSR 0.8.0 rendering modules are vendored unchanged from the unpublished packed artifact for reproducible builds; the renderer is used during static generation and optional server rendering. See [the exact pin](../../vendor/ssr/provenance.json) and [the original dogfood decision](../../docs/design/DECISIONS.md#0382--use-current-lume-ssr-to-render-the-static-shell).
 
 ### Local search
 
