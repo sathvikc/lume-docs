@@ -1,0 +1,268 @@
+{
+  "renderer": "4.4.0",
+  "pandoc": "3.1.11.1",
+  "sourceCommit": "1dbdef6e47b9c8657ea03fbccb47c9f633467fe6",
+  "pins": {
+    "architecture.adoc": "6d1bee157821d561f032976514694b628bd39c83",
+    "bean-injection.adoc": "6695d1f4cb620bd1cb85bc4b35a5d915328c442b",
+    "bean-integration.adoc": "2ed5e6ef49f4b2815742156dedbe0ba947cb05bc",
+    "bean-binding.adoc": "2497c90180804de04260b02729105b6d412f9372",
+    "file-component.adoc": "8b2a57ad5e648a687d6eeeef7318e1adb4495e5e",
+    "camel-architecture.png": "5e941793d3f199055ce474524cc9a7d5973eaf2d",
+    "LICENSE.txt": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "NOTICE.txt": "0e7f41b7b5dba78e708c7f8cfa06b4479a11b95a"
+  },
+  "actualRefusals": {
+    "bean-binding": "[tabs]",
+    "file-component": "include::"
+  },
+  "syntheticRefusals": 7,
+  "secureMode": {
+    "requests": 0,
+    "localContent": false,
+    "remoteContent": false,
+    "localPathInOutput": true,
+    "remoteReferenceInOutput": true,
+    "rawScriptInOutput": true
+  },
+  "mounts": [
+    {
+      "base": "/",
+      "pages": [
+        {
+          "page": "architecture",
+          "route": "/",
+          "headings": [
+            [
+              "h2",
+              "_routes_101",
+              "Routes 101"
+            ]
+          ],
+          "codeCount": 3,
+          "notes": [],
+          "tableRows": [],
+          "links": 19,
+          "localLinks": 3,
+          "tabLabels": [
+            "Java",
+            "XML",
+            "YAML"
+          ]
+        },
+        {
+          "page": "bean-injection",
+          "route": "/bean-injection/",
+          "headings": [
+            [
+              "h2",
+              "_using_beaninject",
+              "Using @BeanInject"
+            ],
+            [
+              "h2",
+              "_bean_injection_with_quarkus",
+              "Bean Injection with Quarkus"
+            ],
+            [
+              "h2",
+              "_bean_injection_with_spring_boot",
+              "Bean Injection with Spring Boot"
+            ]
+          ],
+          "codeCount": 4,
+          "notes": [],
+          "tableRows": [],
+          "links": 12,
+          "localLinks": 2,
+          "tabLabels": []
+        },
+        {
+          "page": "bean-integration",
+          "route": "/bean-integration/",
+          "headings": [
+            [
+              "h2",
+              "_annotations",
+              "Annotations"
+            ],
+            [
+              "h2",
+              "_using_propertyinject",
+              "Using @PropertyInject"
+            ],
+            [
+              "h3",
+              "_using_propertyinject_with_arrays_lists_sets_or_maps",
+              "Using @PropertyInject with arrays, lists, sets or maps"
+            ],
+            [
+              "h2",
+              "_see_also",
+              "See Also"
+            ]
+          ],
+          "codeCount": 8,
+          "notes": [
+            [
+              "Tip",
+              "You can also use list/set types, such as List<String> or Set<String> instead of array."
+            ],
+            [
+              "Tip",
+              "This also works for fields that are not String based, such as int[] for numeric values."
+            ],
+            [
+              "Note",
+              "The generic type can only be a single class type, and cannot be a nested complex type such as Map<String,Map<Kind,Priority>>."
+            ]
+          ],
+          "tableRows": [
+            9
+          ],
+          "links": 20,
+          "localLinks": 5,
+          "tabLabels": []
+        }
+      ],
+      "files": 11,
+      "naiveRejected": true,
+      "naiveDiagnosticCount": 40,
+      "aliases": {
+        "index.md": {
+          "_routes_101": "routes-101"
+        },
+        "bean-injection.md": {
+          "_using_beaninject": "using-beaninject",
+          "_bean_injection_with_quarkus": "bean-injection-with-quarkus",
+          "_bean_injection_with_spring_boot": "bean-injection-with-spring-boot"
+        },
+        "bean-integration.md": {
+          "_annotations": "annotations",
+          "_using_propertyinject": "using-propertyinject",
+          "_using_propertyinject_with_arrays_lists_sets_or_maps": "using-propertyinject-with-arrays-lists-sets-or-maps",
+          "_see_also": "see-also"
+        }
+      }
+    },
+    {
+      "base": "/manual/",
+      "pages": [
+        {
+          "page": "architecture",
+          "route": "/",
+          "headings": [
+            [
+              "h2",
+              "_routes_101",
+              "Routes 101"
+            ]
+          ],
+          "codeCount": 3,
+          "notes": [],
+          "tableRows": [],
+          "links": 19,
+          "localLinks": 3,
+          "tabLabels": [
+            "Java",
+            "XML",
+            "YAML"
+          ]
+        },
+        {
+          "page": "bean-injection",
+          "route": "/bean-injection/",
+          "headings": [
+            [
+              "h2",
+              "_using_beaninject",
+              "Using @BeanInject"
+            ],
+            [
+              "h2",
+              "_bean_injection_with_quarkus",
+              "Bean Injection with Quarkus"
+            ],
+            [
+              "h2",
+              "_bean_injection_with_spring_boot",
+              "Bean Injection with Spring Boot"
+            ]
+          ],
+          "codeCount": 4,
+          "notes": [],
+          "tableRows": [],
+          "links": 12,
+          "localLinks": 2,
+          "tabLabels": []
+        },
+        {
+          "page": "bean-integration",
+          "route": "/bean-integration/",
+          "headings": [
+            [
+              "h2",
+              "_annotations",
+              "Annotations"
+            ],
+            [
+              "h2",
+              "_using_propertyinject",
+              "Using @PropertyInject"
+            ],
+            [
+              "h3",
+              "_using_propertyinject_with_arrays_lists_sets_or_maps",
+              "Using @PropertyInject with arrays, lists, sets or maps"
+            ],
+            [
+              "h2",
+              "_see_also",
+              "See Also"
+            ]
+          ],
+          "codeCount": 8,
+          "notes": [
+            [
+              "Tip",
+              "You can also use list/set types, such as List<String> or Set<String> instead of array."
+            ],
+            [
+              "Tip",
+              "This also works for fields that are not String based, such as int[] for numeric values."
+            ],
+            [
+              "Note",
+              "The generic type can only be a single class type, and cannot be a nested complex type such as Map<String,Map<Kind,Priority>>."
+            ]
+          ],
+          "tableRows": [
+            9
+          ],
+          "links": 20,
+          "localLinks": 5,
+          "tabLabels": []
+        }
+      ],
+      "files": 11,
+      "naiveRejected": true,
+      "naiveDiagnosticCount": 40,
+      "aliases": {
+        "index.md": {
+          "_routes_101": "routes-101"
+        },
+        "bean-injection.md": {
+          "_using_beaninject": "using-beaninject",
+          "_bean_injection_with_quarkus": "bean-injection-with-quarkus",
+          "_bean_injection_with_spring_boot": "bean-injection-with-spring-boot"
+        },
+        "bean-integration.md": {
+          "_annotations": "annotations",
+          "_using_propertyinject": "using-propertyinject",
+          "_using_propertyinject_with_arrays_lists_sets_or_maps": "using-propertyinject-with-arrays-lists-sets-or-maps",
+          "_see_also": "see-also"
+        }
+      }
+    }
+  ]
+}

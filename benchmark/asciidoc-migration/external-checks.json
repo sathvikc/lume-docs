@@ -1,0 +1,52 @@
+{
+  "manualDirectoryCommit": "1dbdef6e47b9c8657ea03fbccb47c9f633467fe6",
+  "manualDirectory": "docs/user-manual/modules/ROOT/pages",
+  "verifiedNames": [
+    "routes.adoc",
+    "endpoint.adoc",
+    "dsl.adoc",
+    "camelcontext.adoc",
+    "processor.adoc",
+    "component.adoc",
+    "java-dsl.adoc",
+    "registry.adoc",
+    "pojo-producing.adoc",
+    "testing.adoc",
+    "producertemplate.adoc",
+    "pojo-consuming.adoc",
+    "using-propertyplaceholder.adoc",
+    "using-exchange-pattern-annotations.adoc",
+    "bean-binding.adoc"
+  ],
+  "officialHead": [
+    {
+      "url": "https://camel.apache.org/components/next/eips/enterprise-integration-patterns.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/eips/dynamicRouter-eip.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/eips/recipientList-eip.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/eips/routingSlip-eip.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/others/java-xml-io-dsl.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/others/yaml-dsl.html",
+      "status": 200
+    },
+    {
+      "url": "https://camel.apache.org/components/next/mock-component.html",
+      "status": 200
+    }
+  ],
+  "unverifiedOriginalLink": "https://github.com/apache/camel-spring-boot-examples/tree/main/pojo"
+}

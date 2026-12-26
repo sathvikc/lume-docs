@@ -1,0 +1,90 @@
+[
+  {
+    "base": "/",
+    "width": 320,
+    "javaScriptEnabled": false,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/",
+    "width": 1280,
+    "javaScriptEnabled": false,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/",
+    "width": 320,
+    "javaScriptEnabled": true,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/",
+    "width": 1280,
+    "javaScriptEnabled": true,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/manual/",
+    "width": 320,
+    "javaScriptEnabled": false,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/manual/",
+    "width": 1280,
+    "javaScriptEnabled": false,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/manual/",
+    "width": 320,
+    "javaScriptEnabled": true,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  },
+  {
+    "base": "/manual/",
+    "width": 1280,
+    "javaScriptEnabled": true,
+    "pages": 3,
+    "bookmarks": 8,
+    "links": 3,
+    "images": 1,
+    "imageLinks": 1,
+    "assets": 3
+  }
+]
