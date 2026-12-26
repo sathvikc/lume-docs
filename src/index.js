@@ -468,6 +468,39 @@ function notFoundPage(c){
         body:'<main><h1'+attr('pageNotFound')+'>'+title+'</h1>'+anchor(c.entry,messageText(locale,'back'),attr('back'))+search+choices+'</main>'
     });
 }
+// Both delivery paths emit exactly the same shared files. Reading pages are
+// rendered separately: build writes them, serve retains their known renderers.
+async function emitShared({pages,assets,redirects,collections,themeAssets,searches,sitemap,legacy},c,write,copy){
+    for(const asset of assets){if(asset.download)await write(asset.route.slice(1),asset.bytes);else await copy(asset.route.slice(1),asset.source);}
+    for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
+    for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
+    for(const asset of new Set(searches.map(s=>s.asset))){
+        const localized=asset.endsWith('-localized'),name=localized?asset.slice(0,-10):asset;
+        await write('_lume/'+asset+'.js',searchClient(name,localized));
+    }
+    if(searches.length||pages.some(page=>page.copyCode)){
+        await write('_lume/lume.global.js',await readFile(new URL('../vendor/lume-js/lume.global.js',import.meta.url)));
+        await write('_lume/lume-license.txt',await readFile(new URL('../vendor/lume-js/LICENSE',import.meta.url)));
+    }
+    if(pages.some(page=>page.copyCode))for(const name of ['copy-code.js','copy-code.css'])
+        await write('_lume/'+name,await readFile(fileURLToPath(new URL('./'+name,import.meta.url))));
+    const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
+    const styles=[stylesheet];
+    if((c.collections??[c]).some(collection=>collection.callouts))styles.push(await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))));
+    if(pages.some(page=>compactLanguageLinks(page.translations)))styles.push(await readFile(fileURLToPath(new URL('./languages.css',import.meta.url))));
+    await write('_lume/site.css',styles.length===1?stylesheet:Buffer.concat(styles));
+    await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
+    if(redirects.length){
+        await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
+        for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(c,target));
+    }
+    if(sitemap!==undefined)await write('sitemap.xml',sitemap);
+    await write('.nojekyll','');await write(marker,markerText);
+    if(legacy){
+        if(!legacy.hasHome)await write('index.html',await legacyFallback(c,legacy.script));
+        await write('404.html',await legacyFallback(c,legacy.script,{missing:true}));
+    }else await write('404.html',await notFoundPage(c));
+}
 export async function check(config={},cwd=process.cwd(),options) {
     const {pages,assets,unavailableLinks,themeAssets}=await prepare(config,cwd,checkDiagnostics(options));
     return {pages:pages.length,assets:assets.length+themeAssets.size,...(unavailableLinks.length?{unavailableLinks}:{})};
@@ -483,7 +516,8 @@ export async function build(config={},cwd=process.cwd()) {
     let stage;
     try {
         const old = await ownedOutput(c.outDir);
-        const {pages,assets,redirects,collections,unavailableLinks,themeAssets,searches,sitemap,legacy} = await prepare(config,cwd);
+        const prepared=await prepare(config,cwd);
+        const {pages,assets,collections,unavailableLinks,themeAssets,legacy}=prepared;
         stage = await mkdtemp(path.join(c.root,'.lume-stage-'));
         const write = async(f,data) => {
             const dest = path.join(stage,f);
@@ -491,35 +525,11 @@ export async function build(config={},cwd=process.cwd()) {
             await writeFile(dest,data);
         };
         for(const group of collections)for(const page of group.pages)await write(page.route.slice(1)+'index.html',await layout(group.c,page,group.pages,collections,page.route==='/'?legacy?.script:undefined));
-        for(const asset of assets){if(asset.download){await write(asset.route.slice(1),asset.bytes);continue;}const dest=path.join(stage,asset.route.slice(1));await mkdir(path.dirname(dest),{recursive:true});await copyFile(asset.source,dest);}
-        for(const asset of themeAssets.values())await write(asset.route.slice(1),asset.bytes);
-        for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
-        for(const asset of new Set(searches.map(s=>s.asset))){
-            const localized=asset.endsWith('-localized'),name=localized?asset.slice(0,-10):asset;
-            await write('_lume/'+asset+'.js',searchClient(name,localized));
-        }
-        if(searches.length||pages.some(page=>page.copyCode)){
-            await write('_lume/lume.global.js',await readFile(new URL('../vendor/lume-js/lume.global.js',import.meta.url)));
-            await write('_lume/lume-license.txt',await readFile(new URL('../vendor/lume-js/LICENSE',import.meta.url)));
-        }
-        if(pages.some(page=>page.copyCode))for(const name of ['copy-code.js','copy-code.css'])
-            await write('_lume/'+name,await readFile(fileURLToPath(new URL('./'+name,import.meta.url))));
-        const stylesheet=await readFile(fileURLToPath(new URL('./theme.css',import.meta.url)));
-        const styles=[stylesheet];
-        if((c.collections??[c]).some(collection=>collection.callouts))styles.push(await readFile(fileURLToPath(new URL('./callouts.css',import.meta.url))));
-        if(pages.some(page=>compactLanguageLinks(page.translations)))styles.push(await readFile(fileURLToPath(new URL('./languages.css',import.meta.url))));
-        await write('_lume/site.css',styles.length===1?stylesheet:Buffer.concat(styles));
-        await write('manifest.json',JSON.stringify(collections.flatMap(group=>group.pages.map(({route,title,headings,description})=>({route,title,headings,...(description?{description}:{}),...(group.c.label?{collection:group.c.label}:{})}))),null,2)+'\n');
-        if(redirects.length){
-            await write('redirects.json',JSON.stringify(Object.fromEntries(redirects),null,2)+'\n');
-            for(const [from,target] of redirects)await write(from.slice(1)+'index.html',redirectPage(c,target));
-        }
-        if(sitemap!==undefined)await write('sitemap.xml',sitemap);
-        await write('.nojekyll','');await write(marker,markerText);
-        if(legacy){
-            if(!legacy.hasHome)await write('index.html',await legacyFallback(c,legacy.script));
-            await write('404.html',await legacyFallback(c,legacy.script,{missing:true}));
-        }else await write('404.html',await notFoundPage(c));
+        await emitShared(prepared,c,write,async(f,source)=>{
+            const dest=path.join(stage,f);
+            await mkdir(path.dirname(dest),{recursive:true});
+            await copyFile(source,dest);
+        });
         // Staging remains private until the static site is complete.
         await chmod(stage,0o755);
         await replaceOutput(c.root,c.outDir,stage,old);
@@ -529,4 +539,25 @@ export async function build(config={},cwd=process.cwd()) {
         try { if(stage) await rm(stage,{recursive:true,force:true}); }
         finally { await rmdir(lock); }
     }
+}
+
+// Optional loopback Node delivery. Prepare and validate before listening;
+// source files, theme hooks and asset IO are not request-time capabilities.
+export async function serve(config={},cwd=process.cwd(),options={}){
+    if(!options||typeof options!=='object'||Array.isArray(options)||Object.keys(options).some(key=>key!=='port'))
+        throw Error('serve options accept only port');
+    const port=options.port===undefined?4173:options.port;
+    if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid port');
+    const prepared=await prepare(config,cwd);
+    const {c,pages,assets,collections,themeAssets,unavailableLinks,legacy}=prepared;
+    const files=new Map();
+    for(const group of collections)for(const page of group.pages)
+        files.set(page.route.slice(1)+'index.html',()=>Buffer.from(layout(group.c,page,group.pages,collections,page.route==='/'?legacy?.script:undefined)));
+    const write=async(file,data)=>{
+        if(file!==marker&&file!=='.nojekyll')files.set(file,Buffer.from(data));
+    };
+    await emitShared(prepared,c,write,async(file,source)=>write(file,await readFile(source)));
+    const {listenDocs}=await import('./serve.js');
+    const handle=await listenDocs({base:c.base,entry:c.entry,files,port});
+    return {...handle,pages:pages.length,assets:assets.length+themeAssets.size,...(unavailableLinks.length?{unavailableLinks}:{})};
 }

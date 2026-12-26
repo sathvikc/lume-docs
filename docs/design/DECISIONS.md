@@ -886,3 +886,8 @@ The attempted search guard reduced DOM attribute mutations, but its end-to-end f
 ### Rendering modes: first prove one delivery model
 
 Keep SSG as the product default. Request-time SSR is a delivery choice, not a new documentation language or automatic freshness feature. Research the same validated graph, Lume SSR reading renderer and optional Lume.js interaction under both delivery paths; separate per-route prerender policy, client behavior, cache and deployment. The [architecture proposal](RENDERING-MODES.md) defines the distinctions, optional future author interface and acceptance gates. The [research-only feasibility proof](../../benchmark/rendering-modes/README.md) exposes private generator functions in a disposable installed package; no production API, server or version change follows from this decision yet.
+
+
+### 0.40.0: opt-in Node request-time delivery
+
+Keep `build` and `preview` unchanged. The optional `serve` command and typed API validate one public source generation before listening on loopback. Extract the existing non-reading emission into one internal function used by both delivery paths; only known reading routes retain a layout closure instead of written HTML. Shared assets, search, redirects and error page are materialized at startup. No per-request source IO, author callbacks, new browser runtime, network source loader or cache. Explicit port choice, GET/HEAD, fixed errors and private/no-store are the small local contract. Do not advertise a public production host or a speed gain. See [server reference](../reference/serve.md) and [measured adoption](../../benchmark/node-serve/README.md).

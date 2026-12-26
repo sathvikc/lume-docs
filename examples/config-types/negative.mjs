@@ -1,5 +1,5 @@
 // @ts-check
-import {defineConfig,check} from 'lume-docs';
+import {defineConfig,check,serve} from 'lume-docs';
 // @ts-expect-error misspelled nested option
 defineConfig({theme:{brand:'Example',brnad:'Typo'}});
 // @ts-expect-error invalid callback result
@@ -21,3 +21,6 @@ defineConfig({versionTopics:[['/new/','/old/']]});
 
 // @ts-expect-error invalid check option value
 check({},undefined,{allLinks:1});
+
+// @ts-expect-error serve has no public host option
+serve({},undefined,{host:'0.0.0.0'});

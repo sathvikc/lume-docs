@@ -14,4 +14,6 @@ Start with the [quick start](../../content/guide/install.md) and [configuration 
 - [Search and current status details](search.md)
 - [Example publishing details](examples.md)
 
+- [Optional request-time server](serve.md)
+
 For decisions, measurements and adoption evidence, see [design/](../design/ADOPTERS.md). These are not onboarding guides.

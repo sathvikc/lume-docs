@@ -11,7 +11,8 @@ const [work,packageDir,playwright,chrome,axe]=process.argv.slice(2).map(p=>path.
 const cases=JSON.parse(await readFile(path.join(work,'cases.json'),'utf8'));
 const {chromium}=await import(pathToFileURL(playwright));
 const browser=await chromium.launch({executablePath:chrome,headless:true,chromiumSandbox:true});
-const serverFile=fileURLToPath(new URL('./server.mjs',import.meta.url));
+const production=process.env.LUME_DOCS_BENCH_PRODUCTION==='1';
+const serverFile=fileURLToPath(new URL(production?'../node-serve/server.mjs':'./server.mjs',import.meta.url));
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const empty=Buffer.alloc(0);
 const children=new Set();
@@ -39,7 +40,11 @@ const inventory=async(root,rel='')=>{
 };
 const route=(base,name)=>base+(name==='index.html'?'':name.endsWith('/index.html')?name.slice(0,-10):name);
 const compareBody=(a,b,expected)=>{
- assert.equal(a.status,b.status);assert.equal(a.headers['content-type'],b.headers['content-type']);
+ assert.equal(a.status,b.status);
+ // Production follows the existing preview MIME mapping for plain text
+ // downloads. The older research static server added an explicit charset.
+ const plainText=production&&a.headers['content-type']==='text/plain; charset=utf-8'&&b.headers['content-type']==='text/plain';
+ if(!plainText)assert.equal(a.headers['content-type'],b.headers['content-type']);
  assert.equal(a.headers['content-length'],b.headers['content-length']);assert.equal(a.headers['content-encoding'],b.headers['content-encoding']);
  assert.equal(a.headers['cache-control'],'no-store');assert.equal(b.headers['cache-control'],'private, no-store');
  assert.equal(a.headers['x-content-type-options'],'nosniff');assert.equal(b.headers['x-content-type-options'],'nosniff');
@@ -51,13 +56,15 @@ async function parity(c,a,b,rows){
  for(const file of rows.filter(f=>!f.name.split('/').some(s=>s.startsWith('.')))){
   const url=route(c.base,file.name),x=await get(a,url),y=await get(b,url);
   compareBody(x,y,file.sha);assert.equal(x.status,file.name==='404.html'?404:200);
-  results.push({file:file.name,bytes:x.body.length,sha:file.sha,status:x.status});
+  results.push({file:file.name,bytes:x.body.length,sha:file.sha,status:x.status,...(production&&x.headers['content-type']!==y.headers['content-type']?{staticType:x.headers['content-type'],serveType:y.headers['content-type']}: {})});
  }
  const reading=JSON.parse(await readFile(path.join(work,c.name,'ssg/dist-docs/manifest.json'),'utf8'));
  const selected=reading.slice(0,3).map(r=>c.base+r.route.slice(1)),bad=[];
  for(const url of [...selected,c.base+'definitely-missing/']){
-  const g=await get(a,url,{encoding:'gzip'}),h=await get(b,url,{encoding:'gzip'});compareBody(g,h);
-  const x=await get(a,url,{method:'HEAD',encoding:'gzip'}),y=await get(b,url,{method:'HEAD',encoding:'gzip'});compareBody(x,y);assert.deepEqual(x.body,empty);assert.equal(x.headers['content-length'],g.headers['content-length']);
+  const encoding=production?'identity':'gzip';
+  const g=await get(a,url,{encoding}),h=await get(b,url,{encoding});compareBody(g,h);
+  if(production){const accepted=await get(b,url,{encoding:'gzip'});assert.equal(accepted.headers['content-encoding'],undefined);assert.deepEqual(h.body,accepted.body);}
+  const x=await get(a,url,{method:'HEAD',encoding}),y=await get(b,url,{method:'HEAD',encoding});compareBody(x,y);assert.deepEqual(x.body,empty);assert.equal(x.headers['content-length'],g.headers['content-length']);
  }
  for(const item of [
     {path:c.base+'../lume.config.mjs'},{path:c.base+'%2e%2e/lume.config.mjs'},
@@ -66,14 +73,15 @@ async function parity(c,a,b,rows){
     {path:c.base,method:'POST'},{path:c.base,headers:{Host:'untrusted.invalid'}},
     {path:'/outside-base-invalid-path/'}
  ]){
-   const x=await get(a,item.path,item),y=await get(b,item.path,item);compareBody(x,y);
-   assert.equal(y.status,404);assert.ok(!y.body.toString().includes('lume.config.mjs')&&!y.body.toString().includes('untrusted.invalid'));
+   const x=await get(a,item.path,item),y=await get(b,item.path,item);
+   if(!production)compareBody(x,y);
+   if(production&&item.method==='POST'){assert.equal(y.status,405);assert.equal(y.headers.allow,'GET, HEAD');}else assert.equal(y.status,404);assert.ok(!y.body.toString().includes('lume.config.mjs')&&!y.body.toString().includes('untrusted.invalid'));
    bad.push({path:item.path,status:y.status,sha:sha(y.body)});
  }
  const q=selected[0]+'?q=%3Cscript%3Esecret%3C%2Fscript%3E';
  const x=await get(a,selected[0]),y=await get(b,q,{headers:{Cookie:'session=private-marker',Authorization:'Bearer private-marker','X-Forwarded-Host':'untrusted.invalid'}});
  compareBody(x,y);assert.ok(!y.body.toString().includes('private-marker')&&!y.body.toString().includes('untrusted.invalid'));
- return {files:results,reading:reading.length,bad,headGzipCases:selected.length+1,queryCookieHostIndependent:true};
+ return {files:results,reading:reading.length,bad,...(production?{headIdentityCases:selected.length+1,gzipIdentityFallback:selected.length+1}:{headGzipCases:selected.length+1}),queryCookieHostIndependent:true};
 }
 async function browserProbe(c,a,b,rows){
  const paths=c.mode==='historical'?['docs/','docs/api/core/state/','docs/2.6/api/core/state/','docs/next/']:c.mode==='locales'?['ja/','ar/']:['','examples/counter/'];
@@ -128,21 +136,23 @@ try{
   // Exact full output comparison, including non-public markers. Independent
   // source folder contains no prebuilt HTML; the instrumented snapshot uses
   // the exact production layout function for every reading page.
+  if(!production){
   const {researchSnapshot}=await import(pathToFileURL(path.join(packageDir,'src/research-snapshot.mjs')));
   const cfg=(await import(pathToFileURL(path.join(dynamicRoot,'lume.config.mjs')))).default;
   const snapshot=await researchSnapshot(cfg,dynamicRoot);
   assert.equal(rows.length,snapshot.reading.size+snapshot.shared.size);
   for(const r of rows){const body=snapshot.reading.has(r.name)?snapshot.reading.get(r.name)():snapshot.shared.get(r.name);assert.ok(body,r.name);assert.equal(sha(body),r.sha,r.name);}
+  }
   await assert.rejects(stat(path.join(dynamicRoot,'dist-docs')),{code:'ENOENT'});
   const a=await open(c,'ssg'),b=await open(c,'ssr');
   try{
     const proof=await parity(c,a,b,rows);
     const before=await metrics(b);
     const browserResult=await browserProbe(c,a,b,rows);
-    const after=await metrics(b);assert.ok(after.rendered>before.rendered);
+    const after=await metrics(b);if(!production)assert.ok(after.rendered>before.rendered);
     aggregates.push({case:c,fullFiles:rows.length,reading:proof.reading,staticBytes:rows.reduce((s,r)=>s+r.bytes,0),sourceBytes:source.reduce((s,r)=>s+r.bytes,0),staticStartup:a.ready,ssrStartup:b.ready,proof,browser:browserResult,afterMetrics:{ssg:await metrics(a),ssr:after}});
     console.error(c.name,'PASS',rows.length);
   }finally{await stop(a);await stop(b);}
  }
 }finally{await browser.close();for(const c of children)c.kill();}
-console.log(JSON.stringify({node:process.version,browser:browser.version(),cases:aggregates},null,2));
+console.log(JSON.stringify({node:process.version,browser:browser.version(),...(production?{mode:'installed serve'}:{}),cases:aggregates},null,2));

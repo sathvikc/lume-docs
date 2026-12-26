@@ -1,6 +1,6 @@
 # Lume Docs
 
-A static documentation site generator for Markdown. Write ordinary `.md` files, build HTML and CSS, and host the result wherever you serve static files. No frontend framework or browser JavaScript is needed to read it. The generator uses [Lume SSR](https://github.com/sathvikc/lume-ssr) at build time and [Lume.js](https://github.com/sathvikc/lume-js) for optional interactive features.
+A static documentation site generator for Markdown. Write ordinary `.md` files, build HTML and CSS, and host the result wherever you serve static files. No frontend framework or browser JavaScript is needed to read it. The generator uses [Lume SSR](https://github.com/sathvikc/lume-ssr) to render pages and [Lume.js](https://github.com/sathvikc/lume-js) for optional interactive features.
 
 ## Example
 
@@ -24,6 +24,8 @@ npx lume-docs preview
 ```
 
 Open the printed URL (normally `http://127.0.0.1:4173/`). Your page has navigation, a heading outline and a light/dark theme. The static site is in `dist-docs/`.
+
+Alternatively, `npx lume-docs serve` renders pages on request locally without writing the static site. It loads and validates your sources once at startup. Static build remains the normal publishing path.
 
 ## Install
 

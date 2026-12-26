@@ -19,6 +19,18 @@ To use a different port:
 npx lume-docs preview 4180 --watch
 ```
 
+## Serve pages on request (optional)
+
+```sh
+npx lume-docs serve
+```
+
+This local Node server validates and loads your project once, then renders reading pages when requested. It does not build or write `dist-docs/`. The HTML and optional search and copy controls are the same as in a static build. Restart the server after changing sources or config; use watched preview for editing.
+
+The server binds to loopback only. It is useful for trying request-time rendering, not a public production host, live data or authentication service. Use `build` for ordinary publishing; static files avoid the server's startup, memory and per-request work.
+
+Use `npx lume-docs serve 4180` for another local port, or port 0 to choose a free one.
+
 ## Build before publishing
 
 ```sh

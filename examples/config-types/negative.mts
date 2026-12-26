@@ -1,4 +1,4 @@
-import {defineConfig, defaultMessages, check} from 'lume-docs';
+import {defineConfig, defaultMessages, check, serve} from 'lume-docs';
 import type {Config} from 'lume-docs';
 
 // @ts-expect-error misspelled top-level key
@@ -71,3 +71,8 @@ defineConfig({collections:[{label:'New',source:'new',entry:'/new/'}],versionTopi
 defineConfig({allLinks:true});
 // @ts-expect-error invalid check option value
 check({},undefined,{allLinks:'yes'});
+
+// @ts-expect-error serve intentionally has no public host option
+serve({},undefined,{host:'0.0.0.0'});
+// @ts-expect-error numeric port only
+serve({},undefined,{port:'4173'});

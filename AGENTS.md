@@ -4,7 +4,7 @@ Instructions for every human and coding agent changing this repository. Edit onl
 
 ## What this is
 
-Lume Docs turns ordinary Markdown into portable static HTML, CSS and assets. Readers don't need a frontend framework or JavaScript. Optional search, versioning, themes and reviewed demos are explicit choices, not mandatory setup.
+Lume Docs turns ordinary Markdown into portable static HTML, CSS and assets. Optional local `serve` renders the same validated documentation on request. Readers don't need a frontend framework or JavaScript. Optional search, versioning, themes and reviewed demos are explicit choices, not mandatory setup.
 
 Before designing a change, read:
 
@@ -21,6 +21,7 @@ npm run check                # validate current content without writing output
 npm run build                # build the self-hosted site
 npm run preview              # open the URL printed in the terminal
 npm run preview -- --watch   # watch Markdown and configured assets
+npm run serve                # optional local request-time mode
 npm pack --ignore-scripts    # test the actual installed package separately
 ```
 
@@ -29,7 +30,7 @@ Test the self-site at both `/` and `/lume-docs/` (set `LUME_DOCS_BASE` for check
 ## Hard constraints
 
 - Ordinary Markdown and standard static files first. No mandatory frontend framework, hosted service or browser hydration.
-- Dogfood Lume SSR at build time using its documented render and escaping APIs. Keep the minimal upstream dependency closure and license byte-identical to the pinned artifact; record its version, commit and hashes in `vendor/ssr/provenance.json`. Do not patch or fork vendored modules. Revisit the pin when an authorized release is available; do not substitute the unrelated registry version.
+- Dogfood Lume SSR at build and request time using its documented render and escaping APIs. Keep the minimal upstream dependency closure and license byte-identical to the pinned artifact; record its version, commit and hashes in `vendor/ssr/provenance.json`. Do not patch or fork vendored modules. Revisit the pin when an authorized release is available; do not substitute the unrelated registry version. Static build and optional serve share the prepared graph, reading layout and shared file emitter; never read source or run author callbacks on request. Serve is loopback-only and does not promise authentication, dynamic sources or production hosting.
 - Use Lume.js for authored browser UI state, bindings, interactions and lists; keep native HTML/CSS for script-free behavior. Direct browser APIs are appropriate for clipboard, history, URL navigation, focus and development polling, not a second reactive UI engine. Keep the reproducible used-export bundle from exact pinned upstream source and its unchanged license; update provenance and the maintainer-only recipe together; record real upstream limitations rather than patching the vendor.
 - Keep unsafe input out of generated output. Sanitize Markdown, check local links and paths, reject unsupported documents, and never execute arbitrary Markdown. Config, CSS and reviewed local demos are trusted author code.
 - Preserve public routes, heading bookmarks, version boundaries and original code examples. Do not silently fix historical source or benchmark inputs.

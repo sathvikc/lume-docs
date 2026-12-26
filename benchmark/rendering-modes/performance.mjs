@@ -9,7 +9,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const [work,packageDir]=process.argv.slice(2).map(p=>path.resolve(p));
 const cases=JSON.parse(await readFile(path.join(work,'cases.json'),'utf8')).filter(x=>x.mode==='historical');
-const serverFile=fileURLToPath(new URL('./server.mjs',import.meta.url));
+const production=process.env.LUME_DOCS_BENCH_PRODUCTION==='1';
+const serverFile=fileURLToPath(new URL(production?'../node-serve/server.mjs':'./server.mjs',import.meta.url));
 const children=new Set();
 async function size(root){
  let files=0,bytes=0;
@@ -57,5 +58,5 @@ try{
   results.push({case:c.name,base:c.base,urls,builds,source,output,rows});console.error(c.name,'timing complete');
  }
 }finally{for(const c of children)c.kill();}
-const runtime=await size(path.dirname(packageDir)),instrumentBytes=(await stat(path.join(packageDir,'src/research-snapshot.mjs'))).size;
-console.log(JSON.stringify({node:process.version,results,runtimeFiles:runtime.files,runtimeBytes:runtime.bytes,instrumentBytes},null,2));
+const runtime=await size(path.dirname(packageDir)),instrumentBytes=production?0:(await stat(path.join(packageDir,'src/research-snapshot.mjs'))).size;
+console.log(JSON.stringify({node:process.version,...(production?{mode:'installed serve'}:{}),results,runtimeFiles:runtime.files,runtimeBytes:runtime.bytes,instrumentBytes},null,2));

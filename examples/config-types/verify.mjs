@@ -21,11 +21,12 @@ for(const name of ['typescript','typescript54']){
         for(const [fragment,expected] of [
             ["defineConfig({|})",['title','search','theme','collections','headingAliases','inlineSemantics','versionTopics']],
             ["check({},undefined,{|})",['allLinks']],
+            ["serve({},undefined,{|})",['port']],
             ["defineConfig({theme:{|}})",['brand','logo','pageLinks','links','sourceLink']],
             ["defineConfig({messages:{|}})",keys],
             ["defineConfig({theme:{pageLinks(page){page.|; return []}}})",['file','route','title','collection']]
         ]){
-            const source="import { defineConfig, check } from 'lume-docs';\n"+fragment,
+            const source="import { defineConfig, check, serve } from 'lume-docs';\n"+fragment,
                 position=source.indexOf('|'),value=source.replace('|','');
             writeFileSync(file,value);
             const host={

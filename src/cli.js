@@ -3,7 +3,7 @@ import { readFile,writeFile,mkdir,lstat,realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { build,check,normalizeConfig } from './index.js';
+import { build,check,normalizeConfig,serve } from './index.js';
 import { ownedOutput } from './output.js';
 import { inspectSource, printInspection } from './inspect.js';
 import { watchPreview } from './watch-preview.js';
@@ -11,7 +11,7 @@ import { refreshPage,revisionHeader } from './preview-refresh.js';
 import { previewRevision,readWatched } from './preview-files.js';
 const cwd=process.cwd();
 const command=process.argv[2];
-const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch]';
+const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]';
 async function config(){try{await lstat(path.join(cwd,'lume.config.mjs'));}catch(e){if(e.code==='ENOENT')return {};throw e;}return (await import(pathToFileURL(path.join(cwd,'lume.config.mjs')))).default;}
 async function init(){
     const entries=[['lume.config.mjs',"/** @type {import('lume-docs').Config} */\nconst config = { title: 'My project', source: 'docs', base: '/' };\nexport default config;\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
@@ -82,6 +82,13 @@ try{
         if(sources.length>1||sources.some(arg=>arg.startsWith('-'))||args.filter(arg=>arg==='--json').length>1)throw Error(help);
         const report=await inspectSource(sources[0],cwd);
         console.log(args.includes('--json')?JSON.stringify(report,null,2):printInspection(report));
+    }
+    else if(command==='serve'){
+        const args=process.argv.slice(3);
+        if(args.length>1||args.some(arg=>!/^\d{1,5}$/.test(arg)))throw Error(help);
+        const result=await serve(await config(),cwd,{port:Number(args[0]??4173)});
+        console.log('Serve: '+result.url);
+        for(const link of result.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');
     }
     else if(command==='preview'){
         const args=process.argv.slice(3),watch=args.includes('--watch'),ports=args.filter(arg=>arg!=='--watch');

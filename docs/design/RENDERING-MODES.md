@@ -1,5 +1,7 @@
 # Rendering choices: one documentation model
 
+**0.40.0 update:** the first optional [loopback request-time server](../reference/serve.md) implements the proven shared graph and renderer. Static build remains the default; the proposed per-route config, CSR, cache/revalidation and production adapters below are still research, not supported options.
+
 **Recommendation (research, December 26, 2026):** keep static HTML as the default. Add an optional request-time Node adapter only after the same content graph, layout and emitted assets can be shared by both paths. Do not make ordinary documentation depend on JavaScript or add separate SSG, SSR, CSR and hybrid implementations. The small [request-time feasibility proof](../../benchmark/rendering-modes/README.md) uses the actual 0.39.2 generator and Lume SSR renderer; no new production configuration or server is included.
 
 ## What the choices mean

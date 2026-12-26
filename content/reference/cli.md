@@ -1,6 +1,6 @@
 ---
 title: CLI commands
-description: Commands for initializing, validating, building, and previewing a site.
+description: Commands for initializing, validating, building, previewing, and locally serving a site.
 ---
 
 Run commands in the project directory containing your documentation configuration.
@@ -14,6 +14,7 @@ Run commands in the project directory containing your documentation configuratio
 | `npx lume-docs build` | Builds and replaces generator-owned output. |
 | `npx lume-docs inspect [source] [--json]` | Reports migration hints without running config or writing files. |
 | `npx lume-docs preview [port] [--watch]` | Serves the last build, or builds, watches and refreshes open reading pages on loopback. |
+| `npx lume-docs serve [port]` | Validates one snapshot and renders reading pages on request over loopback. No static output is written. |
 
 ## Inspect an existing directory
 
@@ -46,3 +47,14 @@ npx lume-docs preview 4180
 The server uses loopback only and refuses to serve unowned output. Stop it with Ctrl-C. Watch mode builds first, then rebuilds on changes. It neither publishes a site nor replaces browser state automatically; refresh after each successful rebuild.
 
 The output directory has an ownership marker. Build validates and stages the new site before replacing output previously created by Lume Docs. It refuses an unrelated pre-existing output directory. A project-level build lock prevents concurrent replacements. See [troubleshooting](../faq.md) for recovery.
+
+
+## Request-time serving
+
+```sh
+npx lume-docs serve 4180
+```
+
+No prior build is needed. The server reads source and assets only while preparing the project. It uses the configured base and entry; the printed URL points to the entry. The default port is 4173, and 0 selects a free local port. Stop with Ctrl-C. Restart after source or configuration changes; there is no watch option here.
+
+It serves known public routes and generated assets only. Valid missing routes return HTTP 404; malformed paths are rejected. Only GET and HEAD are supported. Responses are not cached by this adapter. It is local-only and does not provide public hosting, authentication, compression, live sources or revalidation. See [preview and publish](../guide/preview.md#serve-pages-on-request-optional).

@@ -208,9 +208,22 @@ export interface NormalizedConfig {
     })[];
 }
 
-/** Returns its argument unchanged; validation is done by check/build. */
+/** Returns its argument unchanged; validation is done by check/build/serve. */
 export function defineConfig(config: Config): Config;
 export function check(config?: Config, cwd?: string, options?: CheckOptions): Promise<CheckResult>;
 export function build(config?: Config, cwd?: string): Promise<BuildResult>;
 /** Resolves paths and options for integrations; no content or link validation. */
 export function normalizeConfig(config?: Config, cwd?: string): Promise<NormalizedConfig>;
+
+export interface ServeOptions {
+    /** Loopback port, default 4173. Use zero to choose a free port. */
+    port?: number | undefined;
+}
+export interface ServeResult extends CheckResult {
+    /** Local URL including the configured base and entry. */
+    url: string;
+    /** Stop listening and release the generation. Safe to call again. */
+    close(): Promise<void>;
+}
+/** Validate one source generation and render known pages on request over loopback. */
+export function serve(config?: Config, cwd?: string, options?: ServeOptions): Promise<ServeResult>;

@@ -1,0 +1,26 @@
+[
+  {
+    "case": "root-historical",
+    "files": 474,
+    "hash": "fbf63430debe1eafcb56d713844a8f218fdf908f4293ab4240824be028862a92",
+    "exact": true
+  },
+  {
+    "case": "sub-historical",
+    "files": 474,
+    "hash": "baee1a1e5e5f2cfdf46d4c101eced20155cea8420e3585c7b6578ce2b003fb47",
+    "exact": true
+  },
+  {
+    "case": "root-locales",
+    "files": 19,
+    "hash": "9e6f2b8ce82b865f635e152396cacf8f53c1e2e02dd4e2c583eb5cfd08b610c4",
+    "exact": true
+  },
+  {
+    "case": "sub-locales",
+    "files": 19,
+    "hash": "2841b997218078b97fc1d96f9aee6849415e1d790b012061b6a19d04e7fe8b16",
+    "exact": true
+  }
+]

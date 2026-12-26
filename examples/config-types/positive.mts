@@ -1,5 +1,5 @@
-import {build, check, defineConfig, defaultMessages, normalizeConfig} from 'lume-docs';
-import type {Config, CollectionConfig, ThemeLink, PageContext, CheckResult, CheckOptions, BuildResult, NormalizedConfig, MessageKey} from 'lume-docs';
+import {build, check, defineConfig, defaultMessages, normalizeConfig, serve} from 'lume-docs';
+import type {Config, CollectionConfig, ThemeLink, PageContext, CheckResult, CheckOptions, BuildResult, NormalizedConfig, MessageKey, ServeResult} from 'lume-docs';
 
 const demo = {title:'Example',markup:'<p>Example</p>',stylesheet:'p{color:green}',script:'document.title="Example"'};
 const common = {
@@ -74,3 +74,6 @@ void topics;
 const checkOptions: CheckOptions = {allLinks:true};
 const grouped: Promise<CheckResult> = check(single,undefined,checkOptions);
 void grouped;
+
+const serving: Promise<ServeResult> = serve(single, undefined, {port:0});
+void serving.then(site=>site.close());

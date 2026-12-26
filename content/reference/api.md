@@ -1,13 +1,13 @@
 ---
 title: JavaScript API
-description: Use the static generator directly from a Node.js build script.
+description: Use the generator from Node.js to build or serve documentation.
 ---
 
 Most projects can use the CLI. When you need to integrate site generation into an existing build script, use the package's ESM exports.
 
 ## defineConfig(config)
 
-Returns the supplied config unchanged. In a TypeScript-aware editor, it completes the supported options and checks their types. Runtime validation still happens in check or build.
+Returns the supplied config unchanged. In a TypeScript-aware editor, it completes the supported options and checks their types. Runtime validation happens in check, build or serve.
 
 ```js
 import { defineConfig } from 'lume-docs';
@@ -63,6 +63,23 @@ console.log('Built', pages, 'pages in', outDir);
 The functions default to an empty config and the current working directory. Pass a project directory explicitly if the build script is located elsewhere. They reject on invalid inputs or failed filesystem operations, so let failures stop CI rather than hiding them.
 
 The exported async `normalizeConfig(config, cwd)` resolves and validates paths and configuration for integrations; its normalized internal shape is not a plugin or content adapter contract. Use `build` or `check` with the public config options for normal applications.
+
+## serve(config, cwd, options)
+
+Starts the optional local request-time server after validating the project and loading one source snapshot.
+
+```js
+import { serve } from 'lume-docs';
+
+const site = await serve({ title: 'My package' }, process.cwd(), { port: 4180 });
+console.log(site.url);
+// When done:
+await site.close();
+```
+
+The result includes the local entry URL, page and asset counts, any used unavailable-link exceptions, and an idempotent async `close()` method. The optional port defaults to 4173; 0 chooses a free port. Explicit close ends remaining connections and releases the retained generation.
+
+No output directory is created, read for serving, or replaced. Ordinary page layout runs on demand; source parsing, link checks, theme callbacks, assets and search preparation occur before listening. Restart to see source changes. This is loopback only, not a production server integration or private-content service.
 
 ## defaultMessages
 

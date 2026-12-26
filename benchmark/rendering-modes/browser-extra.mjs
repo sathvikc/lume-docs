@@ -9,7 +9,8 @@ const [work,packageDir,playwright,chrome,axe]=process.argv.slice(2).map(p=>path.
 const cases=JSON.parse(await readFile(path.join(work,'cases.json'),'utf8'));
 const {chromium}=await import(pathToFileURL(playwright));
 const browser=await chromium.launch({executablePath:chrome,headless:true,chromiumSandbox:true});
-const serverFile=fileURLToPath(new URL('./server.mjs',import.meta.url)),children=new Set(),results=[];
+const production=process.env.LUME_DOCS_BENCH_PRODUCTION==='1';
+const serverFile=fileURLToPath(new URL(production?'../node-serve/server.mjs':'./server.mjs',import.meta.url)),children=new Set(),results=[];
 async function start(c,kind){
  const child=fork(serverFile,[kind,path.join(work,c.name,kind),packageDir,c.base],{stdio:['ignore','ignore','pipe','ipc']});children.add(child);
  let error='';child.stderr.on('data',b=>error+=b);
@@ -92,4 +93,4 @@ try{
  }
  for(const c of cases){const [a,b]=results.filter(r=>r.case===c.name);assert.deepEqual(a.checks,b.checks);assert.deepEqual(a.scans.map(({nav,...x})=>x),b.scans.map(({nav,...x})=>x));}
 }finally{await browser.close();for(const child of children)child.kill();}
-console.log(JSON.stringify({browser:browser.version(),results},null,2));
+console.log(JSON.stringify({browser:browser.version(),...(production?{mode:'installed serve'}:{}),results},null,2));

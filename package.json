@@ -1,6 +1,6 @@
 {
   "name": "lume-docs",
-  "version": "0.39.2",
+  "version": "0.40.0",
   "type": "module",
   "description": "Build a static documentation site from Markdown.",
   "engines": {
@@ -30,7 +30,8 @@
     "test": "node --test",
     "build": "node src/cli.js build",
     "check": "node src/cli.js check",
-    "preview": "node src/cli.js preview"
+    "preview": "node src/cli.js preview",
+    "serve": "node src/cli.js serve"
   },
   "dependencies": {
     "rehype-sanitize": "6.0.0",
