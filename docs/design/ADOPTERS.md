@@ -719,3 +719,17 @@ passed. The ordinary real SSR site and versioned browser controls passed
 again with byte-identical production files at both bases. The 406-page
 historical Lume.js fixture retained all 459 output hashes per base against
 the intermediate 0.34.0 package. The development version remains 0.34.0; no publication or dependency change.
+
+## 0.35.0 — optional static syntax colors
+
+The installed package with the optional Shiki 4.8.2 token recipe colored
+49/49 actual code blocks on the pinned Lume SSR 0.6.0 documentation site
+(4a1ba45), with all block text unchanged. At both root and /lume-ssr/,
+15 pages passed 320px no-JavaScript reading, keyboard pre focus and
+computed light/dark contrast (minimum 7.05:1 in the fixed dark panel).
+The default 31 output files remained byte-identical to 0.34.0. The
+actual 403-source /406-rendered-page Lume.js v2.8 fixture retained all
+459 file hashes at both bases with highlighting disabled. No new runtime
+dependency or browser script is required. Both actual browser copy-button
+activations delivered exact code to the controlled clipboard mock. All 99
+core tests and strict TypeScript 5.9.3 consumer type checks passed. See [the reproducible probe](../../benchmark/highlight/README.md).

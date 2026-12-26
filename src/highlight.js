@@ -23,12 +23,13 @@ export async function prepareHighlighting({c,pages}){
                 let offset=0,colored=false;
                 const children=[];
                 for(const token of tokens){
-                    if(!token||typeof token.text!=='string'||!token.text||!text.startsWith(token.text,offset)||
-                        (token.className!==undefined&&(typeof token.className!=='string'||!/^lume-syntax-[a-z0-9-]{1,64}$/.test(token.className))))
+                    const value=token?.text,className=token?.className;
+                    if(typeof value!=='string'||!value||!text.startsWith(value,offset)||
+                        (className!==undefined&&(typeof className!=='string'||!/^lume-syntax-[a-z0-9-]{1,64}$/.test(className))))
                         throw Error('Invalid token text or className');
-                    offset+=token.text.length;
-                    const node={type:'text',value:token.text};
-                    if(token.className){colored=true;children.push({type:'element',tagName:'span',properties:{className:[token.className]},children:[node]});}
+                    offset+=value.length;
+                    const node={type:'text',value};
+                    if(className){colored=true;children.push({type:'element',tagName:'span',properties:{className:[className]},children:[node]});}
                     else children.push(node);
                 }
                 if(offset!==text.length)throw Error('Tokens must preserve the exact code text');

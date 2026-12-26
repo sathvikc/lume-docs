@@ -769,3 +769,19 @@ retention, instantaneous HMR or cross-machine access. Generated files and
 ordinary preview output remain unchanged for equivalent sources/config.
 See the [watch experiment](../../benchmark/watch-refresh/README.md) for
 the pinned installed-browser proof.
+
+## 0.35.0: optional static code tokens
+
+[Starlight](https://starlight.astro.build/guides/authoring-content/) and
+[VitePress](https://vitepress.dev/guide/markdown) make syntax colors familiar
+to technical writers; the latter uses [Shiki](https://shiki.style/guide/install).
+Keep the plain default. A trusted theme callback can return nonempty,
+exactly reconstructing text tokens or undefined for a language block.
+Only a fixed prefix class and inert text/span nodes cross into the rendered
+tree, after search preparation. Reject malformed tokens before replacing
+output. No raw HTML, inline style, additional runtime script, parser,
+mandatory dependency, or change to unconfigured output. Explicit false
+disables an inherited collection callback. The optional author-owned Shiki
+4.8.2 recipe uses a fixed high-contrast code panel with safe fallback for
+unknown colors/languages, large blocks and text normalization; it is not
+a native engine, grammar support guarantee or line-number widget.

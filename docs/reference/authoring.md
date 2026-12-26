@@ -79,7 +79,7 @@ snippets: {
 ```
 ~~~~
 
-Use an empty code fence with a language and exactly one `snippet=name` metadata token. If this option is not set, ordinary Markdown rendering is unchanged. If enabled, a missing name, invalid metadata or nonempty fence is an error. Code is inserted as literal code text, never parsed as Markdown, executed, imported, syntax-highlighted by a new engine or added to the body search index.
+Use an empty code fence with a language and exactly one `snippet=name` metadata token. If this option is not set, ordinary Markdown rendering is unchanged. If enabled, a missing name, invalid metadata or nonempty fence is an error. Code is inserted as literal code text, never parsed as Markdown, executed, imported or added to the body search index. The optional theme.highlightCode hook can color the resulting block without altering its text.
 
 For a region, use matching, standalone marker lines: `// #region setup` and `// #endregion setup` (JS-style); `#region setup` and `#endregion setup` (hash-style, with optional space after the hash); or `<!-- #region setup -->` and `<!-- #endregion setup -->` (HTML-style). The end name is optional; if present it must match. Region markers must have unique names, be closed and not nested. The selected region must contain nonblank text. The two marker lines are excluded from a region; whole-file examples keep them. An initial UTF-8 BOM is removed, line breaks are normalized to LF, indentation is preserved, and the usual code block has a final newline.
 
