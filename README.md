@@ -1,6 +1,6 @@
 # Lume Docs
 
-A static documentation site generator for Markdown. Write ordinary `.md` files, build HTML and CSS, and host the result wherever you serve static files. No frontend framework or browser JavaScript is needed to read it. The generator uses [Lume SSR](https://github.com/sathvikc/lume-ssr) at build time.
+A static documentation site generator for Markdown. Write ordinary `.md` files, build HTML and CSS, and host the result wherever you serve static files. No frontend framework or browser JavaScript is needed to read it. The generator uses [Lume SSR](https://github.com/sathvikc/lume-ssr) at build time and [Lume.js](https://github.com/sathvikc/lume-js) for optional interactive features.
 
 ## Example
 

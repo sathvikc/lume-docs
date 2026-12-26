@@ -5,25 +5,23 @@ description: A real local interactive example with a source download and clear b
 
 This page contains a small counter that is enabled by trusted site configuration. Use **Add one** to increment its number and **Reset** to return to zero. The surrounding documentation needs no JavaScript.
 
-[Download the exact demo source](/_downloads/site/counter.mjs/source.txt).
+[Download the demo source](/_downloads/site/counter.mjs/source.txt), [Lume.js 2.8.0 runtime](/_downloads/vendor/lume-js/lume.global.js/source.txt) and [license](/_downloads/vendor/lume-js/LICENSE/source.txt).
 
 ## Configure one demo page
 
-Add a `trustedDemo` object to an existing navigation page (not the root). For example:
+Use the downloaded module in your configuration. Save it as `site/counter.mjs` and the exact Lume.js runtime and license in `vendor/lume-js/`. The module combines the reviewed script and pinned runtime; no browser network request is needed.
 
 ```js
-{
-  file: 'counter.md',
-  trustedDemo: {
-    title: 'Counter',
-    markup: '<button type="button" id="count">0</button>',
-    stylesheet: 'button { font: inherit; }',
-    script: 'let n = 0; const b = document.querySelector("#count"); b.onclick = () => { b.textContent = ++n; };'
-  }
-}
+import counter from './site/counter.mjs';
+
+export default {
+  navigation: [{ title: 'Examples', pages: [
+    { file: 'counter.md', trustedDemo: counter }
+  ] }]
+};
 ```
 
-All four strings are required; their combined JSON representation is limited to 1 MiB. This site imports its reviewed object from the module linked above. There is no extra build step, dependency or library inside the example.
+The example uses Lume.js state, a text binding and click handlers. Its `trustedDemo` object contains four required strings (title, markup, stylesheet and script), limited to 1 MiB combined. See the detailed reference for the general configuration contract.
 
 ## Boundaries
 

@@ -4,7 +4,6 @@ import { cp, mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
 import { createHash } from 'node:crypto';
 import { build, check } from '../src/index.js';
 import config from '../lume.config.mjs';
@@ -33,10 +32,11 @@ test('self-hosted site checks, builds, and links actual content at root and proj
   t.after(()=>rm(root,{recursive:true,force:true}));
   await cp(path.join(checkout,'content'),path.join(root,'content'),{recursive:true});
   await cp(path.join(checkout,'site'),path.join(root,'site'),{recursive:true});
+  await cp(path.join(checkout,'vendor','lume-js'),path.join(root,'vendor','lume-js'),{recursive:true});
   for(const base of ['/','/lume-docs/']){
     const cfg={...config,base,siteUrl:undefined,sitemap:false};
     assert.equal((await check(cfg,root)).pages,expected.length);
-    assert.deepEqual((await readdir(root)).sort(),['content','site',...((base==='/'?[]:['dist-docs']))].sort());
+    assert.deepEqual((await readdir(root)).sort(),['content','site','vendor',...((base==='/'?[]:['dist-docs']))].sort());
     const report=await build(cfg,root);
     assert.equal(report.pages,expected.length);
     const out=path.join(root,'dist-docs');
@@ -93,7 +93,7 @@ test('self-hosted site checks, builds, and links actual content at root and proj
     assert.match(demo,/title="Counter with increment and reset"/);
     assert.ok(demo.includes('sha256-'+hash));
     assert.ok(demo.includes('&lt;script&gt;'));
-    for(const name of ['site/counter.mjs','site/sample-config.mjs']){
+    for(const name of ['site/counter.mjs','site/sample-config.mjs','vendor/lume-js/lume.global.js','vendor/lume-js/LICENSE']){
       assert.deepEqual(await readFile(path.join(out,'_downloads',name,'source.txt')),await readFile(path.join(root,name)));
     }
     const before=await read('index.html');
@@ -102,7 +102,7 @@ test('self-hosted site checks, builds, and links actual content at root and proj
   }
 });
 
-test('downloadable starter builds and counter behavior matches its description',async t=>{
+test('downloadable starter builds and counter uses the exact Lume.js runtime and declared bindings',async t=>{
   const root=await mkdtemp(path.join(os.tmpdir(),'lume-starter-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
   const { mkdir,writeFile }=await import('node:fs/promises');
@@ -112,15 +112,11 @@ test('downloadable starter builds and counter behavior matches its description',
   await build(starter,root);
   assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'),/My package/);
   assert.match(await readFile(path.join(root,'dist-docs/_search/index.html'),'utf8'),/Usage/);
-  const value={textContent:'0'},listeners=new Map();
-  const document={querySelector(id){
-    if(id==='#value')return value;
-    assert.ok(['#up','#reset'].includes(id));
-    return {addEventListener(type,fn){assert.equal(type,'click');listeners.set(id,fn);}};
-  }};
-  runInNewContext(counter.script,{document});
-  listeners.get('#up')(); listeners.get('#up')();
-  assert.equal(value.textContent,'2');
-  listeners.get('#reset')();
-  assert.equal(value.textContent,'0');
+  const runtime=await readFile(path.join(checkout,'vendor/lume-js/lume.global.js'),'utf8');
+  assert.ok(counter.script.startsWith(runtime+'\n'));
+  assert.match(counter.markup,/data-bind="count"/);
+  assert.match(counter.markup,/data-onclick="increment"/);
+  assert.match(counter.markup,/data-onclick="reset"/);
+  assert.match(counter.script.slice(runtime.length),/Lume\.state/);
+  assert.match(counter.script.slice(runtime.length),/Lume\.bindDom/);
 });

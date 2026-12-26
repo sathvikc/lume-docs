@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/sathvikc/lume-js",
+  "version": "2.8.0",
+  "gitHead": "d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd",
+  "tarball": "https://registry.npmjs.org/lume-js/-/lume-js-2.8.0.tgz",
+  "integrity": "sha512-V3UXSbyAOIpNLm+zRBtAAHVml7rJsjAmVfApbXzJT96OSunmxoFbBnH+zbZpqufvabtUW7gvRdNlmtmCf/YFqA==",
+  "tarballSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429",
+  "sha256": {
+    "LICENSE": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+    "lume.global.js": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85"
+  }
+}

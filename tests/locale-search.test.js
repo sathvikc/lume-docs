@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import vm from 'node:vm';
+import {searchEntries,rankSearch,searchSegments} from '../src/search-client.js';
 import {build,check} from '../src/index.js';
 
 test('word fallback is opt-in, collection-local and reuses the body index',async t=>{
@@ -42,31 +42,25 @@ test('word fallback keeps literal hits, punctuation, scope, clear and old browse
     await mkdir(join(root,'docs'));await writeFile(join(root,'docs/index.md'),'# Reader\n');
     await build({lang:'ja',search:'body-words'},root);
     const script=await readFile(join(root,'dist-docs/_lume/search-body-words.js'),'utf8');
+    assert.match(script,/mountSearch\(true,true,false\)/);
     function model(intl){
-        const rows=[
-            ['Cargoでプロジェクトを作成する',[]],
-            ['所有権と関数',[]],
-            ['定数',['const キーワードで宣言する。']],
-            ['メモリ確保',[]],
-            ['関数',['メモリを確保する。']],
-            ['その他',['Cargoの話。','プロジェクトを作成する。']]
-        ].map(([heading,blocks],i)=>({i,hidden:false,textContent:heading,querySelector:()=>({textContent:'› '+heading}),getAttribute:()=>JSON.stringify(blocks)}));
-        const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}},clear={addEventListener(_,fn){this.click=fn;}},status={},controls={hidden:true};
-        const list={children:[...rows],getAttribute:()=> 'ja',append(...items){this.children=items;}};
-        vm.runInNewContext(script,{Intl:intl,document:{getElementById:id=>({'search-controls':controls,'search-query':input,'search-status':status,'search-results':list,'search-clear':clear})[id]}});
-        const query=q=>{input.value=q;input.filter();return list.children.filter(r=>!r.hidden).map(r=>r.i);};
-        return {query,clear,input,list};
+        const entries=searchEntries([
+            ['Cargoでプロジェクトを作成する',[]],['所有権と関数',[]],['定数',['const キーワードで宣言する。']],
+            ['メモリ確保',[]],['関数',['メモリを確保する。']],['その他',['Cargoの話。','プロジェクトを作成する。']]
+        ].map(([text,blocks])=>({text,label:text,blocks})),true);
+        const segment=searchSegments('ja',intl);
+        return q=>rankSearch(entries,q,true,segment).ordered.filter(r=>!r.hidden).map(r=>r.id);
     }
     const modern=model(Intl);
-    assert.deepEqual(modern.query('Cargoプロジェクト作成'),[0]);
-    assert.deepEqual(modern.query('所有権関数'),[1]);
-    assert.deepEqual(modern.query('constキーワード宣言'),[2]);
-    assert.deepEqual(modern.query('メモリ確保'),[3]); // don't broaden an existing literal hit
-    assert.deepEqual(modern.query('Cargo::@@@プロジェクト'),[]);
-    assert.deepEqual(modern.query('!!!'),[]);
-    assert.deepEqual(modern.query('Ｃａｒｇｏ'),[0,5]); // NFKC, same previous order
-    modern.clear.click();assert.deepEqual(modern.list.children.map(r=>r.i),[0,1,2,3,4,5]);assert.ok(modern.input.focused);
+    assert.deepEqual(modern('Cargoプロジェクト作成'),[0]);
+    assert.deepEqual(modern('所有権関数'),[1]);
+    assert.deepEqual(modern('constキーワード宣言'),[2]);
+    assert.deepEqual(modern('メモリ確保'),[3]); // don't broaden an existing literal hit
+    assert.deepEqual(modern('Cargo::@@@プロジェクト'),[]);
+    assert.deepEqual(modern('!!!'),[]);
+    assert.deepEqual(modern('Ｃａｒｇｏ'),[0,5]); // NFKC, same previous order
+    assert.deepEqual(modern(''),[0,1,2,3,4,5]);
     const legacy=model({});
-    assert.deepEqual(legacy.query('Cargoプロジェクト作成'),[]);
-    assert.deepEqual(legacy.query('メモリ確保'),[3]);
+    assert.deepEqual(legacy('Cargoプロジェクト作成'),[]);
+    assert.deepEqual(legacy('メモリ確保'),[3]);
 });

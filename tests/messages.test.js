@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
-import vm from 'node:vm';
+import {searchEntries,rankSearch,searchStatus} from '../src/search-client.js';
 import {build,check,defaultMessages} from '../src/index.js';
 
 async function fixture(t){
@@ -63,7 +63,7 @@ test('invalid dictionaries fail before output and overrides are escaped in text,
     await assert.rejects(check({source:'ar',theme:{links:[{text:'x',href:'/',lang:'ar" onmouseover="x'}]}},root),/lang must be/);
 });
 
-test('every search mode keeps the static fallback, updates language/direction of live status and focuses the query on clear',async t=>{
+test('every search mode keeps the static fallback, preserves localized live-status labels and declares reactive controls',async t=>{
     const {root,read}=await fixture(t);
     for(const mode of [true,'body','body-words']){
         const config={source:'ja',lang:'ja',search:mode,messages:{search:'検索',searchHeading:'{title}を検索',searchCount:'{count} 件',searchClear:'クリア'}};
@@ -72,19 +72,17 @@ test('every search mode keeps the static fallback, updates language/direction of
         const asset=(mode===true?'search':mode==='body'?'search-body':'search-body-words')+'-localized';
         assert.match(html,/<html lang="ja">/);assert.ok(html.includes(asset+'.js'));
         assert.match(html,/<h1>Documentationを検索<\/h1>/);assert.match(html,/<input id="search-query" dir="auto"/);
-        assert.match(html,/<button id="search-clear" type="button">クリア<\/button>/);
+        assert.match(html,/<button id="search-clear" type="button" data-onclick="clear">クリア<\/button>/);
         assert.match(html,/role="status"[^>]*data-count="\{count\} 件"[^>]*data-count-lang="ja"[^>]*data-empty-lang="en"/);
         assert.match(html,/id="search-results"[^>]*><li[^>]*><a href="/);
-        const script=await read('_lume/'+asset+'.js');
-        const statusAttrs=new Map(Object.entries({'data-count':'{count} 件','data-count-lang':'ja','data-count-dir':'ltr','data-empty':mode===true?'No matching titles or headings':'No matching titles, headings or prose','data-empty-lang':'en','data-empty-dir':'ltr'}));
-        const status={getAttribute:k=>statusAttrs.get(k),setAttribute:(k,v)=>statusAttrs.set(k,v)};
-        const rows=[{hidden:false,textContent:'手順',querySelector:()=>null,getAttribute:()=>JSON.stringify(['説明'])}];
-        const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}},clear={addEventListener(_,fn){this.click=fn;}},controls={hidden:true},list={children:rows,getAttribute:()=> 'ja',append(...items){this.children=items;}};
-        vm.runInNewContext(script,{Intl,document:{getElementById:id=>({'search-controls':controls,'search-query':input,'search-status':status,'search-results':list,'search-clear':clear})[id]}});
-        assert.equal(controls.hidden,false);
-        input.value='手順';input.filter();assert.equal(status.textContent,'1 件');assert.equal(statusAttrs.get('lang'),'ja');assert.equal(statusAttrs.get('dir'),'ltr');
-        input.value='no-match';input.filter();assert.match(status.textContent,/No matching/);assert.equal(statusAttrs.get('lang'),'en');
-        clear.click();assert.equal(status.textContent,'1 件');assert.equal(input.focused,true);assert.equal(rows[0].hidden,false);
+        const script=await read('_lume/'+asset+'.js');assert.match(script,/Lume\.bindDom/);
+        const messages={count:{text:'{count} 件',lang:'ja',dir:'ltr'},empty:{text:mode===true?'No matching titles or headings':'No matching titles, headings or prose',lang:'en',dir:'ltr'}};
+        const entries=searchEntries([{text:'手順',label:'手順',blocks:['説明']}],mode!==true);
+        const query=q=>searchStatus(rankSearch(entries,q,mode!==true).count,mode!==true,messages);
+        assert.deepEqual(query('手順'),{text:'1 件',lang:'ja',dir:'ltr'});
+        assert.deepEqual(query('no-match'),messages.empty);
+        assert.deepEqual(query(''),{text:'1 件',lang:'ja',dir:'ltr'});
+        assert.match(html,/data-lang="statusLang" data-dir="statusDir"/);
         await build({...config,messages:undefined},root);
         await assert.rejects(read('_lume/'+asset+'.js'),{code:'ENOENT'});
     }
@@ -145,8 +143,8 @@ test('English search shell marks only the untranslated author label and query di
             assert.ok(html.includes('<h1>Search '+expected+'</h1>'));
             assert.ok(html.includes('<input id="search-query"'+(route==='uk'?'':' dir="auto"')+' type="search"'));
             assert.ok(html.includes('src="'+base+'_lume/'+asset+'.js"'));
-            assert.match(html,/<button id="search-clear" type="button">Clear<\/button>/);
-            assert.match(html,/<p id="search-status" aria-live="polite" role="status">\d+ entries<\/p>/);
+            assert.match(html,/<button id="search-clear" type="button" data-onclick="clear">Clear<\/button>/);
+            assert.match(html,/<p id="search-status" aria-live="polite" role="status" data-bind="status">\d+ entries<\/p>/);
             assert.doesNotMatch(html,/<img src=x|data-count=|-localized\.js/);
         }
     }

@@ -1,5 +1,6 @@
 // Local title/heading lookup. The static list is the index and fallback.
 import { searchNavigation } from './search-navigation.js';
+import {normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,mountSearch} from './search-client.js';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { languageAttributes, localizedDocument } from './language.js';
 import {defaultMessages,messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
@@ -49,21 +50,11 @@ export function renderSearch(c,pages){
     return searchShell(c,list,rows.length,body,words);
 }
 
-// The localized variant
-// changes only their single status assignment, consuming escaped data attributes
-// rather than interpolating translated text into executable JavaScript.
-export function localizedSearchClient(source){
-    const statement=/status\.textContent=count===0\?'No matching titles(?: or headings|, headings or prose)':count\+' entries';/g;
-    if((source.match(statement)??[]).length!==1)throw Error('Unexpected search status assignment');
-    return source.replace(statement,`const key=count===0?'empty':'count';
-        status.setAttribute('lang',status.getAttribute('data-'+key+'-lang'));
-        status.setAttribute('dir',status.getAttribute('data-'+key+'-dir'));
-        status.textContent=status.getAttribute('data-'+key).replace('{count}',()=>String(count));`);
-}
-// Keep the shared navigation helper private to each existing search asset.
-export function searchClient(source,localized){
-    const body=localized?localizedSearchClient(source):source;
-    return '(()=>{\n'+searchNavigation.toString()+'\n'+body+'\n})();\n';
+// Keep each existing search asset's URL. Emit only app code and the selected
+// mode; the shared, exact upstream Lume.js runtime is a separate asset.
+export function searchClient(mode,localized){
+    const names=[normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,searchNavigation,mountSearch];
+    return '(()=>{\n'+names.map(fn=>fn.toString()).join('\n')+'\nmountSearch('+JSON.stringify(mode!=='search')+','+JSON.stringify(mode==='search-body-words')+','+JSON.stringify(localized)+');\n})();\n';
 }
 function searchShell(c,list,count,body,words){
     const localized=c.messages!==undefined;
@@ -75,12 +66,12 @@ function searchShell(c,list,count,body,words){
     const input=body?'searchBodyInput':'searchInput',empty=body?'searchBodyEmpty':'searchEmpty';
     const txt=key=>messageText(c,key),attr=key=>localized?messageAttribute(c,key):'';
     const statusData=(key,name)=>{const locale=statusLocale(c,key);return ` data-${name}="${txt(key)}" data-${name}-lang="${locale.lang}" data-${name}-dir="${locale.dir}"`;};
-    const status=`<p id="search-status" aria-live="polite" role="status"${attr('searchCount')}${localized?statusData('searchCount','count')+statusData(empty,'empty'):''}>${esc(messageTemplate(c,'searchCount','{count}',count))}</p>`;
+    const status=`<p id="search-status" aria-live="polite" role="status" data-bind="status"${localized?' data-lang="statusLang" data-dir="statusDir"':''}${attr('searchCount')}${localized?statusData('searchCount','count')+statusData(empty,'empty'):''}>${esc(messageTemplate(c,'searchCount','{count}',count))}</p>`;
     const labelHtml=markedLabel?`<span lang="${esc(c.lang)}" dir="${c.dir??'ltr'}">${esc(label)}</span>`:esc(label);
     const heading=localized?headingTemplate(c,'searchHeading',label):esc(defaultMessages.searchHeading).replace('{title}',()=>labelHtml);
     const shell=localized?parts=>localizedDocument(c,parts):renderDocument;
     return shell({
-        head:'<title>'+esc(messageTemplate(c,'searchTitle','{title}',title))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,'/_lume/'+searchAsset(c.search,localized)+'.js'))+'"></script>',
-        body:`<main class="search-page"><p><a${attr('searchBack')} href="${esc(href(c.base,c.entry))}">${txt('searchBack')}</a></p><h1>${heading}</h1><p${attr(help)}>${txt(help)}</p><div id="search-controls" hidden><label${attr(input)} for="search-query">${txt(input)}</label><div class="search-controls"><input id="search-query"${localized||markedLabel?' dir="auto"':''} type="search" maxlength="128" autocomplete="off"><button${attr('searchClear')} id="search-clear" type="button">${txt('searchClear')}</button></div></div>${status}<ul id="search-results"${words?' data-locale="'+esc(c.lang)+'"':''}>${list}</ul></main>`
+        head:'<title>'+esc(messageTemplate(c,'searchTitle','{title}',title))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,'/_lume/lume.global.js'))+'"></script><script defer src="'+esc(href(c.base,'/_lume/'+searchAsset(c.search,localized)+'.js'))+'"></script>',
+        body:`<main class="search-page"><p><a${attr('searchBack')} href="${esc(href(c.base,c.entry))}">${txt('searchBack')}</a></p><h1>${heading}</h1><p${attr(help)}>${txt(help)}</p><div id="search-controls" hidden data-hidden="hideControls"><label${attr(input)} for="search-query">${txt(input)}</label><div class="search-controls"><input id="search-query"${localized||markedLabel?' dir="auto"':''} type="search" maxlength="128" autocomplete="off" data-bind="query"><button${attr('searchClear')} id="search-clear" type="button" data-onclick="clear">${txt('searchClear')}</button></div></div>${status}<ul id="search-results"${words?' data-locale="'+esc(c.lang)+'"':''}>${list}</ul></main>`
     });
 }

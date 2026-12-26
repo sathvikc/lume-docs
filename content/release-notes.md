@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.39.0 (development)
+
+- Local search, optional code copy and the site’s interactive counter now use Lume.js 2.8.0. Ordinary reading pages stay script-free; enhanced pages load the pinned shared runtime.
+
 ## 0.38.2 (development)
 
 - Use Lume SSR 0.7.2 for static document generation, including native language direction attributes. No new browser JavaScript or configuration.

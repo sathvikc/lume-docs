@@ -1,14 +1,8 @@
-// This optional local enhancement never reads the clipboard or changes code.
-// No insecure-context fallback: readers can always select the original code.
+// Optional local enhancement. Clipboard permission/visibility are browser
+// capabilities; Lume.js owns labels, status and event binding.
 (()=>{
-    if(!window.isSecureContext||typeof window.navigator.clipboard?.writeText!=='function')return;
+    if(typeof Lume==='undefined'||!window.isSecureContext||typeof window.navigator.clipboard?.writeText!=='function')return;
     const labels=JSON.parse(window.document.currentScript.dataset.copyMessages);
-    const setLabel=(node,key)=>{
-        const {text,lang,dir}=labels[key];
-        node.textContent=text;
-        node.lang=lang;
-        node.dir=dir;
-    };
     // Without the native check, ancestor opacity and skipped content aren't
     // reliably detected by geometry alone. Leave the original selectable code.
     const visible=node=>{
@@ -19,26 +13,32 @@
         }catch{return false;}
     };
     if(!visible(window.document.documentElement))return;
+    const template=window.document.querySelector('template[data-lume-copy-template]');
     for(const code of window.document.querySelectorAll('article pre > code')){
         const pre=code.parentElement;
         if(pre.dataset.lumeCopyReady)continue;
-        pre.dataset.lumeCopyReady='true';
-        const controls=window.document.createElement('div'),button=window.document.createElement('button'),status=window.document.createElement('span');
-        controls.className='lume-copy-controls';
-        button.type='button';setLabel(button,'copyCode');
-        status.setAttribute('role','status');status.setAttribute('aria-atomic','true');
-        controls.append(button,status);pre.before(controls);
+        const controls=template.content.firstElementChild.cloneNode(true);
+        const button=controls.querySelector('button'),status=controls.querySelector('[role="status"]');
         let serial=0;
-        button.addEventListener('click',async event=>{
-            if(!event.isTrusted)return;
-            const attempt=++serial;
-            if(!visible(button))return;
-            status.textContent='';
-            if(!visible(code)){setLabel(status,'copyFailed');return;}
-            let key='codeCopied';
-            try{await window.navigator.clipboard.writeText(code.textContent);}
-            catch{key='copyFailed';}
-            if(attempt===serial&&status.isConnected&&visible(button)&&visible(code))setLabel(status,key);
+        const setStatus=key=>{
+            const label=labels[key];
+            Lume.batch(()=>{store.status=label.text;store.statusLang=label.lang;store.statusDir=label.dir;});
+        };
+        const store=Lume.state({status:'',statusLang:labels.copyCode.lang,statusDir:labels.copyCode.dir,
+            buttonText:labels.copyCode.text,buttonLang:labels.copyCode.lang,buttonDir:labels.copyCode.dir,
+            async copy(event){
+                if(!event.isTrusted)return;
+                const attempt=++serial;
+                if(!visible(button))return;
+                store.status='';
+                if(!visible(code)){setStatus('copyFailed');return;}
+                let key='codeCopied';
+                try{await window.navigator.clipboard.writeText(code.textContent);}
+                catch{key='copyFailed';}
+                if(attempt===serial&&status.isConnected&&visible(button)&&visible(code))setStatus(key);
+            }
         });
+        Lume.bindDom(controls,store,{immediate:true,handlers:[Lume.on('click'),Lume.stringAttr('lang'),Lume.stringAttr('dir')]});
+        pre.dataset.lumeCopyReady='true';pre.before(controls);
     }
 })();

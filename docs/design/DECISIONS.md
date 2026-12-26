@@ -862,3 +862,10 @@ Unicode titles, text and heading IDs are already supported. A real repository wi
 Keep SSR a build-time dependency, not a browser runtime. The approved 0.7.2 source at [22de1ab](https://github.com/sathvikc/lume-ssr/tree/22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c) provides `renderDocument` via its public render subpath and `escapeHtml` via its public utils subpath. The same four-file import closure and MIT license are copied byte-for-byte from the locally packed approval commit. See `vendor/ssr/provenance.json` for source, package and file hashes. The correct upstream release is unpublished; the historical registry 1.0.0 does not provide this API.
 
 Use the new `htmlAttrs` option to serialize the validated document direction instead of postprocessing the opening tag. Head, body and scripts remain trusted serialized HTML slots: Markdown must still be sanitized, local links checked, and authored values escaped before passing them. This is not a sanitizer or a change to static defaults. No new package dependency, renderer fork, client hydration or rendering mode.
+
+
+## 0.39.0 — use Lume.js for optional authored UI
+
+Use the exact official Lume.js 2.8.0 global distribution and MIT license (npm release gitHead d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd, see `vendor/lume-js/provenance.json`). Emit the shared script only if search or code copy actually needs it; no new npm dependency and no mandatory JavaScript for reading. The own counter embeds the same exact upstream script in its existing CSP-hashed isolated frame.
+
+Search keeps the static link list and pure ranking algorithm, while Lume state, bindings, effect and repeat adopt and update the same keyed nodes. Copy uses an inert template for mounting controls, Lume state and handlers for interaction, and the native Clipboard API. URL/History, focus, visibility and local preview HTTP polling remain small native platform adapters, not separate UI engines. Author-supplied trustedDemo code remains explicit trusted configuration. No change to the core static rendering architecture. No modifications to the vendored library.

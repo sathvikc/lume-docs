@@ -26,7 +26,9 @@ test('copy code is opt-in, scoped to rendered code and never injected into trust
     assert.match(enhanced,/<pre tabindex="0" dir="ltr"><code class="language-js">/);
     assert.equal(await read('empty/index.html'),empty);
     assert.equal(await read('demo/index.html'),isolated);
-    assert.doesNotMatch(enhanced,/<button|role="status"/); // dynamic only
+    assert.match(enhanced,/<template data-lume-copy-template>.*data-onclick="copy".*role="status".*<\/template>/);
+    assert.doesNotMatch(enhanced.replace(/<template data-lume-copy-template>[\s\S]*?<\/template>/,''),/<button|role="status"/); // inert template only
+    assert.match(enhanced,/src="\/project\/_lume\/lume.global.js"/);
     assert.match(await read('_lume/copy-code.js'),/navigator\.clipboard\.writeText\(code\.textContent\)/);
     assert.doesNotMatch(await read('_lume/copy-code.js'),/readText|execCommand|localStorage|fetch\(/);
     await assert.rejects(check({...cfg,theme:{copyCode:'yes'}},root),/theme.copyCode must be true or false/);
@@ -34,4 +36,5 @@ test('copy code is opt-in, scoped to rendered code and never injected into trust
     await build({...cfg,theme:{copyCode:false}},root);
     assert.equal(await read('index.html'),plain);
     await assert.rejects(read('_lume/copy-code.js'),{code:'ENOENT'});
+    await assert.rejects(read('_lume/lume.global.js'),{code:'ENOENT'});
 });

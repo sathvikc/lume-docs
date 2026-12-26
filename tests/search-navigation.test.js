@@ -20,10 +20,13 @@ function model(body,state=null,nav='back_forward',restricted=false){
     const link={target:'',hasAttribute:()=>false,getAttribute:()=>'/docs/page/#part',closest:selector=>selector==='a'?link:row,focus(){document.activeElement=this;}};
     const row={hidden:false,querySelector:()=>link};
     const list={children:[row],contains:()=>true,addEventListener(name,fn){this[name]=fn;}};
-    const filtered=[],filter=()=>filtered.push(input.value);
+    const filtered=[];let query='';
+    const store={get query(){return query;},set query(value){if(value!==query){query=value;input.value=value;filtered.push(value);}}};
     const click=(options={})=>list.click({target:link,button:0,detail:0,...options});
     ${searchNavigation.toString()}
-    searchNavigation(input,list,filter);
+    const adapter=searchNavigation(input,list,store);
+    const rememberInput=input.input;input.input=()=>{rememberInput();store.query=input.value;};
+    clear.click=()=>{adapter.clear();store.query='';input.focus();};
     ${body}
     `;
     return JSON.parse(vm.runInNewContext(source));

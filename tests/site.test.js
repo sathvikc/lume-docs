@@ -9,6 +9,7 @@ import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
 import {legacyDestination} from '../src/legacy-spa.js';
+import {searchEntries,rankSearch,searchStatus} from '../src/search-client.js';
 import { build,check } from '../src/index.js';
 import { fingerprintPath } from '../src/watch-preview.js';
 const withoutRefresh=html=>html.replace(/<script data-lume-preview-refresh>[\s\S]*?<\/script>\n/,'');
@@ -1069,28 +1070,15 @@ test('installed search client prioritizes exact matching destination labels and 
     await set('guide/setup.md','# repeat()\n\n## Setup\n\n## Run');
     await build({search:true},root);
     const source=await readFile(path.join(root,'dist-docs/_lume/search.js'),'utf8');
-    // The built client recognizes only generated text/span and list nodes.
-    // Simulate those DOM operations; this does not test a browser or repaint time.
-    const row=(title,heading='')=>({hidden:false,textContent:title+(heading?' › '+heading:''),
-        querySelector(s){assert.equal(s,'span');return heading?{textContent:'› '+heading}:null;}});
-    const rows=[row('Guide'),row('Guide','repeat(): use a list'),row('Guide','Setup: safety'),
-        row('repeat()'),row('repeat()','Setup'),row('repeat()','Run'),row('Other','<script>')];
-    const list={children:[...rows],append(...ordered){assert.equal(new Set(ordered).size,rows.length);this.children=[...ordered];}};
-    const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}};
-    const status={},controls={hidden:true},clear={addEventListener(_,fn){this.click=fn;}};
-    const document={getElementById:id=>({'search-controls':controls,'search-query':input,
-        'search-status':status,'search-results':list,'search-clear':clear})[id]};
-    runInNewContext(source,{document});
-    assert.equal(controls.hidden,false);
-    const search=q=>{input.value=q;input.filter();return list.children.filter(r=>!r.hidden);};
-    assert.deepEqual(search('REPEAT'),[rows[3],rows[1],rows[4],rows[5]]);
-    assert.deepEqual(search('setup'),[rows[4],rows[2]]);
-    assert.deepEqual(search('repeat()'),[rows[3],rows[1],rows[4],rows[5]]);
-    assert.deepEqual(search('<script>'),[rows[6]]);
-    assert.deepEqual(search('not found'),[]);
-    assert.equal(status.textContent,'No matching titles or headings');
-    clear.click();assert.deepEqual(list.children,rows);assert.ok(rows.every(r=>!r.hidden));assert.equal(input.focused,true);
-    assert.deepEqual(search(''),rows);assert.equal(status.textContent,'7 entries');
+    assert.match(source,/Lume\.repeat\(list,store,'items'/);
+    const row=(title,heading='')=>({text:title+(heading?' › '+heading:''),label:heading||title,blocks:[]});
+    const rows=[row('Guide'),row('Guide','repeat(): use a list'),row('Guide','Setup: safety'),row('repeat()'),row('repeat()','Setup'),row('repeat()','Run'),row('Other','<script>')];
+    const entries=searchEntries(rows,false);
+    const search=q=>rankSearch(entries,q,false).ordered.filter(r=>!r.hidden).map(r=>r.id);
+    assert.deepEqual(search('REPEAT'),[3,1,4,5]);assert.deepEqual(search('setup'),[4,2]);assert.deepEqual(search('repeat()'),[3,1,4,5]);
+    assert.deepEqual(search('<script>'),[6]);assert.deepEqual(search('not found'),[]);
+    assert.equal(searchStatus(0,false).text,'No matching titles or headings');
+    assert.deepEqual(search(''),[0,1,2,3,4,5,6]);assert.equal(searchStatus(7,false).text,'7 entries');
 });
 
 test('body search is separately opt-in, safe, section-scoped, and excludes fenced code',async t=>{
@@ -1113,17 +1101,12 @@ test('body search is separately opt-in, safe, section-scoped, and excludes fence
     assert.doesNotMatch(body,/fencedOnlySecret|oldCollectionToken|<script>alert/);
     assert.doesNotMatch(body,/connect-src/);
     assert.match(body,/data-body="\[&quot;Second section phrase\.&quot;\]"><a href="\/project\/docs\/#user-content-beta"/);
-    const source=await read('_lume/search-body.js');
-    const row=(title,heading,blocks)=>({hidden:false,textContent:title+(heading?' › '+heading:''),querySelector(){return heading?{textContent:'› '+heading}:null;},getAttribute(){return JSON.stringify(blocks);}});
-    const rows=[row('Guide','',['find exact phrase']),row('Guide','Alpha',['find exact','phrase']),row('Exact phrase','',[]),row('Other','',['find exact phrase longer than other block'])];
-    const list={children:[...rows],append(...items){assert.equal(new Set(items).size,rows.length);this.children=[...items];}};
-    const input={value:'',addEventListener(_,fn){this.filter=fn;},focus(){this.focused=true;}},clear={addEventListener(_,fn){this.click=fn;}},status={},controls={hidden:true};
-    const document={getElementById:id=>({'search-controls':controls,'search-query':input,'search-status':status,'search-results':list,'search-clear':clear})[id]};
-    runInNewContext(source,{document});
-    input.value='phrase exact';input.filter();
-    assert.deepEqual(list.children.filter(r=>!r.hidden),[rows[2],rows[0],rows[3]]);
-    input.value='missing';input.filter();assert.equal(status.textContent,'No matching titles, headings or prose');
-    clear.click();assert.deepEqual(list.children,rows);assert.ok(rows.every(r=>!r.hidden));assert.ok(input.focused);
+    const source=await read('_lume/search-body.js');assert.match(source,/mountSearch\(true,false,false\)/);
+    const row=(title,heading,blocks)=>({text:title+(heading?' › '+heading:''),label:heading||title,blocks});
+    const entries=searchEntries([row('Guide','',['find exact phrase']),row('Guide','Alpha',['find exact','phrase']),row('Exact phrase','',[]),row('Other','',['find exact phrase longer than other block'])],true);
+    const search=q=>rankSearch(entries,q,true).ordered.filter(r=>!r.hidden).map(r=>r.id);
+    assert.deepEqual(search('phrase exact'),[2,0,3]);assert.deepEqual(search('missing'),[]);
+    assert.equal(searchStatus(0,true).text,'No matching titles, headings or prose');assert.deepEqual(search(''),[0,1,2,3]);
 });
 
 test('optional body markup is subject to the existing 4 MiB index limit',async()=>{

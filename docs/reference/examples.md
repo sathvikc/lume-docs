@@ -30,17 +30,16 @@ Use regular Markdown navigation and headings for your catalog. Link to a separat
 
 For a reviewed example that needs no network, storage or special browser permissions, add a `trustedDemo` to its existing navigation page. The Markdown page remains the host, with a description and source links you write yourself. No Markdown setting can enable this.
 
+The self-site's [counter module](../../site/counter.mjs) is a complete example using the pinned Lume.js runtime. To use it, preserve the relative vendor path and configure:
+
 ```js
-{
-  file: 'example.md',
-  route: '/examples/hello/',
-  trustedDemo: {
-    title: 'Counter example',
-    markup: '<button id="count">0</button>',
-    stylesheet: 'button { font: inherit; }',
-    script: 'let n = 0; const button = document.querySelector("#count"); button.onclick = () => { button.textContent = ++n; };'
-  }
-}
+import counter from './site/counter.mjs';
+
+export default {
+  navigation: [{ title: 'Examples', pages: [
+    { file: 'example.md', route: '/examples/hello/', trustedDemo: counter }
+  ] }]
+};
 ```
 
 All four strings are required and their combined JSON representation is limited to 1 MiB. Supply only code that you trust enough to ship in your own site. A sandboxed `srcdoc` iframe has an opaque origin and hashed inline script; there is no independently served executable child file. The frame needs no external requests. The generated policies deny resource fetches and forms; storage and parent access are unavailable. This is **not** isolation for hostile code: self-navigation, messages to the parent and excessive CPU use remain possible. The markup checks catch common mistakes, not malicious HTML. Never pass uploads, remote HTML, arbitrary snippets or unreviewed code. This is not a bundler, and no automatic installation occurs.

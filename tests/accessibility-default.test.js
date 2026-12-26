@@ -37,8 +37,8 @@ test('accessibility markup and keyboard-native controls do not need locale confi
     assert.match(page,/<nav aria-label="Documentation">/);assert.match(page,/<details open><summary>Start<\/summary>/);
     assert.match(page,/aria-current="page"/);assert.match(page,/<pre tabindex="0">/);assert.match(page,/<table tabindex="0">/);
     assert.match(search,/<label for="search-query">/);assert.match(search,/<input id="search-query" type="search"/);
-    assert.match(search,/<button id="search-clear" type="button">Clear<\/button>/);assert.match(search,/aria-live="polite" role="status"/);
-    assert.match(search,/<div id="search-controls" hidden>/);assert.match(search,/<ul id="search-results">/);
+    assert.match(search,/<button id="search-clear" type="button" data-onclick="clear">Clear<\/button>/);assert.match(search,/aria-live="polite" role="status"/);
+    assert.match(search,/<div id="search-controls" hidden data-hidden="hideControls">/);assert.match(search,/<ul id="search-results">/);
 });
 
 test('version disclosure stays in flow and grouped navigation indentation follows inline direction',async()=>{

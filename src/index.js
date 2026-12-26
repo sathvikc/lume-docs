@@ -200,7 +200,8 @@ function layout(c,page,pages,collections,legacyScript) {
     const brand=theme.brand??c.title;
     const copyLabels=page.copyCode?Object.fromEntries(['copyCode','codeCopied','copyFailed'].map(key=>[key,{text:message(c,key),...statusLocale(c,key)}])):undefined;
     const copyStyle=page.copyCode?'<link rel="stylesheet" href="'+esc(href(c.base,'/_lume/copy-code.css'))+'" />':'';
-    const copyScript=page.copyCode?'<script defer src="'+esc(href(c.base,'/_lume/copy-code.js'))+'" data-copy-messages="'+esc(JSON.stringify(copyLabels))+'"></script>':'';
+    const copyTemplate='<template data-lume-copy-template><div class="lume-copy-controls"><button type="button" data-bind="buttonText" data-lang="buttonLang" data-dir="buttonDir" data-onclick="copy"></button><span role="status" aria-atomic="true" data-bind="status" data-lang="statusLang" data-dir="statusDir"></span></div></template>';
+    const copyScript=page.copyCode?copyTemplate+'<script defer src="'+esc(href(c.base,'/_lume/lume.global.js'))+'"></script><script defer src="'+esc(href(c.base,'/_lume/copy-code.js'))+'" data-copy-messages="'+esc(JSON.stringify(copyLabels))+'"></script>':'';
     const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
     return localizedDocument(c,{
         scripts:copyScript,
@@ -428,6 +429,7 @@ async function prepare(config,cwd,diagnostics) {
             if(node.tagName==='pre'&&node.children.some(child=>child.type==='element'&&child.tagName==='code'))page.copyCode=true;
         });
     if(pages.some(page=>page.copyCode)){reserve('_lume/copy-code.js');reserve('_lume/copy-code.css');}
+    if(searches.length||pages.some(page=>page.copyCode)){reserve('_lume/lume.global.js');reserve('_lume/lume-license.txt');}
     const assets=collections.flatMap(group=>[...group.assets.values()]);
     const sitemap=c.sitemap?renderSitemap(c,collections):undefined;
     for(const group of collections){await preparePageLinks(group,allRoutes);await prepareHighlighting(group);}
@@ -494,8 +496,11 @@ export async function build(config={},cwd=process.cwd()) {
         for(const search of searches)await write(search.route.slice(1)+'index.html',search.html);
         for(const asset of new Set(searches.map(s=>s.asset))){
             const localized=asset.endsWith('-localized'),name=localized?asset.slice(0,-10):asset;
-            const source=await readFile(fileURLToPath(new URL('./'+name+'-client.js',import.meta.url)));
-            await write('_lume/'+asset+'.js',searchClient(source.toString('utf8'),localized));
+            await write('_lume/'+asset+'.js',searchClient(name,localized));
+        }
+        if(searches.length||pages.some(page=>page.copyCode)){
+            await write('_lume/lume.global.js',await readFile(new URL('../vendor/lume-js/lume.global.js',import.meta.url)));
+            await write('_lume/lume-license.txt',await readFile(new URL('../vendor/lume-js/LICENSE',import.meta.url)));
         }
         if(pages.some(page=>page.copyCode))for(const name of ['copy-code.js','copy-code.css'])
             await write('_lume/'+name,await readFile(fileURLToPath(new URL('./'+name,import.meta.url))));

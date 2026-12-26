@@ -1,6 +1,6 @@
 // Shared by all generated search clients. This function is embedded, not
 // delivered as a separate browser resource.
-export function searchNavigation(input,list,filter){
+export function searchNavigation(input,list,store){
     const key='lumeDocsSearch';
     const supported=typeof history!=='undefined'&&typeof history.replaceState==='function';
     function saved(){
@@ -22,9 +22,10 @@ export function searchNavigation(input,list,filter){
             history.replaceState(Object.keys(next).length?next:null,'');
         }catch{ /* History may be disabled, throttled or unavailable. */ }
     }
-    input.addEventListener('input',()=>{remember();filter();});
-    document.getElementById('search-clear').addEventListener('click',()=>{input.value='';remember();filter();input.focus();});
-    if(!supported)return;
+    // Native history is deliberately separate from reactive input binding.
+    input.addEventListener('input',()=>remember());
+    const controller={clear:()=>remember()};
+    if(!supported)return controller;
     // Remember only a search used to follow an ordinary same-tab result.
     // Do not put typing, query parameters or new entries into the URL/history.
     list.addEventListener('click',event=>{
@@ -36,8 +37,12 @@ export function searchNavigation(input,list,filter){
     });
     const restore=(initial=false)=>{
         const value=saved();
-        if(value&&(initial||input.value!==value.query)){input.value=value.query;filter();}
-        else if(initial&&input.value)filter();
+        if(value){
+            store.query=value.query;
+            // Some browsers restore/reset the native control independently
+            // of a preserved document. A same-value store assignment is inert.
+            if(input.value!==value.query)input.value=value.query;
+        }else if(initial||input.value!==store.query)store.query=input.value;
         return value;
     };
     restore(true);
@@ -45,11 +50,11 @@ export function searchNavigation(input,list,filter){
     // reset the autocomplete-off input. Reconcile the filter on arrival.
     addEventListener('pageshow',event=>{
         const value=restore();
-        if(!value&&event.persisted)filter();
         const traversed=event.persisted||performance.getEntriesByType?.('navigation')[0]?.type==='back_forward';
         if(traversed&&typeof value?.link==='string'&&document.activeElement===document.body){
             const row=Array.from(list.children).find(r=>!r.hidden&&r.querySelector('a')?.getAttribute('href')===value.link);
             row?.querySelector('a')?.focus();
         }
     });
+    return controller;
 }

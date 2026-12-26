@@ -15,7 +15,7 @@ export default defineConfig({
   frontmatter: true,
   callouts: true,
   search: 'body',
-  downloads: ['site/counter.mjs', 'site/sample-config.mjs'],
+  downloads: ['site/counter.mjs', 'site/sample-config.mjs', 'vendor/lume-js/lume.global.js', 'vendor/lume-js/LICENSE'],
   snippets: { starter: 'site/sample-config.mjs' },
   theme: {
     brand: 'Lume Docs',
