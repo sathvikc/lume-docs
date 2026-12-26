@@ -30,7 +30,7 @@ export default {
 
 Each directory needs an `index.md` or an explicitly mapped entry page. Put documentation for each version in its directory; relative links stay in that version. A site route beginning with `/` can point across collections if the target exists.
 
-The version picker links to the equivalent source file in another version, or to that version's introduction if missing. It works without JavaScript. Search is scoped to the current collection.
+The version picker links to the equivalent source file in another version, or to that version's introduction if missing. It works without JavaScript. The list opens in the page so it does not cover links or keyboard focus. Use Enter or Space on the version summary to open or close it. Search is scoped to the current collection.
 
 ## Promote a release without losing bookmarks
 

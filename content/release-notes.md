@@ -5,7 +5,11 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
-## 0.35.0 (development)
+## 0.35.1 (development)
+
+- The version picker opens in the page rather than covering navigation. Keyboard users can see where focus moves, even with JavaScript disabled. Custom themes can still style the native disclosure.
+
+## 0.35.0
 
 - Optional build-time code tokenization with safe text/class spans and a pinned Shiki recipe. Defaults and browser JavaScript remain unchanged.
 - [Optional host HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) preserves incoming bookmarks on real same-origin redirects; use only on hosts with redirect support. Existing static fallback pages stay intact.

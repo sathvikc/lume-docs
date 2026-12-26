@@ -13,7 +13,9 @@ summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
 .pager a{min-width:0;overflow-wrap:anywhere}
 
-header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.versions{font-size:1rem;font-weight:400;position:relative}.versions summary{cursor:pointer;color:var(--accent)}.versions ul{position:absolute;inset-inline-end:0;top:100%;background:var(--bg);border:1px solid var(--line);padding:.5rem 1rem;min-width:10rem;max-width:calc(100vw - 2rem);z-index:4}.versions li{padding:.35rem 0}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}.versions{font-size:1rem;font-weight:400;min-inline-size:0;max-inline-size:100%}.versions summary{cursor:pointer;color:var(--accent);overflow-wrap:anywhere}.versions ul{background:var(--bg);border:1px solid var(--line);padding:.5rem 1rem;min-inline-size:min(10rem,calc(100vw - 2rem));max-inline-size:100%;margin-block:.4rem 0}.versions li{padding:.35rem 0}
+/* Keep the native version disclosure in flow so its open list cannot cover later keyboard focus. */
+header:has(.versions details[open]){align-items:flex-start}
 
 /* Public theme controls: keep presentation in CSS, layout in HTML. */
 .header-links{font-size:1rem;font-weight:400;min-width:0}

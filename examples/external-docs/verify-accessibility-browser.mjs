@@ -33,6 +33,26 @@ async function scan(p,site,base,route,width,theme,state='initial'){
     const compact=list=>list.map(rule=>({id:rule.id,impact:rule.impact,nodes:rule.nodes.map(node=>({target:node.target,html:node.html.slice(0,240),failure:node.failureSummary?.slice(0,600)}))}));
     if(process.env.LUME_A11Y_MANUAL==='1')assert.ok(viewport.scroll<=viewport.width+1,'Horizontal overflow: '+site+' '+route);
     const row={site,base,route,width,theme,state,viewport,violations:compact(result.violations),incomplete:result.incomplete.map(r=>({id:r.id,nodes:r.nodes.length,targets:r.nodes.map(n=>n.target)})),axe:result.testEngine.version};cases.push(row);
+    if(process.env.LUME_A11Y_RESOLVE_CONTRAST==='1'){
+        // axe may leave offscreen table cells incomplete. Independently
+        // sample their actual solid computed text/background colors; do not
+        // relabel the automated incomplete result as a pass.
+        const targets=result.incomplete.filter(r=>r.id==='color-contrast').flatMap(r=>r.nodes.map(n=>n.target));
+        row.manualContrast=await p.evaluate(targets=>{
+            const rgb=s=>{const m=s.match(/^rgb\((\d+), (\d+), (\d+)\)$/);return m?m.slice(1).map(Number):null;};
+            const lum=c=>c.map(v=>{const x=v/255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4;}).reduce((a,n,i)=>a+n*[.2126,.7152,.0722][i],0);
+            const background=e=>{for(let n=e;n;n=n.parentElement){const c=getComputedStyle(n);if(c.backgroundImage!=='none'||c.opacity!=='1')return null;if(c.backgroundColor==='rgba(0, 0, 0, 0)')continue;return rgb(c.backgroundColor);}return null;};
+            return targets.map(target=>{
+                if(target.length!==1)return {target,unresolved:true};
+                const e=document.querySelector(target[0]);if(!e||!['TD','TH'].includes(e.tagName))return {target,unresolved:true};
+                const samples=[e,...e.querySelectorAll('*')].filter(n=>[...n.childNodes].some(c=>c.nodeType===Node.TEXT_NODE&&c.textContent.trim())).map(n=>{
+                    const fg=rgb(getComputedStyle(n).color),bg=background(n);if(!fg||!bg)return null;const a=lum(fg),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+                });
+                return {target,samples:samples.length,minimum:samples.length&&samples.every(Number.isFinite)?Math.min(...samples):null};
+            });
+        },targets);
+        for(const contrast of row.manualContrast)if(contrast.minimum!=null)assert.ok(contrast.minimum>=4.5,'Computed contrast below 4.5: '+JSON.stringify(contrast));
+    }
     console.log(JSON.stringify(row));
 }
 async function manual(p,site,base,route,width,theme){
