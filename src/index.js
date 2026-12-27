@@ -264,9 +264,12 @@ async function collect(c,reserve,cache) {
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
-                    if(typeof id==='string'&&id!=='footnote-label'&&id!=='user-content-footnote-label'){
-                        safeHeadingTargets?.add(id);
-                        aliasTargets?.set(id,node);
+                    if(typeof id==='string'){
+                        // The generated GFM label is the first child of the footnotes section.
+                        const generatedFootnoteLabel=id==='user-content-footnote-label'&&index===0&&
+                            parent?.tagName==='section'&&parent.properties.dataFootnotes===true;
+                        if(!generatedFootnoteLabel)safeHeadingTargets?.add(id);
+                        if(id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets?.set(id,node);
                     }
                     if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
                     else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}

@@ -7,7 +7,7 @@ These are development milestones on the evolution branch. They are not a claim t
 
 ## 0.44.4 (development)
 
-- Markdown links can reuse exact heading fragments copied from pages built with safe heading IDs, including Unicode headings and explicit aliases. Ordinary source slugs take precedence. No configuration change is needed.
+- Markdown links can reuse exact heading fragments copied from pages built with safe heading IDs, including Unicode headings, an authored “Footnote label” heading, and explicit aliases. Ordinary source slugs take precedence. No configuration change is needed.
 
 ## 0.44.3 (development)
 

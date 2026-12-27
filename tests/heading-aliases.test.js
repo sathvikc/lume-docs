@@ -132,6 +132,38 @@ test('safe links can reuse emitted heading fragments after ordinary source slug 
     }
 });
 
+test('an authored Footnote label heading can reuse its emitted outline fragment', async t => {
+    const {root, put, get} = await fixture(t);
+    const authored = '# Entry\n\n## Footnote label\n\n[Source](#footnote-label)\n';
+    const footnotes = '\nNote[^n].\n\n[^n]: Footnote.\n';
+    const counterfeit = '\n<section data-footnotes>\n<h2 id="footnote-label">Counterfeit</h2>\n</section>\n';
+    const copied = id => '\n[Copied outline](#' + id + ')\n';
+    for (const headingIds of ['safe', 'github']) for (const base of ['/', '/pkg/']) {
+        const config = {headingIds, base};
+        const id = headingIds === 'safe' ? 'user-content-footnote-label' : 'footnote-label';
+        await put('docs/index.md', authored);
+        await build(config, root);
+        const html = await get('index.html');
+        const fragment = html.match(/<a href="(#[^"]+)">Footnote label<\/a>/)?.[1];
+        assert.equal(fragment, '#' + id);
+        await put('docs/index.md', authored + copied(fragment.slice(1)) + counterfeit);
+        await check(config, root);
+        await check(config, root, {allLinks: true});
+        await build(config, root);
+        const result = await get('index.html');
+        assert.ok(result.includes('<h2 id="' + id + '">Footnote label</h2>'));
+        for (const label of ['Source', 'Copied outline']) {
+            assert.ok(result.includes('<a href="' + base + fragment + '">' + label + '</a>'));
+        }
+        assert.doesNotMatch(result, /Counterfeit|data-footnotes/);
+        await assert.rejects(check({...config, headingAliases: {'index.md': {old: 'footnote-label'}}}, root), /headingAliases/);
+        await put('docs/index.md', authored + footnotes);
+        await assert.rejects(check(config, root), /Duplicate ID in index.md/);
+        await put('docs/index.md', '# Entry\n' + footnotes + counterfeit + copied('user-content-footnote-label'));
+        await assert.rejects(check(config, root), /heading fragment not found/);
+    }
+});
+
 test('copied heading fragments use exact IDs and reject unrelated targets and malformed encoding', async t => {
     const {root, put, get, config} = await fixture(t);
     const file = 'api/render.md';
