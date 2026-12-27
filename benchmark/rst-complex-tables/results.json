@@ -1,0 +1,76 @@
+{
+  "source_commit": "2cfdc3fa4004522c20f582f7365e8f774b36d903",
+  "source_blob": "5cae0efcd98fb71712b7cff45d0020044cbaf9ba",
+  "direct_status": 3,
+  "direct_warnings": [
+    "[WARNING] Reference not found for 'restructuredtext' at line 2 column 23",
+    "[WARNING] Reference not found for 'restructuredtext' at line 2 column 23",
+    "[WARNING] Reference not found for 'text source' at _chunk line 1 column 40",
+    "[WARNING] Reference not found for 'restructuredtext' at line 70 column 68",
+    "[WARNING] Reference not found for '1' at line 71 column 50",
+    "[WARNING] Reference not found for 'cit2002' at line 72 column 11",
+    "[WARNING] Reference not found for 'Key \"substitution\"' at line 72 column 27",
+    "Failing because there were warnings."
+  ],
+  "native": {
+    "tables": 5,
+    "cells": 124,
+    "rowspan": 1,
+    "colspan": 1,
+    "placeholders": 0,
+    "native_ids": {
+      "footnote-1": 1,
+      "cit2002": 1,
+      "inline-internal-target": 1
+    }
+  },
+  "html_to_gfm_status": 0,
+  "mounts": {
+    "/": {
+      "unadapted_check": 1,
+      "diagnostics": [
+        "3 link/image validation errors. Remaining validation stopped.",
+        "Broken or unsafe URL in index.md:20:46: cheatsheet.rst (page or asset target not found)",
+        "Broken or unsafe URL in index.md:40:383: #footnote-1 (heading fragment not found in target page)",
+        "Broken or unsafe URL in index.md:40:425: #cit2002 (heading fragment not found in target page)"
+      ],
+      "loss_control_check": 0,
+      "loss_control_build": 0,
+      "article": {
+        "tables": 2,
+        "cells": 90,
+        "rowspan": 0,
+        "colspan": 0,
+        "placeholders": 3,
+        "native_ids": {
+          "footnote-1": 0,
+          "cit2002": 0,
+          "inline-internal-target": 0
+        }
+      }
+    },
+    "/manual/": {
+      "unadapted_check": 1,
+      "diagnostics": [
+        "3 link/image validation errors. Remaining validation stopped.",
+        "Broken or unsafe URL in index.md:20:46: cheatsheet.rst (page or asset target not found)",
+        "Broken or unsafe URL in index.md:40:383: #footnote-1 (heading fragment not found in target page)",
+        "Broken or unsafe URL in index.md:40:425: #cit2002 (heading fragment not found in target page)"
+      ],
+      "loss_control_check": 0,
+      "loss_control_build": 0,
+      "article": {
+        "tables": 2,
+        "cells": 90,
+        "rowspan": 0,
+        "colspan": 0,
+        "placeholders": 3,
+        "native_ids": {
+          "footnote-1": 0,
+          "cit2002": 0,
+          "inline-internal-target": 0
+        }
+      }
+    }
+  }
+}
