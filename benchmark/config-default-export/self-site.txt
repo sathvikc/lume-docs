@@ -1,0 +1,14 @@
+$ LUME_DOCS_BASE=/ lume-docs check
+check: 17 pages, 5 assets
+$ LUME_DOCS_BASE=/ lume-docs build
+build: 17 pages, 5 assets
+$ LUME_DOCS_BASE=/ lume-docs preview 47623
+Preview: http://127.0.0.1:47623/
+GET /: 200, matches generated index.html
+$ LUME_DOCS_BASE=/lume-docs/ lume-docs check
+check: 17 pages, 5 assets
+$ LUME_DOCS_BASE=/lume-docs/ lume-docs build
+build: 17 pages, 5 assets
+$ LUME_DOCS_BASE=/lume-docs/ lume-docs preview 52461
+Preview: http://127.0.0.1:52461/lume-docs/
+GET /lume-docs/: 200, matches generated index.html

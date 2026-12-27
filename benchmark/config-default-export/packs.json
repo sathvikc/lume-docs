@@ -1,0 +1,47 @@
+{
+  "npm": "11.19.1",
+  "baselineCommit": "9ff0d9e83b5462b47de930289b328f301f213860",
+  "baselineTree": "24945b43daefa2b27d959122008d4c750dcec8bf",
+  "nativeBaselineSha256FromHandoff": "dc65d3a06efcaa4a75149917bc77b700457d9fa0700a8d8226b612a9a0177bdc",
+  "packages": {
+    "baseline": {
+      "id": "lume-docs@0.44.2",
+      "filename": "lume-docs-0.44.2.tgz",
+      "size": 293270,
+      "unpackedSize": 927763,
+      "shasum": "60ff8902ee314a1d926d004cc7ae269b176bdb8f",
+      "integrity": "sha512-PlOWIX3PWPDx+92tJtwcAuEiEpqgkIMvHSxl1VbIRunLzntOfiWkqpLYA4VNThdAcdMitpS3uGPijRwEXK6dcg==",
+      "entryCount": 117,
+      "sha256": "1f972c5f68ed35b9fda0db1dab817c285a86acdaa6b5abec75af0233a56764bf"
+    },
+    "candidate": {
+      "id": "lume-docs@0.44.3",
+      "filename": "lume-docs-0.44.3.tgz",
+      "size": 293470,
+      "unpackedSize": 928357,
+      "shasum": "711afe215dbba61333183a5786039c6866ce4658",
+      "integrity": "sha512-rR1rh/Ylbvxajh/kvoqKiGs3fIt5kjNPkMtS7VO/dalOgztap+7MKF10VF3kznm6jAW5B08ma51mWBOByRbo0Q==",
+      "entryCount": 117,
+      "sha256": "da64e3ef7867118d53b66e4fae972beced9001da4936e890825442f8d664fbf6"
+    }
+  },
+  "changedFiles": {
+    "content/release-notes.md": {
+      "baseline": "d205874b27d9b467e1b15c9964a4a906292f7010b18b3699792c1925703dba1e",
+      "candidate": "86a69f06d6af1a58f0ff2d0dd44503cf1fcb4344a223febb838112a99125a53e"
+    },
+    "docs/reference/configuration.md": {
+      "baseline": "9ed4afddf20c2e04cc2e63448198174b3052e4ec423056ebad383f4dc732c8eb",
+      "candidate": "72398ec511e63d8943d2c3868bc429355f6ba13fab823eb4c14222b282890d81"
+    },
+    "package.json": {
+      "baseline": "8d9183dbf2ef2d49d9d728ea9df9a24d32def512ba51d0f2d2e133bbfc16020e",
+      "candidate": "e89339b0dfae52b8cdcd28c366ffb91cb1b888d3cf6a6eb4432162b7ae27c5aa"
+    },
+    "src/cli.js": {
+      "baseline": "dab75890ca88ff7329e602338aa076d3e3e67356b7be097bba7b63ebbaf31e54",
+      "candidate": "cf0779637b7cd088c25ba0a1d5b2573403327e1967240ce72a08c094372de271"
+    }
+  },
+  "sameFileInventory": true
+}

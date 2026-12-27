@@ -12,7 +12,13 @@ import { previewRevision,readWatched } from './preview-files.js';
 const cwd=process.cwd();
 const command=process.argv[2];
 const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]';
-async function config(){try{await lstat(path.join(cwd,'lume.config.mjs'));}catch(e){if(e.code==='ENOENT')return {};throw e;}return (await import(pathToFileURL(path.join(cwd,'lume.config.mjs')))).default;}
+async function config(){
+    const file=path.join(cwd,'lume.config.mjs');
+    try{await lstat(file);}catch(e){if(e.code==='ENOENT')return {};throw e;}
+    const module=await import(pathToFileURL(file));
+    if(!Object.hasOwn(module,'default'))throw new Error('lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.');
+    return module.default;
+}
 async function init(){
     const entries=[['lume.config.mjs',"/** @type {import('lume-docs').Config} */\nconst config = { title: 'My project', source: 'docs', base: '/' };\nexport default config;\n"],['docs/index.md','# Welcome\n\nWrite your documentation here.\n']];
     for(const [f] of entries){try{await lstat(path.join(cwd,f));throw new Error('Already exists: '+f);}catch(e){if(e.code!=='ENOENT')throw e;}}

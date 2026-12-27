@@ -14,6 +14,8 @@ export default {
 };
 ```
 
+The CLI uses its defaults when `lume.config.mjs` is absent. If the file exists, give it a default export. If you declare `const config = { ... }`, add `export default config` so the CLI can read it.
+
 Deploy the contents of `dist-docs` at your base path. For the domain root use `base: '/'`. Optional `siteUrl` is the full production URL ending at that base; it adds absolute canonical links to documents and redirect pages, and enables language alternates for eligible explicit translation groups. It does not change local navigation or preview URLs.
 
 ### Help search engines find published docs

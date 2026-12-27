@@ -1,0 +1,1128 @@
+{
+  "node": "v24.22.3",
+  "commands": [
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.2",
+      "args": [
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "0.44.2\n",
+      "stderr": ""
+    },
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.2",
+      "args": [
+        "--help"
+      ],
+      "status": 0,
+      "stdout": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]\n",
+      "stderr": ""
+    },
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.2",
+      "args": [],
+      "status": 0,
+      "stdout": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]\n",
+      "stderr": ""
+    },
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.3",
+      "args": [
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "0.44.3\n",
+      "stderr": ""
+    },
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.3",
+      "args": [
+        "--help"
+      ],
+      "status": 0,
+      "stdout": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]\n",
+      "stderr": ""
+    },
+    {
+      "project": "verify-HAnd9O",
+      "version": "0.44.3",
+      "args": [],
+      "status": 0,
+      "stdout": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "init"
+      ],
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 7 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 7 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 7 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "preview",
+        "33819"
+      ],
+      "stdout": "Preview: http://127.0.0.1:33819/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "31b88fa9fa9fa3c3b96f0fa63edce1374925bd891ae5d34c88ca827b3511b6d8",
+        "title": "Copilot Cost Analyzer | Documentation",
+        "css": "/_lume/site.css",
+        "projectStatus": 404
+      }
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "preview",
+        "46321",
+        "--watch"
+      ],
+      "stdout": "Preview rebuilt: 2 pages, 7 assets. Open reading pages refresh automatically.\nPreview: http://127.0.0.1:46321/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "2a60986a6f28f2af53b78d2b484dc59e4378e63e892de99e6f2baafb9152767d",
+        "title": "Copilot Cost Analyzer | Documentation",
+        "css": "/_lume/site.css",
+        "projectStatus": 404
+      }
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.2",
+      "args": [
+        "serve",
+        "36867"
+      ],
+      "stdout": "Serve: http://127.0.0.1:36867/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "31b88fa9fa9fa3c3b96f0fa63edce1374925bd891ae5d34c88ca827b3511b6d8",
+        "title": "Copilot Cost Analyzer | Documentation",
+        "css": "/_lume/site.css",
+        "projectStatus": 404
+      }
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.2",
+      "args": [
+        "init"
+      ],
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md\n",
+      "stderr": ""
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "--watch"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "4175",
+        "--watch"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "--watch",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "serve"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "named-export",
+      "version": "0.44.3",
+      "args": [
+        "serve",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "--watch"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "4175",
+        "--watch"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "--watch",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "serve"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "fresh-named-export",
+      "version": "0.44.3",
+      "args": [
+        "serve",
+        "4175"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "init"
+      ],
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "preview",
+        "43283"
+      ],
+      "stdout": "Preview: http://127.0.0.1:43283/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "root",
+      "version": "0.44.2",
+      "args": [
+        "serve",
+        "34995"
+      ],
+      "stdout": "Serve: http://127.0.0.1:34995/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "41761"
+      ],
+      "stdout": "Preview: http://127.0.0.1:41761/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "serve",
+        "33015"
+      ],
+      "stdout": "Serve: http://127.0.0.1:33015/\n",
+      "stderr": "",
+      "http": {
+        "route": "/",
+        "status": 200,
+        "sha256": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "root",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "init"
+      ],
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "preview",
+        "40685"
+      ],
+      "stdout": "Preview: http://127.0.0.1:40685/copilot-cost-analyzer/\n",
+      "stderr": "",
+      "http": {
+        "route": "/copilot-cost-analyzer/",
+        "status": 200,
+        "sha256": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/copilot-cost-analyzer/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "sub",
+      "version": "0.44.2",
+      "args": [
+        "serve",
+        "38771"
+      ],
+      "stdout": "Serve: http://127.0.0.1:38771/copilot-cost-analyzer/\n",
+      "stderr": "",
+      "http": {
+        "route": "/copilot-cost-analyzer/",
+        "status": 200,
+        "sha256": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/copilot-cost-analyzer/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "check",
+        "--all-links"
+      ],
+      "status": 0,
+      "stdout": "check: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "44565"
+      ],
+      "stdout": "Preview: http://127.0.0.1:44565/copilot-cost-analyzer/\n",
+      "stderr": "",
+      "http": {
+        "route": "/copilot-cost-analyzer/",
+        "status": 200,
+        "sha256": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/copilot-cost-analyzer/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "serve",
+        "46083"
+      ],
+      "stdout": "Serve: http://127.0.0.1:46083/copilot-cost-analyzer/\n",
+      "stderr": "",
+      "http": {
+        "route": "/copilot-cost-analyzer/",
+        "status": 200,
+        "sha256": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+        "title": "Copilot Cost Analyzer | Copilot Cost Analyzer",
+        "css": "/copilot-cost-analyzer/_lume/site.css",
+        "searchStatus": 200
+      }
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 2 pages, 8 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "35673",
+        "--watch"
+      ],
+      "stdout": "Preview rebuilt: 2 pages, 8 assets. Open reading pages refresh automatically.\nPreview: http://127.0.0.1:35673/copilot-cost-analyzer/\n",
+      "stderr": "Configuration changed. Restart preview to apply it.\n",
+      "http": {
+        "route": "/copilot-cost-analyzer/",
+        "status": 200,
+        "sha256": "da7e7883bdf46b7683648f101f7ded50a4faff90c73a58a978f570602c8ed394",
+        "oldConfigStillServed": true
+      }
+    },
+    {
+      "project": "sub",
+      "version": "0.44.3",
+      "args": [
+        "preview",
+        "4175",
+        "--watch"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "init"
+      ],
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.2",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.2",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.2",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.2",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 0,
+      "stdout": "check: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "lume.config.mjs must use a default export. Add `export default config` or `export default { ... }`.\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Unexpected end of input\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "configuration setup failed\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Cannot find module '<project>/boundaries/missing-dependency.mjs' imported from <project>/boundaries/lume.config.mjs\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "check"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Cannot find module '<project>/boundaries/lume.config.mjs' imported from /workspace/scratch/lume-config-proof/candidate/node_modules/lume-docs/src/cli.js\n"
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "build"
+      ],
+      "status": 0,
+      "stdout": "build: 1 pages, 0 assets\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "inspect"
+      ],
+      "status": 0,
+      "stdout": "Source inventory: docs\nNot a build check. No config executed, no routes or heading fragments validated.\nmarkdown: 1 (Markdown/GFM candidate)\nasset: 0 (Recognized asset suffix (not decoded))\nunsupported-document: 0 (Unsupported document suffix; convert explicitly to .md)\nunsupported-file: 0 (Unsupported file suffix; exclude or adapt before building)\nunscanned-markdown: 0 (Markdown suffix, content not scanned)\nIgnored: 0 hidden entries, 0 special entries.\nReview the findings, adapt the source, configure Lume Docs, then run check. No files were written.\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "inspect",
+        "--json"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"source\": \"docs\",\n  \"counts\": {\n    \"markdown\": 1,\n    \"asset\": 0,\n    \"unsupported-document\": 0,\n    \"unsupported-file\": 0,\n    \"unscanned-markdown\": 0\n  },\n  \"ignored\": {\n    \"hidden\": 0,\n    \"special\": 0\n  },\n  \"files\": [\n    {\n      \"path\": \"index.md\",\n      \"kind\": \"markdown\",\n      \"findings\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "inspect",
+        "docs"
+      ],
+      "status": 0,
+      "stdout": "Source inventory: docs\nNot a build check. No config executed, no routes or heading fragments validated.\nmarkdown: 1 (Markdown/GFM candidate)\nasset: 0 (Recognized asset suffix (not decoded))\nunsupported-document: 0 (Unsupported document suffix; convert explicitly to .md)\nunsupported-file: 0 (Unsupported file suffix; exclude or adapt before building)\nunscanned-markdown: 0 (Markdown suffix, content not scanned)\nIgnored: 0 hidden entries, 0 special entries.\nReview the findings, adapt the source, configure Lume Docs, then run check. No files were written.\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "inspect",
+        "--json",
+        "docs"
+      ],
+      "status": 0,
+      "stdout": "{\n  \"source\": \"docs\",\n  \"counts\": {\n    \"markdown\": 1,\n    \"asset\": 0,\n    \"unsupported-document\": 0,\n    \"unsupported-file\": 0,\n    \"unscanned-markdown\": 0\n  },\n  \"ignored\": {\n    \"hidden\": 0,\n    \"special\": 0\n  },\n  \"files\": [\n    {\n      \"path\": \"index.md\",\n      \"kind\": \"markdown\",\n      \"findings\": []\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "project": "boundaries",
+      "version": "0.44.3",
+      "args": [
+        "init"
+      ],
+      "status": 1,
+      "stdout": "",
+      "stderr": "Already exists: lume.config.mjs\n"
+    }
+  ],
+  "sites": [
+    {
+      "fixture": "named-export",
+      "fallback": {
+        "title": "Copilot Cost Analyzer | Documentation",
+        "css": "/_lume/site.css"
+      },
+      "baselineFiles": {
+        ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+        ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "404.html": "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16",
+        "CHANGELOG/index.html": "49a91446b9461feed8d2019363b363882cf9faf43b81112d1ab6a48563cdc399",
+        "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "assets/icons/icon.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+        "assets/screenshots/dashboard.png": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+        "assets/screenshots/demo.gif": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+        "assets/screenshots/session-cache.png": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+        "assets/screenshots/session-conversation.png": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+        "assets/screenshots/session-model-switch.png": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+        "assets/screenshots/session-timeline.png": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+        "index.html": "31b88fa9fa9fa3c3b96f0fa63edce1374925bd891ae5d34c88ca827b3511b6d8",
+        "manifest.json": "dec12cf68cca4080a0a6375732eca939b5b9c8d16a59d6ea1cb547d760671163"
+      },
+      "freshOutputAbsent": true,
+      "existingOutputPreserved": true
+    },
+    {
+      "fixture": "valid-default",
+      "prepared": {
+        "source": "1a5ca8d024fe32b2098083c2f29260f34a2a287f",
+        "base": "/",
+        "variant": "linked",
+        "copied": [
+          "README.md",
+          "CHANGELOG.md",
+          "assets/icons/icon.png",
+          "assets/screenshots/demo.gif",
+          "assets/screenshots/dashboard.png",
+          "assets/screenshots/session-cache.png",
+          "assets/screenshots/session-conversation.png",
+          "assets/screenshots/session-model-switch.png",
+          "assets/screenshots/session-timeline.png"
+        ],
+        "readmeOriginalSha": "eed0761ffaa6993788b0e051877a71a05d9602232d9306275b8e541905271157",
+        "readmeAdaptedSha": "fd10fb7ae32fee839bc4ff4400bf00ea09e50fc773254cf740085aa8649d0ef2",
+        "copiedBytes": {
+          "README.md": 14357,
+          "CHANGELOG.md": 5100,
+          "assets/icons/icon.png": 11104,
+          "assets/screenshots/demo.gif": 10147690,
+          "assets/screenshots/dashboard.png": 447984,
+          "assets/screenshots/session-cache.png": 462590,
+          "assets/screenshots/session-conversation.png": 497643,
+          "assets/screenshots/session-model-switch.png": 415391,
+          "assets/screenshots/session-timeline.png": 506383
+        }
+      },
+      "files": {
+        "0.44.2": {
+          ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "404.html": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+          "_lume/custom-2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+          "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "_search/index.html": "d13d83ad4c45362768e0513dfdc0ba29b60e273706404d366a5a888335d0fc12",
+          "assets/icons/icon.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "assets/screenshots/dashboard.png": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+          "assets/screenshots/demo.gif": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+          "assets/screenshots/session-cache.png": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+          "assets/screenshots/session-conversation.png": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+          "assets/screenshots/session-model-switch.png": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+          "assets/screenshots/session-timeline.png": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+          "changelog/index.html": "f3001b7cd2de2c4664f4bd16e9e6b3a7195ee2ec4ec8c951ef36dd45f8eed951",
+          "index.html": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+          "manifest.json": "fc5c8392822b454121422fe2eb8e9a1dbb7a9b2f4ee53afdbdbdb8dc6ab07fe9",
+          "sitemap.xml": "f0fb3d3d0b9705418dcd6e868ff3cc4b6e17ab88c9aabac88b0ee9798a776fb0"
+        },
+        "0.44.3": {
+          ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "404.html": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+          "_lume/custom-2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+          "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "_search/index.html": "d13d83ad4c45362768e0513dfdc0ba29b60e273706404d366a5a888335d0fc12",
+          "assets/icons/icon.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "assets/screenshots/dashboard.png": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+          "assets/screenshots/demo.gif": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+          "assets/screenshots/session-cache.png": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+          "assets/screenshots/session-conversation.png": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+          "assets/screenshots/session-model-switch.png": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+          "assets/screenshots/session-timeline.png": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+          "changelog/index.html": "f3001b7cd2de2c4664f4bd16e9e6b3a7195ee2ec4ec8c951ef36dd45f8eed951",
+          "index.html": "34b01b593117b7c5c33d63e8053c749a060aaba3dac7f1646c023d7d406db83c",
+          "manifest.json": "fc5c8392822b454121422fe2eb8e9a1dbb7a9b2f4ee53afdbdbdb8dc6ab07fe9",
+          "sitemap.xml": "f0fb3d3d0b9705418dcd6e868ff3cc4b6e17ab88c9aabac88b0ee9798a776fb0"
+        }
+      }
+    },
+    {
+      "fixture": "valid-default",
+      "prepared": {
+        "source": "1a5ca8d024fe32b2098083c2f29260f34a2a287f",
+        "base": "/copilot-cost-analyzer/",
+        "variant": "linked",
+        "copied": [
+          "README.md",
+          "CHANGELOG.md",
+          "assets/icons/icon.png",
+          "assets/screenshots/demo.gif",
+          "assets/screenshots/dashboard.png",
+          "assets/screenshots/session-cache.png",
+          "assets/screenshots/session-conversation.png",
+          "assets/screenshots/session-model-switch.png",
+          "assets/screenshots/session-timeline.png"
+        ],
+        "readmeOriginalSha": "eed0761ffaa6993788b0e051877a71a05d9602232d9306275b8e541905271157",
+        "readmeAdaptedSha": "fd10fb7ae32fee839bc4ff4400bf00ea09e50fc773254cf740085aa8649d0ef2",
+        "copiedBytes": {
+          "README.md": 14357,
+          "CHANGELOG.md": 5100,
+          "assets/icons/icon.png": 11104,
+          "assets/screenshots/demo.gif": 10147690,
+          "assets/screenshots/dashboard.png": 447984,
+          "assets/screenshots/session-cache.png": 462590,
+          "assets/screenshots/session-conversation.png": 497643,
+          "assets/screenshots/session-model-switch.png": 415391,
+          "assets/screenshots/session-timeline.png": 506383
+        }
+      },
+      "files": {
+        "0.44.2": {
+          ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "404.html": "f8ef2c33f5a0bbea679ea354b4b36e07530926c7c442c05bd1f5665d4a0c2e4c",
+          "_lume/custom-2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+          "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "_search/index.html": "69f3a66c2431b3f2956e956da514188357c9e6b0c0dbafab389418ee439386b7",
+          "assets/icons/icon.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "assets/screenshots/dashboard.png": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+          "assets/screenshots/demo.gif": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+          "assets/screenshots/session-cache.png": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+          "assets/screenshots/session-conversation.png": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+          "assets/screenshots/session-model-switch.png": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+          "assets/screenshots/session-timeline.png": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+          "changelog/index.html": "c77b1772ef7f9e6b431e91958a5a452cb2a0434dc894aff1e084268c512be47b",
+          "index.html": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+          "manifest.json": "fc5c8392822b454121422fe2eb8e9a1dbb7a9b2f4ee53afdbdbdb8dc6ab07fe9",
+          "sitemap.xml": "34e82983c93ce4182960033feee6b436d85acafdec130e510138df48b783a2e9"
+        },
+        "0.44.3": {
+          ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "404.html": "f8ef2c33f5a0bbea679ea354b4b36e07530926c7c442c05bd1f5665d4a0c2e4c",
+          "_lume/custom-2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+          "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "_search/index.html": "69f3a66c2431b3f2956e956da514188357c9e6b0c0dbafab389418ee439386b7",
+          "assets/icons/icon.png": "2f2971dbbbce5071d4e271c97b594604fdcb2142f148200f7bfa14a90271428a",
+          "assets/screenshots/dashboard.png": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+          "assets/screenshots/demo.gif": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+          "assets/screenshots/session-cache.png": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+          "assets/screenshots/session-conversation.png": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+          "assets/screenshots/session-model-switch.png": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+          "assets/screenshots/session-timeline.png": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+          "changelog/index.html": "c77b1772ef7f9e6b431e91958a5a452cb2a0434dc894aff1e084268c512be47b",
+          "index.html": "f73cff488f2f9bca9c757efe5281281d27845bcb9ae8d096242dc18dcac6bd55",
+          "manifest.json": "fc5c8392822b454121422fe2eb8e9a1dbb7a9b2f4ee53afdbdbdb8dc6ab07fe9",
+          "sitemap.xml": "34e82983c93ce4182960033feee6b436d85acafdec130e510138df48b783a2e9"
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    "empty module",
+    "syntax error",
+    "evaluation error",
+    "missing import",
+    "broken symlink",
+    "absent and explicit undefined byte parity",
+    "valid symlink",
+    "inspect and init do not import config",
+    "programmatic check, build, and serve"
+  ]
+}
