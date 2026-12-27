@@ -1,0 +1,1054 @@
+[
+  {
+    "subject": "cost",
+    "base": "/",
+    "check": "check: 1 pages, 6 assets",
+    "built": "build: 1 pages, 6 assets",
+    "responses": [
+      {
+        "path": "/404.html",
+        "bytes": 444,
+        "sha256": "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/",
+        "bytes": 22396,
+        "sha256": "c29982118a04a25cb4e8bd83e107f0d556e3dcd86e1c09df95e5f867ddac322b",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/manifest.json",
+        "bytes": 2853,
+        "sha256": "a02d6100b91495e0fd30b19db59b8121a771eb887b5c83de5e258cbdcc3035f1",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "application/json"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "application/json"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "application/json"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/dashboard.png",
+        "bytes": 447984,
+        "sha256": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/demo.gif",
+        "bytes": 10147690,
+        "sha256": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/gif"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/gif"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/gif"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/session-cache.png",
+        "bytes": 462590,
+        "sha256": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/session-conversation.png",
+        "bytes": 497643,
+        "sha256": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/session-model-switch.png",
+        "bytes": 415391,
+        "sha256": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/assets/screenshots/session-timeline.png",
+        "bytes": 506383,
+        "sha256": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/_lume/site.css",
+        "bytes": 7426,
+        "sha256": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ]
+        }
+      }
+    ],
+    "watch": {
+      "editMs": 689.6668040000004,
+      "lastGood": {
+        "page": "a29f884c6981d70cc5da3d1efeb28a9546461438230b7d0af599cbdad6790906",
+        "image": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+        "revision": "0727589286470ac721cd608d95f85862b4148244acbc504941ac3c566a43bf40",
+        "diagnostic": "Preview rebuild failed: Broken or unsafe URL in README.md:365:1: missing.png (image target not found)"
+      },
+      "restored": {
+        "revision": "dfc24f9127dab82a353e764babf116973b60f1f8ae20ac608891a0c0eaa3d21c",
+        "image": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580"
+      }
+    }
+  },
+  {
+    "subject": "cost",
+    "base": "/project/",
+    "check": "check: 1 pages, 6 assets",
+    "built": "build: 1 pages, 6 assets",
+    "responses": [
+      {
+        "path": "/project/404.html",
+        "bytes": 452,
+        "sha256": "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/project/",
+        "bytes": 22468,
+        "sha256": "70f2b51555c4bb39e0f72f503d5031854991f0270bb1041f9fdb52ef06f662ac",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/project/manifest.json",
+        "bytes": 2853,
+        "sha256": "a02d6100b91495e0fd30b19db59b8121a771eb887b5c83de5e258cbdcc3035f1",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "application/json"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "application/json"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "application/json"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/dashboard.png",
+        "bytes": 447984,
+        "sha256": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/demo.gif",
+        "bytes": 10147690,
+        "sha256": "ecbb5bd88531b0d9e0daea53647fcef8a3628e8d3e502b5037ba6406e39927df",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/gif"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/gif"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/gif"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/session-cache.png",
+        "bytes": 462590,
+        "sha256": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/session-conversation.png",
+        "bytes": 497643,
+        "sha256": "ba4ec75a2f61c6aafa14b97188b6f62c6b2d0758cf00101630496f5b86d407b8",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/session-model-switch.png",
+        "bytes": 415391,
+        "sha256": "13f242ea327ac127385435262568bd75c86295bd3e339364a9c6243535cbae01",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/assets/screenshots/session-timeline.png",
+        "bytes": 506383,
+        "sha256": "b2217c8d4dc36d14e756475387006d69d8251818fd6eaea117ef5a3397e30175",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/_lume/site.css",
+        "bytes": 7426,
+        "sha256": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ]
+        }
+      }
+    ],
+    "watch": {
+      "editMs": 520.527654999998,
+      "lastGood": {
+        "page": "18f1b628c4709c14bc80680f2c5d2d45425c5464d4c465be176474aae54dff2b",
+        "image": "03f367969bb9cba15c4805b47514ec63bf4378a7173d7c929f435f40976d61e2",
+        "revision": "dc91678260d5ac6dcecebd793c85f5c6fa85c842f6d41e1f94ef6fd60e7837f6",
+        "diagnostic": "Preview rebuild failed: Broken or unsafe URL in README.md:365:1: missing.png (image target not found)"
+      },
+      "restored": {
+        "revision": "7a22562f5f69c5664d2cfa56d680c0ed4ed3a5f78b97bd75219f238b74a482f4",
+        "image": "3f4b50306132f5c6f3c7fb2c8d7fab4f9e10040f7db3dc9ac66b87e60fc66580"
+      }
+    }
+  },
+  {
+    "subject": "ssr",
+    "base": "/",
+    "check": "check: 1 pages, 8 assets",
+    "built": "build: 1 pages, 8 assets",
+    "responses": [
+      {
+        "path": "/404.html",
+        "bytes": 465,
+        "sha256": "a666ebfc87c7df30499462b80ee587f678b278c82c6ca5b0a82e16de9682e0f4",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/manifest.json",
+        "bytes": 563,
+        "sha256": "d69716ab3a583211fd6663f281c14bc653e05f386f4b76e1e246990f41d77c71",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "application/json"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "application/json"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "application/json"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/",
+        "bytes": 5585,
+        "sha256": "4ce26dbd03f1421535411a358d83b821e16dfd986c60d7da387aeb1ff15c4e4e",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/form-complete.png",
+        "bytes": 35948,
+        "sha256": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/form-pending.png",
+        "bytes": 35864,
+        "sha256": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/inventory-search.png",
+        "bytes": 40431,
+        "sha256": "d982fc0451472c9b1fe0f96e0dc8b9d20618ec25ebf79b544a62b40f60040dad",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/inventory-validation.png",
+        "bytes": 44729,
+        "sha256": "d1d42491142b1a735c0897a8e9c5d35db7773012848323e664d7c9e88f5dbfe8",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/ordered-report-complete.png",
+        "bytes": 26114,
+        "sha256": "5b485210c637f50eb3a94889ecdc2470541966bcda1b86a6063869a49b410f96",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/ordered-report-pending.png",
+        "bytes": 20720,
+        "sha256": "422877b3f5e81485c471628de1837df13dc0eb3ee8ff43512f08e1a1a2c65719",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/selective-cart.png",
+        "bytes": 22873,
+        "sha256": "4523e91babe74e5ec798f612b7626c35c39a204a8bbace22476cd92a016a5f2d",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/examples/screenshots/images/svg-mathml.png",
+        "bytes": 22800,
+        "sha256": "9dd73dd0f42641f4ff7c09f713343c5e48854e4843fded6bb01243e5c8cfcc5c",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/_lume/site.css",
+        "bytes": 7426,
+        "sha256": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ]
+        }
+      }
+    ],
+    "watch": {
+      "editMs": 509.05637999999817,
+      "lastGood": {
+        "page": "d11ca13dec72f6d80e07a587e6c3ca7416cfd4244801cedecb9ecb8cb8cab0c1",
+        "image": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "revision": "47ce727a08bca81d448dd212e0e067574651f92ee372259c768965b745c1b49b",
+        "diagnostic": "Preview rebuild failed: Broken or unsafe URL in examples/screenshots/README.md:70:1: missing.png (image target not found)"
+      },
+      "restored": {
+        "revision": "7e6a0eede00c2cea1fd815d859a3491ae5a9d98771dbf97074f675c6b72778ee",
+        "image": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4"
+      }
+    }
+  },
+  {
+    "subject": "ssr",
+    "base": "/project/",
+    "check": "check: 1 pages, 8 assets",
+    "built": "build: 1 pages, 8 assets",
+    "responses": [
+      {
+        "path": "/project/404.html",
+        "bytes": 473,
+        "sha256": "f628a4480286f083b8e309dd75b36150bf1371e7c7db7b3128948680d110ffa6",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            404,
+            404,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/project/manifest.json",
+        "bytes": 563,
+        "sha256": "d69716ab3a583211fd6663f281c14bc653e05f386f4b76e1e246990f41d77c71",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "application/json"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "application/json"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "application/json"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/",
+        "bytes": 5673,
+        "sha256": "d0f722861fb8fa6200cb44dae8d4b53e0f9ed4bf1ad2c0eced19632010cdf98b",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/html; charset=utf-8"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/form-complete.png",
+        "bytes": 35948,
+        "sha256": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/form-pending.png",
+        "bytes": 35864,
+        "sha256": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/inventory-search.png",
+        "bytes": 40431,
+        "sha256": "d982fc0451472c9b1fe0f96e0dc8b9d20618ec25ebf79b544a62b40f60040dad",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/inventory-validation.png",
+        "bytes": 44729,
+        "sha256": "d1d42491142b1a735c0897a8e9c5d35db7773012848323e664d7c9e88f5dbfe8",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/ordered-report-complete.png",
+        "bytes": 26114,
+        "sha256": "5b485210c637f50eb3a94889ecdc2470541966bcda1b86a6063869a49b410f96",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/ordered-report-pending.png",
+        "bytes": 20720,
+        "sha256": "422877b3f5e81485c471628de1837df13dc0eb3ee8ff43512f08e1a1a2c65719",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/selective-cart.png",
+        "bytes": 22873,
+        "sha256": "4523e91babe74e5ec798f612b7626c35c39a204a8bbace22476cd92a016a5f2d",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/examples/screenshots/images/svg-mathml.png",
+        "bytes": 22800,
+        "sha256": "9dd73dd0f42641f4ff7c09f713343c5e48854e4843fded6bb01243e5c8cfcc5c",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "image/png"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "image/png"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "image/png"
+          ]
+        }
+      },
+      {
+        "path": "/project/_lume/site.css",
+        "bytes": 7426,
+        "sha256": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "checks": {
+          "preview": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "dynamic": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ],
+          "prerendered": [
+            200,
+            200,
+            "text/css; charset=utf-8"
+          ]
+        }
+      }
+    ],
+    "watch": {
+      "editMs": 510.3601090000011,
+      "lastGood": {
+        "page": "e081d55b393c12555fdc7ccc7ad5186dfea382c845da8adfe0429b4f8a344cc7",
+        "image": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "revision": "8a436641c0a9d1ad2fa5f7c046c1eec6a948474806425069da387cee17bd649d",
+        "diagnostic": "Preview rebuild failed: Broken or unsafe URL in examples/screenshots/README.md:70:1: missing.png (image target not found)"
+      },
+      "restored": {
+        "revision": "4c81a8e838aa69f062ed8b44bb12756b7131adde0f71879a1cc4f5a7cff5d432",
+        "image": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4"
+      }
+    }
+  }
+]

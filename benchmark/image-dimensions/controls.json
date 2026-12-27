@@ -1,0 +1,1754 @@
+{
+  "browser": "156.0.8078.79",
+  "pngInventory": {
+    "cost": {
+      "assets/screenshots/dashboard.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000b72000006ba0806000000"
+          },
+          {
+            "type": "iCCP",
+            "length": 3148,
+            "crc": true
+          },
+          {
+            "type": "eXIf",
+            "length": 138,
+            "crc": true
+          },
+          {
+            "type": "pHYs",
+            "length": 9,
+            "crc": true,
+            "data": "000016250000162501"
+          },
+          {
+            "type": "iTXt",
+            "length": 472,
+            "crc": true
+          },
+          {
+            "type": "iDOT",
+            "length": 28,
+            "crc": true
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 28,
+        "idatBytes": 443748
+      },
+      "assets/screenshots/session-cache.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000b72000006bc0806000000"
+          },
+          {
+            "type": "iCCP",
+            "length": 3148,
+            "crc": true
+          },
+          {
+            "type": "eXIf",
+            "length": 138,
+            "crc": true
+          },
+          {
+            "type": "pHYs",
+            "length": 9,
+            "crc": true,
+            "data": "000016250000162501"
+          },
+          {
+            "type": "iTXt",
+            "length": 472,
+            "crc": true
+          },
+          {
+            "type": "iDOT",
+            "length": 28,
+            "crc": true
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 29,
+        "idatBytes": 458342
+      },
+      "assets/screenshots/session-conversation.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000b70000006b20806000000"
+          },
+          {
+            "type": "iCCP",
+            "length": 3148,
+            "crc": true
+          },
+          {
+            "type": "eXIf",
+            "length": 138,
+            "crc": true
+          },
+          {
+            "type": "pHYs",
+            "length": 9,
+            "crc": true,
+            "data": "000016250000162501"
+          },
+          {
+            "type": "iTXt",
+            "length": 472,
+            "crc": true
+          },
+          {
+            "type": "iDOT",
+            "length": 28,
+            "crc": true
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 31,
+        "idatBytes": 493371
+      },
+      "assets/screenshots/session-model-switch.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000b6e000006be0806000000"
+          },
+          {
+            "type": "iCCP",
+            "length": 3148,
+            "crc": true
+          },
+          {
+            "type": "eXIf",
+            "length": 138,
+            "crc": true
+          },
+          {
+            "type": "pHYs",
+            "length": 9,
+            "crc": true,
+            "data": "000016250000162501"
+          },
+          {
+            "type": "iTXt",
+            "length": 472,
+            "crc": true
+          },
+          {
+            "type": "iDOT",
+            "length": 28,
+            "crc": true
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 26,
+        "idatBytes": 411179
+      },
+      "assets/screenshots/session-timeline.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000b72000006b80806000000"
+          },
+          {
+            "type": "iCCP",
+            "length": 3148,
+            "crc": true
+          },
+          {
+            "type": "eXIf",
+            "length": 138,
+            "crc": true
+          },
+          {
+            "type": "pHYs",
+            "length": 9,
+            "crc": true,
+            "data": "000016250000162501"
+          },
+          {
+            "type": "iTXt",
+            "length": 472,
+            "crc": true
+          },
+          {
+            "type": "iDOT",
+            "length": 28,
+            "crc": true
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 32,
+        "idatBytes": 502099
+      }
+    },
+    "ssr": {
+      "examples/screenshots/images/form-complete.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "000001860000034c0802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 10,
+        "idatBytes": 35783
+      },
+      "examples/screenshots/images/form-pending.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "000001860000034c0802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 10,
+        "idatBytes": 35699
+      },
+      "examples/screenshots/images/inventory-search.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000320000002a80802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 11,
+        "idatBytes": 40254
+      },
+      "examples/screenshots/images/inventory-validation.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "000001860000034c0802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 12,
+        "idatBytes": 44540
+      },
+      "examples/screenshots/images/ordered-report-complete.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000320000001b80802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 8,
+        "idatBytes": 25973
+      },
+      "examples/screenshots/images/ordered-report-pending.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "00000320000001b80802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 7,
+        "idatBytes": 20591
+      },
+      "examples/screenshots/images/selective-cart.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "000002f80000021c0802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 7,
+        "idatBytes": 22744
+      },
+      "examples/screenshots/images/svg-mathml.png": {
+        "detail": [
+          {
+            "type": "IHDR",
+            "length": 13,
+            "crc": true,
+            "data": "000002a8000002440802000000"
+          },
+          {
+            "type": "IEND",
+            "length": 0,
+            "crc": true
+          }
+        ],
+        "idat": 7,
+        "idatBytes": 22671
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "ordinary",
+      "variant": "unsized",
+      "bytes": 117,
+      "sha256": "2d20828c8625390bbdf221107ebe8a97a877bfdf657ad38860f3e16b73377ad4",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "ordinary",
+      "variant": "attributes",
+      "bytes": 117,
+      "sha256": "2d20828c8625390bbdf221107ebe8a97a877bfdf657ad38860f3e16b73377ad4",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "ordinary",
+      "variant": "authored",
+      "bytes": 117,
+      "sha256": "2d20828c8625390bbdf221107ebe8a97a877bfdf657ad38860f3e16b73377ad4",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "orientation6",
+      "variant": "unsized",
+      "bytes": 155,
+      "sha256": "2e40bc8eb086779b31e499b607b77b8aa36c81879b05819ec8113401fddde189",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "eXIf",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          80,
+          160
+        ],
+        "natural": [
+          80,
+          160
+        ],
+        "nextY": 196,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "orientation6",
+      "variant": "attributes",
+      "bytes": 155,
+      "sha256": "2e40bc8eb086779b31e499b607b77b8aa36c81879b05819ec8113401fddde189",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "eXIf",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          320
+        ],
+        "natural": [
+          80,
+          160
+        ],
+        "nextY": 356,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "orientation6",
+      "variant": "authored",
+      "bytes": 155,
+      "sha256": "2e40bc8eb086779b31e499b607b77b8aa36c81879b05819ec8113401fddde189",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "eXIf",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          80,
+          160
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "rectangularPixels",
+      "variant": "unsized",
+      "bytes": 138,
+      "sha256": "5f45141738b308a4c980fdf0eb76d3c048c188cd6f65d7dfd05fe7641340ada3",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000003e800"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "rectangularPixels",
+      "variant": "attributes",
+      "bytes": 138,
+      "sha256": "5f45141738b308a4c980fdf0eb76d3c048c188cd6f65d7dfd05fe7641340ada3",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000003e800"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "rectangularPixels",
+      "variant": "authored",
+      "bytes": 138,
+      "sha256": "5f45141738b308a4c980fdf0eb76d3c048c188cd6f65d7dfd05fe7641340ada3",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000003e800"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "squarePixels",
+      "variant": "unsized",
+      "bytes": 138,
+      "sha256": "a9199909b2a8d3587e3651bc1fad21e09ea8535e0032209102fa1887e9c8f573",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000007d001"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "squarePixels",
+      "variant": "attributes",
+      "bytes": 138,
+      "sha256": "a9199909b2a8d3587e3651bc1fad21e09ea8535e0032209102fa1887e9c8f573",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000007d001"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "squarePixels",
+      "variant": "authored",
+      "bytes": 138,
+      "sha256": "a9199909b2a8d3587e3651bc1fad21e09ea8535e0032209102fa1887e9c8f573",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "pHYs",
+          "length": 9,
+          "crc": true,
+          "data": "000007d0000007d001"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "apng",
+      "variant": "unsized",
+      "bytes": 175,
+      "sha256": "22617a8fe5517be8ec60941eee3ff110de7dbc145879b3decd3b037b4eb66a88",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "acTL",
+          "length": 8,
+          "crc": true,
+          "data": "0000000100000000"
+        },
+        {
+          "type": "fcTL",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "apng",
+      "variant": "attributes",
+      "bytes": 175,
+      "sha256": "22617a8fe5517be8ec60941eee3ff110de7dbc145879b3decd3b037b4eb66a88",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "acTL",
+          "length": 8,
+          "crc": true,
+          "data": "0000000100000000"
+        },
+        {
+          "type": "fcTL",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "apng",
+      "variant": "authored",
+      "bytes": 175,
+      "sha256": "22617a8fe5517be8ec60941eee3ff110de7dbc145879b3decd3b037b4eb66a88",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "acTL",
+          "length": 8,
+          "crc": true,
+          "data": "0000000100000000"
+        },
+        {
+          "type": "fcTL",
+          "length": 26,
+          "crc": true
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "wrongCompressedData",
+      "variant": "unsized",
+      "bytes": 62,
+      "sha256": "4e39604a06d2d3ef6a4ae5648dc11fa87b4360f0a87d0dc56e867447dc90c196",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 5,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "wrongCompressedData",
+      "variant": "attributes",
+      "bytes": 62,
+      "sha256": "4e39604a06d2d3ef6a4ae5648dc11fa87b4360f0a87d0dc56e867447dc90c196",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 5,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "wrongCompressedData",
+      "variant": "authored",
+      "bytes": 62,
+      "sha256": "4e39604a06d2d3ef6a4ae5648dc11fa87b4360f0a87d0dc56e867447dc90c196",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 5,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "truncated",
+      "variant": "unsized",
+      "bytes": 51,
+      "sha256": "54ed63503784f4197729c1ec52eb84fabe96b9441abf3cbc25f158a9666dd343",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "truncated": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "truncated",
+      "variant": "attributes",
+      "bytes": 51,
+      "sha256": "54ed63503784f4197729c1ec52eb84fabe96b9441abf3cbc25f158a9666dd343",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "truncated": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "truncated",
+      "variant": "authored",
+      "bytes": 51,
+      "sha256": "54ed63503784f4197729c1ec52eb84fabe96b9441abf3cbc25f158a9666dd343",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "000000a0000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "truncated": true
+        }
+      ],
+      "decode": "decoded",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          160,
+          80
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "extremeWidth",
+      "variant": "unsized",
+      "bytes": 117,
+      "sha256": "1d23d9af6ca580ea25eed6eb88fb7f62a319ff5b19155fe803cedd71ef9c1b53",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "7fffffff000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "extremeWidth",
+      "variant": "attributes",
+      "bytes": 117,
+      "sha256": "1d23d9af6ca580ea25eed6eb88fb7f62a319ff5b19155fe803cedd71ef9c1b53",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "7fffffff000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "extremeWidth",
+      "variant": "authored",
+      "bytes": 117,
+      "sha256": "1d23d9af6ca580ea25eed6eb88fb7f62a319ff5b19155fe803cedd71ef9c1b53",
+      "chunks": [
+        {
+          "type": "IHDR",
+          "length": 13,
+          "crc": true,
+          "data": "7fffffff000000500802000000"
+        },
+        {
+          "type": "IDAT",
+          "length": 60,
+          "crc": true
+        },
+        {
+          "type": "IEND",
+          "length": 0,
+          "crc": true
+        }
+      ],
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    },
+    {
+      "name": "wrongSignature",
+      "variant": "unsized",
+      "bytes": 24,
+      "sha256": "6ba83093f10634ab68d37700b36e94e257fc5e94bb3d43963f341af52fed42d9",
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          0,
+          0
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "wrongSignature",
+      "variant": "attributes",
+      "bytes": 24,
+      "sha256": "6ba83093f10634ab68d37700b36e94e257fc5e94bb3d43963f341af52fed42d9",
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          160,
+          80
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 116,
+        "alt": "Sample raster",
+        "fit": "fill"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "fill"
+      }
+    },
+    {
+      "name": "wrongSignature",
+      "variant": "authored",
+      "bytes": 24,
+      "sha256": "6ba83093f10634ab68d37700b36e94e257fc5e94bb3d43963f341af52fed42d9",
+      "decode": "EncodingError",
+      "pre": {
+        "box": [
+          120,
+          90
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 126,
+        "alt": "Sample raster",
+        "fit": "cover"
+      },
+      "post": {
+        "box": [
+          103.53125,
+          18
+        ],
+        "natural": [
+          0,
+          0
+        ],
+        "nextY": 50,
+        "alt": "Sample raster",
+        "fit": "cover"
+      }
+    }
+  ]
+}

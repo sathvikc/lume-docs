@@ -1,0 +1,40 @@
+
+> lume-docs@0.44.2 check
+> node src/cli.js check
+
+check: 17 pages, 5 assets
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> lume-docs@0.44.2 build
+> node src/cli.js build
+
+build: 17 pages, 5 assets
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> lume-docs@0.44.2 check
+> node src/cli.js check
+
+check: 17 pages, 5 assets
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> lume-docs@0.44.2 build
+> node src/cli.js build
+
+build: 17 pages, 5 assets
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
