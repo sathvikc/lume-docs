@@ -77,3 +77,5 @@ void grouped;
 
 const serving: Promise<ServeResult> = serve(single, undefined, {port:0,prerender:Object.freeze(['/'])});
 void serving.then(site=>site.close());
+
+defineConfig({theme:{logo:{light:"light.png",dark:"dark.png"}}});

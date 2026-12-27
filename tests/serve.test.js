@@ -18,7 +18,7 @@ async function fixture(t){
  await write('docs/index.md','# Intro\n\nGo to [Guide](guide.md#details).\n\n![Dot](dot.png)\n\n<script>alert(1)</script>');
  await write('docs/guide.md','# Guide\n\n## Details\n\n```js\nconst n = 1;\n```');
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZ8AAAAASUVORK5CYII=','base64');
- await write('docs/dot.png',png);await write('theme.css','article { color: blue; }');await write('public.mjs','export const publicValue = 1;');await write('secret.txt','private marker');
+ await write('docs/dot.png',png);await write('light.png',png);await write('dark.png',Buffer.concat([png,Buffer.from('marker')]));await write('theme.css','article { color: blue; }');await write('public.mjs','export const publicValue = 1;');await write('secret.txt','private marker');
  return {root,write,png};
 }
 async function files(root,rel=''){
@@ -40,7 +40,7 @@ test('serve shares exact build outputs and retains a validated snapshot without 
  const {root,write,png}=await fixture(t);let hooks=0;
  const config={base:'/project/',title:'Snapshot',siteUrl:'https://docs.example.invalid/project/',sitemap:true,
     search:'body',redirects:{'/old/':'/guide/#user-content-details'},downloads:['public.mjs'],
-    theme:{css:'theme.css',copyCode:true,pageLinks({route}){hooks++;return [{text:'Known',href:route}];}}};
+    theme:{css:'theme.css',logo:{light:'light.png',dark:'dark.png'},copyCode:true,pageLinks({route}){hooks++;return [{text:'Known',href:route}];}}};
  await build(config,root);const out=path.join(root,'dist-docs'),baseline=await files(out);
  await rm(out,{recursive:true});hooks=0;
  const handle=await serve(config,root,{port:0});t.after(()=>handle.close());
@@ -57,7 +57,7 @@ test('serve shares exact build outputs and retains a validated snapshot without 
  assert.equal(hooks,2);
  // Source and asset edits, author config mutation, and even unrelated output
  // created after startup cannot change the already validated generation.
- await write('docs/index.md','# Changed');await write('docs/dot.png','changed');await write('theme.css','changed');await write('public.mjs','changed');
+ await write('docs/index.md','# Changed');await write('docs/dot.png','changed');await write('theme.css','changed');await write('dark.png','changed');await write('public.mjs','changed');
  config.title='Changed';config.theme.copyCode=false;
  await mkdir(out);await write('dist-docs/sentinel','untouched');
  for(const [file,bytes] of baseline.filter(([file])=>!file.startsWith('.'))){

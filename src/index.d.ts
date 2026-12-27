@@ -46,7 +46,8 @@ export interface CodeToken {
 }
 export interface ThemeConfig {
     brand?: string | undefined;
-    logo?: string | false | undefined;
+    /** Local raster asset, or a pair selected by the browser color-scheme preference. */
+    logo?: string | { readonly light: string; readonly dark: string } | false | undefined;
     css?: string | readonly string[] | undefined;
     links?: readonly ThemeLink[] | undefined;
     /** Trusted build-time function, called once per page. */

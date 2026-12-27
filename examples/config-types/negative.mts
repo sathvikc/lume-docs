@@ -81,3 +81,8 @@ serve({},undefined,{port:'4173'});
 serve({},undefined,{prerender:'/'});
 // @ts-expect-error each route must be a string
 serve({},undefined,{prerender:[1]});
+
+// @ts-expect-error paired logos need both paths
+defineConfig({theme:{logo:{light:"light.png"}}});
+// @ts-expect-error paired logos accept only raster paths, not booleans
+defineConfig({theme:{logo:{light:"light.png",dark:false}}});

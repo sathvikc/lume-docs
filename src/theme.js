@@ -32,11 +32,21 @@ export async function prepareTheme(input,{root,outDir,safePath,contains}){
     };
     const styles=theme.css===undefined?[]:Array.isArray(theme.css)?theme.css:[theme.css];
     const css=await Promise.all(styles.map(name=>asset(name,/\.css$/i)));
-    const logo=theme.logo===undefined||theme.logo===false?null:await asset(theme.logo,/\.(png|jpe?g|gif|webp|avif|ico)$/i);
+    const raster=/\.(png|jpe?g|gif|webp|avif|ico)$/i;
+    let logo=null,darkLogo=null;
+    if(theme.logo!==undefined&&theme.logo!==false){
+        const pair=theme.logo;
+        if(pair&&typeof pair==='object'&&!Array.isArray(pair)){
+            if(Object.keys(pair).length!==2||!Object.hasOwn(pair,'light')||!Object.hasOwn(pair,'dark'))
+                throw Error('theme.logo requires light and dark raster paths');
+            logo=await asset(pair.light,raster);
+            darkLogo=await asset(pair.dark,raster);
+        }else logo=await asset(pair,raster);
+    }
     const links=normalizeLinks(theme.links===undefined?[]:theme.links,'theme.links');
     if(theme.pageLinks!==undefined&&typeof theme.pageLinks!=='function')throw Error('theme.pageLinks must be a function');
     if(theme.highlightCode!==undefined&&theme.highlightCode!==false&&typeof theme.highlightCode!=='function')throw Error('theme.highlightCode must be a function or false');
-    return {highlightCode:theme.highlightCode,brand:theme.brand,logo,css,links,pageLinks:theme.pageLinks,announcement:theme.announcement,footer:theme.footer,
+    return {highlightCode:theme.highlightCode,brand:theme.brand,logo,darkLogo,css,links,pageLinks:theme.pageLinks,announcement:theme.announcement,footer:theme.footer,
         toc:theme.toc??true,pager:theme.pager??true,sourceLink:theme.sourceLink??true,copyCode:theme.copyCode??false};
 }
 

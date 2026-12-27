@@ -310,6 +310,43 @@ test('theme customizes without changing safe text, route/base, defaults or outpu
     await assert.rejects(check({theme:{css:'linked.css'}},root),/Symlink/);
 });
 
+test('theme logo pairs select native dark artwork without changing legacy or default output',async t=>{
+    const {root}=await fixture(t);
+    const light='light raster',dark='dark raster';
+    await writeFile(path.join(root,'light.png'),light);await writeFile(path.join(root,'dark.png'),dark);
+    const html=()=>readFile(path.join(root,'dist-docs/index.html'),'utf8');
+    for(const base of ['/','/project/']){
+        const cfg={base,theme:{brand:'Brand & co',logo:{light:'light.png',dark:'dark.png'}}};
+        assert.equal((await check(cfg,root)).assets,2);assert.equal((await build(cfg,root)).assets,2);
+        const page=await html(),actual=page.match(/<picture><source media="\(prefers-color-scheme: dark\)" srcset="([^"]+)" \/><img class="brand-logo" src="([^"]+)" alt="" \/><\/picture> Brand &amp; co/);
+        assert.ok(actual);assert.doesNotMatch(page,/<script/);
+        for(const [url,bytes] of [[actual[1],dark],[actual[2],light]]){
+            assert.ok(url.startsWith(base+'_lume/custom-'));
+            assert.equal(await readFile(path.join(root,'dist-docs',url.slice(base.length)),'utf8'),bytes);
+        }
+        for(const logo of [{light:'light.png'},{dark:'dark.png'},{light:'light.png',dark:'dark.png',extra:true},{light:'light.png',dark:false},{light:'light.png',dark:'../dark.png'},{light:'light.png',dark:'https://example.invalid/dark.png'},{light:'light.png',dark:'logo.svg'},{light:'light.png',dark:'missing.png'},['light.png','dark.png'],null]){
+            await assert.rejects(check({base,theme:{logo}},root));await assert.rejects(build({base,theme:{logo}},root));assert.equal(await html(),page);
+        }
+        await build({base,theme:{logo:'light.png'}},root);assert.doesNotMatch(await html(),/<picture>/);assert.match(await html(),/<img class="brand-logo"/);
+        await build({base},root);assert.doesNotMatch(await html(),/brand-logo|<picture>/);
+        assert.equal((await build({base,theme:{logo:{light:'light.png',dark:'light.png'}}},root)).assets,1);
+    }
+    await symlink(path.join(root,'dark.png'),path.join(root,'linked.png'));
+    await assert.rejects(check({theme:{logo:{light:'light.png',dark:'linked.png'}}},root),/Symlink/);
+    await mkdir(path.join(root,'older'));await writeFile(path.join(root,'older/index.md'),'# Older');
+    const cfg={theme:{logo:{light:'light.png',dark:'dark.png'}},collections:[
+        {label:'Latest',source:'docs',entry:'/docs/'},
+        {label:'Older',source:'older',entry:'/older/',theme:{logo:false}}
+    ]};
+    assert.equal((await build(cfg,root)).assets,2);
+    assert.match(await readFile(path.join(root,'dist-docs/docs/index.html'),'utf8'),/<picture>/);
+    assert.doesNotMatch(await readFile(path.join(root,'dist-docs/older/index.html'),'utf8'),/brand-logo|<picture>/);
+    cfg.collections[1].theme.logo='dark.png';
+    assert.equal((await build(cfg,root)).assets,2);
+    const older=await readFile(path.join(root,'dist-docs/older/index.html'),'utf8');
+    assert.match(older,/<img class="brand-logo"/);assert.doesNotMatch(older,/<picture>/);
+});
+
 test('collection theme inherits defaults and layers CSS in the documented order',async t=>{
     const {root}=await fixture(t);
     await mkdir(path.join(root,'older'));await writeFile(path.join(root,'older/index.md'),'# Older');

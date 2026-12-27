@@ -23,6 +23,9 @@ theme: {
 
 Use a local raster logo, labeled by the visible brand. Keep CSS inside the project, outside output. Hide optional regions with `toc: false`, `pager: false` or `sourceLink: false`. Navigation stays available. Header links must be valid routes or HTTP(S) URLs.
 
+If your logo has separate light and dark artwork, use `logo: { light: 'branding/logo-light.png', dark: 'branding/logo-dark.png' }`. The browser selects the image using your system color preference, with no JavaScript.
+
+
 ## Color and layout tokens
 
 Your CSS loads after the built-in CSS. Use public tokens instead of rebuilding the layout.

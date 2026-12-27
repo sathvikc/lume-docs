@@ -1,0 +1,167 @@
+{
+  "package": {
+    "old": {
+      "files": 117,
+      "raw": 916943,
+      "gzip": 350787,
+      "brotli": 294179
+    },
+    "next": {
+      "files": 117,
+      "raw": 919001,
+      "gzip": 351528,
+      "brotli": 294843
+    },
+    "oldJS": {
+      "files": 38,
+      "raw": 189756,
+      "gzip": 71338,
+      "brotli": 61097
+    },
+    "newJS": {
+      "files": 38,
+      "raw": 190542,
+      "gzip": 71602,
+      "brotli": 61358
+    },
+    "browser": [
+      {
+        "name": "vendor/lume-js/lume.global.js",
+        "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+        "raw": 12820,
+        "gzip": 5289,
+        "brotli": 4798
+      }
+    ],
+    "changes": [
+      "content/guide/theme.md",
+      "content/release-notes.md",
+      "docs/reference/theme.md",
+      "package.json",
+      "src/index.d.ts",
+      "src/index.js",
+      "src/theme.js",
+      "src/watch-preview.js"
+    ],
+    "tars": [
+      {
+        "bytes": 289549,
+        "sha": "4129600c4e3a963f447a5eaa1693441df6d20423955cc70c75ebc82caf347b8e"
+      },
+      {
+        "bytes": 290255,
+        "sha": "7e19b4a53fffe757ef8bcb0c623680a349cc8d91c05ae2848d137cf4e3651ce4"
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "mount": "root",
+      "dir": "ltr",
+      "variant": "single",
+      "files": 8,
+      "raw": 19015,
+      "gzip": 12877,
+      "brotli": 11911
+    },
+    {
+      "mount": "root",
+      "dir": "ltr",
+      "variant": "css",
+      "files": 10,
+      "raw": 25929,
+      "gzip": 19621,
+      "brotli": 18563
+    },
+    {
+      "mount": "root",
+      "dir": "ltr",
+      "variant": "picture",
+      "files": 9,
+      "raw": 25943,
+      "gzip": 19625,
+      "brotli": 18575
+    },
+    {
+      "mount": "root",
+      "dir": "rtl",
+      "variant": "single",
+      "files": 8,
+      "raw": 19641,
+      "gzip": 13068,
+      "brotli": 12060
+    },
+    {
+      "mount": "root",
+      "dir": "rtl",
+      "variant": "css",
+      "files": 10,
+      "raw": 26555,
+      "gzip": 19818,
+      "brotli": 18710
+    },
+    {
+      "mount": "root",
+      "dir": "rtl",
+      "variant": "picture",
+      "files": 9,
+      "raw": 26569,
+      "gzip": 19817,
+      "brotli": 18720
+    },
+    {
+      "mount": "sub",
+      "dir": "ltr",
+      "variant": "single",
+      "files": 8,
+      "raw": 19127,
+      "gzip": 12900,
+      "brotli": 11926
+    },
+    {
+      "mount": "sub",
+      "dir": "ltr",
+      "variant": "css",
+      "files": 10,
+      "raw": 26057,
+      "gzip": 19644,
+      "brotli": 18587
+    },
+    {
+      "mount": "sub",
+      "dir": "ltr",
+      "variant": "picture",
+      "files": 9,
+      "raw": 26071,
+      "gzip": 19644,
+      "brotli": 18583
+    },
+    {
+      "mount": "sub",
+      "dir": "rtl",
+      "variant": "single",
+      "files": 8,
+      "raw": 19753,
+      "gzip": 13086,
+      "brotli": 12073
+    },
+    {
+      "mount": "sub",
+      "dir": "rtl",
+      "variant": "css",
+      "files": 10,
+      "raw": 26683,
+      "gzip": 19836,
+      "brotli": 18728
+    },
+    {
+      "mount": "sub",
+      "dir": "rtl",
+      "variant": "picture",
+      "files": 9,
+      "raw": 26697,
+      "gzip": 19839,
+      "brotli": 18738
+    }
+  ]
+}

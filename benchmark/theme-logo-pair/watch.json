@@ -1,0 +1,34 @@
+[
+  {
+    "base": "/",
+    "timings": [
+      {
+        "file": "dark.png",
+        "ms": 648.237337
+      },
+      {
+        "file": "light.png",
+        "ms": 524.8843180000003
+      }
+    ],
+    "invalidRetained": true,
+    "restoredExact": true,
+    "files": 8
+  },
+  {
+    "base": "/project/",
+    "timings": [
+      {
+        "file": "dark.png",
+        "ms": 538.1475499999997
+      },
+      {
+        "file": "light.png",
+        "ms": 537.5183030000007
+      }
+    ],
+    "invalidRetained": true,
+    "restoredExact": true,
+    "files": 8
+  }
+]

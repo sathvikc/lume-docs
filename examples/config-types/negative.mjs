@@ -29,3 +29,6 @@ serve({},undefined,{host:'0.0.0.0'});
 serve({},undefined,{prerender:'/'});
 // @ts-expect-error each route must be a string
 serve({},undefined,{prerender:[1]});
+
+// @ts-expect-error paired logos need both paths
+defineConfig({theme:{logo:{light:"light.png"}}});

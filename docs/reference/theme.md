@@ -19,6 +19,8 @@ theme: {
 
 Local link paths refer to existing page routes without the deployment base; links are checked and rewritten for root or subpath hosting. Logo is an optional raster image; visible brand text is its accessible label. All text is escaped. Use `toc: false`, `pager: false` or `sourceLink: false` to hide those regions. The main documentation navigation stays available. Use `logo: false`, `links: []` or empty announcement/footer text to clear inherited values in a collection.
 
+Use `logo: { light: 'branding/logo-light.png', dark: 'branding/logo-dark.png' }` when the artwork differs between color schemes. Both paths must be local raster files. The browser selects one through the native picture element using its system color-scheme preference, matching the default theme. The visible brand remains the link's accessible name. A single path and `false` work as before. Match the images' proportions to avoid layout shifts when the scheme changes. A custom theme with its own manual color toggle needs its own matching styling; this option follows the browser preference, not a custom class. Both assets are tracked during watched preview; they are public, content-addressed files after building.
+
 Put CSS in your project (outside the generated directory). It loads after the built-in stylesheet; file paths are checked, and each stylesheet is copied as a content-addressed static asset. CSS is trusted site-author code, not reader-supplied Markdown. It can affect accessibility; test custom colors in both themes. CSS dependencies are not bundled: avoid remote imports, or reference existing published assets using URLs relative to the served `/_lume/` directory. For example:
 
 ```css

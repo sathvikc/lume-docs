@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.42.0 (development)
+
+- Set `theme.logo` to `{ light, dark }` for separate raster artwork that follows the browser color preference. Single logos still work and no JavaScript is added.
+
 ## 0.41.1 (development)
 
 - Adopt the exact Lume SSR 0.8.0 renderer release; the responsive default viewport and existing browser interaction stay unchanged.

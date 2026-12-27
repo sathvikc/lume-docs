@@ -202,7 +202,9 @@ function layout(c,page,pages,collections,legacyScript) {
     const copyStyle=page.copyCode?'<link rel="stylesheet" href="'+esc(href(c.base,'/_lume/copy-code.css'))+'" />':'';
     const copyTemplate='<template data-lume-copy-template><div class="lume-copy-controls"><button type="button" data-bind="buttonText" data-lang="buttonLang" data-dir="buttonDir" data-onclick="copy"></button><span role="status" aria-atomic="true" data-bind="status" data-lang="statusLang" data-dir="statusDir"></span></div></template>';
     const copyScript=page.copyCode?copyTemplate+'<script defer src="'+esc(href(c.base,'/_lume/lume.global.js'))+'"></script><script defer src="'+esc(href(c.base,'/_lume/copy-code.js'))+'" data-copy-messages="'+esc(JSON.stringify(copyLabels))+'"></script>':'';
-    const branding=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" /> ${esc(brand)}`:esc(brand);
+    const logoImage=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" />`:'';
+    const logo=theme.darkLogo?`<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(href(c.base,theme.darkLogo.route))}" />${logoImage}</picture>`:logoImage;
+    const branding=logo?logo+' '+esc(brand):esc(brand);
     return localizedDocument(c,{
         scripts:copyScript,
         head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${copyStyle}${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
@@ -404,7 +406,7 @@ async function prepare(config,cwd,diagnostics) {
     const themeAssets=new Map();
     for(const {c:collection} of collections){
         checkThemeTargets(collection.theme.links,allRoutes);
-        for(const asset of [...collection.theme.css,...(collection.theme.logo?[collection.theme.logo]:[])]){
+        for(const asset of [...collection.theme.css,...[collection.theme.logo,collection.theme.darkLogo].filter(Boolean)]){
             if(!themeAssets.has(asset.route)){reserve(asset.route.slice(1));themeAssets.set(asset.route,asset);}
         }
     }

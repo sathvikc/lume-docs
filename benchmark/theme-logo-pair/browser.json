@@ -1,0 +1,3735 @@
+{
+  "browser": "156.0.8078.4",
+  "images": {
+    "light": {
+      "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+      "raw": 8891,
+      "gzip": 8834,
+      "brotli": 8791
+    },
+    "dark": {
+      "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+      "raw": 6612,
+      "gzip": 6547,
+      "brotli": 6510
+    }
+  },
+  "rows": [
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 80.42136300000016,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "98a970bf996735b5c21472a9b66966f93f6fcbcade7be1779e26a9f9acc1d284",
+        "raw": 1089,
+        "gzip": 580,
+        "brotli": 387
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 80.42136300000016,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "98a970bf996735b5c21472a9b66966f93f6fcbcade7be1779e26a9f9acc1d284",
+        "raw": 1089,
+        "gzip": 580,
+        "brotli": 387
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "752f0701a095f064a6675753cda9e4dff3e96cc158b1abcc0c8ab20706283a89",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 14.309013999999934,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "a4fc5fd5b692c325c99aa0fa8d78cf4bfa940f2b1b0ce6d1368dee4f4dc0247b",
+        "raw": 1204,
+        "gzip": 635,
+        "brotli": 430
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 14.309013999999934,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        },
+        {
+          "route": "/dark.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "a4fc5fd5b692c325c99aa0fa8d78cf4bfa940f2b1b0ce6d1368dee4f4dc0247b",
+        "raw": 1204,
+        "gzip": 635,
+        "brotli": 430
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 41.89752699999963,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "ce30a6c179f175eea3ca654c0b2eb77f898575a5960d6274241bea8195da27ca",
+        "raw": 1247,
+        "gzip": 680,
+        "brotli": 461
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 13.360763999997289,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "5d1c789908ae386cc0404507d5b192223e9b34f24498a5cc7116db174cb1a5e2",
+        "raw": 1405,
+        "gzip": 670,
+        "brotli": 458
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 13.360763999997289,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "5d1c789908ae386cc0404507d5b192223e9b34f24498a5cc7116db174cb1a5e2",
+        "raw": 1405,
+        "gzip": 670,
+        "brotli": 458
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "ec13a5ca2fb961b0f140936027a00b521aa4535e1424cf7cc668bfcd93324ca4",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.211205999999947,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9ffacdd130ba4cc56ea81d32ab48c9626ac54a5d957203f214359ae729cf7f78",
+        "raw": 1520,
+        "gzip": 728,
+        "brotli": 495
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.211205999999947,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        },
+        {
+          "route": "/dark.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9ffacdd130ba4cc56ea81d32ab48c9626ac54a5d957203f214359ae729cf7f78",
+        "raw": 1520,
+        "gzip": 728,
+        "brotli": 495
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 9.683284000002459,
+      "assets": [
+        {
+          "route": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "43fc3efae75d829aa844f9a28c22baefceac918ee39b6708730cb7454c528629",
+        "raw": 1563,
+        "gzip": 773,
+        "brotli": 529
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 20.02132999999594,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "910df7c35769259d27f68369b4a247f8d7135c921b04a9317856746a9e8a3844",
+        "raw": 1137,
+        "gzip": 587,
+        "brotli": 392
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 20.02132999999594,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "910df7c35769259d27f68369b4a247f8d7135c921b04a9317856746a9e8a3844",
+        "raw": 1137,
+        "gzip": 587,
+        "brotli": 392
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "752f0701a095f064a6675753cda9e4dff3e96cc158b1abcc0c8ab20706283a89",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 12.70007899999473,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "37e82c60225839fae70a0eb229e72b879f5f4f02dd4df252d337f5d82fc492dc",
+        "raw": 1260,
+        "gzip": 643,
+        "brotli": 442
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 12.70007899999473,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        },
+        {
+          "route": "/project/dark.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "37e82c60225839fae70a0eb229e72b879f5f4f02dd4df252d337f5d82fc492dc",
+        "raw": 1260,
+        "gzip": 643,
+        "brotli": 442
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "225d1b1d3937e29eefc741faa874401fdd303690a2949a571293753a89ed857c",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9ea2891a8d988321a6b0a8d764101316e60dc4b6ab21cdbcc8215e15b4f6d6a6",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "0a0ee85a39092b3f854d4105095776babc5041cd093181b154a68f81b77f48d7",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "ltr",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 10.41061500000069,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "84273676097f146d1445307a0305ea731ea4640981a917e29c26d9efff0588dd",
+        "raw": 1303,
+        "gzip": 688,
+        "brotli": 464
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "422c91018cb3e22b95064e150bb056b2a8ff150beadd82792ad01b8b78bcdf6e",
+      "scriptCount": 0,
+      "brandName": "Package docs",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 9.546736000003875,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9d67934dea8a1153b819d962fa01b9d25c2fcc9499ae8d78f1edd2ed33340bbe",
+        "raw": 1453,
+        "gzip": 676,
+        "brotli": 462
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "single",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 9.546736000003875,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9d67934dea8a1153b819d962fa01b9d25c2fcc9499ae8d78f1edd2ed33340bbe",
+        "raw": 1453,
+        "gzip": 676,
+        "brotli": 462
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "ec13a5ca2fb961b0f140936027a00b521aa4535e1424cf7cc668bfcd93324ca4",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 8.227131999999983,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9b733f7433552c725e02e3204e8952c76871520afa0560161362efc0d6ed2be3",
+        "raw": 1576,
+        "gzip": 734,
+        "brotli": 503
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "css",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 8.227131999999983,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        },
+        {
+          "route": "/project/dark.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "9b733f7433552c725e02e3204e8952c76871520afa0560161362efc0d6ed2be3",
+        "raw": 1576,
+        "gzip": 734,
+        "brotli": 503
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "static",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "serve",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "9c444f2f6a3e846a386b85b85fce9666c3c8fdee4cb1aad4d2a99a5539fa0937",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 320,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 320,
+        "viewport": 320,
+        "logo": 128
+      },
+      "shot": "8f5c4a967f080bc400a635afdd783bfc2ebcb500f94e7c5df186183d504cd081",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "light",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "sha": "be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16",
+          "bytes": 8891
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "4d2bfd466410178a743c2181aff2a461d7599ed7360fc193d08884d3e3821eb3",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": false,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "dir": "rtl",
+      "variant": "picture",
+      "mode": "prerender",
+      "width": 1280,
+      "colorScheme": "dark",
+      "javaScriptEnabled": true,
+      "buildMs": 7.3991060000043944,
+      "assets": [
+        {
+          "route": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "sha": "7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f",
+          "bytes": 6612
+        }
+      ],
+      "html": {
+        "name": "guide/index.html",
+        "sha": "fae9b7c91bdc428e0c28d31c947a9b780d5c9fc05491b372cc6e0cb67343f21f",
+        "raw": 1619,
+        "gzip": 780,
+        "brotli": 533
+      },
+      "geometry": {
+        "width": 1280,
+        "viewport": 1280,
+        "logo": 128
+      },
+      "shot": "efdcb6366cf06ab139c62d172477c56950d7492d2de9ae6dcfcd13be51d19c7d",
+      "scriptCount": 0,
+      "brandName": "دليل المكتبة",
+      "keyboard": true
+    }
+  ]
+}
