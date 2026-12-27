@@ -1,0 +1,38 @@
+[
+  {
+    "base": "/",
+    "mode": "baseline",
+    "files": 15,
+    "writeToRebuildMs": 496.1612570000001,
+    "writeToVerifiedHttpMs": 536.294624,
+    "invalidRetained": null,
+    "restoredExact": true
+  },
+  {
+    "base": "/",
+    "mode": "candidate",
+    "files": 15,
+    "writeToRebuildMs": 529.238398,
+    "writeToVerifiedHttpMs": 542.7467280000001,
+    "invalidRetained": true,
+    "restoredExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "baseline",
+    "files": 15,
+    "writeToRebuildMs": 510.91983999999957,
+    "writeToVerifiedHttpMs": 524.4488099999999,
+    "invalidRetained": null,
+    "restoredExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "candidate",
+    "files": 15,
+    "writeToRebuildMs": 576.0666149999997,
+    "writeToVerifiedHttpMs": 589.1714699999993,
+    "invalidRetained": true,
+    "restoredExact": true
+  }
+]

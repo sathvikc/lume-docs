@@ -1,0 +1,58 @@
+[
+  {
+    "base": "/",
+    "files": 32,
+    "hash": "68e81590cab127c3a09e45b506eb957720a575a295bb7015a875cf4c96e732a7",
+    "exact": true,
+    "reports": [
+      {
+        "mode": "baseline",
+        "action": "check",
+        "report": "check: 17 pages, 5 assets"
+      },
+      {
+        "mode": "baseline",
+        "action": "build",
+        "report": "build: 17 pages, 5 assets"
+      },
+      {
+        "mode": "candidate",
+        "action": "check",
+        "report": "check: 17 pages, 5 assets"
+      },
+      {
+        "mode": "candidate",
+        "action": "build",
+        "report": "build: 17 pages, 5 assets"
+      }
+    ]
+  },
+  {
+    "base": "/lume-docs/",
+    "files": 32,
+    "hash": "f061a24fcba93031bea42b50827ac65d7163115318f601dae3ee20378cff9237",
+    "exact": true,
+    "reports": [
+      {
+        "mode": "baseline",
+        "action": "check",
+        "report": "check: 17 pages, 5 assets"
+      },
+      {
+        "mode": "baseline",
+        "action": "build",
+        "report": "build: 17 pages, 5 assets"
+      },
+      {
+        "mode": "candidate",
+        "action": "check",
+        "report": "check: 17 pages, 5 assets"
+      },
+      {
+        "mode": "candidate",
+        "action": "build",
+        "report": "build: 17 pages, 5 assets"
+      }
+    ]
+  }
+]

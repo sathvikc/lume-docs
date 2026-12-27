@@ -1,0 +1,14 @@
+[
+  {
+    "mode": "baseline",
+    "id": "user-content-rate-f",
+    "existingBookmarkBuild": true,
+    "retained": null
+  },
+  {
+    "mode": "candidate",
+    "id": "user-content-rate-ff",
+    "existingBookmarkBuild": false,
+    "retained": true
+  }
+]

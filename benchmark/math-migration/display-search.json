@@ -1,0 +1,28 @@
+[
+  {
+    "mode": "baseline",
+    "result": [
+      {
+        "formula": 6,
+        "blocks": 1
+      },
+      {
+        "formula": 8,
+        "blocks": 1
+      }
+    ]
+  },
+  {
+    "mode": "candidate",
+    "result": [
+      {
+        "formula": 6,
+        "blocks": 0
+      },
+      {
+        "formula": 8,
+        "blocks": 0
+      }
+    ]
+  }
+]

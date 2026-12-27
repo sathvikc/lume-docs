@@ -1,0 +1,674 @@
+[
+  {
+    "source": "automatic-differentiation.md",
+    "total": 10,
+    "exact": 8,
+    "values": [
+      {
+        "line": 49,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 49,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6",
+        "observedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6"
+      },
+      {
+        "line": 49,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "da4363243d7d8cfd384bdce699a3fe14774149f23c887b83a2670444aa19c52c",
+        "observedSha": "da4363243d7d8cfd384bdce699a3fe14774149f23c887b83a2670444aa19c52c"
+      },
+      {
+        "line": 60,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "e503f2600ec5987727d3437bfb4c41e4dc4b54085b0c3046e73c460c8dc8b96f",
+        "observedSha": "e503f2600ec5987727d3437bfb4c41e4dc4b54085b0c3046e73c460c8dc8b96f"
+      },
+      {
+        "line": 68,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 70,
+        "type": "math",
+        "exact": false,
+        "expectedSha": "eb5edeb3e964c565c49dcea7aae7897cd645e3e10a7a4d0dc4de83c8fba85edc",
+        "observedSha": "11a0621a8ee925663831339e6dc601908d3eff5102363144780fe7d667fb7d1f"
+      },
+      {
+        "line": 87,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "0897bf4858170e56890cabab028f70cfe21a83c52fbcf798e9e445261594b441",
+        "observedSha": "0897bf4858170e56890cabab028f70cfe21a83c52fbcf798e9e445261594b441"
+      },
+      {
+        "line": 89,
+        "type": "math",
+        "exact": false,
+        "expectedSha": "6fd15f990aae3a6a57f0ac933617733084f1dc16e9bfa0fc3a0385bd325da7ba",
+        "observedSha": "a69ec44cfe012bbc80e6e6aaa525b87bbdb01cdbfd757d36ce32a1047b2b2aa3"
+      },
+      {
+        "line": 164,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 164,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "178e8512752927b191c5eea59b69a33b0b2ba0783ecdf39f83d386a0a46af753",
+        "observedSha": "178e8512752927b191c5eea59b69a33b0b2ba0783ecdf39f83d386a0a46af753"
+      }
+    ]
+  },
+  {
+    "source": "jacobian-vector-products.md",
+    "total": 68,
+    "exact": 68,
+    "values": [
+      {
+        "line": 25,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "514c5f5ae2ab9474a89e3550163b3a3b588bfb4305a981e1a4db551e65016376",
+        "observedSha": "514c5f5ae2ab9474a89e3550163b3a3b588bfb4305a981e1a4db551e65016376"
+      },
+      {
+        "line": 25,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 25,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866",
+        "observedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866"
+      },
+      {
+        "line": 25,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "3db98551e2948cddcbb7c19dd681d2eff2344496851cb42e78c0c27f909f40d5",
+        "observedSha": "3db98551e2948cddcbb7c19dd681d2eff2344496851cb42e78c0c27f909f40d5"
+      },
+      {
+        "line": 25,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f3647f0707289c4653cc9e587f368ba5a568d0077383746ef4433b429108e144",
+        "observedSha": "f3647f0707289c4653cc9e587f368ba5a568d0077383746ef4433b429108e144"
+      },
+      {
+        "line": 27,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "dfeb1626923ea969ea4ce72193003b8e81f34943ac8a47847c242a8be0aaa27c",
+        "observedSha": "dfeb1626923ea969ea4ce72193003b8e81f34943ac8a47847c242a8be0aaa27c"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "3db98551e2948cddcbb7c19dd681d2eff2344496851cb42e78c0c27f909f40d5",
+        "observedSha": "3db98551e2948cddcbb7c19dd681d2eff2344496851cb42e78c0c27f909f40d5"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c547be501788488f1cb85dc3700c96eadd498248b4c708cf69fa9dcbe1b28885",
+        "observedSha": "c547be501788488f1cb85dc3700c96eadd498248b4c708cf69fa9dcbe1b28885"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "d763335f5e49a81862e89567c272a0f62e67be8fa1dc316c882f008739b127fb",
+        "observedSha": "d763335f5e49a81862e89567c272a0f62e67be8fa1dc316c882f008739b127fb"
+      },
+      {
+        "line": 29,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37",
+        "observedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37"
+      },
+      {
+        "line": 31,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "1ce5ae32cf58c4ff3d94e944306092d142dc8cda7cd16ed538c498731f79d765",
+        "observedSha": "1ce5ae32cf58c4ff3d94e944306092d142dc8cda7cd16ed538c498731f79d765"
+      },
+      {
+        "line": 33,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 33,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 35,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 35,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "eb523a9f83fc7e97154f7a1b1b7555887c9eb94fdc9cf0619ff2bfb0aa92d201",
+        "observedSha": "eb523a9f83fc7e97154f7a1b1b7555887c9eb94fdc9cf0619ff2bfb0aa92d201"
+      },
+      {
+        "line": 37,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "271d03df9e54ef633ef31ddc3c92b87e3e49ea006f7db4dbbe77d4a8095fe625",
+        "observedSha": "271d03df9e54ef633ef31ddc3c92b87e3e49ea006f7db4dbbe77d4a8095fe625"
+      },
+      {
+        "line": 39,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866",
+        "observedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866"
+      },
+      {
+        "line": 39,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f65145f33af82c1eee187d8c57aa7fe81da8633268b92f41bc737126e459cd0c",
+        "observedSha": "f65145f33af82c1eee187d8c57aa7fe81da8633268b92f41bc737126e459cd0c"
+      },
+      {
+        "line": 39,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37",
+        "observedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37"
+      },
+      {
+        "line": 39,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "109a88338e52a4de59302335b85f1328a07b4a2ad02d54046e4c26ebf57d1095",
+        "observedSha": "109a88338e52a4de59302335b85f1328a07b4a2ad02d54046e4c26ebf57d1095"
+      },
+      {
+        "line": 41,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "9aba4955f93e908a1e0d34a8e371cd33be07f8076c3857d96b3064b11a8a1f8c",
+        "observedSha": "9aba4955f93e908a1e0d34a8e371cd33be07f8076c3857d96b3064b11a8a1f8c"
+      },
+      {
+        "line": 45,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 45,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "ca268bd55b1f2396973beff3b6769dfb4e34c2150ed260f5d306f52672e73111",
+        "observedSha": "ca268bd55b1f2396973beff3b6769dfb4e34c2150ed260f5d306f52672e73111"
+      },
+      {
+        "line": 94,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 94,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "ad489d940f4efd147563b48c60af43ac65e2776d4ec0b2ff89b257aadb94bd89",
+        "observedSha": "ad489d940f4efd147563b48c60af43ac65e2776d4ec0b2ff89b257aadb94bd89"
+      },
+      {
+        "line": 94,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c547be501788488f1cb85dc3700c96eadd498248b4c708cf69fa9dcbe1b28885",
+        "observedSha": "c547be501788488f1cb85dc3700c96eadd498248b4c708cf69fa9dcbe1b28885"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "b78f80c010754b198648947810f2698ae9c2eb09168951fe02c1fe670e6a5069",
+        "observedSha": "b78f80c010754b198648947810f2698ae9c2eb09168951fe02c1fe670e6a5069"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "280bd65ccefdea723be25fdc9093a8ff938088d9486ce2547492a1078a62eb69",
+        "observedSha": "280bd65ccefdea723be25fdc9093a8ff938088d9486ce2547492a1078a62eb69"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "d36b323cb96d60e348b43293fad1aa59109d7e7d5a9de1d1279cd542cde9d98a",
+        "observedSha": "d36b323cb96d60e348b43293fad1aa59109d7e7d5a9de1d1279cd542cde9d98a"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 100,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "b4fc676dbf40a6c3875652369c4948bf6a2ad204148aa1e42706013c5843d386",
+        "observedSha": "b4fc676dbf40a6c3875652369c4948bf6a2ad204148aa1e42706013c5843d386"
+      },
+      {
+        "line": 110,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "514c5f5ae2ab9474a89e3550163b3a3b588bfb4305a981e1a4db551e65016376",
+        "observedSha": "514c5f5ae2ab9474a89e3550163b3a3b588bfb4305a981e1a4db551e65016376"
+      },
+      {
+        "line": 113,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "16fdc2249678e1e0edf730ea2e7dd7973c5cb55c3b8f61dc0adbafeaf21999da",
+        "observedSha": "16fdc2249678e1e0edf730ea2e7dd7973c5cb55c3b8f61dc0adbafeaf21999da"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044",
+        "observedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37",
+        "observedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044",
+        "observedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f06e2cdc053c2d9a7bbcad2612c050dbc15f1f0faf6ef5141f573d5037df171b",
+        "observedSha": "f06e2cdc053c2d9a7bbcad2612c050dbc15f1f0faf6ef5141f573d5037df171b"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "546a200da6407d0b6975510cbd6ee11a699cc20dbd48c8d06e0e850a23f9e13d",
+        "observedSha": "546a200da6407d0b6975510cbd6ee11a699cc20dbd48c8d06e0e850a23f9e13d"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "1db4458a587753da734137ffbe1605df9561f5711d468d1c2c2b36a4a0cd9cd9",
+        "observedSha": "1db4458a587753da734137ffbe1605df9561f5711d468d1c2c2b36a4a0cd9cd9"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "e1f7570e79f54921149e48bfdde7a05ef5d5f265b9cf0f09d049146fa1c44828",
+        "observedSha": "e1f7570e79f54921149e48bfdde7a05ef5d5f265b9cf0f09d049146fa1c44828"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044",
+        "observedSha": "46a49aac1a0a79b583ad866d9743d837f679fd71aa5d25238df80aa23e5ef044"
+      },
+      {
+        "line": 115,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37",
+        "observedSha": "019f19e179517f7a7bd025b88a50f68659d1f6c6c807cc26b4652d49e1211d37"
+      },
+      {
+        "line": 119,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "608b2bb117abcc7f6f454fb6894c2b0c3ebd42ad72a84ee815454443bf8428be",
+        "observedSha": "608b2bb117abcc7f6f454fb6894c2b0c3ebd42ad72a84ee815454443bf8428be"
+      },
+      {
+        "line": 121,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 123,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "a0a33b35c072c17adb921bde61e1ca5836fca76035ff6355653555d9a577f1af",
+        "observedSha": "a0a33b35c072c17adb921bde61e1ca5836fca76035ff6355653555d9a577f1af"
+      },
+      {
+        "line": 126,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 126,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5",
+        "observedSha": "c625f717073dbc1f43f590bfc12185c9d4aa35aa4fb2ae9e818b2a69c2a219e5"
+      },
+      {
+        "line": 126,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 126,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 130,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 130,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f86e8525edfe26ea1e34bb0da66248017b52d22d2da16e84a8b1c7b2d8cc2468",
+        "observedSha": "f86e8525edfe26ea1e34bb0da66248017b52d22d2da16e84a8b1c7b2d8cc2468"
+      },
+      {
+        "line": 155,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f86e8525edfe26ea1e34bb0da66248017b52d22d2da16e84a8b1c7b2d8cc2468",
+        "observedSha": "f86e8525edfe26ea1e34bb0da66248017b52d22d2da16e84a8b1c7b2d8cc2468"
+      },
+      {
+        "line": 155,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 155,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "de7c37869afae6f1300d155b51f3efa04cf1d65b72cc9c0a40df8949c6809d8f",
+        "observedSha": "de7c37869afae6f1300d155b51f3efa04cf1d65b72cc9c0a40df8949c6809d8f"
+      },
+      {
+        "line": 184,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "de7c37869afae6f1300d155b51f3efa04cf1d65b72cc9c0a40df8949c6809d8f",
+        "observedSha": "de7c37869afae6f1300d155b51f3efa04cf1d65b72cc9c0a40df8949c6809d8f"
+      },
+      {
+        "line": 184,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866",
+        "observedSha": "0c16c2246918f41fa6d5a12f0230d70a67dc0746bbe321382485cedd3cc63866"
+      },
+      {
+        "line": 184,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "f65145f33af82c1eee187d8c57aa7fe81da8633268b92f41bc737126e459cd0c",
+        "observedSha": "f65145f33af82c1eee187d8c57aa7fe81da8633268b92f41bc737126e459cd0c"
+      },
+      {
+        "line": 186,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "47b4f6d5525ad08fd01f9fc6544790014a608c3b04d18989ec0c09211d002b53",
+        "observedSha": "47b4f6d5525ad08fd01f9fc6544790014a608c3b04d18989ec0c09211d002b53"
+      },
+      {
+        "line": 188,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "22764b6a0d056d89a7af0cd9123ad160d4c840ec457548b96f8c6e1be2c61945",
+        "observedSha": "22764b6a0d056d89a7af0cd9123ad160d4c840ec457548b96f8c6e1be2c61945"
+      },
+      {
+        "line": 188,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 188,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "25e719ff74671580edd7602afa0cf308a41fa8ab8edf9527a1d6d8ec27aafd50",
+        "observedSha": "25e719ff74671580edd7602afa0cf308a41fa8ab8edf9527a1d6d8ec27aafd50"
+      },
+      {
+        "line": 190,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "39a201a4fea66d105021e20783f5e74032f4b48bc5a2ca62cfe3b7e9352c957e",
+        "observedSha": "39a201a4fea66d105021e20783f5e74032f4b48bc5a2ca62cfe3b7e9352c957e"
+      }
+    ]
+  },
+  {
+    "source": "transformations.md",
+    "total": 5,
+    "exact": 5,
+    "values": [
+      {
+        "line": 58,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      },
+      {
+        "line": 59,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6",
+        "observedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6"
+      },
+      {
+        "line": 60,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "da4363243d7d8cfd384bdce699a3fe14774149f23c887b83a2670444aa19c52c",
+        "observedSha": "da4363243d7d8cfd384bdce699a3fe14774149f23c887b83a2670444aa19c52c"
+      },
+      {
+        "line": 392,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6",
+        "observedSha": "36495f46e52d914e3bf50e7abc916fa4c24aa0e275c77e0da275a02507d8e7c6"
+      },
+      {
+        "line": 393,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b",
+        "observedSha": "08e757895e339bd75c04dc5696f2aa733004737a5384e41db1a729484c50696b"
+      }
+    ]
+  },
+  {
+    "source": "vitepress-markdown.md",
+    "total": 9,
+    "exact": 7,
+    "values": [
+      {
+        "line": 1140,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "93b18a6a63c2f61ddad2f3c0fef7304066de6028293dd0b0505b28176120e7e2",
+        "observedSha": "93b18a6a63c2f61ddad2f3c0fef7304066de6028293dd0b0505b28176120e7e2"
+      },
+      {
+        "line": 1140,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "23e035b445d715b41e3b70f7cd7044d1ed64065bc56b50f895e2dfd118d76da7",
+        "observedSha": "23e035b445d715b41e3b70f7cd7044d1ed64065bc56b50f895e2dfd118d76da7"
+      },
+      {
+        "line": 1141,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "ab141729dc919ca638a5bbb3904098432c6a4ffa7d08868b5f4595288f9e0769",
+        "observedSha": "ab141729dc919ca638a5bbb3904098432c6a4ffa7d08868b5f4595288f9e0769"
+      },
+      {
+        "line": 1147,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "87efc24f29214fca860d87c3f28030d82957b46e61bed2896ed6d26e326f9c99",
+        "observedSha": "87efc24f29214fca860d87c3f28030d82957b46e61bed2896ed6d26e326f9c99"
+      },
+      {
+        "line": 1147,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c565ffb05374a3a0cbd12a6130ce66f1ee02304926cbf033c9c3974f8e1f0d85",
+        "observedSha": "c565ffb05374a3a0cbd12a6130ce66f1ee02304926cbf033c9c3974f8e1f0d85"
+      },
+      {
+        "line": 1148,
+        "type": "inlineMath",
+        "exact": false,
+        "expectedSha": "6336522fc548d740e9fb6d8d4070d471da0f25ba01f9d3c0dbee5ac8dbf225f2",
+        "observedSha": "3201dd051065c5ef925362f7f06e55d48518d711e7438a7214b79f4c2f6a8d71"
+      },
+      {
+        "line": 1148,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "ef7835e0469904e308b695b7ce08f4677d98a0ff104ad63fb541688180da0f3f",
+        "observedSha": "ef7835e0469904e308b695b7ce08f4677d98a0ff104ad63fb541688180da0f3f"
+      },
+      {
+        "line": 1148,
+        "type": "inlineMath",
+        "exact": true,
+        "expectedSha": "c565ffb05374a3a0cbd12a6130ce66f1ee02304926cbf033c9c3974f8e1f0d85",
+        "observedSha": "c565ffb05374a3a0cbd12a6130ce66f1ee02304926cbf033c9c3974f8e1f0d85"
+      },
+      {
+        "line": 1149,
+        "type": "inlineMath",
+        "exact": false,
+        "expectedSha": "0ed2bd5a845f0726d005d038e88144bd0e821283f806c9578a12c1f1c9cf9aef",
+        "observedSha": "56e017e875322cd8c8068444e3809c60ebf729db1e904d7ba78e39ff098dcdfa"
+      }
+    ]
+  }
+]
