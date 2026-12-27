@@ -8,7 +8,7 @@ const common = {
     redirects:{'/old/':'/guide/#new-heading'}, lang:'en', dir:'ltr',
     frontmatter:true, callouts:true, inlineSemantics:true, search:'body-words', headingIds:'github',
     messages:{search:'Find',searchCount:'{count} results'},
-    theme:{brand:'Example',logo:false,css:['theme.css'],links:[{text:'Home',href:'/',lang:'en',dir:'ltr'}],
+    theme:{brand:'Example',logo:false,favicon:'branding/icon.png',css:['theme.css'],links:[{text:'Home',href:'/',lang:'en',dir:'ltr'}],
         announcement:'Hello',footer:'Footer',toc:true,pager:false,sourceLink:true,
         async pageLinks({file,route,title,collection}) {
             const page: PageContext = {file,route,title,collection};
@@ -27,7 +27,7 @@ const single = {
 const first = {
     label:'English',source:'en',entry:'/en/',lang:'en',versioned:false,frontmatter:null,inlineSemantics:false,search:null,headingIds:null,
     navigation:[{title:'Docs',directory:'.'}],noindex:false,
-    theme:{css:'theme.css',pageLinks:({route})=>[{text:'Link',href:route}]}
+    theme:{css:'theme.css',favicon:false,pageLinks:({route})=>[{text:'Link',href:route}]}
 } satisfies CollectionConfig;
 const multi = defineConfig({
     title:'Translated',collections:[first,{label:'العربية',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',messages:{languages:'اللغات'},versioned:false,noindex:true,search:false}],
@@ -47,7 +47,7 @@ const undefinedSingle = defineConfig({
     downloads:undefined,snippets:undefined,navigation:undefined,theme:undefined,collections:undefined,translations:undefined
 });
 const undefinedNested = defineConfig({
-    theme:{brand:undefined,logo:undefined,css:undefined,links:[{text:'Home',href:'/',lang:undefined,dir:undefined}],pageLinks:undefined,
+    theme:{brand:undefined,logo:undefined,favicon:undefined,css:undefined,links:[{text:'Home',href:'/',lang:undefined,dir:undefined}],pageLinks:undefined,
         announcement:undefined,footer:undefined,toc:undefined,pager:undefined,sourceLink:undefined},
     githubSource:{repository:'owner/repo',commit:'a'.repeat(40),refs:undefined,externalFiles:undefined,localRoutes:undefined},
     snippets:{whole:{file:'public.mjs',region:undefined}},navigation:[{title:'Docs',open:undefined,directory:undefined,pages:[

@@ -45,7 +45,7 @@ export async function watchPreview(raw,c,startServer){
     for(const theme of [raw.theme,...(raw.collections??[]).map(group=>group.theme)]){
         if(!theme)continue;
         const logos=typeof theme.logo==='object'&&theme.logo?[theme.logo.light,theme.logo.dark]:[theme.logo];
-        for(const name of [...logos,...(Array.isArray(theme.css)?theme.css:[theme.css])]){
+        for(const name of [...logos,theme.favicon,...(Array.isArray(theme.css)?theme.css:[theme.css])]){
             if(typeof name==='string')assets.add(path.join(c.root,name));
         }
     }

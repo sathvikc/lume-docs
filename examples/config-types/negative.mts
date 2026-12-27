@@ -25,6 +25,8 @@ defineConfig({messages:{searchCount:2}});
 defineConfig({theme:{brand:'Example',brnad:'Other'}});
 // @ts-expect-error invalid theme logo
 defineConfig({theme:{logo:true}});
+// @ts-expect-error favicon must be a local path or false
+defineConfig({theme:{favicon:true}});
 // @ts-expect-error invalid pageLinks callback result
 defineConfig({theme:{pageLinks:()=>[{text:'Missing href'}]}});
 // @ts-expect-error callback context has no path field

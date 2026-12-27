@@ -21,6 +21,10 @@ Local link paths refer to existing page routes without the deployment base; link
 
 Use `logo: { light: 'branding/logo-light.png', dark: 'branding/logo-dark.png' }` when the artwork differs between color schemes. Both paths must be local raster files. The browser selects one through the native picture element using its system color-scheme preference, matching the default theme. The visible brand remains the link's accessible name. A single path and `false` work as before. Match the images' proportions to avoid layout shifts when the scheme changes. A custom theme with its own manual color toggle needs its own matching styling; this option follows the browser preference, not a custom class. Both assets are tracked during watched preview; they are public, content-addressed files after building.
 
+Set `favicon: 'branding/icon.png'` inside `theme` to add a browser-tab icon to reading pages, including pages with trusted demos. The file must be a local `.png` or `.ico` relative to the project root, outside the output directory and without symlinks. The generated link uses the deployment base and a content-addressed URL. Identical theme assets with the same extension share a file. Watched preview rebuilds when the icon changes and keeps the previous valid build if the file is deleted.
+
+A collection can use its own icon path or set `favicon: false` to omit the inherited link. Without a link, browsers may still look for `/favicon.ico` at the origin root. Search, redirects and error pages omit the icon link.
+
 Put CSS in your project (outside the generated directory). It loads after the built-in stylesheet; file paths are checked, and each stylesheet is copied as a content-addressed static asset. CSS is trusted site-author code, not reader-supplied Markdown. It can affect accessibility; test custom colors in both themes. CSS dependencies are not bundled: avoid remote imports, or reference existing published assets using URLs relative to the served `/_lume/` directory. For example:
 
 ```css

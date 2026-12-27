@@ -48,6 +48,8 @@ export interface ThemeConfig {
     brand?: string | undefined;
     /** Local raster asset, or a pair selected by the browser color-scheme preference. */
     logo?: string | { readonly light: string; readonly dark: string } | false | undefined;
+    /** Local PNG or ICO tab icon for reading pages. Use false to clear an inherited icon. */
+    favicon?: string | false | undefined;
     css?: string | readonly string[] | undefined;
     links?: readonly ThemeLink[] | undefined;
     /** Trusted build-time function, called once per page. */

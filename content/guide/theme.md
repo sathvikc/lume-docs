@@ -25,6 +25,7 @@ Use a local raster logo, labeled by the visible brand. Keep CSS inside the proje
 
 If your logo has separate light and dark artwork, use `logo: { light: 'branding/logo-light.png', dark: 'branding/logo-dark.png' }`. The browser selects the image using your system color preference, with no JavaScript.
 
+To add a browser-tab icon to your reading pages, put a PNG or ICO file in your project and set `theme.favicon` to its path, for example `'branding/icon.png'`. Lume Docs publishes the icon at the configured base. A version or language collection can set its own icon or use `favicon: false` to omit the inherited icon link.
 
 ## Color and layout tokens
 

@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.0 (development)
+
+- Set `theme.favicon` to a local PNG or ICO to add a browser-tab icon to reading pages at any deployment base. Collections can inherit, replace or omit the icon.
+
 ## 0.43.0 (development)
 
 - Arabic `body-words` search can find marked prose from unmarked queries after existing lookup returns no results. Other languages and search modes keep their previous behavior.

@@ -205,9 +205,12 @@ function layout(c,page,pages,collections,legacyScript) {
     const logoImage=theme.logo?`<img class="brand-logo" src="${esc(href(c.base,theme.logo.route))}" alt="" />`:'';
     const logo=theme.darkLogo?`<picture><source media="(prefers-color-scheme: dark)" srcset="${esc(href(c.base,theme.darkLogo.route))}" />${logoImage}</picture>`:logoImage;
     const branding=logo?logo+' '+esc(brand):esc(brand);
+    const favicon=theme.favicon;
+    const faviconLink=favicon?'<link rel="icon" href="'+esc(href(c.base,favicon.route))+'" type="'+
+        (favicon.route.endsWith('.png')?'image/png':'image/vnd.microsoft.icon')+'" />':'';
     return localizedDocument(c,{
         scripts:copyScript,
-        head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${copyStyle}${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
+        head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}${faviconLink}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${copyStyle}${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
         body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
@@ -406,7 +409,7 @@ async function prepare(config,cwd,diagnostics) {
     const themeAssets=new Map();
     for(const {c:collection} of collections){
         checkThemeTargets(collection.theme.links,allRoutes);
-        for(const asset of [...collection.theme.css,...[collection.theme.logo,collection.theme.darkLogo].filter(Boolean)]){
+        for(const asset of [...collection.theme.css,...[collection.theme.logo,collection.theme.darkLogo,collection.theme.favicon].filter(Boolean)]){
             if(!themeAssets.has(asset.route)){reserve(asset.route.slice(1));themeAssets.set(asset.route,asset);}
         }
     }

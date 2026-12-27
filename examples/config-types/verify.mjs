@@ -22,7 +22,7 @@ for(const name of ['typescript','typescript54']){
             ["defineConfig({|})",['title','search','theme','collections','headingAliases','inlineSemantics','versionTopics']],
             ["check({},undefined,{|})",['allLinks']],
             ["serve({},undefined,{|})",['port','prerender']],
-            ["defineConfig({theme:{|}})",['brand','logo','pageLinks','links','sourceLink']],
+            ["defineConfig({theme:{|}})",['brand','logo','favicon','pageLinks','links','sourceLink']],
             ["defineConfig({messages:{|}})",keys],
             ["defineConfig({theme:{pageLinks(page){page.|; return []}}})",['file','route','title','collection']]
         ]){
