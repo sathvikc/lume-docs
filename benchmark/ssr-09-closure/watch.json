@@ -1,0 +1,38 @@
+[
+  {
+    "base": "/",
+    "mode": "baseline",
+    "files": 32,
+    "writeToRebuildMs": 654.0888330000001,
+    "writeToHttpMs": 708.018598,
+    "editedHash": "ac054fed4567404151a8b9985164c2878b506d63feb2d65e8fed3745d7d3dabd",
+    "restoredExact": true
+  },
+  {
+    "base": "/",
+    "mode": "closure",
+    "files": 32,
+    "writeToRebuildMs": 766.3211840000004,
+    "writeToHttpMs": 793.9087720000002,
+    "editedHash": "ac054fed4567404151a8b9985164c2878b506d63feb2d65e8fed3745d7d3dabd",
+    "restoredExact": true
+  },
+  {
+    "base": "/lume-docs/",
+    "mode": "baseline",
+    "files": 32,
+    "writeToRebuildMs": 652.250325,
+    "writeToHttpMs": 661.7934999999998,
+    "editedHash": "b263bb0e2538d7bf9303a50739ceda43f3c76d0ee120341b48390f277ed093b1",
+    "restoredExact": true
+  },
+  {
+    "base": "/lume-docs/",
+    "mode": "closure",
+    "files": 32,
+    "writeToRebuildMs": 780.7480820000001,
+    "writeToHttpMs": 796.1198719999993,
+    "editedHash": "b263bb0e2538d7bf9303a50739ceda43f3c76d0ee120341b48390f277ed093b1",
+    "restoredExact": true
+  }
+]

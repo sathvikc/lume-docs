@@ -1,0 +1,87 @@
+{
+  "upstreamVersion": "0.9.1",
+  "archiveSha": "5b8f448d486f070265cefb1e64838ab0490f2a4551e7be7ddaa4caea56fa0a80",
+  "existingPin": "0.8.0",
+  "closure": [
+    {
+      "file": "LICENSE",
+      "raw": 1071,
+      "gzip": 662,
+      "brotli": 473,
+      "sha": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+      "exact": true
+    },
+    {
+      "file": "src/core/async.js",
+      "raw": 2452,
+      "gzip": 1100,
+      "brotli": 889,
+      "sha": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
+      "exact": true
+    },
+    {
+      "file": "src/core/registration.js",
+      "raw": 418,
+      "gzip": 244,
+      "brotli": 194,
+      "sha": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+      "exact": true
+    },
+    {
+      "file": "src/core/render.js",
+      "raw": 4837,
+      "gzip": 1700,
+      "brotli": 1374,
+      "sha": "58c917c2cb547a23bf5e4fa119a60e584b6cf31c1b578f8276a3a970457ec862",
+      "exact": true
+    },
+    {
+      "file": "src/core/utils.js",
+      "raw": 7912,
+      "gzip": 2666,
+      "brotli": 2289,
+      "sha": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782",
+      "exact": true
+    }
+  ],
+  "omitted": [
+    "package/src/core/a11y.js",
+    "package/src/index.js",
+    "package/src/jsx-dev-runtime.js",
+    "package/src/jsx-runtime.js",
+    "package/src/core/jsx.js",
+    "package/src/core/plugins.js",
+    "package/src/core/response.js",
+    "package/src/core/sequence.js",
+    "package/src/core/stream.js"
+  ],
+  "installedFiles": 117,
+  "allFiles": {
+    "raw": 916943,
+    "gzip": 350787,
+    "brotli": 294179
+  },
+  "javascript": {
+    "raw": 383979,
+    "gzip": 141867,
+    "brotli": 122528
+  },
+  "ssrClosure": {
+    "raw": 15619,
+    "gzip": 5710,
+    "brotli": 4746
+  },
+  "browserLume": {
+    "file": "vendor/lume-js/lume.global.js",
+    "raw": 12820,
+    "gzip": 5289,
+    "brotli": 4798,
+    "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+  },
+  "tarball": {
+    "bytes": 289549,
+    "sha": "4129600c4e3a963f447a5eaa1693441df6d20423955cc70c75ebc82caf347b8e"
+  },
+  "exact": true,
+  "installedHash": "bf8b7672b38f8de2cbb2adc0919b7a780b530f38a6db84e11894fd86717d51f7"
+}

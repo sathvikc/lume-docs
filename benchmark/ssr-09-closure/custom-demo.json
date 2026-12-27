@@ -1,0 +1,74 @@
+[
+  {
+    "base": "/",
+    "mode": "baseline",
+    "javaScriptEnabled": false,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": false,
+    "bodyExact": true
+  },
+  {
+    "base": "/",
+    "mode": "baseline",
+    "javaScriptEnabled": true,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": true,
+    "bodyExact": true
+  },
+  {
+    "base": "/",
+    "mode": "closure",
+    "javaScriptEnabled": false,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": false,
+    "bodyExact": true
+  },
+  {
+    "base": "/",
+    "mode": "closure",
+    "javaScriptEnabled": true,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": true,
+    "bodyExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "baseline",
+    "javaScriptEnabled": false,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": false,
+    "bodyExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "baseline",
+    "javaScriptEnabled": true,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": true,
+    "bodyExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "closure",
+    "javaScriptEnabled": false,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": false,
+    "bodyExact": true
+  },
+  {
+    "base": "/project/",
+    "mode": "closure",
+    "javaScriptEnabled": true,
+    "rawMarkdownElementCount": 0,
+    "sandboxElement": true,
+    "incremented": true,
+    "bodyExact": true
+  }
+]
