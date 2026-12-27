@@ -1,0 +1,17 @@
+/* Explicit opt-in contract, for the default theme only. Existing site CSS
+   authored solely against OS media queries does not inherit this contract. */
+:root[data-research-color="light"] {
+ color-scheme: light;
+ --bg:#fff; --text:#17202c; --muted:#505d6a; --line:#d4dbe3; --accent:#155e75; --panel:#f2f5f7;
+}
+:root[data-research-color="dark"] {
+ color-scheme: dark;
+ --bg:#131920; --text:#e4ebf2; --muted:#b8c3ce; --line:#384652; --accent:#68d3eb; --panel:#202a33;
+}
+.research-preference { font: inherit; font-size: 1rem; max-inline-size:100%; }
+.research-preference select { font: inherit; color:var(--text); background:var(--panel); border:1px solid var(--muted); border-radius:.25em; }
+.research-preference select:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+@media print {
+ .research-preference { display:none; }
+ :root[data-research-color] { color-scheme:light; --bg:#fff;--text:#111;--muted:#333;--line:#888;--accent:#124b65;--panel:#fff; }
+}

@@ -1,0 +1,14 @@
+ℹ pass 130
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13634.298047
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+0.42.0 tarball SHA-256 (both baseline and research rebuild): 7e19b4a53fffe757ef8bcb0c623680a349cc8d91c05ae2848d137cf4e3651ce4
+Byte comparison passed. Both own-site check/build mounts: 17 pages, 5 assets.

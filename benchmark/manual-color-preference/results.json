@@ -1,0 +1,1960 @@
+{
+  "version": "156.0.8078.4",
+  "rows": [
+    {
+      "base": "/",
+      "os": "light",
+      "js": false,
+      "variant": "late",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "light",
+      "js": false,
+      "variant": "adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "light",
+      "js": false,
+      "variant": "early-adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "light",
+      "js": true,
+      "variant": "late",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(19, 25, 32)",
+        "accent": "#68d3eb",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "5f74d2c53497e6e830cfd7c942007e8214124abe71bd2edf3ef12a5dcecba8a3",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "os": "light",
+      "js": true,
+      "variant": "adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "702b046aadbd74be97d58d2a03a4df6c78c4b6f07d24dc3a28acfcf173110be6",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "os": "light",
+      "js": true,
+      "variant": "early-adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "702b046aadbd74be97d58d2a03a4df6c78c4b6f07d24dc3a28acfcf173110be6",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 3,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": false,
+      "variant": "late",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": false,
+      "variant": "adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": false,
+      "variant": "early-adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": true,
+      "variant": "late",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(255, 255, 255)",
+        "accent": "#155e75",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "f5fbe167102378f8d8abc2bdc887629ebf8408220dd884294fba39efebfe061c",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": true,
+      "variant": "adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "9e206e7465743e4397d950a779228daa447def88a57cd921f36a1ea1d0706b5a",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "os": "dark",
+      "js": true,
+      "variant": "early-adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "shot": "9e206e7465743e4397d950a779228daa447def88a57cd921f36a1ea1d0706b5a",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "cspErrors": 3,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": false,
+      "variant": "late",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": false,
+      "variant": "adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": false,
+      "variant": "early-adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": true,
+      "variant": "late",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(19, 25, 32)",
+        "accent": "#68d3eb",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "8b44e84cda890f43fe7b2efedf056620ccb24a0f98cd6f7f65eb7e1ec79ca644",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": true,
+      "variant": "adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "4213a2a0cf860618fe9e8e881634137371db4a9f5772ae02ce6fd1076c59a45d",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "light",
+      "js": true,
+      "variant": "early-adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "4213a2a0cf860618fe9e8e881634137371db4a9f5772ae02ce6fd1076c59a45d",
+      "stored": "dark",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 3,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": false,
+      "variant": "late",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": false,
+      "variant": "adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": false,
+      "variant": "early-adapted",
+      "before": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      }
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": true,
+      "variant": "late",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(255, 255, 255)",
+        "accent": "#155e75",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "d01c27914baa0e6be833289cf456d28d755f14fb49550ad37d59f5b9b97120a0",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": true,
+      "variant": "adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "59fb6fb3c237ee8562bd348aad3de367fabcb03e25c9027d28df3b4f51cbfb4b",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 2,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "os": "dark",
+      "js": true,
+      "variant": "early-adapted",
+      "before": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "selected": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "",
+        "select": "light",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "shot": "59fb6fb3c237ee8562bd348aad3de367fabcb03e25c9027d28df3b4f51cbfb4b",
+      "stored": "light",
+      "switched": {
+        "root": "system",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": true,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "demo": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 1280,
+        "viewport": 1280
+      },
+      "cspErrors": 3,
+      "history": true,
+      "search": true,
+      "isolated": true,
+      "keyboard": true
+    }
+  ],
+  "flash": [
+    {
+      "variant": "baseline",
+      "base": "/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": null,
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": null,
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "cdb6deeef8caab433cd8cb291f08aa62e54a66361cc95c956a3bd021f4a2896f",
+      "lastShot": "cdb6deeef8caab433cd8cb291f08aa62e54a66361cc95c956a3bd021f4a2896f",
+      "transfer": [
+        {
+          "url": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "base": "/project/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": null,
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": null,
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "940b996ab51b43fbae10a139617078498910e91cf74d19da3563df5ac4f0ddf0",
+      "lastShot": "940b996ab51b43fbae10a139617078498910e91cf74d19da3563df5ac4f0ddf0",
+      "transfer": [
+        {
+          "url": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        }
+      ]
+    },
+    {
+      "variant": "late",
+      "base": "/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(19, 25, 32)",
+        "accent": "#68d3eb",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "cdb6deeef8caab433cd8cb291f08aa62e54a66361cc95c956a3bd021f4a2896f",
+      "lastShot": "280698cef7e2422071e32eee0b97eb21ba13b45f64829f1a7b4a521c320c6e24",
+      "transfer": [
+        {
+          "url": "/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "variant": "late",
+      "base": "/project/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(19, 25, 32)",
+        "accent": "#68d3eb",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "940b996ab51b43fbae10a139617078498910e91cf74d19da3563df5ac4f0ddf0",
+      "lastShot": "df44a5c75bcd197faa9a721781acb3ae2e39e14b79fd65c1d57c17b0ba99aceb",
+      "transfer": [
+        {
+          "url": "/project/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/project/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/project/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "variant": "adapted",
+      "base": "/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "cdb6deeef8caab433cd8cb291f08aa62e54a66361cc95c956a3bd021f4a2896f",
+      "lastShot": "cc5d9e2e087d989870f7def9824e3d907c7534a1c7e447f394dcd7069f79039f",
+      "transfer": [
+        {
+          "url": "/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/_lume/research-adapted.css",
+          "bytes": 318
+        },
+        {
+          "url": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "variant": "adapted",
+      "base": "/project/",
+      "first": {
+        "root": null,
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "940b996ab51b43fbae10a139617078498910e91cf74d19da3563df5ac4f0ddf0",
+      "lastShot": "13aadca243c1de6e8e58ca3450ddbafe1085913a81f8d828e3d948095bc7ba1c",
+      "transfer": [
+        {
+          "url": "/project/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/project/_lume/research-adapted.css",
+          "bytes": 318
+        },
+        {
+          "url": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/project/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/project/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "variant": "early-adapted",
+      "base": "/",
+      "first": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "9c1c8d7aa4e250a6b5bb992d81ddeaa1ec1dee15469460beb72b8011064ea181",
+      "lastShot": "cc5d9e2e087d989870f7def9824e3d907c7534a1c7e447f394dcd7069f79039f",
+      "transfer": [
+        {
+          "url": "/_lume/research-early.js",
+          "bytes": 415
+        },
+        {
+          "url": "/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/_lume/research-adapted.css",
+          "bytes": 318
+        },
+        {
+          "url": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    },
+    {
+      "variant": "early-adapted",
+      "base": "/project/",
+      "first": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "dark",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "dark",
+        "src": "http://127.0.0.1:33839/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "dark",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "firstShot": "3c9627cd0074df1c6db186713ae3078e344caf801015b415615326db10a7ed9c",
+      "lastShot": "13aadca243c1de6e8e58ca3450ddbafe1085913a81f8d828e3d948095bc7ba1c",
+      "transfer": [
+        {
+          "url": "/project/_lume/research-early.js",
+          "bytes": 415
+        },
+        {
+          "url": "/project/_lume/research-palette.css",
+          "bytes": 977
+        },
+        {
+          "url": "/project/_lume/research-adapted.css",
+          "bytes": 318
+        },
+        {
+          "url": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "bytes": 8891
+        },
+        {
+          "url": "/project/_lume/lume.global.js",
+          "bytes": 12820
+        },
+        {
+          "url": "/project/_lume/research-client.js",
+          "bytes": 1510
+        },
+        {
+          "url": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "bytes": 6612
+        }
+      ]
+    }
+  ],
+  "safeguards": [
+    {
+      "problem": "storage-denied",
+      "first": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "problem": "invalid",
+      "first": {
+        "root": "system",
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+        "select": "light",
+        "visible": true,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "problem": "client-denied",
+      "first": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": null,
+        "bg": "rgb(16, 26, 28)",
+        "accent": "#86dfca",
+        "scheme": "light dark",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    },
+    {
+      "problem": "early-client-denied",
+      "first": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      },
+      "last": {
+        "root": "light",
+        "bg": "rgb(253, 253, 252)",
+        "accent": "#14695e",
+        "scheme": "light",
+        "src": "http://127.0.0.1:33839/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+        "select": "system",
+        "visible": false,
+        "width": 320,
+        "viewport": 320
+      }
+    }
+  ],
+  "warm": [
+    {
+      "base": "/",
+      "variant": "baseline",
+      "cold": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        }
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "cold": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        }
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "adapted",
+      "cold": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/research-palette.css",
+          "transferSize": 1277,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/_lume/research-adapted.css",
+          "transferSize": 618,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 13120,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/research-client.js",
+          "transferSize": 1810,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 6912,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/research-palette.css",
+          "transferSize": 0,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/_lume/research-adapted.css",
+          "transferSize": 0,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 0,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/research-client.js",
+          "transferSize": 0,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 0,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "adapted",
+      "cold": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/research-palette.css",
+          "transferSize": 1277,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/project/_lume/research-adapted.css",
+          "transferSize": 618,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 13120,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/project/_lume/research-client.js",
+          "transferSize": 1810,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 6912,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/research-palette.css",
+          "transferSize": 0,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/project/_lume/research-adapted.css",
+          "transferSize": 0,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 0,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/research-client.js",
+          "transferSize": 0,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 0,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "early-adapted",
+      "cold": [
+        {
+          "path": "/_lume/research-early.js",
+          "transferSize": 715,
+          "encodedBodySize": 415,
+          "decodedBodySize": 415
+        },
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/research-palette.css",
+          "transferSize": 1277,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/_lume/research-adapted.css",
+          "transferSize": 618,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/_lume/research-client.js",
+          "transferSize": 1810,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 13120,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 6912,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/_lume/research-early.js",
+          "transferSize": 0,
+          "encodedBodySize": 415,
+          "decodedBodySize": 415
+        },
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/_lume/research-palette.css",
+          "transferSize": 0,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/_lume/research-adapted.css",
+          "transferSize": 0,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 0,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/research-client.js",
+          "transferSize": 0,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 0,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "early-adapted",
+      "cold": [
+        {
+          "path": "/project/_lume/research-early.js",
+          "transferSize": 715,
+          "encodedBodySize": 415,
+          "decodedBodySize": 415
+        },
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 8063,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 3732,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/research-palette.css",
+          "transferSize": 1277,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/project/_lume/research-adapted.css",
+          "transferSize": 618,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 13120,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 9191,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/project/_lume/research-client.js",
+          "transferSize": 1810,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 6912,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ],
+      "revisit": [
+        {
+          "path": "/project/_lume/research-early.js",
+          "transferSize": 0,
+          "encodedBodySize": 415,
+          "decodedBodySize": 415
+        },
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 0,
+          "encodedBodySize": 7763,
+          "decodedBodySize": 7763
+        },
+        {
+          "path": "/project/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+          "transferSize": 0,
+          "encodedBodySize": 3432,
+          "decodedBodySize": 3432
+        },
+        {
+          "path": "/project/_lume/research-palette.css",
+          "transferSize": 0,
+          "encodedBodySize": 977,
+          "decodedBodySize": 977
+        },
+        {
+          "path": "/project/_lume/research-adapted.css",
+          "transferSize": 0,
+          "encodedBodySize": 318,
+          "decodedBodySize": 318
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 0,
+          "encodedBodySize": 12820,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/research-client.js",
+          "transferSize": 0,
+          "encodedBodySize": 1510,
+          "decodedBodySize": 1510
+        },
+        {
+          "path": "/project/_lume/custom-be16560e98b7f36c70905f6ff27faa20d13832781abf68b404ddbffc05163e16.png",
+          "transferSize": 0,
+          "encodedBodySize": 8891,
+          "decodedBodySize": 8891
+        },
+        {
+          "path": "/project/_lume/custom-7cd1346616281af48373370306f78d1e18608659c608f8d90e2563caf0be6e5f.png",
+          "transferSize": 0,
+          "encodedBodySize": 6612,
+          "decodedBodySize": 6612
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "lume": {
+      "raw": 12820,
+      "gzip": 5289,
+      "brotli": 4798
+    },
+    "client.js": {
+      "raw": 1510,
+      "gzip": 749,
+      "brotli": 623
+    },
+    "early.js": {
+      "raw": 415,
+      "gzip": 294,
+      "brotli": 236
+    },
+    "palette.css": {
+      "raw": 977,
+      "gzip": 503,
+      "brotli": 404
+    },
+    "adapted.css": {
+      "raw": 318,
+      "gzip": 195,
+      "brotli": 163
+    }
+  },
+  "corpus": [
+    {
+      "base": "/",
+      "files": 33,
+      "buildMs": 338.6954089999999,
+      "raw": 355389
+    },
+    {
+      "base": "/project/",
+      "files": 33,
+      "buildMs": 128.14851,
+      "raw": 373434
+    }
+  ]
+}
