@@ -60,7 +60,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
 const state=p=>p.evaluate(()=>({root:document.documentElement.dataset.researchColor??null,bg:getComputedStyle(document.body).backgroundColor,accent:getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(),scheme:getComputedStyle(document.documentElement).colorScheme,src:document.querySelector('img.brand-logo')?.currentSrc??null,select:document.querySelector('[data-preference-scope] select')?.value??null,visible:!!document.querySelector('[data-preference-scope] label:not([hidden])'),width:document.documentElement.scrollWidth,viewport:innerWidth}));
 const expected=(mode,os,adapt)=>{const chosen=mode==='system'?os:mode;return (adapt||mode==='system')?(chosen==='light'?'#14695e':'#86dfca'):(chosen==='light'?'#155e75':'#68d3eb');};
-async function check(p,mode,os,adapt){const end=Date.now()+5000,chosen=mode==='system'?os:mode;let v;while(Date.now()<end){v=await state(p);if(v.root===mode&&v.visible&&v.select===mode&&(!v.src||v.src.includes(logo[chosen]))){assert.equal(v.accent,expected(mode,os,adapt));assert.equal(v.width,v.viewport);return v;}await sleep(30);}throw Error('state timeout '+JSON.stringify(v));}
+async function check(p,mode,os,adapt){const end=Date.now()+5000,chosen=mode==='system'?os:mode;let v;while(Date.now()<end){v=await state(p);if(v.root===mode&&v.visible&&v.select===mode&&(v.src===null||v.src.includes(logo[chosen]))){assert.equal(v.accent,expected(mode,os,adapt));assert.equal(v.width,v.viewport);return v;}await sleep(30);}throw Error('state timeout '+JSON.stringify(v));}
 const rows=[],flash=[],safeguards=[],warm=[];
 try{
  for(const base of ['/','/project/'])for(const os of ['light','dark'])for(const js of [false,true])for(const variant of ['late','adapted','early-adapted']){
@@ -77,8 +77,12 @@ try{
   await p.goto(origin+base+'_search/');await check(p,other,os,adapt);assert.equal(await p.locator('#search-controls[hidden]').count(),0);await p.locator('#search-query').fill('theme');assert.ok((await p.locator('#search-status').textContent()).length);
   await p.goto(origin+(base==='/'?'/project/':'/')+'guide/install/');await check(p,'system',os,adapt);await p.goto(url);await check(p,other,os,adapt);
   await p.emulateMedia({colorScheme:other});await check(p,other,other,adapt);await p.emulateMedia({colorScheme:os});await select.selectOption('system');await check(p,'system',os,adapt);await p.emulateMedia({colorScheme:other});const switched=await check(p,'system',other,adapt);
-  await p.goto(origin+base+'examples/counter/');const demo=await state(p);assert.equal(demo.visible,false);assert.equal(demo.root,null);await p.frameLocator('iframe').locator('#up').press('Enter');assert.equal(await p.frameLocator('iframe').locator('#value').textContent(),'1');assert.ok(blocked.some(x=>/Content Security Policy/.test(x)));
-  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);rows.push({base,os,js,variant,before,selected,shot,stored,switched,demo,cspErrors:blocked.length,history:true,search:true,isolated:true,keyboard:true});await ctx.close();
+  // The active OS is now 'other'. Persist the opposite explicit preference
+  // immediately before the protected page, not merely a System setting.
+  await select.selectOption(os);await check(p,os,other,adapt);
+  const demoStored=await p.evaluate(base=>localStorage.getItem('lume-docs:color:'+base),base);assert.equal(demoStored,os);
+  await p.goto(origin+base+'examples/counter/');const demo=await state(p);assert.equal(demo.visible,false);assert.equal(demo.root,null);assert.equal(demo.accent,expected('system',other,adapt));assert.ok(demo.src.includes(logo[other]));await p.frameLocator('iframe').locator('#up').press('Enter');assert.equal(await p.frameLocator('iframe').locator('#value').textContent(),'1');assert.ok(blocked.some(x=>/Content Security Policy/.test(x)));
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);rows.push({base,os,js,variant,before,selected,shot,stored,switched,demo,demoStored,demoOs:other,cspErrors:blocked.length,history:true,search:true,isolated:true,keyboard:true});await ctx.close();
  }
  for(const variant of ['baseline','late','adapted','early-adapted'])for(const base of ['/','/project/']){
   policy=variant;delay=true;const ctx=await browser.newContext({colorScheme:'light',viewport:{width:320,height:800}}),p=await ctx.newPage();
