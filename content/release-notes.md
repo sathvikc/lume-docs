@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.6 (development)
+
+- Local preview, watched preview and serve now return the correct content type for supported assets with uppercase or mixed-case file suffixes, such as `diagram.PNG` or `manual.PDF`. File URLs and generated output are unchanged.
+
 ## 0.44.5 (development)
 
 - The CLI rejects unexpected arguments before loading configuration or writing files. Use `init` and `build` without arguments, or `check --all-links` for grouped diagnostics. Preview and serve accept decimal port numbers.

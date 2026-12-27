@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620">
+<rect width="100%" height="100%" fill="#111827"/>
+<text x="32" y="48" fill="#f9fafb" font-size="30" font-family="DejaVu Sans">Lume Docs · Content type for uppercase asset suffixes</text>
+<text x="32" y="80" fill="#cbd5e1" font-size="18" font-family="DejaVu Sans">Actual installed loopback GET/HEAD receipts, /package/ mount. No bytes or URLs changed.</text>
+<text x="32" y="127" fill="#93c5fd" font-size="20" font-family="DejaVu Sans Mono">Command / requested asset</text>
+<text x="740" y="127" fill="#fbbf24" font-size="20" font-family="DejaVu Sans Mono">BEFORE 0.44.5</text>
+<text x="1115" y="127" fill="#86efac" font-size="20" font-family="DejaVu Sans Mono">AFTER 0.44.6</text>
+<rect x="24" y="143" width="1350" height="120" rx="10" fill="#1f2937" stroke="#374151"/>
+<text x="40" y="170" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview · /package/assets/upper-pdf.PDF</text>
+<text x="740" y="170" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="170" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">application/pdf</text>
+<text x="40" y="213" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview · /package/assets/upper-txt.TXT</text>
+<text x="740" y="213" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="213" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">text/plain</text>
+<text x="40" y="256" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview · /package/assets/upper-png.PNG</text>
+<text x="740" y="256" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="256" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">image/png</text>
+<rect x="24" y="272" width="1350" height="120" rx="10" fill="#1f2937" stroke="#374151"/>
+<text x="40" y="299" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview --watch · /package/assets/upper-pdf.PDF</text>
+<text x="740" y="299" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="299" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">application/pdf</text>
+<text x="40" y="342" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview --watch · /package/assets/upper-txt.TXT</text>
+<text x="740" y="342" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="342" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">text/plain</text>
+<text x="40" y="385" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">preview --watch · /package/assets/upper-png.PNG</text>
+<text x="740" y="385" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="385" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">image/png</text>
+<rect x="24" y="401" width="1350" height="120" rx="10" fill="#1f2937" stroke="#374151"/>
+<text x="40" y="428" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">serve · /package/assets/upper-pdf.PDF</text>
+<text x="740" y="428" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="428" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">application/pdf</text>
+<text x="40" y="471" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">serve · /package/assets/upper-txt.TXT</text>
+<text x="740" y="471" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="471" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">text/plain</text>
+<text x="40" y="514" fill="#d1d5db" font-size="18" font-family="DejaVu Sans Mono">serve · /package/assets/upper-png.PNG</text>
+<text x="740" y="514" fill="#fca5a5" font-size="18" font-family="DejaVu Sans Mono">application/octet-stream</text>
+<text x="1115" y="514" fill="#86efac" font-size="18" font-family="DejaVu Sans Mono">image/png</text>
+<text x="32" y="583" fill="#cbd5e1" font-size="17" font-family="DejaVu Sans">186 paired GET/HEAD observations per version; 108 corrected headers per method, plus 2 edited-asset pairs.</text>
+<text x="32" y="605" fill="#cbd5e1" font-size="17" font-family="DejaVu Sans">Both builds decoded all sampled images. This is an HTTP correctness fix, not a visual-speed claim.</text>
+</svg>

@@ -2,6 +2,7 @@
 import { readFile,writeFile,mkdir,lstat,realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
+import { contentType } from './content-type.js';
 import { pathToFileURL } from 'node:url';
 import { build,check,normalizeConfig,serve } from './index.js';
 import { ownedOutput } from './output.js';
@@ -32,7 +33,6 @@ async function preview(c,port,watch=false){
     if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
     const root=await realpath(c.outDir);
     if(root!==c.outDir||!await ownedOutput(root))throw new Error('Invalid build output');
-    const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.xml':'application/xml; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
     const revision=watch?previewRevision():undefined;
     const lock=path.join(c.root,'.lume-build-lock');
     const notFound='<!doctype html><html lang="en"><title>Page not found</title><h1>Page not found</h1></html>';
@@ -48,7 +48,7 @@ async function preview(c,port,watch=false){
             if(!full.startsWith(root+path.sep)&&full!==root)throw Error();
             if(watch){
                 const r=await readWatched(root,full,lock,req.method==='HEAD',revision);
-                const headers={'Content-Type':mime[r.extension]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+                const headers={'Content-Type':contentType(r.extension),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
                 if(r.revision)headers[revisionHeader]=r.revision;
                 if(r.status===503)headers['Retry-After']='1';
                 const body=req.method==='HEAD'?undefined:r.status===503?unavailable:r.status===404?r.data??notFound:r.revision?refreshPage(r.data,r.revision):r.data;
@@ -57,7 +57,7 @@ async function preview(c,port,watch=false){
             localRequest=true;
             if((await lstat(full)).isDirectory())full=path.join(full,'index.html');
             if(await realpath(full)!==full||!(await lstat(full)).isFile())throw Error();
-            const data=await readFile(full);res.writeHead(200,{'Content-Type':mime[path.extname(full)]??'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
+            const data=await readFile(full);res.writeHead(200,{'Content-Type':contentType(path.extname(full)),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:data);
         }catch{
             let fallback=notFound;
             // A valid local miss uses the same fixed generated error page as

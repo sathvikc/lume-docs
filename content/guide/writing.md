@@ -170,7 +170,7 @@ The generated reference is static. It does not make API calls, run the example r
 
 ## Images and downloadable assets
 
-Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Remote images and arbitrary raw HTML are not rendered.
+Place local raster images (PNG, JPEG, GIF, WebP, AVIF, ICO) and supported PDF or text files inside the source tree. Use relative references and meaningful alternative text. Uppercase or mixed-case supported file suffixes work with the local HTTP servers; links still use the exact filename. Remote images and arbitrary raw HTML are not rendered.
 
 Already have an SVG diagram or logo? Keep the original outside the docs tree and export a PNG with your drawing tool or [resvg](https://github.com/linebender/resvg) before building. For example, with Liberation Serif installed:
 

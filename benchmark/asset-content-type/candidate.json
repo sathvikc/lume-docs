@@ -1,0 +1,1848 @@
+{
+  "version": "0.44.6",
+  "fixtures": {
+    "png": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+    "jpg": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+    "jpeg": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+    "gif": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+    "webp": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+    "avif": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+    "ico": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+    "pdf": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+    "txt": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+  },
+  "mounts": {
+    "/": {
+      "files": [
+        [
+          "_downloads/sample.JS/source.txt",
+          "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2"
+        ],
+        [
+          "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227"
+        ],
+        [
+          "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "assets/lower-avif.avif",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/lower-gif.gif",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/lower-ico.ico",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/lower-jpeg.jpeg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/lower-jpg.jpg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/lower-pdf.pdf",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/lower-png.png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/lower-txt.txt",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/lower-webp.webp",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "assets/mixed-avif.Avif",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/mixed-gif.Gif",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/mixed-ico.Ico",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/mixed-jpeg.Jpeg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/mixed-jpg.Jpg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/mixed-pdf.Pdf",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/mixed-png.Png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/mixed-txt.Txt",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/mixed-webp.Webp",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "assets/upper-avif.AVIF",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/upper-gif.GIF",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/upper-ico.ICO",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/upper-jpeg.JPEG",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/upper-jpg.JPG",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/upper-pdf.PDF",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/upper-png.PNG",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/upper-txt.TXT",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/upper-webp.WEBP",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "index.html",
+          "90fe782281dfc548b853ba1043c24984d3ac3ebe00808812e7121316d0c7e998"
+        ],
+        [
+          "manifest.json",
+          "52eec06bf78a13312181498e3509b7d005a140ace0511327e66b0ccdbe9ade37"
+        ]
+      ],
+      "rows": [
+        {
+          "mode": "preview",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "90fe782281dfc548b853ba1043c24984d3ac3ebe00808812e7121316d0c7e998",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "decodedImages": 21,
+          "js": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "90fe782281dfc548b853ba1043c24984d3ac3ebe00808812e7121316d0c7e998",
+          "refresh": true
+        },
+        {
+          "mode": "watch",
+          "editedAsset": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "restored": true
+        },
+        {
+          "mode": "watch",
+          "decodedImages": 21,
+          "js": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "90fe782281dfc548b853ba1043c24984d3ac3ebe00808812e7121316d0c7e998",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "decodedImages": 21,
+          "js": false
+        }
+      ],
+      "negativeControls": "wrong-case/encoded/unknown routes, manually added uppercase active files, unsupported sources and symlink; no writes on failed build"
+    },
+    "/package/": {
+      "files": [
+        [
+          "_downloads/sample.JS/source.txt",
+          "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2"
+        ],
+        [
+          "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227"
+        ],
+        [
+          "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "d966263c5c85970cc3012df036e1adf5fc4d08b3ddc18392e7f3dccf79d16761"
+        ],
+        [
+          "assets/lower-avif.avif",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/lower-gif.gif",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/lower-ico.ico",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/lower-jpeg.jpeg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/lower-jpg.jpg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/lower-pdf.pdf",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/lower-png.png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/lower-txt.txt",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/lower-webp.webp",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "assets/mixed-avif.Avif",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/mixed-gif.Gif",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/mixed-ico.Ico",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/mixed-jpeg.Jpeg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/mixed-jpg.Jpg",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/mixed-pdf.Pdf",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/mixed-png.Png",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/mixed-txt.Txt",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/mixed-webp.Webp",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "assets/upper-avif.AVIF",
+          "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae"
+        ],
+        [
+          "assets/upper-gif.GIF",
+          "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff"
+        ],
+        [
+          "assets/upper-ico.ICO",
+          "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915"
+        ],
+        [
+          "assets/upper-jpeg.JPEG",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/upper-jpg.JPG",
+          "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f"
+        ],
+        [
+          "assets/upper-pdf.PDF",
+          "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231"
+        ],
+        [
+          "assets/upper-png.PNG",
+          "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d"
+        ],
+        [
+          "assets/upper-txt.TXT",
+          "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3"
+        ],
+        [
+          "assets/upper-webp.WEBP",
+          "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd"
+        ],
+        [
+          "index.html",
+          "1ccfd54680426d8d492f4df50ed0550bb047ad32475099e3f65cf71c43334cb3"
+        ],
+        [
+          "manifest.json",
+          "52eec06bf78a13312181498e3509b7d005a140ace0511327e66b0ccdbe9ade37"
+        ]
+      ],
+      "rows": [
+        {
+          "mode": "preview",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "1ccfd54680426d8d492f4df50ed0550bb047ad32475099e3f65cf71c43334cb3",
+          "refresh": false
+        },
+        {
+          "mode": "preview",
+          "decodedImages": 21,
+          "js": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "watch",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "1ccfd54680426d8d492f4df50ed0550bb047ad32475099e3f65cf71c43334cb3",
+          "refresh": true
+        },
+        {
+          "mode": "watch",
+          "editedAsset": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "restored": true
+        },
+        {
+          "mode": "watch",
+          "decodedImages": 21,
+          "js": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-png.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-png.PNG",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-png.Png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-jpg.jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-jpg.JPG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-jpg.Jpg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-jpeg.jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-jpeg.JPEG",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-jpeg.Jpeg",
+          "type": "image/jpeg",
+          "head": "image/jpeg",
+          "sha": "c7ea983310a797e818cfa52b67666720d83c090b2deeda4260f185c7878db16f",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-gif.gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-gif.GIF",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-gif.Gif",
+          "type": "image/gif",
+          "head": "image/gif",
+          "sha": "d6e68313d8ca196e532de3bdd4dbb4a93620952423311194ede3167814a38fff",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-webp.webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-webp.WEBP",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-webp.Webp",
+          "type": "image/webp",
+          "head": "image/webp",
+          "sha": "7fc14ab0c93868745da758f5729958b538478d98b2dd62b023f230d1f3cbfbbd",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-avif.avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-avif.AVIF",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-avif.Avif",
+          "type": "image/avif",
+          "head": "image/avif",
+          "sha": "25c05d773df928dc9fa51365d898ded02436c74139cab38b1a564a61f60274ae",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-ico.ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-ico.ICO",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-ico.Ico",
+          "type": "image/x-icon",
+          "head": "image/x-icon",
+          "sha": "12c0589eb402f8ea74f987b8a1c205ef46b3833ab1ae298d9b52482111821915",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-pdf.pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-pdf.PDF",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-pdf.Pdf",
+          "type": "application/pdf",
+          "head": "application/pdf",
+          "sha": "680cde6bcc0a32b813f26deb4a36272a1f86f6e32b88114dde48945602e58231",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/lower-txt.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/upper-txt.TXT",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "assets/mixed-txt.Txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "42265cf4c9ec7a8cef2d92833b08b116c1034f67f50699ac18b8159adcb230d3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_lume/custom-1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227.css",
+          "type": "text/css; charset=utf-8",
+          "head": "text/css; charset=utf-8",
+          "sha": "1b2dcaaee06dff45cebd164e12be6e99fd1c1afaf9b41c29e391da24a77b0227",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_lume/custom-39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d.png",
+          "type": "image/png",
+          "head": "image/png",
+          "sha": "39423039ce55b9dd52d4a287c720351a50727c2fec7433f66489314c1d3ffd4d",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "_downloads/sample.JS/source.txt",
+          "type": "text/plain",
+          "head": "text/plain",
+          "sha": "ad4262761d0e78abc969d80cc878910f696703d43f017aa9f4bbefb1caa5b2c2",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "name": "index.html",
+          "type": "text/html; charset=utf-8",
+          "head": "text/html; charset=utf-8",
+          "sha": "1ccfd54680426d8d492f4df50ed0550bb047ad32475099e3f65cf71c43334cb3",
+          "refresh": false
+        },
+        {
+          "mode": "serve",
+          "decodedImages": 21,
+          "js": false
+        }
+      ],
+      "negativeControls": "wrong-case/encoded/unknown routes, manually added uppercase active files, unsupported sources and symlink; no writes on failed build"
+    }
+  }
+}

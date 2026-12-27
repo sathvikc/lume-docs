@@ -2,8 +2,8 @@
 // Request strings can select only a known output key, never a filesystem path.
 import {createServer} from 'node:http';
 import path from 'node:path';
+import { contentType } from './content-type.js';
 
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.xml':'application/xml; charset=utf-8','.js':'text/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.gif':'image/gif','.webp':'image/webp','.avif':'image/avif','.ico':'image/x-icon','.pdf':'application/pdf','.txt':'text/plain'};
 const safeSegment=/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/;
 const errorPage=title=>Buffer.from(`<!doctype html><html lang="en"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'"><title>${title}</title><h1>${title}</h1></html>`);
 const invalid=errorPage('Page not found'),methodNotAllowed=errorPage('Method not allowed'),badRequest=errorPage('Bad request'),unavailable=errorPage('Page unavailable');
@@ -54,7 +54,7 @@ export async function listenDocs({base,entry,files,port}){
             // A reading layout runs on request; everything else is materialized
             // during preparation. Errors never disclose source paths.
             const body=typeof value==='function'?value():value;
-            respond(req,res,key===null||key==='404.html'?404:200,body,mime[path.extname(key??'404.html')]??'application/octet-stream');
+            respond(req,res,key===null||key==='404.html'?404:200,body,contentType(path.extname(key??'404.html')));
         }catch{respond(req,res,500,unavailable);}
     });
     await new Promise((resolve,reject)=>{

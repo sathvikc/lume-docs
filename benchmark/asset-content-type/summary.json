@@ -1,0 +1,16 @@
+{
+  "/": {
+    "identicalFiles": 36,
+    "pairsPerVersion": 93,
+    "correctedPairs": 54,
+    "editedAssetPairsCorrected": 1,
+    "decodedImagesPerVersion": 63
+  },
+  "/package/": {
+    "identicalFiles": 36,
+    "pairsPerVersion": 93,
+    "correctedPairs": 54,
+    "editedAssetPairsCorrected": 1,
+    "decodedImagesPerVersion": 63
+  }
+}
