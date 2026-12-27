@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.5 (development)
+
+- The CLI rejects unexpected arguments before loading configuration or writing files. Use `init` and `build` without arguments, or `check --all-links` for grouped diagnostics. Preview and serve accept decimal port numbers.
+
 ## 0.44.4 (development)
 
 - Markdown links can reuse exact heading fragments copied from pages built with safe heading IDs, including Unicode headings, an authored “Footnote label” heading, and explicit aliases. Ordinary source slugs take precedence. No configuration change is needed.

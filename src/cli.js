@@ -11,6 +11,8 @@ import { refreshPage,revisionHeader } from './preview-refresh.js';
 import { previewRevision,readWatched } from './preview-files.js';
 const cwd=process.cwd();
 const command=process.argv[2];
+const args=process.argv.slice(3);
+const isPortArgument=arg=>arg.length>0&&arg.length<=5&&!/\D/.test(arg);
 const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]';
 async function config(){
     const file=path.join(cwd,'lume.config.mjs');
@@ -74,36 +76,44 @@ async function preview(c,port,watch=false){
     return server;
 }
 try{
-    if(command==='--version')console.log(JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
-    else if(command==='init')await init();
-    else if(command==='build'||command==='check'){
-        const args=process.argv.slice(3),allLinks=args.includes('--all-links');
-        if(allLinks&&(command!=='check'||args.length!==1))throw Error(help);
+    if(command==='--version'){
+        if(args.length)throw Error(help);
+        console.log(JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
+    }else if(command==='init'){
+        if(args.length)throw Error(help);
+        await init();
+    }else if(command==='build'||command==='check'){
+        const allLinks=command==='check'&&args.length===1&&args[0]==='--all-links';
+        if(args.length&&!allLinks)throw Error(help);
         const raw=await config(),r=command==='build'?await build(raw,cwd):await check(raw,cwd,allLinks?{allLinks:true}:undefined);
         console.log(command+': '+r.pages+' pages, '+r.assets+' assets');
         for(const link of r.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');
     }
     else if(command==='inspect'){
-        const args=process.argv.slice(3),sources=args.filter(arg=>arg!=='--json');
+        const sources=args.filter(arg=>arg!=='--json');
         if(sources.length>1||sources.some(arg=>arg.startsWith('-'))||args.filter(arg=>arg==='--json').length>1)throw Error(help);
         const report=await inspectSource(sources[0],cwd);
         console.log(args.includes('--json')?JSON.stringify(report,null,2):printInspection(report));
     }
     else if(command==='serve'){
-        const args=process.argv.slice(3);
-        if(args.length>1||args.some(arg=>!/^\d{1,5}$/.test(arg)))throw Error(help);
-        const result=await serve(await config(),cwd,{port:Number(args[0]??4173)});
+        if(args.length>1||args.some(arg=>!isPortArgument(arg)))throw Error(help);
+        const port=Number(args[0]??4173);
+        if(port>65535)throw Error('Invalid port');
+        const result=await serve(await config(),cwd,{port});
         console.log('Serve: '+result.url);
         for(const link of result.unavailableLinks??[])console.warn('Unavailable source link: '+(link.collection?link.collection+' ':'')+link.file+' → '+link.href+' ('+link.commit+')');
     }
     else if(command==='preview'){
-        const args=process.argv.slice(3),watch=args.includes('--watch'),ports=args.filter(arg=>arg!=='--watch');
-        if(ports.length>1||args.filter(arg=>arg==='--watch').length>1)throw Error(help);
+        const watch=args.includes('--watch'),ports=args.filter(arg=>arg!=='--watch');
+        if(ports.length>1||ports.some(arg=>!isPortArgument(arg))||args.filter(arg=>arg==='--watch').length>1)throw Error(help);
         const port=Number(ports[0]??4173);
         if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
         const raw=await config(), c=await normalizeConfig(raw,cwd);
         if(watch)await watchPreview(raw,c,()=>preview(c,port,true));
         else await preview(c,port);
     }
-    else {console.log(help);if(command&&command!=='--help')process.exitCode=1;}
+    else {
+        if(command==='--help'&&args.length)throw Error(help);
+        console.log(help);if(command&&command!=='--help')process.exitCode=1;
+    }
 }catch(e){console.error(e.message);process.exitCode=1;}

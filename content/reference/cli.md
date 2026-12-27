@@ -3,7 +3,7 @@ title: CLI commands
 description: Commands for initializing, validating, building, previewing, and locally serving a site.
 ---
 
-Run commands in the project directory containing your documentation configuration.
+Run commands in the project directory containing your documentation configuration. Commands reject extra operands and unknown options instead of guessing; `init`, `build` and `check` do not take a directory argument. Use `check --all-links` for grouped link diagnostics. Preview and serve accept decimal port numbers (0 is available only for serve).
 
 | Command | What it does |
 | --- | --- |

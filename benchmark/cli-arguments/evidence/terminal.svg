@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="890" viewBox="0 0 1400 890">
+<rect width="100%" height="100%" fill="#111827"/>
+<text x="32" y="48" fill="#f9fafb" font-family="DejaVu Sans" font-size="30">Lume Docs · Reject unexpected CLI arguments</text>
+<text x="32" y="80" fill="#cbd5e1" font-family="DejaVu Sans" font-size="18">Captured installed CLI stdout/stderr and observed filesystem state; disposable projects.</text>
+<rect x="28" y="102" width="1344" height="355" rx="14" fill="#1f2937" stroke="#374151"/>
+<text x="52" y="138" fill="#fbbf24" font-family="DejaVu Sans Mono" font-size="23">BEFORE  0.44.4</text>
+<text x="52" y="178" fill="#93c5fd" font-family="DejaVu Sans Mono" font-size="19">$ lume-docs init docs-new</text>
+<text x="52" y="206" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">Created lume.config.mjs and docs/index.md</text>
+<text x="52" y="232" fill="#e5e7eb" font-family="DejaVu Sans Mono" font-size="19">exit: 0</text>
+<text x="52" y="257" fill="#e5e7eb" font-family="DejaVu Sans Mono" font-size="19">Files present: docs/index.md, lume.config.mjs, README.md</text>
+<text x="52" y="293" fill="#93c5fd" font-family="DejaVu Sans Mono" font-size="19">$ lume-docs build --unknown</text>
+<text x="52" y="321" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">build: 17 pages, 5 assets</text>
+<text x="52" y="347" fill="#e5e7eb" font-family="DejaVu Sans Mono" font-size="19">exit: 0</text>
+<text x="52" y="372" fill="#fca5a5" font-family="DejaVu Sans Mono" font-size="19">Config loaded: true   Previous output unchanged: false</text>
+<rect x="28" y="477" width="1344" height="355" rx="14" fill="#1f2937" stroke="#374151"/>
+<text x="52" y="513" fill="#86efac" font-family="DejaVu Sans Mono" font-size="23">AFTER   0.44.5</text>
+<text x="52" y="553" fill="#93c5fd" font-family="DejaVu Sans Mono" font-size="19">$ lume-docs init docs-new</text>
+<text x="52" y="581" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch]</text>
+<text x="52" y="607" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">| serve [port]</text>
+<text x="52" y="633" fill="#fca5a5" font-family="DejaVu Sans Mono" font-size="19">exit: 1</text>
+<text x="52" y="658" fill="#e5e7eb" font-family="DejaVu Sans Mono" font-size="19">Files present: README.md</text>
+<text x="52" y="694" fill="#93c5fd" font-family="DejaVu Sans Mono" font-size="19">$ lume-docs build --unknown</text>
+<text x="52" y="722" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch]</text>
+<text x="52" y="748" fill="#d1d5db" font-family="DejaVu Sans Mono" font-size="19">| serve [port]</text>
+<text x="52" y="774" fill="#fca5a5" font-family="DejaVu Sans Mono" font-size="19">exit: 1</text>
+<text x="52" y="799" fill="#86efac" font-family="DejaVu Sans Mono" font-size="19">Config loaded: false   Previous output unchanged: true</text>
+<text x="32" y="869" fill="#cbd5e1" font-family="DejaVu Sans" font-size="17">Actual root-mount receipt; long usage lines wrapped. The subpath replay produced the same outcomes.</text>
+</svg>

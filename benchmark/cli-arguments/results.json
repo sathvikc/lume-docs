@@ -1,0 +1,132 @@
+{
+  "versions": {
+    "before": "0.44.4",
+    "after": "0.44.5"
+  },
+  "init": {
+    "before": {
+      "status": 0,
+      "stdout": "Created lume.config.mjs and docs/index.md",
+      "stderr": "",
+      "files": [
+        "docs/index.md",
+        "lume.config.mjs",
+        "README.md"
+      ]
+    },
+    "after": {
+      "status": 1,
+      "stdout": "",
+      "stderr": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]",
+      "files": [
+        "README.md"
+      ]
+    }
+  },
+  "mounts": {
+    "/": {
+      "before": {
+        "baselineFiles": 31,
+        "validHttpPairs": 2,
+        "badBuild": {
+          "status": 0,
+          "stdout": "build: 17 pages, 5 assets",
+          "stderr": ""
+        },
+        "buildLoaded": true,
+        "unchanged": false,
+        "badCheck": {
+          "status": 0,
+          "stdout": "check: 17 pages, 5 assets",
+          "stderr": ""
+        },
+        "checkLoaded": true,
+        "invalidPort": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Invalid port"
+        },
+        "portLoaded": true,
+        "restored": true,
+        "watch": null
+      },
+      "after": {
+        "baselineFiles": 31,
+        "validHttpPairs": 2,
+        "badBuild": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]"
+        },
+        "buildLoaded": false,
+        "unchanged": true,
+        "badCheck": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]"
+        },
+        "checkLoaded": false,
+        "invalidPort": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Invalid port"
+        },
+        "portLoaded": false,
+        "restored": true,
+        "watch": "rejected CLI, broken link and recovery preserve previous files"
+      }
+    },
+    "/manual/": {
+      "before": {
+        "baselineFiles": 31,
+        "validHttpPairs": 2,
+        "badBuild": {
+          "status": 0,
+          "stdout": "build: 17 pages, 5 assets",
+          "stderr": ""
+        },
+        "buildLoaded": true,
+        "unchanged": false,
+        "badCheck": {
+          "status": 0,
+          "stdout": "check: 17 pages, 5 assets",
+          "stderr": ""
+        },
+        "checkLoaded": true,
+        "invalidPort": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Invalid port"
+        },
+        "portLoaded": true,
+        "restored": true,
+        "watch": null
+      },
+      "after": {
+        "baselineFiles": 31,
+        "validHttpPairs": 2,
+        "badBuild": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]"
+        },
+        "buildLoaded": false,
+        "unchanged": true,
+        "badCheck": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]"
+        },
+        "checkLoaded": false,
+        "invalidPort": {
+          "status": 1,
+          "stdout": "",
+          "stderr": "Invalid port"
+        },
+        "portLoaded": false,
+        "restored": true,
+        "watch": "rejected CLI, broken link and recovery preserve previous files"
+      }
+    }
+  }
+}
