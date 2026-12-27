@@ -1,0 +1,6 @@
+check: 406 pages, 0 assets
+build: 406 pages, 0 assets
+PASS released corpus / 403 source pages 406 rendered pages 2630 code blocks 3561 upstream heading IDs 4030 version links 3996 local URLs 1428 upstream article links 46 redirects 3 historical unavailable 26 release notes
+check: 406 pages, 0 assets
+build: 406 pages, 0 assets
+PASS released corpus /lume-js/ 403 source pages 406 rendered pages 2630 code blocks 3561 upstream heading IDs 4030 version links 3996 local URLs 1428 upstream article links 46 redirects 3 historical unavailable 26 release notes

@@ -1,0 +1,186 @@
+{
+  "full": {
+    "real-root": {
+      "sourceCount": 406,
+      "outputCount": 459,
+      "commands": {
+        "check": {
+          "old": {
+            "wallMs": 2829.051521999986,
+            "cpuMs": 4268.449,
+            "maxRssKiB": 263248
+          },
+          "new": {
+            "wallMs": 2569.8633649999465,
+            "cpuMs": 3914.108,
+            "maxRssKiB": 265092
+          },
+          "wallReductionPercent": 9.161662662714875
+        },
+        "build": {
+          "old": {
+            "wallMs": 2997.4926389999155,
+            "cpuMs": 4500.2,
+            "maxRssKiB": 271084
+          },
+          "new": {
+            "wallMs": 2984.7768659999474,
+            "cpuMs": 4356.282999999999,
+            "maxRssKiB": 271440
+          },
+          "wallReductionPercent": 0.4242136522547235
+        }
+      }
+    },
+    "real-mounted": {
+      "sourceCount": 406,
+      "outputCount": 459,
+      "commands": {
+        "check": {
+          "old": {
+            "wallMs": 2770.832372999962,
+            "cpuMs": 4096.378,
+            "maxRssKiB": 263640
+          },
+          "new": {
+            "wallMs": 2603.728910000086,
+            "cpuMs": 3933.375,
+            "maxRssKiB": 262260
+          },
+          "wallReductionPercent": 6.030803762371018
+        },
+        "build": {
+          "old": {
+            "wallMs": 2958.9411409999684,
+            "cpuMs": 4317.55,
+            "maxRssKiB": 271572
+          },
+          "new": {
+            "wallMs": 2952.1502300000293,
+            "cpuMs": 4333.546,
+            "maxRssKiB": 273960
+          },
+          "wallReductionPercent": 0.22950476796723684
+        }
+      }
+    },
+    "assets-1000": {
+      "sourceCount": 1001,
+      "outputCount": 1006,
+      "commands": {
+        "check": {
+          "old": {
+            "wallMs": 252.88962899992384,
+            "cpuMs": 348.77799999999996,
+            "maxRssKiB": 71296
+          },
+          "new": {
+            "wallMs": 241.74502900007155,
+            "cpuMs": 324.382,
+            "maxRssKiB": 63128
+          },
+          "wallReductionPercent": 4.406902744064545
+        },
+        "build": {
+          "old": {
+            "wallMs": 423.46792900002583,
+            "cpuMs": 510.95899999999995,
+            "maxRssKiB": 69084
+          },
+          "new": {
+            "wallMs": 404.2278150000129,
+            "cpuMs": 490.3069999999999,
+            "maxRssKiB": 67788
+          },
+          "wallReductionPercent": 4.543464258425988
+        }
+      }
+    },
+    "assets-5000": {
+      "sourceCount": 5001,
+      "outputCount": 5006,
+      "commands": {
+        "check": {
+          "old": {
+            "wallMs": 423.2248339999387,
+            "cpuMs": 542.56,
+            "maxRssKiB": 90104
+          },
+          "new": {
+            "wallMs": 247.5828519999368,
+            "cpuMs": 355.049,
+            "maxRssKiB": 71948
+          },
+          "wallReductionPercent": 41.500868543084444
+        },
+        "build": {
+          "old": {
+            "wallMs": 988.7691139999788,
+            "cpuMs": 1154.855,
+            "maxRssKiB": 95756
+          },
+          "new": {
+            "wallMs": 902.8001140000015,
+            "cpuMs": 1053.0069999999998,
+            "maxRssKiB": 90684
+          },
+          "wallReductionPercent": 8.694547471471603
+        }
+      }
+    },
+    "assets-10000": {
+      "sourceCount": 10001,
+      "outputCount": 10006,
+      "commands": {
+        "check": {
+          "old": {
+            "wallMs": 782.1210519999795,
+            "cpuMs": 918.2519999999998,
+            "maxRssKiB": 94996
+          },
+          "new": {
+            "wallMs": 282.0770660000562,
+            "cpuMs": 392.00899999999996,
+            "maxRssKiB": 75124
+          },
+          "wallReductionPercent": 63.93434682793021
+        },
+        "build": {
+          "old": {
+            "wallMs": 2074.682578999955,
+            "cpuMs": 2287.804,
+            "maxRssKiB": 108828
+          },
+          "new": {
+            "wallMs": 1691.7852589999711,
+            "cpuMs": 1809.516,
+            "maxRssKiB": 104832
+          },
+          "wallReductionPercent": 18.455706134311356
+        }
+      }
+    }
+  },
+  "isolated": {
+    "real-paths": {
+      "paths": 459,
+      "old": 6.661748750000001,
+      "new": 0.24696609999999736
+    },
+    "assets-1000": {
+      "paths": 1007,
+      "old": 5.530088499999988,
+      "new": 0.33940159999999653
+    },
+    "assets-5000": {
+      "paths": 5007,
+      "old": 112.17193150000003,
+      "new": 2.2056274999999914
+    },
+    "assets-10000": {
+      "paths": 10007,
+      "old": 447.1393309999994,
+      "new": 5.530420999999478
+    }
+  }
+}

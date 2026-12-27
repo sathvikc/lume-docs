@@ -1,0 +1,1020 @@
+{
+  "node": "v24.24.0",
+  "cases": {
+    "real-root": {
+      "sourceCount": 406,
+      "outputCount": 459,
+      "outputManifestSha256": "baf6098610e3d3cba250e1347788d3c18f367ad732be65a9c01f5508c1ede1f8",
+      "samples": {
+        "check": [
+          {
+            "status": 0,
+            "wallMs": 3210.890457000005,
+            "userMs": 3884.091,
+            "systemMs": 779.808,
+            "maxRssKiB": 265744,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2703.847699999983,
+            "userMs": 3715.036,
+            "systemMs": 370.042,
+            "maxRssKiB": 265064,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2569.8633649999465,
+            "userMs": 3547.669,
+            "systemMs": 318.668,
+            "maxRssKiB": 265092,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2718.4937499999933,
+            "userMs": 3760.8039999999996,
+            "systemMs": 249.82999999999998,
+            "maxRssKiB": 263248,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2829.051521999986,
+            "userMs": 3805.845,
+            "systemMs": 462.604,
+            "maxRssKiB": 263456,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2560.5473520000714,
+            "userMs": 3642.879,
+            "systemMs": 276.27799999999996,
+            "maxRssKiB": 264540,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2642.9971629999045,
+            "userMs": 3566.134,
+            "systemMs": 347.974,
+            "maxRssKiB": 273344,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2888.1763169999886,
+            "userMs": 4017.3759999999997,
+            "systemMs": 320.256,
+            "maxRssKiB": 262452,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ],
+        "build": [
+          {
+            "status": 0,
+            "wallMs": 3428.691324000056,
+            "userMs": 4491.044,
+            "systemMs": 502.08699999999993,
+            "maxRssKiB": 269672,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 3301.8832290000546,
+            "userMs": 4329.999,
+            "systemMs": 575.318,
+            "maxRssKiB": 270260,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2984.7768659999474,
+            "userMs": 3899.2599999999998,
+            "systemMs": 451.71,
+            "maxRssKiB": 273300,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2990.707604000022,
+            "userMs": 3986.627,
+            "systemMs": 402.522,
+            "maxRssKiB": 273248,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2997.4926389999155,
+            "userMs": 3913.243,
+            "systemMs": 586.957,
+            "maxRssKiB": 269564,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 3033.1058900000016,
+            "userMs": 3992.168,
+            "systemMs": 435.376,
+            "maxRssKiB": 271440,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2978.8889820000577,
+            "userMs": 3956.082,
+            "systemMs": 400.20099999999996,
+            "maxRssKiB": 269548,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 3246.8049870000186,
+            "userMs": 4280.070000000001,
+            "systemMs": 474.02,
+            "maxRssKiB": 271084,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ]
+      }
+    },
+    "real-mounted": {
+      "sourceCount": 406,
+      "outputCount": 459,
+      "outputManifestSha256": "05f960ae21808a30df472ca2b16e6dda30af6a94a3d232905b391fea88b32b20",
+      "samples": {
+        "check": [
+          {
+            "status": 0,
+            "wallMs": 2581.804252000097,
+            "userMs": 3619.4139999999998,
+            "systemMs": 326.111,
+            "maxRssKiB": 267472,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2603.0260289999205,
+            "userMs": 3529.335,
+            "systemMs": 353.50499999999994,
+            "maxRssKiB": 263108,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2564.7203790000503,
+            "userMs": 3572.331,
+            "systemMs": 337.829,
+            "maxRssKiB": 262260,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2570.3718209999806,
+            "userMs": 3575.2980000000002,
+            "systemMs": 319.67,
+            "maxRssKiB": 263100,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2770.832372999962,
+            "userMs": 3806.034,
+            "systemMs": 290.344,
+            "maxRssKiB": 264292,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2603.728910000086,
+            "userMs": 3691.2400000000002,
+            "systemMs": 242.135,
+            "maxRssKiB": 263748,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2983.302420999962,
+            "userMs": 4042.5319999999997,
+            "systemMs": 356.59599999999995,
+            "maxRssKiB": 256704,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2772.2401820000186,
+            "userMs": 3865.914,
+            "systemMs": 315.502,
+            "maxRssKiB": 263640,
+            "stdout": "check: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ],
+        "build": [
+          {
+            "status": 0,
+            "wallMs": 3015.1803539999946,
+            "userMs": 3974.6549999999997,
+            "systemMs": 434.399,
+            "maxRssKiB": 271684,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 3081.004541000084,
+            "userMs": 3884.743,
+            "systemMs": 573.8369999999999,
+            "maxRssKiB": 271180,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 2869.925287000001,
+            "userMs": 3876.2780000000002,
+            "systemMs": 382.652,
+            "maxRssKiB": 273960,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2958.9411409999684,
+            "userMs": 3920.179,
+            "systemMs": 397.371,
+            "maxRssKiB": 271632,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2839.9727239999493,
+            "userMs": 3812.817,
+            "systemMs": 374.93899999999996,
+            "maxRssKiB": 271572,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2952.1502300000293,
+            "userMs": 3948.1820000000002,
+            "systemMs": 385.364,
+            "maxRssKiB": 274772,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 3060.991315000024,
+            "userMs": 4055.0069999999996,
+            "systemMs": 404.59999999999997,
+            "maxRssKiB": 270744,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2995.4338449999796,
+            "userMs": 4047.1269999999995,
+            "systemMs": 369.181,
+            "maxRssKiB": 267436,
+            "stdout": "build: 406 pages, 0 assets\n",
+            "stderr": "Unavailable source link: 1.0.0 docs/README.md \u2192 getting-started/installation.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/quick-start.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\nUnavailable source link: 1.0.0 docs/README.md \u2192 getting-started/core-concepts.md (0efc4f4381602c0a60dce5e12380bc7c337c8530)\n",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ]
+      }
+    },
+    "assets-1000": {
+      "sourceCount": 1001,
+      "outputCount": 1006,
+      "outputManifestSha256": "3518257568b122a9b8bf3a990f093e031f5773d9f575aef347c10f8e78a2eccb",
+      "samples": {
+        "check": [
+          {
+            "status": 0,
+            "wallMs": 250.78976300005706,
+            "userMs": 285.949,
+            "systemMs": 53.443999999999996,
+            "maxRssKiB": 72676,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 217.33429100004287,
+            "userMs": 252.46399999999997,
+            "systemMs": 30.445,
+            "maxRssKiB": 63064,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 224.03749900001912,
+            "userMs": 260.392,
+            "systemMs": 55.56399999999999,
+            "maxRssKiB": 65380,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 258.6917139999514,
+            "userMs": 280.132,
+            "systemMs": 75.945,
+            "maxRssKiB": 71296,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 252.88962899992384,
+            "userMs": 299.52799999999996,
+            "systemMs": 49.24999999999999,
+            "maxRssKiB": 71392,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 241.74502900007155,
+            "userMs": 267.842,
+            "systemMs": 56.54,
+            "maxRssKiB": 63128,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 344.89801699999134,
+            "userMs": 329.885,
+            "systemMs": 89.475,
+            "maxRssKiB": 63016,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 236.00618399996165,
+            "userMs": 259.049,
+            "systemMs": 51.918,
+            "maxRssKiB": 68828,
+            "stdout": "check: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ],
+        "build": [
+          {
+            "status": 0,
+            "wallMs": 407.33243399995445,
+            "userMs": 307.573,
+            "systemMs": 149.32999999999998,
+            "maxRssKiB": 67520,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 409.4043159999501,
+            "userMs": 359.34099999999995,
+            "systemMs": 130.388,
+            "maxRssKiB": 68080,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 404.2278150000129,
+            "userMs": 286.95699999999994,
+            "systemMs": 203.35,
+            "maxRssKiB": 67984,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 423.46792900002583,
+            "userMs": 330.787,
+            "systemMs": 180.172,
+            "maxRssKiB": 68784,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 408.1133930000078,
+            "userMs": 318.121,
+            "systemMs": 167.482,
+            "maxRssKiB": 69084,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 428.4751289999349,
+            "userMs": 362.23499999999996,
+            "systemMs": 152.506,
+            "maxRssKiB": 67788,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 363.16662899992025,
+            "userMs": 297.212,
+            "systemMs": 142.819,
+            "maxRssKiB": 67664,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 439.9509910000461,
+            "userMs": 400.246,
+            "systemMs": 165.52100000000002,
+            "maxRssKiB": 72736,
+            "stdout": "build: 1 pages, 1000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ]
+      }
+    },
+    "assets-5000": {
+      "sourceCount": 5001,
+      "outputCount": 5006,
+      "outputManifestSha256": "f0b8be7b82de63607bd4b8fb29c2422758b2e405fb1553a1a0e609d3770d1461",
+      "samples": {
+        "check": [
+          {
+            "status": 0,
+            "wallMs": 413.2995080000228,
+            "userMs": 456.43,
+            "systemMs": 79.99,
+            "maxRssKiB": 89652,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 277.27243200001794,
+            "userMs": 340.615,
+            "systemMs": 43.927,
+            "maxRssKiB": 71884,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 247.5828519999368,
+            "userMs": 279.846,
+            "systemMs": 75.266,
+            "maxRssKiB": 71996,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 489.8539539999547,
+            "userMs": 560.331,
+            "systemMs": 79.071,
+            "maxRssKiB": 90104,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 423.2248339999387,
+            "userMs": 483.786,
+            "systemMs": 58.774,
+            "maxRssKiB": 90000,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 249.23293400001967,
+            "userMs": 289.792,
+            "systemMs": 65.25699999999999,
+            "maxRssKiB": 71580,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 240.7978759999878,
+            "userMs": 289.726,
+            "systemMs": 45.602,
+            "maxRssKiB": 71948,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 385.1260999999795,
+            "userMs": 436.239,
+            "systemMs": 73.339,
+            "maxRssKiB": 90600,
+            "stdout": "check: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ],
+        "build": [
+          {
+            "status": 0,
+            "wallMs": 967.2171050000316,
+            "userMs": 555.7879999999999,
+            "systemMs": 476.381,
+            "maxRssKiB": 89780,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 920.1033450000295,
+            "userMs": 500.316,
+            "systemMs": 580.461,
+            "maxRssKiB": 90396,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 948.6622659999284,
+            "userMs": 535.054,
+            "systemMs": 565.8389999999999,
+            "maxRssKiB": 90684,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 981.3957490000575,
+            "userMs": 626.389,
+            "systemMs": 527.3050000000001,
+            "maxRssKiB": 96048,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 988.7691139999788,
+            "userMs": 607.266,
+            "systemMs": 547.5889999999999,
+            "maxRssKiB": 95756,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 786.9656350000014,
+            "userMs": 399.058,
+            "systemMs": 552.496,
+            "maxRssKiB": 91284,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 902.8001140000015,
+            "userMs": 552.5609999999999,
+            "systemMs": 500.44599999999997,
+            "maxRssKiB": 90448,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 1075.5426599999964,
+            "userMs": 709.8979999999999,
+            "systemMs": 534.311,
+            "maxRssKiB": 95392,
+            "stdout": "build: 1 pages, 5000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ]
+      }
+    },
+    "assets-10000": {
+      "sourceCount": 10001,
+      "outputCount": 10006,
+      "outputManifestSha256": "8e5b70beb6c2bd468aaebe73a4eff6dfeae6cc81d3231f3ada80442ac7570304",
+      "samples": {
+        "check": [
+          {
+            "status": 0,
+            "wallMs": 829.1572580000093,
+            "userMs": 864.7159999999999,
+            "systemMs": 101.29199999999999,
+            "maxRssKiB": 94828,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 299.1134569999758,
+            "userMs": 335.391,
+            "systemMs": 94.928,
+            "maxRssKiB": 75400,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 282.7102859999968,
+            "userMs": 297.407,
+            "systemMs": 94.60199999999999,
+            "maxRssKiB": 75700,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 780.2724890000263,
+            "userMs": 824.2649999999999,
+            "systemMs": 93.987,
+            "maxRssKiB": 95476,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 782.1210519999795,
+            "userMs": 854.5849999999999,
+            "systemMs": 54.086999999999996,
+            "maxRssKiB": 94996,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 276.52645100010886,
+            "userMs": 350.9,
+            "systemMs": 48.482,
+            "maxRssKiB": 75124,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 282.0770660000562,
+            "userMs": 300.46999999999997,
+            "systemMs": 90.67699999999999,
+            "maxRssKiB": 75064,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 786.1375390000376,
+            "userMs": 788.254,
+            "systemMs": 133.30999999999997,
+            "maxRssKiB": 94304,
+            "stdout": "check: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ],
+        "build": [
+          {
+            "status": 0,
+            "wallMs": 1787.3988009999948,
+            "userMs": 1131.035,
+            "systemMs": 697.697,
+            "maxRssKiB": 95616,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "old",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 1651.9610210000337,
+            "userMs": 730.3459999999999,
+            "systemMs": 1045.825,
+            "maxRssKiB": 103624,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 0,
+            "variant": "new",
+            "warmup": true
+          },
+          {
+            "status": 0,
+            "wallMs": 1691.7852589999711,
+            "userMs": 799.804,
+            "systemMs": 1049.7939999999999,
+            "maxRssKiB": 105040,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2386.3168949999363,
+            "userMs": 1433.726,
+            "systemMs": 1203.193,
+            "maxRssKiB": 108304,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 1,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2034.2820480000228,
+            "userMs": 1316.35,
+            "systemMs": 971.454,
+            "maxRssKiB": 108828,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "old",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 1708.1526979999353,
+            "userMs": 712.3349999999999,
+            "systemMs": 1097.181,
+            "maxRssKiB": 104280,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 2,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 1493.717806999939,
+            "userMs": 658.9189999999999,
+            "systemMs": 1050.143,
+            "maxRssKiB": 104832,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "new",
+            "warmup": false
+          },
+          {
+            "status": 0,
+            "wallMs": 2074.682578999955,
+            "userMs": 1219.754,
+            "systemMs": 1004.2189999999999,
+            "maxRssKiB": 109112,
+            "stdout": "build: 1 pages, 10000 assets\n",
+            "stderr": "",
+            "pair": 3,
+            "variant": "old",
+            "warmup": false
+          }
+        ]
+      }
+    }
+  }
+}

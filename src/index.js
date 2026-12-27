@@ -34,6 +34,7 @@ import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
 import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
+import { makeOutputReserve } from './output-reserve.js';
 import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
 
 const parserFor=schema=>unified().use(remarkParse).use(remarkGfm).use(details).use(remarkRehype).use(rehypeSlug).use(rehypeSanitize,schema);
@@ -409,8 +410,7 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes,diagnostics){
 }
 async function prepare(config,cwd,diagnostics) {
     const c=await normalizeConfig(config,cwd);
-    const names=new Set(), allRoutes=new Map(), collections=[];
-    const reserve=f=>{const key=f.toLowerCase();if([...names].some(n=>n===key||n.startsWith(key+'/')||key.startsWith(n+'/')))throw new Error('Output collision: '+f);names.add(key);};
+    const reserve=makeOutputReserve(), allRoutes=new Map(), collections=[];
     for(const name of ['_lume/site.css',marker,'.nojekyll','404.html','manifest.json','redirects.json'])reserve(name);
     if(c.sitemap)reserve('sitemap.xml');
     for(const collection of c.collections??[c]){

@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.7 (development)
+
+- Output collision checks use indexed paths instead of scanning every previously reserved file. In a local one-page, 10,000-asset fixture, median check time fell 63.9% and build time 18.5%; the real 403-documentation-page build was nearly unchanged. Existing errors and generated files are unchanged.
+
 ## 0.44.6 (development)
 
 - Local preview, watched preview and serve now return the correct content type for supported assets with uppercase or mixed-case file suffixes, such as `diagram.PNG` or `manual.PDF`. File URLs and generated output are unchanged.

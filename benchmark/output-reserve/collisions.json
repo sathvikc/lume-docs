@@ -1,0 +1,888 @@
+{
+  "/": {
+    "file-first": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "directory-first": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "case-duplicate": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: case/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: case/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-404": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: 404.html/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: 404.html/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-manifest": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: manifest.json/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: manifest.json/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-css": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _lume/site.css/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _lume/site.css/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "search-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _search/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _search/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "redirect-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: old/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: old/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "download-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _downloads/sample.txt/source.txt\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _downloads/sample.txt/source.txt\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "unicode-path": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported filename: caf\u00e9.md\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported filename: caf\u00e9.md\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "591a1912d872d4413bc7b3ac4e13e8cc63f34de44c5bfe73fdddf0df30f2f8ae"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "sibling-control": {
+      "check": {
+        "status": 0,
+        "stdout": "check: 2 pages, 2 assets\n",
+        "stderr": ""
+      },
+      "build": {
+        "status": 0,
+        "stdout": "build: 2 pages, 2 assets\n",
+        "stderr": ""
+      },
+      "retained": false,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "4500db06a83bfac94b051c9b7c19e3c9f3f92c68102c7b612f15341764431c16"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "alpha.txt",
+          "80d298c9f240900f00b327f5b611dc41aa785788d6fd3edbe35812ca88f02e9a"
+        ],
+        [
+          "alpha.txt-extra/index.html",
+          "bd84d5c7af337e281acabbe9962fe5a0adae8270b26510d5a51721d2212e2c64"
+        ],
+        [
+          "alpha2.txt",
+          "f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1"
+        ],
+        [
+          "index.html",
+          "b7059cd830a65905b509bc8d97f2b48cca6fd4c6255a3f012d676a2b81c30659"
+        ],
+        [
+          "manifest.json",
+          "b06bf516b550fa396e9b91881b8444291015be72a8a778d00199d372ea89ebf9"
+        ]
+      ]
+    }
+  },
+  "/project/": {
+    "file-first": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "directory-first": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: a.txt\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "case-duplicate": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: case/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: case/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-404": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: 404.html/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: 404.html/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-manifest": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: manifest.json/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: manifest.json/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "reserved-css": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _lume/site.css/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _lume/site.css/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "search-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _search/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _search/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "redirect-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: old/index.html\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: old/index.html\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "download-collision": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _downloads/sample.txt/source.txt\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Output collision: _downloads/sample.txt/source.txt\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "unicode-path": {
+      "check": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported filename: caf\u00e9.md\n"
+      },
+      "build": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported filename: caf\u00e9.md\n"
+      },
+      "retained": true,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "index.html",
+          "6785c8e316ea90f88b5e5cebb04a856547440c568076105d5cf4a9bcd20d9766"
+        ],
+        [
+          "manifest.json",
+          "980a8555c2f781b21e19a3964ee81b923822bc5627e30d5eddd2850c0b38889d"
+        ]
+      ]
+    },
+    "sibling-control": {
+      "check": {
+        "status": 0,
+        "stdout": "check: 2 pages, 2 assets\n",
+        "stderr": ""
+      },
+      "build": {
+        "status": 0,
+        "stdout": "build: 2 pages, 2 assets\n",
+        "stderr": ""
+      },
+      "retained": false,
+      "files": [
+        [
+          ".lume-docs-output",
+          "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f"
+        ],
+        [
+          ".nojekyll",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          "404.html",
+          "5be750e87c17d37278a669622922365f38f24d525561540a5bd7a4b257c043cc"
+        ],
+        [
+          "_lume/site.css",
+          "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821"
+        ],
+        [
+          "alpha.txt",
+          "80d298c9f240900f00b327f5b611dc41aa785788d6fd3edbe35812ca88f02e9a"
+        ],
+        [
+          "alpha.txt-extra/index.html",
+          "6e211a54854fb5c3441fa34833abc5cde5f7199f1d5c053e5433a1805b417379"
+        ],
+        [
+          "alpha2.txt",
+          "f97e9da0e3b879f0a9df979ae260a5f7e1371edb127c1862d4f861981166cdc1"
+        ],
+        [
+          "index.html",
+          "67076dca5f3fceb1218640e59b1d270082ff5c0fbbfff5d6ef53ee180322ea41"
+        ],
+        [
+          "manifest.json",
+          "b06bf516b550fa396e9b91881b8444291015be72a8a778d00199d372ea89ebf9"
+        ]
+      ]
+    }
+  }
+}
