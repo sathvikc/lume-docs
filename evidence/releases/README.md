@@ -6,6 +6,7 @@ Internal, removable records of actual development version increments on `evoluti
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.44.7 | Index output collision checks | [0.44.7.md](0.44.7.md) |
 | 0.44.6 | Correct mixed-case asset content types | [0.44.6.md](0.44.6.md) |
 | 0.44.5 | Reject unsupported CLI arguments | [0.44.5.md](0.44.5.md) |
 | 0.44.4 | Copy emitted heading fragments | [0.44.4.md](0.44.4.md) |
