@@ -1,0 +1,219 @@
+{
+  "adapted": [
+    {
+      "lang": "ja",
+      "route": "vectors",
+      "sourceBlob": "1bfcd311d5cf2fc0bb42bbfbabbf5f427de79d43",
+      "adaptedSha256": "e6d07a1077b8cf02e9899c0dc4273801139f9c9a749a20e6fe81bc94ae8c5ac5",
+      "codeBlocks": 55,
+      "title": "ベクタで値のリストを保持する",
+      "headings": [
+        "ベクタで値のリストを保持する",
+        "新しいベクタを生成する",
+        "ベクタを更新する",
+        "ベクタの要素を読む",
+        "ベクタ内の値を順に処理する",
+        "Enumを使って複数の型を保持する",
+        "ベクタをドロップすれば、要素もドロップする"
+      ]
+    },
+    {
+      "lang": "ja",
+      "route": "strings",
+      "sourceBlob": "c0c514707ba39529744de51db61d4b91ca64afd2",
+      "adaptedSha256": "ebe7939e5812b83d1118dd645a23a941974536ae1090a443bbf90fd9705d948c",
+      "codeBlocks": 95,
+      "title": "文字列でUTF-8でエンコードされたテキストを保持する",
+      "headings": [
+        "文字列でUTF-8でエンコードされたテキストを保持する",
+        "文字列とは？",
+        "新規文字列を生成する",
+        "文字列を更新する",
+        "push_strとpushで文字列に追加する",
+        "+演算子、またはformat!マクロで連結",
+        "文字列に添え字アクセスする",
+        "内部表現",
+        "バイトとスカラー値と書記素クラスタ！なんてこった！",
+        "文字列をスライスする",
+        "文字列を走査するメソッド群",
+        "文字列はそう単純じゃない"
+      ]
+    },
+    {
+      "lang": "ja",
+      "route": "hashmaps",
+      "sourceBlob": "7b795593dbf1cd5abe1cf56e37247ad8080ab7ce",
+      "adaptedSha256": "ac5d9d649ef2326a6ca79b74f488711fa50a0551f8ce78396744e05a3515f10e",
+      "codeBlocks": 43,
+      "title": "キーとそれに紐づいた値をハッシュマップに格納する",
+      "headings": [
+        "キーとそれに紐づいた値をハッシュマップに格納する",
+        "新規ハッシュマップを生成する",
+        "ハッシュマップの値にアクセスする",
+        "ハッシュマップと所有権",
+        "ハッシュマップを更新する",
+        "値を上書きする",
+        "キーが存在しない場合のみキーと値を追加する",
+        "古い値に基づいて値を更新する",
+        "ハッシュ関数",
+        "まとめ"
+      ]
+    },
+    {
+      "lang": "ja",
+      "route": "result",
+      "sourceBlob": "ab2bcf1a41b59166095b7ed74c1cedbca57d65e7",
+      "adaptedSha256": "20a1f3b1048a0203dffb957217b6da3493d46cf0ac643299c234b1d150cbb38a",
+      "codeBlocks": 90,
+      "title": "Resultで回復可能なエラー",
+      "headings": [
+        "Resultで回復可能なエラー",
+        "色々なエラーにマッチする",
+        "エラー時にパニックするショートカット: unwrapとexpect",
+        "エラーを委譲する",
+        "エラー委譲のショートカット: ?演算子",
+        "?演算子が使用できる場所"
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "route": "map",
+      "sourceBlob": "389cf3503a235ecb355b52590eadad92dd2915cb",
+      "adaptedSha256": "a43d2ff332ec4b320dd3dab928f30570331c24b84e811c7f8801b34d70c6366c",
+      "codeBlocks": 55,
+      "title": "Array.prototype.map()",
+      "headings": [
+        "语法",
+        "参数",
+        "返回值",
+        "描述",
+        "示例",
+        "求数组中每个元素的平方根",
+        "使用 map 重新格式化数组中的对象",
+        "使用包含单个参数的函数来映射一个数字数组",
+        "在非数组对象上调用 map()",
+        "在 NodeList 上通用地使用 map()",
+        "在稀疏数组上使用 map()",
+        "将 parseInt() 与 map() 一起使用",
+        "映射包含 undefined 的数组"
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "route": "filter",
+      "sourceBlob": "78364aca3af12f4025815b05442563659dacc06e",
+      "adaptedSha256": "f109de090b438e3d6679b0a2780ca99aad1aa597d80a93a4b199d2865e5ecef7",
+      "codeBlocks": 38,
+      "title": "Array.prototype.filter()",
+      "headings": [
+        "语法",
+        "参数",
+        "返回值",
+        "描述",
+        "示例",
+        "筛选排除所有较小的值",
+        "找出数组中所有的素数",
+        "过滤 JSON 中的无效条目",
+        "在数组中搜索",
+        "在稀疏数组上使用 filter()",
+        "在非数组对象上调用 filter()",
+        "影响初始数组（修改、追加和删除）"
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "route": "all",
+      "sourceBlob": "ede441355f8afe0d0af2798dfd9769c62a5cd578",
+      "adaptedSha256": "06d327434e948426aab9bee46f6b87f9c07c34270e11c8f62ddfe859d394b273",
+      "codeBlocks": 40,
+      "title": "Promise.all()",
+      "headings": [
+        "语法",
+        "参数",
+        "返回值",
+        "描述",
+        "示例",
+        "使用 Promise.all()",
+        "Promise.all 的异步性和同步性",
+        "将 Promise.all() 与异步函数一起使用",
+        "Promise.all 的快速失败行为"
+      ]
+    },
+    {
+      "lang": "zh-CN",
+      "route": "keys",
+      "sourceBlob": "8562438caeb40f39949ca4c8674e9cb01e18b767",
+      "adaptedSha256": "ba5b6d630ef2d3de62406243cb44f50f867940b62ca059101b5e88aa3b3ada10",
+      "codeBlocks": 18,
+      "title": "Object.keys()",
+      "headings": [
+        "语法",
+        "参数",
+        "返回值",
+        "描述",
+        "示例",
+        "使用 Object.keys()",
+        "在基本类型中使用 Object.keys()"
+      ]
+    },
+    {
+      "lang": "ar",
+      "route": "structs",
+      "sourceBlob": "f9eb54d31c808e9f58464cc3b27f1b7d7d206778",
+      "adaptedSha256": "0a6e7879520b5a09f4d2569d7cc35b7b7a029838dc47dbe4bc32b890b5f8b475",
+      "codeBlocks": 33,
+      "title": "تعريف الهياكل وإنشاء نسخ منها",
+      "headings": [
+        "تعريف الهياكل وإنشاء نسخ منها",
+        "استخدام اختصار تهيئة الحقول",
+        "إنشاء النسخ بتركيب تحديث الهيكل",
+        "إنشاء أنواع مختلفة بهياكل الصفوف",
+        "تعريف الهياكل الشبيهة بالوحدة"
+      ]
+    },
+    {
+      "lang": "ar",
+      "route": "methods",
+      "sourceBlob": "640e75a0ed62187e273e88f84b6bcbe2d98dc3ed",
+      "adaptedSha256": "edb7063ffa1468dfc03172ae9f5854b496233e47d8bafbae1b4d708a4075c1f2",
+      "codeBlocks": 32,
+      "title": "الطرق (Methods)",
+      "headings": [
+        "الطرق (Methods)",
+        "تركيب الطرق",
+        "الطرق ذات معاملات أكثر",
+        "الدوال المرتبطة",
+        "كتل impl متعدّدة",
+        "الخلاصة"
+      ]
+    },
+    {
+      "lang": "ar",
+      "route": "enums",
+      "sourceBlob": "9f8dce613809c362c6797fbb75a31565a8018932",
+      "adaptedSha256": "3ef98080c178c0da96de926ae6e500466dbeba46313435b308f1d2a96a0144b3",
+      "codeBlocks": 56,
+      "title": "تعريف تعداد (Enum)",
+      "headings": [
+        "تعريف تعداد (Enum)",
+        "قيم التعداد",
+        "التعداد Option"
+      ]
+    },
+    {
+      "lang": "ar",
+      "route": "match",
+      "sourceBlob": "a0d70dbb378587c0c87476e6a7b2ecff4a2bda0a",
+      "adaptedSha256": "9679629a38ea1dc59bf29687ff6c84f63d593056a73249ba906eda1a80dfe2d3",
+      "codeBlocks": 51,
+      "title": "بنية التحكم match",
+      "headings": [
+        "بنية التحكم match",
+        "الأنماط التي ترتبط بالقيم",
+        "نمط match لـ Option<T>",
+        "المطابقات شاملة",
+        "أنماط الالتقاط الشامل والنائب _"
+      ]
+    }
+  ]
+}

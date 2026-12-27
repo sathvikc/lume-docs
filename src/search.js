@@ -1,13 +1,13 @@
 // Local title/heading lookup. The static list is the index and fallback.
 import { searchNavigation } from './search-navigation.js';
-import {normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,mountSearch} from './search-client.js';
+import {normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,rankArabicSearch,searchStatus,mountSearch} from './search-client.js';
 import { renderDocument } from '../vendor/ssr/src/core/render.js';
 import { languageAttributes, localizedDocument } from './language.js';
 import {defaultMessages,messageText,messageAttribute,messageTemplate,headingTemplate,statusLocale} from './messages.js';
 import { escapeHtml as esc } from '../vendor/ssr/src/core/utils.js';
 const href=(base,route)=>base.slice(0,-1)+route;
 export const searchRoute=c=>c.entry+'_search/';
-export const searchAsset=(mode,localized=false)=>(mode==='body-words'?'search-body-words':mode==='body'?'search-body':'search')+(localized?'-localized':'');
+export const searchAsset=(mode,localized=false,lang='en')=>(mode==='body-words'?'search-body-words'+(/^ar(?:-|$)/i.test(lang)?'-ar':''):mode==='body'?'search-body':'search')+(localized?'-localized':'');
 // Index prose from the already sanitized article AST. Keep blocks separate:
 // unrelated terms across a page are not matched together. Fenced code and
 // executable/embedded content are excluded; inline code is visible prose.
@@ -54,7 +54,12 @@ export function renderSearch(c,pages){
 // mode; the shared, reproducibly bundled Lume.js subset is a separate asset.
 export function searchClient(mode,localized){
     const names=[normalizeSearch,searchLabel,searchEntries,searchSegments,rankSearch,searchStatus,searchNavigation,mountSearch];
-    return '(()=>{\n'+names.map(fn=>fn.toString()).join('\n')+'\nmountSearch('+JSON.stringify(mode!=='search')+','+JSON.stringify(mode==='search-body-words')+','+JSON.stringify(localized)+');\n})();\n';
+    const arabic=mode==='search-body-words-ar';
+    // Emit the additional ranking only for Arabic word-mode collections.
+    // Keep the exact literals, other search assets and the bound UI shared.
+    if(arabic)names.push(rankArabicSearch);
+    const fallback=arabic?'\nconst literalRank=rankSearch;\nrankSearch=(...args)=>rankArabicSearch(literalRank,...args);':'';
+    return '(()=>{\n'+names.map(fn=>fn.toString()).join('\n')+fallback+'\nmountSearch('+JSON.stringify(mode!=='search')+','+JSON.stringify(mode==='search-body-words'||arabic)+','+JSON.stringify(localized)+');\n})();\n';
 }
 function searchShell(c,list,count,body,words){
     const localized=c.messages!==undefined;
@@ -71,7 +76,7 @@ function searchShell(c,list,count,body,words){
     const heading=localized?headingTemplate(c,'searchHeading',label):esc(defaultMessages.searchHeading).replace('{title}',()=>labelHtml);
     const shell=localized?parts=>localizedDocument(c,parts):renderDocument;
     return shell({
-        head:'<title>'+esc(messageTemplate(c,'searchTitle','{title}',title))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,'/_lume/lume.global.js'))+'"></script><script defer src="'+esc(href(c.base,'/_lume/'+searchAsset(c.search,localized)+'.js'))+'"></script>',
+        head:'<title>'+esc(messageTemplate(c,'searchTitle','{title}',title))+'</title><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; style-src \'self\'; base-uri \'none\'; form-action \'none\'"><link rel="stylesheet" href="'+esc(href(c.base,'/_lume/site.css'))+'">'+c.theme.css.map(a=>'<link rel="stylesheet" href="'+esc(href(c.base,a.route))+'">').join('')+'<script defer src="'+esc(href(c.base,'/_lume/lume.global.js'))+'"></script><script defer src="'+esc(href(c.base,'/_lume/'+searchAsset(c.search,localized,c.lang)+'.js'))+'"></script>',
         body:`<main class="search-page"><p><a${attr('searchBack')} href="${esc(href(c.base,c.entry))}">${txt('searchBack')}</a></p><h1>${heading}</h1><p${attr(help)}>${txt(help)}</p><div id="search-controls" hidden data-hidden="hideControls"><label${attr(input)} for="search-query">${txt(input)}</label><div class="search-controls"><input id="search-query"${localized||markedLabel?' dir="auto"':''} type="search" maxlength="128" autocomplete="off" data-bind="query"><button${attr('searchClear')} id="search-clear" type="button" data-onclick="clear">${txt('searchClear')}</button></div></div>${status}<ul id="search-results"${words?' data-locale="'+esc(c.lang)+'"':''}>${list}</ul></main>`
     });
 }

@@ -10,7 +10,7 @@ Search is optional. Choose the smallest mode that meets your docs' needs:
 | `search: false` | No generated search page or search link (default). |
 | `search: true` | Small local title and heading search. |
 | `search: 'body'` | Title, heading and selected visible prose search. |
-| `search: 'body-words'` | Body search with a word fallback for languages such as Japanese. |
+| `search: 'body-words'` | Body search with optional language-aware fallbacks. |
 
 This site opts into body search, so you can try the real feature from the Search link in the header.
 
@@ -36,9 +36,13 @@ Body mode increases search-page size. The search page loads a local Lume.js runt
 
 ## Search without spaces
 
-For Japanese documentation, set `lang: 'ja'` and `search: 'body-words'`. If the literal search finds nothing, a compatible browser tries word segments instead. For example, `Cargoプロジェクト作成` can find `Cargoでプロジェクトを作成する`. Existing matches keep their original order.
+For Japanese or Chinese documentation, set `lang: 'ja'` (or `'zh-CN'`) and `search: 'body-words'`. If the literal search finds nothing, a compatible browser tries word segments instead. For example, `Cargoプロジェクト作成` can find `Cargoでプロジェクトを作成する`. Existing matches keep their original order.
 
-Older browsers use ordinary body search. This is not translation, stemming or fuzzy search. Japanese is the measured case; results vary with browser language data.
+## Arabic pronunciation marks
+
+For Arabic documentation, set `lang: 'ar'` and the same word mode. If an ordinary search finds nothing, it also tries matching without optional Arabic pronunciation marks, so an unmarked query can find marked prose. Existing matches remain unchanged; letters such as hamza are not folded.
+
+Older browsers without word segmentation retain literal lookup and the Arabic mark retry. This is not translation, stemming or fuzzy search. Japanese, Chinese and Arabic are the measured languages; results vary with browser language data and source text.
 
 ## Version scope and limits
 

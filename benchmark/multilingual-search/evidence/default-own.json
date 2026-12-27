@@ -1,0 +1,1220 @@
+[
+  {
+    "base": "/",
+    "files": 32,
+    "totals": {
+      "raw": 339656,
+      "gzip": 114751,
+      "brotli": 94122
+    },
+    "outputHash": "467e2a7352dfd3992bf2d21e2833a00128421751e6772c4a9a5fda419426b8bf",
+    "exact": true,
+    "modes": [
+      {
+        "label": "baseline",
+        "check": {
+          "ms": 541.4427890000001,
+          "report": "check: 17 pages, 5 assets"
+        },
+        "build": {
+          "ms": 468.59173699999985,
+          "report": "build: 17 pages, 5 assets"
+        },
+        "requests": [
+          {
+            "prerender": [],
+            "startupMs": 213.88069700000005,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/_downloads/site/counter.mjs/source.txt",
+                "ms": 18.754233999999997
+              },
+              {
+                "route": "/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 1.7307310000001053
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 1.0750669999997626
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 1.25879599999962
+              },
+              {
+                "route": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 1.568257000000358
+              },
+              {
+                "route": "/_lume/lume-license.txt",
+                "ms": 1.0425070000001142
+              },
+              {
+                "route": "/_lume/lume.global.js",
+                "ms": 0.7039279999999053
+              },
+              {
+                "route": "/_lume/search-body.js",
+                "ms": 0.7553619999998773
+              },
+              {
+                "route": "/_lume/site.css",
+                "ms": 0.8414389999998093
+              },
+              {
+                "route": "/_search/",
+                "ms": 1.2467959999999039
+              },
+              {
+                "route": "/404.html",
+                "ms": 0.6472799999996823
+              },
+              {
+                "route": "/examples/counter/",
+                "ms": 3.211197000000084
+              },
+              {
+                "route": "/examples/",
+                "ms": 1.206793999999718
+              },
+              {
+                "route": "/faq/",
+                "ms": 0.9977519999997639
+              },
+              {
+                "route": "/guide/install/",
+                "ms": 1.0785540000001674
+              },
+              {
+                "route": "/guide/migration/",
+                "ms": 1.222801000000345
+              },
+              {
+                "route": "/guide/navigation/",
+                "ms": 0.9242300000000796
+              },
+              {
+                "route": "/guide/preview/",
+                "ms": 1.1951359999998203
+              },
+              {
+                "route": "/guide/search/",
+                "ms": 1.0356769999998505
+              },
+              {
+                "route": "/guide/theme/",
+                "ms": 1.0686789999999746
+              },
+              {
+                "route": "/guide/versions/",
+                "ms": 1.9427670000000035
+              },
+              {
+                "route": "/guide/writing/",
+                "ms": 2.975398999999925
+              },
+              {
+                "route": "/",
+                "ms": 1.141939000000093
+              },
+              {
+                "route": "/manifest.json",
+                "ms": 0.73312900000019
+              },
+              {
+                "route": "/reference/api/",
+                "ms": 0.9768759999997201
+              },
+              {
+                "route": "/reference/cli/",
+                "ms": 0.9179590000003373
+              },
+              {
+                "route": "/reference/",
+                "ms": 1.4330529999997452
+              },
+              {
+                "route": "/reference/security/",
+                "ms": 1.0657830000000104
+              },
+              {
+                "route": "/release-notes/",
+                "ms": 1.3278380000001562
+              },
+              {
+                "route": "/sitemap.xml",
+                "ms": 0.6282220000002781
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          },
+          {
+            "prerender": [
+              "/",
+              "/examples/counter/"
+            ],
+            "startupMs": 153.4932389999999,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.8177780000000894
+              },
+              {
+                "route": "/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.7231229999997595
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.5578810000001795
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.6685239999997066
+              },
+              {
+                "route": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.5095919999998841
+              },
+              {
+                "route": "/_lume/lume-license.txt",
+                "ms": 0.6489760000004026
+              },
+              {
+                "route": "/_lume/lume.global.js",
+                "ms": 0.5221039999996719
+              },
+              {
+                "route": "/_lume/search-body.js",
+                "ms": 0.5772270000002209
+              },
+              {
+                "route": "/_lume/site.css",
+                "ms": 0.49239299999999275
+              },
+              {
+                "route": "/_search/",
+                "ms": 0.8484950000001845
+              },
+              {
+                "route": "/404.html",
+                "ms": 0.8076679999999214
+              },
+              {
+                "route": "/examples/counter/",
+                "ms": 0.8536490000001322
+              },
+              {
+                "route": "/examples/",
+                "ms": 1.045962000000145
+              },
+              {
+                "route": "/faq/",
+                "ms": 0.8052600000000893
+              },
+              {
+                "route": "/guide/install/",
+                "ms": 1.0967600000003586
+              },
+              {
+                "route": "/guide/migration/",
+                "ms": 1.322685999999976
+              },
+              {
+                "route": "/guide/navigation/",
+                "ms": 1.201404000000366
+              },
+              {
+                "route": "/guide/preview/",
+                "ms": 0.6700160000000324
+              },
+              {
+                "route": "/guide/search/",
+                "ms": 1.1359240000001591
+              },
+              {
+                "route": "/guide/theme/",
+                "ms": 1.2449440000000322
+              },
+              {
+                "route": "/guide/versions/",
+                "ms": 0.7627579999998488
+              },
+              {
+                "route": "/guide/writing/",
+                "ms": 1.6956890000001295
+              },
+              {
+                "route": "/",
+                "ms": 0.5918240000000878
+              },
+              {
+                "route": "/manifest.json",
+                "ms": 0.7707380000001649
+              },
+              {
+                "route": "/reference/api/",
+                "ms": 1.1713380000001052
+              },
+              {
+                "route": "/reference/cli/",
+                "ms": 0.8613210000003164
+              },
+              {
+                "route": "/reference/",
+                "ms": 1.514216000000033
+              },
+              {
+                "route": "/reference/security/",
+                "ms": 0.7450519999997596
+              },
+              {
+                "route": "/release-notes/",
+                "ms": 0.9986040000003413
+              },
+              {
+                "route": "/sitemap.xml",
+                "ms": 0.4146860000000743
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "closure",
+        "check": {
+          "ms": 429.5455499999998,
+          "report": "check: 17 pages, 5 assets"
+        },
+        "build": {
+          "ms": 432.1334490000004,
+          "report": "build: 17 pages, 5 assets"
+        },
+        "requests": [
+          {
+            "prerender": [],
+            "startupMs": 245.16457900000023,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/_downloads/site/counter.mjs/source.txt",
+                "ms": 2.1564300000000003
+              },
+              {
+                "route": "/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.5572270000002391
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.5656359999993583
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.5175740000004225
+              },
+              {
+                "route": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.9751130000004196
+              },
+              {
+                "route": "/_lume/lume-license.txt",
+                "ms": 0.6582029999999577
+              },
+              {
+                "route": "/_lume/lume.global.js",
+                "ms": 0.5747099999998682
+              },
+              {
+                "route": "/_lume/search-body.js",
+                "ms": 0.6267990000005739
+              },
+              {
+                "route": "/_lume/site.css",
+                "ms": 0.5983479999995325
+              },
+              {
+                "route": "/_search/",
+                "ms": 1.0384679999997388
+              },
+              {
+                "route": "/404.html",
+                "ms": 0.540077000000565
+              },
+              {
+                "route": "/examples/counter/",
+                "ms": 2.9433570000001055
+              },
+              {
+                "route": "/examples/",
+                "ms": 0.9811190000000352
+              },
+              {
+                "route": "/faq/",
+                "ms": 0.802545999999893
+              },
+              {
+                "route": "/guide/install/",
+                "ms": 1.3930460000001403
+              },
+              {
+                "route": "/guide/migration/",
+                "ms": 1.1102409999994052
+              },
+              {
+                "route": "/guide/navigation/",
+                "ms": 0.8460219999997207
+              },
+              {
+                "route": "/guide/preview/",
+                "ms": 0.9483180000006541
+              },
+              {
+                "route": "/guide/search/",
+                "ms": 0.7475970000004963
+              },
+              {
+                "route": "/guide/theme/",
+                "ms": 1.0866540000006353
+              },
+              {
+                "route": "/guide/versions/",
+                "ms": 0.7406890000002022
+              },
+              {
+                "route": "/guide/writing/",
+                "ms": 1.5260050000006231
+              },
+              {
+                "route": "/",
+                "ms": 0.8037249999997584
+              },
+              {
+                "route": "/manifest.json",
+                "ms": 0.6357289999996283
+              },
+              {
+                "route": "/reference/api/",
+                "ms": 0.7210070000000997
+              },
+              {
+                "route": "/reference/cli/",
+                "ms": 1.0199679999996079
+              },
+              {
+                "route": "/reference/",
+                "ms": 1.664759000000231
+              },
+              {
+                "route": "/reference/security/",
+                "ms": 1.1145089999999982
+              },
+              {
+                "route": "/release-notes/",
+                "ms": 1.6470449999997072
+              },
+              {
+                "route": "/sitemap.xml",
+                "ms": 0.3906200000001263
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          },
+          {
+            "prerender": [
+              "/",
+              "/examples/counter/"
+            ],
+            "startupMs": 220.16845699999976,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.4188850000000457
+              },
+              {
+                "route": "/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.5522250000003623
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.4043259999998554
+              },
+              {
+                "route": "/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.764114000000518
+              },
+              {
+                "route": "/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.5603440000004412
+              },
+              {
+                "route": "/_lume/lume-license.txt",
+                "ms": 0.5477609999998094
+              },
+              {
+                "route": "/_lume/lume.global.js",
+                "ms": 0.5454710000003615
+              },
+              {
+                "route": "/_lume/search-body.js",
+                "ms": 0.4920430000001943
+              },
+              {
+                "route": "/_lume/site.css",
+                "ms": 0.40119200000026467
+              },
+              {
+                "route": "/_search/",
+                "ms": 0.7588029999997161
+              },
+              {
+                "route": "/404.html",
+                "ms": 0.5072839999993448
+              },
+              {
+                "route": "/examples/counter/",
+                "ms": 0.6741130000000339
+              },
+              {
+                "route": "/examples/",
+                "ms": 0.931587999999465
+              },
+              {
+                "route": "/faq/",
+                "ms": 0.6909740000000966
+              },
+              {
+                "route": "/guide/install/",
+                "ms": 0.9358469999997396
+              },
+              {
+                "route": "/guide/migration/",
+                "ms": 1.0734280000006038
+              },
+              {
+                "route": "/guide/navigation/",
+                "ms": 0.8733480000000782
+              },
+              {
+                "route": "/guide/preview/",
+                "ms": 0.8510759999999209
+              },
+              {
+                "route": "/guide/search/",
+                "ms": 0.710627000000386
+              },
+              {
+                "route": "/guide/theme/",
+                "ms": 0.7900339999996504
+              },
+              {
+                "route": "/guide/versions/",
+                "ms": 1.0091370000000097
+              },
+              {
+                "route": "/guide/writing/",
+                "ms": 0.8693419999999605
+              },
+              {
+                "route": "/",
+                "ms": 0.5902200000000448
+              },
+              {
+                "route": "/manifest.json",
+                "ms": 0.46133000000008906
+              },
+              {
+                "route": "/reference/api/",
+                "ms": 0.6657059999997728
+              },
+              {
+                "route": "/reference/cli/",
+                "ms": 0.6373050000001967
+              },
+              {
+                "route": "/reference/",
+                "ms": 0.9775970000000598
+              },
+              {
+                "route": "/reference/security/",
+                "ms": 0.7881640000005063
+              },
+              {
+                "route": "/release-notes/",
+                "ms": 0.9142110000002504
+              },
+              {
+                "route": "/sitemap.xml",
+                "ms": 0.3840940000000046
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "base": "/lume-docs/",
+    "files": 32,
+    "totals": {
+      "raw": 346706,
+      "gzip": 114959,
+      "brotli": 94384
+    },
+    "outputHash": "8d90484350f4644a5788fe50f8a76c77983a48c9351a7f4623b5a03265779793",
+    "exact": true,
+    "modes": [
+      {
+        "label": "baseline",
+        "check": {
+          "ms": 448.81715599999916,
+          "report": "check: 17 pages, 5 assets"
+        },
+        "build": {
+          "ms": 580.1076640000001,
+          "report": "build: 17 pages, 5 assets"
+        },
+        "requests": [
+          {
+            "prerender": [],
+            "startupMs": 125.40604299999995,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/lume-docs/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.594401000000289
+              },
+              {
+                "route": "/lume-docs/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.7617369999998118
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.5741589999997814
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.8099669999992329
+              },
+              {
+                "route": "/lume-docs/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.4112590000004275
+              },
+              {
+                "route": "/lume-docs/_lume/lume-license.txt",
+                "ms": 0.5698110000002998
+              },
+              {
+                "route": "/lume-docs/_lume/lume.global.js",
+                "ms": 0.4314959999992425
+              },
+              {
+                "route": "/lume-docs/_lume/search-body.js",
+                "ms": 0.687394999999924
+              },
+              {
+                "route": "/lume-docs/_lume/site.css",
+                "ms": 0.8449149999996735
+              },
+              {
+                "route": "/lume-docs/_search/",
+                "ms": 0.872204999999667
+              },
+              {
+                "route": "/lume-docs/404.html",
+                "ms": 0.4329060000000027
+              },
+              {
+                "route": "/lume-docs/examples/counter/",
+                "ms": 1.082169000000249
+              },
+              {
+                "route": "/lume-docs/examples/",
+                "ms": 0.800321000000622
+              },
+              {
+                "route": "/lume-docs/faq/",
+                "ms": 0.7036979999993491
+              },
+              {
+                "route": "/lume-docs/guide/install/",
+                "ms": 0.9455040000002555
+              },
+              {
+                "route": "/lume-docs/guide/migration/",
+                "ms": 1.0657359999995606
+              },
+              {
+                "route": "/lume-docs/guide/navigation/",
+                "ms": 1.003088999999818
+              },
+              {
+                "route": "/lume-docs/guide/preview/",
+                "ms": 1.0073160000001735
+              },
+              {
+                "route": "/lume-docs/guide/search/",
+                "ms": 0.6978050000006988
+              },
+              {
+                "route": "/lume-docs/guide/theme/",
+                "ms": 0.8539510000000519
+              },
+              {
+                "route": "/lume-docs/guide/versions/",
+                "ms": 0.9379610000005414
+              },
+              {
+                "route": "/lume-docs/guide/writing/",
+                "ms": 1.2081410000000687
+              },
+              {
+                "route": "/lume-docs/",
+                "ms": 0.7028789999994842
+              },
+              {
+                "route": "/lume-docs/manifest.json",
+                "ms": 0.466483999999582
+              },
+              {
+                "route": "/lume-docs/reference/api/",
+                "ms": 0.7220619999998235
+              },
+              {
+                "route": "/lume-docs/reference/cli/",
+                "ms": 0.8867049999998926
+              },
+              {
+                "route": "/lume-docs/reference/",
+                "ms": 0.9325819999994565
+              },
+              {
+                "route": "/lume-docs/reference/security/",
+                "ms": 0.8990099999991799
+              },
+              {
+                "route": "/lume-docs/release-notes/",
+                "ms": 1.0546290000002045
+              },
+              {
+                "route": "/lume-docs/sitemap.xml",
+                "ms": 0.46300699999937933
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          },
+          {
+            "prerender": [
+              "/",
+              "/examples/counter/"
+            ],
+            "startupMs": 170.84781999999905,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/lume-docs/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.9428549999993265
+              },
+              {
+                "route": "/lume-docs/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.6327679999994871
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.5030179999994289
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.6287919999995211
+              },
+              {
+                "route": "/lume-docs/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.39236799999889627
+              },
+              {
+                "route": "/lume-docs/_lume/lume-license.txt",
+                "ms": 0.3818809999993391
+              },
+              {
+                "route": "/lume-docs/_lume/lume.global.js",
+                "ms": 0.4403149999998277
+              },
+              {
+                "route": "/lume-docs/_lume/search-body.js",
+                "ms": 0.6432690000001458
+              },
+              {
+                "route": "/lume-docs/_lume/site.css",
+                "ms": 0.5803750000013679
+              },
+              {
+                "route": "/lume-docs/_search/",
+                "ms": 0.9533350000001519
+              },
+              {
+                "route": "/lume-docs/404.html",
+                "ms": 0.5492510000003676
+              },
+              {
+                "route": "/lume-docs/examples/counter/",
+                "ms": 0.9150399999998626
+              },
+              {
+                "route": "/lume-docs/examples/",
+                "ms": 0.8234279999996943
+              },
+              {
+                "route": "/lume-docs/faq/",
+                "ms": 0.8198169999996026
+              },
+              {
+                "route": "/lume-docs/guide/install/",
+                "ms": 1.041201000000001
+              },
+              {
+                "route": "/lume-docs/guide/migration/",
+                "ms": 1.1709050000008574
+              },
+              {
+                "route": "/lume-docs/guide/navigation/",
+                "ms": 1.2135060000000522
+              },
+              {
+                "route": "/lume-docs/guide/preview/",
+                "ms": 1.0120630000001256
+              },
+              {
+                "route": "/lume-docs/guide/search/",
+                "ms": 0.8999699999985751
+              },
+              {
+                "route": "/lume-docs/guide/theme/",
+                "ms": 1.113456999999471
+              },
+              {
+                "route": "/lume-docs/guide/versions/",
+                "ms": 2.04235399999925
+              },
+              {
+                "route": "/lume-docs/guide/writing/",
+                "ms": 1.5444209999986924
+              },
+              {
+                "route": "/lume-docs/",
+                "ms": 0.5714339999994991
+              },
+              {
+                "route": "/lume-docs/manifest.json",
+                "ms": 0.5379460000003746
+              },
+              {
+                "route": "/lume-docs/reference/api/",
+                "ms": 1.5058050000006915
+              },
+              {
+                "route": "/lume-docs/reference/cli/",
+                "ms": 1.077792000000045
+              },
+              {
+                "route": "/lume-docs/reference/",
+                "ms": 1.7264419999992242
+              },
+              {
+                "route": "/lume-docs/reference/security/",
+                "ms": 0.939340999999331
+              },
+              {
+                "route": "/lume-docs/release-notes/",
+                "ms": 1.4424909999997908
+              },
+              {
+                "route": "/lume-docs/sitemap.xml",
+                "ms": 0.4021329999995942
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "label": "closure",
+        "check": {
+          "ms": 672.8985639999992,
+          "report": "check: 17 pages, 5 assets"
+        },
+        "build": {
+          "ms": 463.985365999999,
+          "report": "build: 17 pages, 5 assets"
+        },
+        "requests": [
+          {
+            "prerender": [],
+            "startupMs": 111.44786500000009,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/lume-docs/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.2947359999998298
+              },
+              {
+                "route": "/lume-docs/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.4894139999996696
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 0.457763000000341
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.5517589999999473
+              },
+              {
+                "route": "/lume-docs/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.4970790000006673
+              },
+              {
+                "route": "/lume-docs/_lume/lume-license.txt",
+                "ms": 0.5165830000005371
+              },
+              {
+                "route": "/lume-docs/_lume/lume.global.js",
+                "ms": 0.49250600000050326
+              },
+              {
+                "route": "/lume-docs/_lume/search-body.js",
+                "ms": 0.41864800000075775
+              },
+              {
+                "route": "/lume-docs/_lume/site.css",
+                "ms": 0.5840310000003228
+              },
+              {
+                "route": "/lume-docs/_search/",
+                "ms": 0.8642440000003262
+              },
+              {
+                "route": "/lume-docs/404.html",
+                "ms": 0.49567799999931594
+              },
+              {
+                "route": "/lume-docs/examples/counter/",
+                "ms": 1.4765370000004623
+              },
+              {
+                "route": "/lume-docs/examples/",
+                "ms": 0.8018200000005891
+              },
+              {
+                "route": "/lume-docs/faq/",
+                "ms": 0.7293320000007952
+              },
+              {
+                "route": "/lume-docs/guide/install/",
+                "ms": 0.9888609999998152
+              },
+              {
+                "route": "/lume-docs/guide/migration/",
+                "ms": 0.950977000000421
+              },
+              {
+                "route": "/lume-docs/guide/navigation/",
+                "ms": 0.7474039999997331
+              },
+              {
+                "route": "/lume-docs/guide/preview/",
+                "ms": 0.7673259999992297
+              },
+              {
+                "route": "/lume-docs/guide/search/",
+                "ms": 1.0176490000012564
+              },
+              {
+                "route": "/lume-docs/guide/theme/",
+                "ms": 0.881121999998868
+              },
+              {
+                "route": "/lume-docs/guide/versions/",
+                "ms": 0.7326450000000477
+              },
+              {
+                "route": "/lume-docs/guide/writing/",
+                "ms": 1.1614270000009128
+              },
+              {
+                "route": "/lume-docs/",
+                "ms": 1.0120610000012675
+              },
+              {
+                "route": "/lume-docs/manifest.json",
+                "ms": 1.027087999998912
+              },
+              {
+                "route": "/lume-docs/reference/api/",
+                "ms": 0.7840460000006715
+              },
+              {
+                "route": "/lume-docs/reference/cli/",
+                "ms": 1.2752180000006774
+              },
+              {
+                "route": "/lume-docs/reference/",
+                "ms": 1.3464969999986351
+              },
+              {
+                "route": "/lume-docs/reference/security/",
+                "ms": 0.754159999998592
+              },
+              {
+                "route": "/lume-docs/release-notes/",
+                "ms": 1.0194759999994858
+              },
+              {
+                "route": "/lume-docs/sitemap.xml",
+                "ms": 0.4116100000010192
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          },
+          {
+            "prerender": [
+              "/",
+              "/examples/counter/"
+            ],
+            "startupMs": 141.69664999999986,
+            "files": 30,
+            "timings": [
+              {
+                "route": "/lume-docs/_downloads/site/counter.mjs/source.txt",
+                "ms": 1.7541819999987638
+              },
+              {
+                "route": "/lume-docs/_downloads/site/sample-config.mjs/source.txt",
+                "ms": 0.6299150000013469
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/LICENSE/source.txt",
+                "ms": 1.0899179999996704
+              },
+              {
+                "route": "/lume-docs/_downloads/vendor/lume-js/lume.global.js/source.txt",
+                "ms": 0.7350669999996171
+              },
+              {
+                "route": "/lume-docs/_lume/custom-95c0acbada0399e14da25c698800c81d31cd100eee4cbd94cf95755cb1c84cf2.css",
+                "ms": 0.7068269999999757
+              },
+              {
+                "route": "/lume-docs/_lume/lume-license.txt",
+                "ms": 0.6862010000004375
+              },
+              {
+                "route": "/lume-docs/_lume/lume.global.js",
+                "ms": 0.723175999999512
+              },
+              {
+                "route": "/lume-docs/_lume/search-body.js",
+                "ms": 0.6129440000004251
+              },
+              {
+                "route": "/lume-docs/_lume/site.css",
+                "ms": 0.6021300000011252
+              },
+              {
+                "route": "/lume-docs/_search/",
+                "ms": 3.3070200000001932
+              },
+              {
+                "route": "/lume-docs/404.html",
+                "ms": 0.8511999999991531
+              },
+              {
+                "route": "/lume-docs/examples/counter/",
+                "ms": 0.5099699999991572
+              },
+              {
+                "route": "/lume-docs/examples/",
+                "ms": 0.9645419999997102
+              },
+              {
+                "route": "/lume-docs/faq/",
+                "ms": 0.5413050000006479
+              },
+              {
+                "route": "/lume-docs/guide/install/",
+                "ms": 0.7439130000002478
+              },
+              {
+                "route": "/lume-docs/guide/migration/",
+                "ms": 0.6971709999997984
+              },
+              {
+                "route": "/lume-docs/guide/navigation/",
+                "ms": 1.3618640000004234
+              },
+              {
+                "route": "/lume-docs/guide/preview/",
+                "ms": 0.7584200000001147
+              },
+              {
+                "route": "/lume-docs/guide/search/",
+                "ms": 0.7812140000005456
+              },
+              {
+                "route": "/lume-docs/guide/theme/",
+                "ms": 1.1041170000007696
+              },
+              {
+                "route": "/lume-docs/guide/versions/",
+                "ms": 0.8735990000004676
+              },
+              {
+                "route": "/lume-docs/guide/writing/",
+                "ms": 1.4509149999994406
+              },
+              {
+                "route": "/lume-docs/",
+                "ms": 0.6128580000004149
+              },
+              {
+                "route": "/lume-docs/manifest.json",
+                "ms": 0.4161179999991873
+              },
+              {
+                "route": "/lume-docs/reference/api/",
+                "ms": 0.742844000000332
+              },
+              {
+                "route": "/lume-docs/reference/cli/",
+                "ms": 0.8331120000002556
+              },
+              {
+                "route": "/lume-docs/reference/",
+                "ms": 0.85732199999984
+              },
+              {
+                "route": "/lume-docs/reference/security/",
+                "ms": 0.7144759999991948
+              },
+              {
+                "route": "/lume-docs/release-notes/",
+                "ms": 0.8911310000003141
+              },
+              {
+                "route": "/lume-docs/sitemap.xml",
+                "ms": 0.487622000000556
+              }
+            ],
+            "browserRows": [
+              {
+                "javaScriptEnabled": false,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              },
+              {
+                "javaScriptEnabled": true,
+                "reading": true,
+                "counter": true,
+                "scriptFreeReading": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.43.0 (development)
+
+- Arabic `body-words` search can find marked prose from unmarked queries after existing lookup returns no results. Other languages and search modes keep their previous behavior.
+
 ## 0.42.0 (development)
 
 - Set `theme.logo` to `{ light, dark }` for separate raster artwork that follows the browser color preference. Single logos still work and no JavaScript is added.

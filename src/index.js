@@ -418,7 +418,7 @@ async function prepare(config,cwd,diagnostics) {
     for(const group of collections)if(group.c.search){
         const route=searchRoute(group.c);
         if(c.collections&&[...c.collections].sort((a,b)=>b.entry.length-a.entry.length).find(other=>route.toLowerCase().startsWith(other.entry.toLowerCase()))!==group.c)throw Error('Search route outside collection: '+route);
-        reserve(route.slice(1)+'index.html');searches.push({route,asset:searchAsset(group.c.search,group.c.messages!==undefined),html:await renderSearch(group.c,group.pages)});
+        reserve(route.slice(1)+'index.html');searches.push({route,asset:searchAsset(group.c.search,group.c.messages!==undefined,group.c.lang),html:await renderSearch(group.c,group.pages)});
     }
     for(const asset of new Set(searches.map(s=>s.asset)))reserve('_lume/'+asset+'.js');
     const redirects=resolveRedirects(c,allRoutes,reserve);

@@ -1,0 +1,297 @@
+{
+  "queryRows": 328,
+  "exactExperimentReplay": true,
+  "preserved": 64,
+  "groups": [
+    {
+      "lang": "ja",
+      "split": "dev",
+      "title": {
+        "tasks": 5,
+        "top1": 2,
+        "top5": 2,
+        "nonempty": 2,
+        "medianTwoFrameWallMs": 40.40060999999969
+      },
+      "body": {
+        "tasks": 5,
+        "top1": 2,
+        "top5": 2,
+        "nonempty": 2,
+        "medianTwoFrameWallMs": 41.903150000000096
+      },
+      "words": {
+        "tasks": 5,
+        "top1": 5,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 38.838064000000486
+      },
+      "candidateWords": {
+        "tasks": 5,
+        "top1": 5,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 41.29162399999768
+      }
+    },
+    {
+      "lang": "ja",
+      "split": "holdout",
+      "title": {
+        "tasks": 5,
+        "top1": 3,
+        "top5": 3,
+        "nonempty": 4,
+        "medianTwoFrameWallMs": 42.4868919999999
+      },
+      "body": {
+        "tasks": 5,
+        "top1": 3,
+        "top5": 4,
+        "nonempty": 4,
+        "medianTwoFrameWallMs": 27.171661000000313
+      },
+      "words": {
+        "tasks": 5,
+        "top1": 4,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 27.736860999999408
+      },
+      "candidateWords": {
+        "tasks": 5,
+        "top1": 4,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 28.0728909999998
+      }
+    },
+    {
+      "lang": "ja",
+      "split": "negative",
+      "title": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 31.552759499999866
+      },
+      "body": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 27.99545550000039
+      },
+      "words": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 42.61495250000007
+      },
+      "candidateWords": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 28.64947050000046
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "split": "dev",
+      "title": {
+        "tasks": 5,
+        "top1": 3,
+        "top5": 3,
+        "nonempty": 3,
+        "medianTwoFrameWallMs": 36.90800499999932
+      },
+      "body": {
+        "tasks": 5,
+        "top1": 3,
+        "top5": 3,
+        "nonempty": 3,
+        "medianTwoFrameWallMs": 26.81482899999901
+      },
+      "words": {
+        "tasks": 5,
+        "top1": 5,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 34.31679999999869
+      },
+      "candidateWords": {
+        "tasks": 5,
+        "top1": 5,
+        "top5": 5,
+        "nonempty": 5,
+        "medianTwoFrameWallMs": 40.95571199999904
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "split": "holdout",
+      "title": {
+        "tasks": 5,
+        "top1": 2,
+        "top5": 2,
+        "nonempty": 2,
+        "medianTwoFrameWallMs": 36.36657500000001
+      },
+      "body": {
+        "tasks": 5,
+        "top1": 2,
+        "top5": 2,
+        "nonempty": 2,
+        "medianTwoFrameWallMs": 27.0957870000002
+      },
+      "words": {
+        "tasks": 5,
+        "top1": 4,
+        "top5": 4,
+        "nonempty": 4,
+        "medianTwoFrameWallMs": 26.8890739999988
+      },
+      "candidateWords": {
+        "tasks": 5,
+        "top1": 4,
+        "top5": 4,
+        "nonempty": 4,
+        "medianTwoFrameWallMs": 41.917545000000246
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "split": "negative",
+      "title": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 26.691404999999577
+      },
+      "body": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 27.316713500000333
+      },
+      "words": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 35.061281000000236
+      },
+      "candidateWords": {
+        "tasks": 2,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 34.87770350000028
+      }
+    },
+    {
+      "lang": "ar",
+      "split": "dev",
+      "title": {
+        "tasks": 6,
+        "top1": 1,
+        "top5": 1,
+        "nonempty": 1,
+        "medianTwoFrameWallMs": 27.577299500000663
+      },
+      "body": {
+        "tasks": 6,
+        "top1": 1,
+        "top5": 1,
+        "nonempty": 1,
+        "medianTwoFrameWallMs": 29.71983800000089
+      },
+      "words": {
+        "tasks": 6,
+        "top1": 1,
+        "top5": 1,
+        "nonempty": 1,
+        "medianTwoFrameWallMs": 28.89719200000218
+      },
+      "candidateWords": {
+        "tasks": 6,
+        "top1": 6,
+        "top5": 6,
+        "nonempty": 6,
+        "medianTwoFrameWallMs": 33.720790500001385
+      }
+    },
+    {
+      "lang": "ar",
+      "split": "holdout",
+      "title": {
+        "tasks": 7,
+        "top1": 2,
+        "top5": 2,
+        "nonempty": 2,
+        "medianTwoFrameWallMs": 27.294325999999273
+      },
+      "body": {
+        "tasks": 7,
+        "top1": 3,
+        "top5": 3,
+        "nonempty": 3,
+        "medianTwoFrameWallMs": 29.30103500000041
+      },
+      "words": {
+        "tasks": 7,
+        "top1": 3,
+        "top5": 3,
+        "nonempty": 3,
+        "medianTwoFrameWallMs": 29.584168000001227
+      },
+      "candidateWords": {
+        "tasks": 7,
+        "top1": 6,
+        "top5": 7,
+        "nonempty": 7,
+        "medianTwoFrameWallMs": 29.02431599999909
+      }
+    },
+    {
+      "lang": "ar",
+      "split": "negative",
+      "title": {
+        "tasks": 4,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 27.558470999999372
+      },
+      "body": {
+        "tasks": 4,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 30.422710000000734
+      },
+      "words": {
+        "tasks": 4,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 28.11075250000067
+      },
+      "candidateWords": {
+        "tasks": 4,
+        "top1": 0,
+        "top5": 0,
+        "nonempty": 0,
+        "medianTwoFrameWallMs": 28.787421000000904
+      }
+    }
+  ],
+  "browserChecks": 36,
+  "transfers": 24
+}

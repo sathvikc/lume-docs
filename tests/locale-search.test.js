@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {searchEntries,rankSearch,searchSegments} from '../src/search-client.js';
+import {searchEntries,rankSearch,rankArabicSearch,searchSegments} from '../src/search-client.js';
 import {build,check} from '../src/index.js';
 
 test('word fallback is opt-in, collection-local and reuses the body index',async t=>{
@@ -63,4 +63,49 @@ test('word fallback keeps literal hits, punctuation, scope, clear and old browse
     const legacy=model({});
     assert.deepEqual(legacy('Cargoプロジェクト作成'),[]);
     assert.deepEqual(legacy('メモリ確保'),[3]);
+});
+
+
+test('Arabic word fallback retries only empty matches and keeps letter/punctuation/block distinctions',()=>{
+    const data=[
+        ['كتل impl متعدّدة',[]],
+        ['هياكل',['نُسمّي الهيكل المُجمَّع','حقول متفرقة']],
+        ['مترجم',['المُترجِم يؤكّد الشروط']],
+        ['همزة',['أكل آخر']],
+        ['فصل',['المُترجِم','يؤكّد']],
+        ['رمز',['Option<T>']],
+        ['literal',['نسمي الهيكل'] ]
+    ];
+    const make=rows=>searchEntries(rows.map(([text,blocks])=>({text,label:text,blocks})),true);
+    const entries=make(data),query=q=>rankArabicSearch(rankSearch,entries,q,true,searchSegments('ar',{}));
+    const hits=q=>query(q).ordered.filter(r=>!r.hidden).map(r=>r.id);
+    assert.deepEqual(hits('impl متعددة'),[0]);
+    assert.deepEqual(hits('المترجم يؤكد'),[2]); // not across unrelated prose blocks
+    assert.deepEqual(hits('نسمي الهيكل'),[6]); // keep the existing literal match, never broaden
+    assert.deepEqual(query('نسمي الهيكل'),rankSearch(entries,'نسمي الهيكل',true));
+    for(const q of ['اكل اخر','Option<T>::@@@','َُِ','مريخ@@@'])assert.deepEqual(hits(q),[]);
+    assert.deepEqual(hits('المُترجِم يؤكّد'),[2]);
+    assert.deepEqual(hits(''),[0,1,2,3,4,5,6]);
+});
+
+test('only Arabic body-words emits the separate fallback asset, including regional tags',async t=>{
+    const root=await mkdtemp(join(tmpdir(),'lume-ar-word-search-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    const locales=[['ar','ar','body-words'],['egypt','ar-EG','body-words'],['ar-body','ar','body'],['ja','ja','body-words'],['en','en',true]];
+    for(const [folder] of locales){await mkdir(join(root,folder));await writeFile(join(root,folder,'index.md'),`# Reader
+
+## مُتعدّدة impl
+
+Text.`);}
+    const read=file=>readFile(join(root,'dist-docs',file),'utf8');
+    for(const base of ['/','/project/']){
+        const cfg={base,entry:'/ar/',collections:locales.map(([folder,lang,search])=>({label:folder,source:folder,entry:'/'+folder+'/',lang,search,...(folder==='egypt'?{messages:{searchClear:'مسح'}}:{})}))};
+        await build(cfg,root);
+        for(const [folder,asset] of [['ar','search-body-words-ar'],['egypt','search-body-words-ar-localized'],['ar-body','search-body'],['ja','search-body-words'],['en','search']]){
+            const html=await read(folder+'/_search/index.html');assert.ok(html.includes(base+'_lume/'+asset+'.js'));
+            assert.doesNotMatch(await read(folder+'/index.html'),/<script/);
+            const script=await read('_lume/'+asset+'.js');
+            if(folder==='ar'||folder==='egypt')assert.match(script,/rankArabicSearch/);else assert.doesNotMatch(script,/rankArabicSearch|literalRank/);
+        }
+    }
 });

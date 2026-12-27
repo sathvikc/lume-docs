@@ -48,6 +48,17 @@ export function rankSearch(entries,value,body,segmentTerms){
     }
     return result;
 }
+// Arabic technical prose often contains optional vowel marks/shadda.
+// Retain successful literal/segmented queries exactly; retry only an empty
+// opt-in Arabic result. Do not fold alef/hamza, punctuation or other scripts.
+export function rankArabicSearch(literal,entries,value,body,segmentTerms){
+    const result=literal(entries,value,body,segmentTerms);
+    const query=normalizeSearch(value.slice(0,128)).trim();
+    if(result.count||!/[\u0621-\u064A]/.test(query))return result;
+    const fold=s=>s.replace(/[\u064B-\u0652\u0670]/g,'');
+    const folded=fold(query);
+    return literal(entries.map(e=>({...e,text:fold(e.text),direct:fold(e.direct),blocks:e.blocks.map(fold)})),folded,body);
+}
 export function searchStatus(count,body,messages){
     if(!messages)return {text:count===0?(body?'No matching titles, headings or prose':'No matching titles or headings'):count+' entries'};
     const {text,lang,dir}=messages[count===0?'empty':'count'];

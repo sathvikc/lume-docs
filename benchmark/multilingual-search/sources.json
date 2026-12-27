@@ -1,0 +1,17 @@
+[
+ {"lang":"ja","repo":"rust-lang-ja/book-ja","ref":"5092e5395bf32a65b277c3b1cc1a81ba288c7d46","license":"MIT or Apache-2.0","licenses":{"LICENSE-MIT":"26d5dccd989dab1bd0931a298678573bf7ec7643","LICENSE-APACHE":"3a391344f2f79d997ee0b02a1d671bc5b2bb5064"},"pages":[
+  {"file":"src/ch08-01-vectors.md","blob":"1bfcd311d5cf2fc0bb42bbfbabbf5f427de79d43","route":"vectors","split":"dev"},
+  {"file":"src/ch08-02-strings.md","blob":"c0c514707ba39529744de51db61d4b91ca64afd2","route":"strings","split":"dev"},
+  {"file":"src/ch08-03-hash-maps.md","blob":"7b795593dbf1cd5abe1cf56e37247ad8080ab7ce","route":"hashmaps","split":"holdout"},
+  {"file":"src/ch09-02-recoverable-errors-with-result.md","blob":"ab2bcf1a41b59166095b7ed74c1cedbca57d65e7","route":"result","split":"holdout"}]},
+ {"lang":"zh-CN","repo":"mdn/translated-content","ref":"a1937e85aabe8ded387f46bd8ba74285588eaa30","license":"CC BY-SA 2.5 (MDN text)","licenses":{},"pages":[
+  {"file":"files/zh-cn/web/javascript/reference/global_objects/array/map/index.md","blob":"389cf3503a235ecb355b52590eadad92dd2915cb","route":"map","split":"dev"},
+  {"file":"files/zh-cn/web/javascript/reference/global_objects/array/filter/index.md","blob":"78364aca3af12f4025815b05442563659dacc06e","route":"filter","split":"dev"},
+  {"file":"files/zh-cn/web/javascript/reference/global_objects/promise/all/index.md","blob":"ede441355f8afe0d0af2798dfd9769c62a5cd578","route":"all","split":"holdout"},
+  {"file":"files/zh-cn/web/javascript/reference/global_objects/object/keys/index.md","blob":"8562438caeb40f39949ca4c8674e9cb01e18b767","route":"keys","split":"holdout"}]},
+ {"lang":"ar","repo":"Khaled-Ghallab/book-rust-ar","ref":"f01222ab7c286f478053bd39b762f3c8603e85f3","license":"MIT or Apache-2.0","licenses":{"LICENSE-MIT":"25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f","LICENSE-APACHE":"38634daab005dcffd47d8a68bd958c809fe2b59a"},"pages":[
+  {"file":"src/ch05-01-defining-structs.md","blob":"f9eb54d31c808e9f58464cc3b27f1b7d7d206778","route":"structs","split":"dev"},
+  {"file":"src/ch05-03-method-syntax.md","blob":"640e75a0ed62187e273e88f84b6bcbe2d98dc3ed","route":"methods","split":"dev"},
+  {"file":"src/ch06-01-defining-an-enum.md","blob":"9f8dce613809c362c6797fbb75a31565a8018932","route":"enums","split":"holdout"},
+  {"file":"src/ch06-02-match.md","blob":"a0d70dbb378587c0c87476e6a7b2ecff4a2bda0a","route":"match","split":"holdout"}]}
+]

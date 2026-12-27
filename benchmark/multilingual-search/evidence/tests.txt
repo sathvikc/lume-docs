@@ -1,0 +1,13 @@
+✔ cached shared content still gets fresh metadata, collection routes, heading aliases, RTL and theme callbacks (179.859203ms)
+ℹ tests 132
+ℹ suites 0
+ℹ pass 132
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14779.857853
+
+0.42.0 pack SHA-256: 7e19b4a53fffe757ef8bcb0c623680a349cc8d91c05ae2848d137cf4e3651ce4
+0.43.0 pack SHA-256: daa2e7a331117500c175d71bcee39186551096a958ceb1b48b02687b52890575
+Both own-site check/build mounts: 17 pages, 5 assets. Final npm tar was installed in a clean consumer before final probe.
