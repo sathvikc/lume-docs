@@ -63,7 +63,7 @@ A page with `layout: home` can add a hero, buttons and feature cards. The [landi
 [Overview](../index.md)
 ```
 
-Links and heading fragments are checked and rewritten for the deployment base. Use ordinary heading slugs; generated IDs are prefixed with `user-content-` by default. See [migration](migration.md) for old bookmarks.
+Links and heading fragments are checked and rewritten for the deployment base. Use ordinary heading slugs. With the default safe heading IDs, you can also paste the exact fragment from a generated heading link, including its `user-content-` prefix. If the fragment also matches a source slug on that page, the source slug wins. For links between pages, use the source filename with the copied fragment, such as `theme.md#user-content-color-and-layout-tokens`. See [migration](migration.md) for old bookmarks.
 
 Broken or unsafe links stop the build. External links are preserved, not fetched or validated for availability.
 

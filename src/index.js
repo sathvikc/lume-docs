@@ -244,6 +244,7 @@ async function collect(c,reserve,cache) {
             },c.inlineSemantics);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
+            const safeHeadingTargets=c.headingIds==='safe'?new Set():undefined;
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
                 // Scrollable code blocks and tables must be reachable by keyboard.
@@ -263,7 +264,10 @@ async function collect(c,reserve,cache) {
                 const id=node.properties.id;
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
-                    if(aliasTargets&&typeof id==='string'&&id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets.set(id,node);
+                    if(typeof id==='string'&&id!=='footnote-label'&&id!=='user-content-footnote-label'){
+                        safeHeadingTargets?.add(id);
+                        aliasTargets?.set(id,node);
+                    }
                     if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
                     else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}
                 }
@@ -279,12 +283,13 @@ async function collect(c,reserve,cache) {
                     if(!target)throw Error('headingAliases target not found in '+file+': '+current);
                     if(ids.has(id))throw Error('headingAliases duplicate ID in '+file+': '+old);
                     ids.add(id);
+                    safeHeadingTargets?.add(id);
                     target.children.unshift({type:'element',tagName:'span',properties:{id,ariaHidden:'true'},children:[]});
                 }
             }
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
-            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
+            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,safeHeadingTargets,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
@@ -370,7 +375,19 @@ function resolveLinks({c,pages,assets,sourceMap,routes},allRoutes,diagnostics){
                 if(fragment)fail('image fragments are not supported');
                 node.properties[prop]=href(c.base,assets.get(pathname).route);return;
             }
-            if(dest){const id=fragment?(dest.headingIds==='github'&&dest.ids.has(fragment)?fragment:'user-content-'+fragment):'';if(id&&!dest.ids.has(id)){unavailable('heading fragment not found in target page');return;}node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');return;}
+            if(dest){
+                let id='';
+                if(fragment){
+                    const prefixed='user-content-'+fragment;
+                    if(dest.headingIds==='github'&&dest.ids.has(fragment))id=fragment;
+                    else if(dest.ids.has(prefixed))id=prefixed;
+                    // Preserve source slug lookup before accepting an exact emitted safe heading target.
+                    else if(dest.safeHeadingTargets?.has(fragment))id=fragment;
+                    else{unavailable('heading fragment not found in target page');return;}
+                }
+                node.properties[prop]=href(c.base,dest.route)+(id?'#'+encodeURIComponent(id):'');
+                return;
+            }
             if(assets.has(pathname)&&!fragment){const asset=assets.get(pathname);node.properties[prop]=href(c.base,asset.route);if(asset.download)node.properties.download=asset.download;return;}
             if(c.githubSource?.externalFiles.has(pathname.slice(1))){node.properties[prop]=sourceUrl(c.githubSource,pathname.slice(1),fragment);return;}
             unavailable(assets.has(pathname)&&fragment?'asset fragments are not supported':'page or asset target not found');

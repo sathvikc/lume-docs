@@ -831,3 +831,7 @@ All 123 tests, both site mounts, final native clipboard/counter/CSP, 32 browser 
 The public Node `serve` API and CLI prepare one validated generation, then render known articles with Lume SSR only when requested. No generated article files, source reload, arbitrary project file serving, public binding or new browser scripts. The static default still matches all 456 historical files at each mount (474 per enhanced historical mount). Tested against the actual installed API and CLI: 846 reading pages across six real fixtures, 1,038 byte-equivalent HTTP files, browser search/bookmarks/version and language links, clipboard, JS-off and scoped accessibility checks. All 127 tests passed.
 
 Three paired local trials show request-time readiness around 4.3–4.6s and 267–279MiB RSS versus a prebuilt local server ready in 0.24–0.33s and 44MiB. Warm request latency is close, but request CPU increases. Static remains the recommended default; no production-hosting, cache or speed claims. [Real inputs, measurement limits and replay](../../benchmark/node-serve/README.md).
+
+## 0.44.4 — copy an emitted heading fragment into Markdown
+
+The [copied heading permalink study](../../benchmark/copied-heading-links/README.md) uses an original Japanese Rust Book link and heading from a pinned chapter plus independently authored copies of the actual generated outline fragment. It checks installed 0.44.3 and 0.44.4 at root and subpath with static preview, on-demand serving, startup prerender and JavaScript disabled in Chromium.

@@ -1,0 +1,62 @@
+{
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "baselineCommit": "c46b989aa7224905d74b4d92f264d7d8e16da2a5",
+  "baselineTree": "55ac991c590d90982614813232ee1fffed426cec",
+  "packs": [
+    {
+      "version": "0.44.3",
+      "filename": "lume-docs-0.44.3.tgz",
+      "size": 293470,
+      "unpackedSize": 928357,
+      "entryCount": 117,
+      "shasum": "711afe215dbba61333183a5786039c6866ce4658",
+      "integrity": "sha512-rR1rh/Ylbvxajh/kvoqKiGs3fIt5kjNPkMtS7VO/dalOgztap+7MKF10VF3kznm6jAW5B08ma51mWBOByRbo0Q==",
+      "sha256": "da64e3ef7867118d53b66e4fae972beced9001da4936e890825442f8d664fbf6",
+      "dependencies": {
+        "rehype-sanitize": "6.0.0",
+        "rehype-slug": "6.0.0",
+        "rehype-stringify": "10.0.1",
+        "remark-gfm": "4.0.1",
+        "remark-parse": "11.0.0",
+        "remark-rehype": "11.1.2",
+        "unified": "11.0.5",
+        "unist-util-visit": "5.2.0",
+        "yaml": "2.9.1"
+      }
+    },
+    {
+      "version": "0.44.4",
+      "filename": "lume-docs-0.44.4.tgz",
+      "size": 294308,
+      "unpackedSize": 931355,
+      "entryCount": 117,
+      "shasum": "7935fe28cb3439a04244fb8728d55678b570b29d",
+      "integrity": "sha512-MHJGGawRyRmL1+7gwAK7mqGBRMi8t0nZELkuDCVbdN56cu9wIwR6XhAihFoZvo7WS4T9mquap/f03MMx+VGMMg==",
+      "sha256": "aa5d2ac0ae974e735f10c5c38b4ceb01389f486d2ff2a5d820dd9250e78ff016",
+      "dependencies": {
+        "rehype-sanitize": "6.0.0",
+        "rehype-slug": "6.0.0",
+        "rehype-stringify": "10.0.1",
+        "remark-gfm": "4.0.1",
+        "remark-parse": "11.0.0",
+        "remark-rehype": "11.1.2",
+        "unified": "11.0.5",
+        "unist-util-visit": "5.2.0",
+        "yaml": "2.9.1"
+      }
+    }
+  ],
+  "selfSiteWithBaselineContent": [
+    {
+      "base": "/",
+      "files": 31,
+      "sha256": "8c3a19234be10e93c3c013d2017a09ee4cf9f2bd0a9aa604552895dd45a6bfa2"
+    },
+    {
+      "base": "/lume-docs/",
+      "files": 31,
+      "sha256": "b2488b5d1c4c002ff1a7c019ccf1ccf8ccc812d34785cf4438e2acd97c27b331"
+    }
+  ]
+}

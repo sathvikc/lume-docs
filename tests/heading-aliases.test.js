@@ -92,3 +92,77 @@ test('aliases are scoped to a collection, including explicit cross-version links
     const invalid=structuredClone(cfg);invalid.collections[1].headingAliases={'api/render.md':{old:'streaming-options'}};
     await assert.rejects(check(invalid,root),/headingAliases target/);
 });
+
+test('safe links can reuse emitted heading fragments after ordinary source slug lookup', async t => {
+    const {root, put, get, config} = await fixture(t);
+    const file = 'api/render.md';
+    const target = 'café';
+    const old = 'référence';
+    const exact = 'user-content-' + encodeURIComponent(target);
+    const oldExact = 'user-content-' + encodeURIComponent(old);
+    await put('docs/' + file, '# Page title\n\n## Café\n\n[Same page](#' + exact + ')'
+        + '\n\n## Café\n\n## Plain\n\n## user-content-plain\n');
+    const cases = [
+        ['Source slug', file + '#' + target, exact],
+        ['Literal copy', file + '#user-content-' + target, exact],
+        ['Encoded copy', file + '#' + exact, exact],
+        ['Markdown escape', file + '#user&#45;content-' + encodeURIComponent(target), exact],
+        ['Site route', '/api/render/#' + exact, exact],
+        ['Repeated heading', file + '#' + exact + '-1', exact + '-1'],
+        ['First heading', file + '#user-content-page-title', 'user-content-page-title'],
+        ['Alias slug', file + '#' + old, oldExact],
+        ['Emitted alias', file + '#' + oldExact, oldExact],
+        ['Original source lookup wins', file + '#user-content-plain', 'user-content-user-content-plain'],
+        ['Explicit double prefix', file + '#user-content-user-content-plain', 'user-content-user-content-plain']
+    ];
+    await put('docs/index.md', '# Guide\n\n' + cases.map(([label, link]) => '[' + label + '](' + link + ')').join('\n\n'));
+    const options = {...config, headingAliases: {[file]: {[old]: target}}};
+    for (const base of ['/', '/pkg/']) {
+        const cfg = {...options, base};
+        await check(cfg, root);
+        await check(cfg, root, {allLinks: true});
+        await build(cfg, root);
+        const guide = await get('index.html');
+        for (const [label, , dest] of cases) {
+            assert.ok(guide.includes('<a href="' + base + 'api/render/#' + dest + '">' + label + '</a>'), label);
+        }
+        const page = await get('api/render/index.html');
+        assert.ok(page.includes('<div id="user-content-page-title" class="page-anchor"></div>'));
+        assert.ok(page.includes('<a href="' + base + 'api/render/#' + exact + '">Same page</a>'));
+    }
+});
+
+test('copied heading fragments use exact IDs and reject unrelated targets and malformed encoding', async t => {
+    const {root, put, get, config} = await fixture(t);
+    const file = 'api/render.md';
+    await put('docs/' + file, '# Café\n\n## Plain\n\nNote[^n].\n\n<span id="arbitrary"></span>\n\n[^n]: Footnote.');
+    const missing = /heading fragment not found/;
+    const invalid = [
+        ['#user-content-missing', missing],
+        ['#user-content-cafe%CC%81', missing],
+        ['#user-content-caf%25C3%25A9', missing],
+        ['#user-content-footnote-label', missing],
+        ['#user-content-user-content-fn-n', missing],
+        ['#user-content-arbitrary', missing],
+        ['#lume-content', missing],
+        ['#user-content-caf%C3', /invalid path or fragment encoding/],
+        ['#user-content-caf%ZZ', /invalid path or fragment encoding/]
+    ];
+    await put('docs/index.md', '# Guide\n\n' + invalid.map(([suffix]) => '[Broken](' + file + suffix + ')').join('\n\n'));
+    await assert.rejects(check(config, root), missing);
+    await assert.rejects(check(config, root, {allLinks: true}), error => {
+        assert.ok(error instanceof AggregateError);
+        assert.equal(error.errors.length, invalid.length);
+        for (const [i, [suffix, cause]] of invalid.entries()) {
+            assert.ok(error.errors[i].message.includes(suffix));
+            assert.match(error.errors[i].message, cause);
+        }
+        return true;
+    });
+    const github = {...config, headingIds: 'github', legacySpa: true};
+    await put('docs/index.md', '# Guide\n\n[Heading](' + file + '#user-content-plain)');
+    await assert.rejects(check(github, root), missing);
+    await put('docs/' + file, '# Page title\n\n## Plain\n\n## user-content-plain');
+    await build(github, root);
+    assert.ok((await get('index.html')).includes('href="/api/render/#user-content-plain">Heading</a>'));
+});
