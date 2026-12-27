@@ -1,0 +1,9 @@
+8 link/image validation errors. Remaining validation stopped.
+Broken or unsafe URL in guide/src/README.md:25:14: guide/reading.md#search (page or asset target not found)
+Broken or unsafe URL in guide/src/README.md:26:9: format/theme/syntax-highlighting.md (page or asset target not found)
+Broken or unsafe URL in guide/src/README.md:27:3: format/theme/index.html (page or asset target not found)
+Broken or unsafe URL in guide/src/README.md:31:24: cli/test.md (page or asset target not found)
+Broken or unsafe URL in guide/src/README.md:52:5: https://github.com/rust-lang/mdBook/blob/main/CONTRIBUTING.md (page or asset target not found)
+Broken or unsafe URL in guide/src/format/configuration/preprocessors.md:19:62: ../../for_developers/preprocessors.md (page or asset target not found)
+Broken or unsafe URL in guide/src/format/configuration/renderers.md:15:57: ../../for_developers/backends.md (page or asset target not found)
+Broken or unsafe URL in guide/src/format/configuration/renderers.md:260:85: ../../guide/reading.md#search (page or asset target not found)
