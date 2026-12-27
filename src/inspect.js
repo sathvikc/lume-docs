@@ -11,6 +11,8 @@ import {safePath,inventory,assetTypes,imageTypes,climbsAboveSource} from './sour
 const parser=unified().use(remarkParse).use(remarkGfm).use(details);
 const documentType=/\.(?:mdx|markdown|mdown|mkd|mkdn|rst|rest|adoc|asciidoc|asc|ipynb|markdoc|mdoc|html?|docx?|odt|rtf|tex|wiki|textile)$/i;
 const markdownType=/\.md$/i;
+// Conventional package legal files are file-like even without an extension.
+const legalFile=/(?:^|\/)(?:LICENSE|LICENCE|COPYING|NOTICE)(?:[-_.][A-Za-z0-9][A-Za-z0-9_.-]*)?$/;
 const maxFileBytes=2*1024*1024, maxTotalBytes=64*1024*1024, maxEntries=20000;
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 const origin='https://docs.invalid';
@@ -23,7 +25,7 @@ const formats={markdown:'Markdown/GFM candidate',asset:'Recognized asset suffix 
     'unsupported-file':'Unsupported file suffix; exclude or adapt before building',
     'unscanned-markdown':'Markdown suffix, content not scanned'};
 const finding=(code,line,message)=>({code,line,message});
-function inspectMarkdown(input,file,files){
+function inspectMarkdown(input,file,files,pageStems){
     let body=input,lineOffset=0;
     const warnings=[];
     const add=(code,line,message)=>warnings.push(finding(code,line,message));
@@ -73,7 +75,11 @@ function inspectMarkdown(input,file,files){
         let target;
         try{const u=new URL(value,origin+'/'+file);if(u.origin!==origin||u.search||/%2f|%5c/i.test(u.pathname)){unsafe();return;}target=decodeURIComponent(u.pathname).slice(1);decodeURIComponent(u.hash.slice(1));if(image&&u.hash){unsafe();return;}}catch{unsafe();return;}
         if(image&&!imageTypes.test(target)){add('unsupported-image',line(node),'Image does not use a supported raster suffix. Convert to a local raster asset.');return;}
-        if(!image&&!files.has(target)&&!markdownType.test(target)&&!assetTypes(target)&&!documentType.test(target))return;
+        // A conventional relative legal filename is only a hint when no
+        // obvious Markdown page stem/directory could represent that target.
+        // Never infer configured aliases or flag explicit route/fragment forms.
+        const legalHint=!value.startsWith('/')&&!value.includes('#')&&legalFile.test(target)&&!pageStems.has(target);
+        if(!image&&!files.has(target)&&!markdownType.test(target)&&!assetTypes(target)&&!documentType.test(target)&&!legalHint)return;
         const label=/^[A-Za-z0-9_.\/-]{1,512}$/.test(target)?' '+JSON.stringify(target):'';
         if(!files.has(target))add('missing-source-reference',line(node),'File-like target'+label+' is not in this source inventory. Add it or map it explicitly. Routes and fragments are not checked here.');
         else if(!markdownType.test(target)&&!assetTypes(target))add('unsupported-reference',line(node),'Target'+label+' uses an unsupported file suffix. Convert or map it explicitly.');
@@ -90,6 +96,7 @@ export async function inspectSource(source='docs',cwd=process.cwd()){
         else ignored[kind]++;
     });
     const namesSet=new Set(names), files=[];
+    const pageStems=new Set(names.filter(f=>markdownType.test(f)).map(f=>f.slice(0,-3).replace(/(^|\/)(?:index|README)$/i,'')));
     let bytesRead=0;
     for(const file of names){
         const kind=markdownType.test(file)?'markdown':assetTypes(file)?'asset':documentType.test(file)?'unsupported-document':'unsupported-file';
@@ -101,7 +108,7 @@ export async function inspectSource(source='docs',cwd=process.cwd()){
         const bytes=await readFile(absolute);bytesRead+=bytes.length;
         if(bytes.length>maxFileBytes||bytesRead>maxTotalBytes){row.kind='unscanned-markdown';row.findings.push(finding('size-limit',1,'Content not scanned: 2 MiB per Markdown file, 64 MiB total.'));continue;}
         let input;try{input=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);}catch{row.kind='unscanned-markdown';row.findings.push(finding('invalid-encoding',1,'Content not scanned: invalid UTF-8. Convert to UTF-8.'));continue;}
-        try{row.findings=inspectMarkdown(input,file,namesSet);}
+        try{row.findings=inspectMarkdown(input,file,namesSet,pageStems);}
         catch{row.kind='unscanned-markdown';row.findings.push(finding('parse-failure',1,'Content not scanned: Markdown inspection failed. Review the file manually.'));}
         if(row.findings.some(item=>item.code==='invalid-frontmatter'))row.kind='unscanned-markdown';
     }

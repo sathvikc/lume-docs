@@ -1,0 +1,64 @@
+{
+  "source": {
+    "commit": "1a5ca8d024fe32b2098083c2f29260f34a2a287f",
+    "tree": "5b956da253b0bc6b450c2bbbae69d382602167c4",
+    "tracked": 82,
+    "changed": [],
+    "addedAfterInit": [
+      "docs/index.md",
+      "lume.config.mjs"
+    ]
+  },
+  "packages": {
+    "old": {
+      "bytes": 292420,
+      "sha256": "85c9d0ad3d7e3fdcc1bbc745c9a54591259025e33b23a088e2fc370946ac901f"
+    },
+    "new": {
+      "bytes": 293097,
+      "sha256": "0cee2186da19ac77f65c9e023fae8aeac6e2067a20c9ffc3aa9d73c1e56ca88b"
+    },
+    "installedFiles": [
+      117,
+      117
+    ],
+    "changedFiles": [
+      {
+        "name": "content/guide/migration.md",
+        "before": "4a0c772afaf110c85ac6d9fd2c174854830c87ad58ad42dd6fa92982320d582e",
+        "after": "f728c8c755931827399aca34b6315b3cf8771737157f4567d20a467dada71df7"
+      },
+      {
+        "name": "content/release-notes.md",
+        "before": "d60d1a3c15410192c6c1d5faae8e960f3ffd98793c786fc366b8b73d9e639a03",
+        "after": "75be50c94ef8b41e2aa7fa9de011c503f270e5faac82d0103037733ce5aaa779"
+      },
+      {
+        "name": "docs/reference/migration.md",
+        "before": "9b3f5b7d97262693e6e1e8564c2c6d13d18cef4b0d3a611d58828d31f422361d",
+        "after": "f9bc05f3e0ad5b70ed6d98a46f5fdab8b8c680f83ff4e31c6d5c17a0cf5c924a"
+      },
+      {
+        "name": "package.json",
+        "before": "924bba1f153a9d75d10dd98d2d289c12d0c6ab85e2708cee52288cab6d2c6a31",
+        "after": "da7c27eb2d5feaa63d201890d3353c024ac5d1c23fef6ccc26b1f88d849c3d6a"
+      },
+      {
+        "name": "src/inspect.js",
+        "before": "4896bba8c5ab5fe726b63d18e76c8df0270e894935890226209b293d4b3d3b24",
+        "after": "d0568e501733b5797c6e31c0f4ae4262583bbc30af0fad6f147b6cc04c01cd55"
+      }
+    ]
+  },
+  "unmappedCheck": "1 link/image validation error. Remaining validation stopped.\nBroken or unsafe URL in README.md:362:1: LICENSE (page or asset target not found)\n",
+  "tests": [
+    "\u2139 tests 136",
+    "\u2139 suites 0",
+    "\u2139 pass 136",
+    "\u2139 fail 0",
+    "\u2139 cancelled 0",
+    "\u2139 skipped 0",
+    "\u2139 todo 0",
+    "\u2139 duration_ms 16427.564378"
+  ]
+}

@@ -66,3 +66,45 @@ test('known reference labels, conditional landing metadata and ignored entries',
     assert.match(findings[1].message,/"tool.js"/);assert.match(findings[3].message,/"Guide.md"/);
     await put('docs/bad name.md','# Unsupported');assert.match(run('inspect').stderr,/Unsupported filename/);
 });
+
+
+test('inspect flags omitted conventional package legal files without guessing routes',async t=>{
+    const {put,run}=await setup(t);
+    await put('docs/index.md',`# Home
+
+[License](LICENSE)
+[Notice](legal/NOTICE)
+[Copy](COPYING-MIT)
+[Licence][lic]
+[Existing](COPYING)
+[Lowercase route](license)
+[Absolute route](/LICENSE)
+[Directory route](LICENSE/)
+[Guide](guide)
+[External](https://example.invalid/LICENSE)
+[Above](../LICENSE)
+[Potential page](legal/LICENSE)
+[Potential directory](legal/COPYING)
+[Potential readme directory](legal/LICENCE)
+[Explicit fragment](NOTICE#legal)
+
+[lic]: LICENCE
+
+\`\`\`markdown
+[Example](LICENSE)
+\`\`\`
+`);
+    await put('docs/COPYING','Existing legal notice');
+    await put('docs/legal/LICENSE.MD','# License page');
+    await put('docs/legal/COPYING/index.md','# Copying page');
+    await put('docs/legal/LICENCE/README.md','# Licence page');
+    const result=run('inspect','docs','--json');assert.equal(result.status,0,result.stderr);
+    assert.equal(run('inspect','docs','--json').stdout,result.stdout);
+    const findings=JSON.parse(result.stdout).files.find(f=>f.path==='index.md').findings;
+    assert.deepEqual(findings.map(f=>[f.code,f.line]),[
+        ['missing-source-reference',3],['missing-source-reference',4],
+        ['missing-source-reference',5],['missing-source-reference',6],
+        ['unsupported-reference',7],['unsafe-reference',13]
+    ]);
+    for(const [i,file] of ['LICENSE','legal/NOTICE','COPYING-MIT','LICENCE','COPYING'].entries())assert.ok(findings[i].message.includes(JSON.stringify(file)));
+});

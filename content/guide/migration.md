@@ -16,6 +16,12 @@ Use the actual source path, relative to the project. The report flags unsupporte
 
 Adapt the files and config, then run `check`. For many broken links, run `npx lume-docs check --all-links` to repair them together. A clean inventory alone does not prove compatibility.
 
+## Start from a package README
+
+Keep the package's own README, source files and build scripts unchanged. Create a separate docs project using [Quick start](install.md), then copy only the public Markdown and assets you want to publish into its source folder, keeping their relative layout. If you use the copied README as the homepage, remove only the generated welcome placeholder. Add the changelog separately if needed.
+
+Run the inventory before adapting markup. A raw HTML logo can become a normal Markdown image; a relative `LICENSE` link can point to an explicitly pinned source file using the GitHub mapping below. Do not point the docs source at the whole package repository. Review the output before publishing.
+
 ## Supported formats
 
 | Source | Status |
