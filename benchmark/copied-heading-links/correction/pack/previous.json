@@ -1,0 +1,601 @@
+[
+  {
+    "id": "lume-docs@0.44.4",
+    "name": "lume-docs",
+    "version": "0.44.4",
+    "size": 294308,
+    "unpackedSize": 931355,
+    "shasum": "7935fe28cb3439a04244fb8728d55678b570b29d",
+    "integrity": "sha512-MHJGGawRyRmL1+7gwAK7mqGBRMi8t0nZELkuDCVbdN56cu9wIwR6XhAihFoZvo7WS4T9mquap/f03MMx+VGMMg==",
+    "filename": "lume-docs-0.44.4.tgz",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1071,
+        "mode": 384
+      },
+      {
+        "path": "README.md",
+        "size": 3582,
+        "mode": 384
+      },
+      {
+        "path": "content/examples/counter.md",
+        "size": 1995,
+        "mode": 384
+      },
+      {
+        "path": "content/examples/index.md",
+        "size": 2378,
+        "mode": 384
+      },
+      {
+        "path": "content/faq.md",
+        "size": 2470,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/install.md",
+        "size": 2048,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/migration.md",
+        "size": 6124,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/navigation.md",
+        "size": 4351,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/preview.md",
+        "size": 5140,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/search.md",
+        "size": 3973,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/theme.md",
+        "size": 6231,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/versions.md",
+        "size": 6642,
+        "mode": 384
+      },
+      {
+        "path": "content/guide/writing.md",
+        "size": 13041,
+        "mode": 384
+      },
+      {
+        "path": "content/index.md",
+        "size": 1674,
+        "mode": 384
+      },
+      {
+        "path": "content/reference.md",
+        "size": 8031,
+        "mode": 384
+      },
+      {
+        "path": "content/reference/api.md",
+        "size": 5453,
+        "mode": 384
+      },
+      {
+        "path": "content/reference/cli.md",
+        "size": 3881,
+        "mode": 384
+      },
+      {
+        "path": "content/reference/security.md",
+        "size": 2932,
+        "mode": 384
+      },
+      {
+        "path": "content/release-notes.md",
+        "size": 11550,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/ADOPTERS.md",
+        "size": 119800,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/AUTHORING_PORTAL.md",
+        "size": 18474,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/BLUEPRINT.md",
+        "size": 32374,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/COMPATIBILITY.md",
+        "size": 16844,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/DECISIONS.md",
+        "size": 101177,
+        "mode": 384
+      },
+      {
+        "path": "docs/design/RENDERING-MODES.md",
+        "size": 16606,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/authoring.md",
+        "size": 13054,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/compose-markdown.mjs",
+        "size": 9200,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/configuration.md",
+        "size": 12244,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/examples.md",
+        "size": 3638,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/highlight-shiki.css",
+        "size": 815,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/highlight-shiki.mjs",
+        "size": 1137,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/http-redirects.md",
+        "size": 5957,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/markdown-parts.md",
+        "size": 4724,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/migration.md",
+        "size": 8069,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/navigation.md",
+        "size": 11453,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/openapi-generate.mjs",
+        "size": 4689,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/openapi.md",
+        "size": 4429,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/README.md",
+        "size": 961,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/search.md",
+        "size": 6544,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/serve.md",
+        "size": 4512,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/theme.md",
+        "size": 10962,
+        "mode": 384
+      },
+      {
+        "path": "docs/reference/typedoc.md",
+        "size": 6313,
+        "mode": 384
+      },
+      {
+        "path": "examples/http-redirects/export.mjs",
+        "size": 5503,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-all.mjs",
+        "size": 5729,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-changelog.mjs",
+        "size": 7222,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-examples.mjs",
+        "size": 5235,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-landing.mjs",
+        "size": 11673,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-release-28.mjs",
+        "size": 1906,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-runnable.mjs",
+        "size": 4442,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import-versions.mjs",
+        "size": 3877,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/import.mjs",
+        "size": 3841,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/prove-runnable.mjs",
+        "size": 8149,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/README.md",
+        "size": 26059,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-all.mjs",
+        "size": 9669,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-changelog.mjs",
+        "size": 9945,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-discovery.mjs",
+        "size": 5431,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-examples.mjs",
+        "size": 5954,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-landing.mjs",
+        "size": 13236,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-legacy-spa.mjs",
+        "size": 5657,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-promotion.mjs",
+        "size": 10875,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-release-28.mjs",
+        "size": 10733,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-runnable-site.mjs",
+        "size": 12364,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-runnable.mjs",
+        "size": 8831,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-search.mjs",
+        "size": 5244,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify-versions.mjs",
+        "size": 7437,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-js-docs/verify.mjs",
+        "size": 7173,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-ssr-docs/import.mjs",
+        "size": 2748,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-ssr-docs/README.md",
+        "size": 2193,
+        "mode": 384
+      },
+      {
+        "path": "examples/lume-ssr-docs/verify.mjs",
+        "size": 6323,
+        "mode": 384
+      },
+      {
+        "path": "package.json",
+        "size": 1057,
+        "mode": 384
+      },
+      {
+        "path": "src/callouts.css",
+        "size": 437,
+        "mode": 384
+      },
+      {
+        "path": "src/callouts.js",
+        "size": 2044,
+        "mode": 384
+      },
+      {
+        "path": "src/cli.js",
+        "size": 8136,
+        "mode": 448
+      },
+      {
+        "path": "src/copy-code.css",
+        "size": 748,
+        "mode": 384
+      },
+      {
+        "path": "src/copy-code.js",
+        "size": 2637,
+        "mode": 384
+      },
+      {
+        "path": "src/details.js",
+        "size": 1014,
+        "mode": 384
+      },
+      {
+        "path": "src/discovery.js",
+        "size": 2986,
+        "mode": 384
+      },
+      {
+        "path": "src/downloads.js",
+        "size": 1521,
+        "mode": 384
+      },
+      {
+        "path": "src/frontmatter.js",
+        "size": 3640,
+        "mode": 384
+      },
+      {
+        "path": "src/github-source.js",
+        "size": 2689,
+        "mode": 384
+      },
+      {
+        "path": "src/highlight.js",
+        "size": 3001,
+        "mode": 384
+      },
+      {
+        "path": "src/index.d.ts",
+        "size": 9294,
+        "mode": 384
+      },
+      {
+        "path": "src/index.js",
+        "size": 48255,
+        "mode": 384
+      },
+      {
+        "path": "src/inline-semantics.js",
+        "size": 2240,
+        "mode": 384
+      },
+      {
+        "path": "src/inspect.js",
+        "size": 10090,
+        "mode": 384
+      },
+      {
+        "path": "src/language.js",
+        "size": 1295,
+        "mode": 384
+      },
+      {
+        "path": "src/languages.css",
+        "size": 561,
+        "mode": 384
+      },
+      {
+        "path": "src/legacy-spa.js",
+        "size": 3999,
+        "mode": 384
+      },
+      {
+        "path": "src/link-diagnostics.js",
+        "size": 1580,
+        "mode": 384
+      },
+      {
+        "path": "src/messages.js",
+        "size": 4502,
+        "mode": 384
+      },
+      {
+        "path": "src/output.js",
+        "size": 2597,
+        "mode": 384
+      },
+      {
+        "path": "src/page-correspondence.js",
+        "size": 990,
+        "mode": 384
+      },
+      {
+        "path": "src/preview-files.js",
+        "size": 4115,
+        "mode": 384
+      },
+      {
+        "path": "src/preview-refresh.js",
+        "size": 1539,
+        "mode": 384
+      },
+      {
+        "path": "src/search-client.js",
+        "size": 6517,
+        "mode": 384
+      },
+      {
+        "path": "src/search-navigation.js",
+        "size": 3203,
+        "mode": 384
+      },
+      {
+        "path": "src/search.js",
+        "size": 6985,
+        "mode": 384
+      },
+      {
+        "path": "src/serve.js",
+        "size": 4761,
+        "mode": 384
+      },
+      {
+        "path": "src/site-options.js",
+        "size": 8588,
+        "mode": 384
+      },
+      {
+        "path": "src/snippets.js",
+        "size": 6128,
+        "mode": 384
+      },
+      {
+        "path": "src/source-files.js",
+        "size": 2106,
+        "mode": 384
+      },
+      {
+        "path": "src/theme.css",
+        "size": 7426,
+        "mode": 384
+      },
+      {
+        "path": "src/theme.js",
+        "size": 5558,
+        "mode": 384
+      },
+      {
+        "path": "src/translations.js",
+        "size": 1437,
+        "mode": 384
+      },
+      {
+        "path": "src/trusted-demo.js",
+        "size": 2378,
+        "mode": 384
+      },
+      {
+        "path": "src/version-topics.js",
+        "size": 1655,
+        "mode": 384
+      },
+      {
+        "path": "src/watch-markdown.js",
+        "size": 2280,
+        "mode": 384
+      },
+      {
+        "path": "src/watch-preview.js",
+        "size": 5031,
+        "mode": 384
+      },
+      {
+        "path": "vendor/lume-js/LICENSE",
+        "size": 1065,
+        "mode": 384
+      },
+      {
+        "path": "vendor/lume-js/lume.global.js",
+        "size": 12820,
+        "mode": 384
+      },
+      {
+        "path": "vendor/lume-js/provenance.json",
+        "size": 970,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/LICENSE",
+        "size": 1071,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/provenance.json",
+        "size": 798,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/src/core/async.js",
+        "size": 2452,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/src/core/registration.js",
+        "size": 418,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/src/core/render.js",
+        "size": 4837,
+        "mode": 384
+      },
+      {
+        "path": "vendor/ssr/src/core/utils.js",
+        "size": 7912,
+        "mode": 384
+      }
+    ],
+    "entryCount": 117,
+    "bundled": []
+  }
+]

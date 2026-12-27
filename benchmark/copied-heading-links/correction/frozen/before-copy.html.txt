@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entry | Documentation</title><link rel="stylesheet" href="/_lume/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a><header><a href="/">Documentation</a></header><div class="layout"><nav aria-label="Documentation"><ul><li><a href="/" aria-current="page">Entry</a></li></ul></nav><main id="content"><article><h1>Entry</h1><div id="user-content-entry" class="page-anchor"></div>
+<h2 id="user-content-footnote-label">Footnote label</h2>
+<p><a href="/#user-content-footnote-label">Source</a></p></article><nav aria-label="Page navigation" class="pager"></nav></main><aside><nav aria-label="On this page"><strong>On this page</strong><ul><li><a href="#user-content-footnote-label">Footnote label</a></li></ul></nav></aside></div>
+    
+  </body>
+</html>

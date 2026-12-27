@@ -1,0 +1,122 @@
+{
+  "node": "v24.22.3",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "mode": "safe",
+      "base": "/",
+      "fragment": "#user-content-footnote-label",
+      "originalSha256": "8792af727293f81aea946619a2c71af65a1cf45d2fb416a115958da19189cd6b",
+      "prior": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+      "correctedSha256": "dc41bd61290ebd053f230ebd1cd1c84da62b256e7b01d526bedf41ecac6d137a",
+      "cli": [
+        "check",
+        "check --all-links",
+        "build"
+      ],
+      "http": [
+        "GET body",
+        "HEAD status and MIME"
+      ],
+      "native": [
+        "direct navigation",
+        "copied link click"
+      ],
+      "failures": {
+        "generatedOnly": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "rawCounterfeit": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "duplicate": "Duplicate ID in index.md",
+        "malformed": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label%ZZ (invalid path or fragment encoding)"
+      },
+      "aliasReservation": true,
+      "collision": "#user-content-user-content-footnote-label"
+    },
+    {
+      "mode": "safe",
+      "base": "/project/",
+      "fragment": "#user-content-footnote-label",
+      "originalSha256": "f3340604071a5ec7df18950f383a492d5cd440b4d547be5909f1c2d7990c0df1",
+      "prior": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+      "correctedSha256": "9c79b8912f8881ece4f9f7a12438f20ef4129ef317b28bc45d6c79ae72e90f8c",
+      "cli": [
+        "check",
+        "check --all-links",
+        "build"
+      ],
+      "http": [
+        "GET body",
+        "HEAD status and MIME"
+      ],
+      "native": [
+        "direct navigation",
+        "copied link click"
+      ],
+      "failures": {
+        "generatedOnly": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "rawCounterfeit": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "duplicate": "Duplicate ID in index.md",
+        "malformed": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label%ZZ (invalid path or fragment encoding)"
+      },
+      "aliasReservation": true,
+      "collision": "#user-content-user-content-footnote-label"
+    },
+    {
+      "mode": "github",
+      "base": "/",
+      "fragment": "#footnote-label",
+      "originalSha256": "a347be077d0512dbac84b73f90b88ab7ced91fdeab04e2569dc5826616431a08",
+      "prior": "check: 1 pages, 0 assets",
+      "correctedSha256": "43e0121d5ee3880182cd010adf1821a4fb8a59e75e9d6b9cea4d2687c205bbed",
+      "cli": [
+        "check",
+        "check --all-links",
+        "build"
+      ],
+      "http": [
+        "GET body",
+        "HEAD status and MIME"
+      ],
+      "native": [
+        "direct navigation",
+        "copied link click"
+      ],
+      "failures": {
+        "generatedOnly": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "rawCounterfeit": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "duplicate": "Duplicate ID in index.md",
+        "malformed": "Broken or unsafe URL in index.md:7:1: #footnote-label%ZZ (invalid path or fragment encoding)"
+      },
+      "aliasReservation": true,
+      "collision": "#user-content-footnote-label"
+    },
+    {
+      "mode": "github",
+      "base": "/project/",
+      "fragment": "#footnote-label",
+      "originalSha256": "e0edfd6574c98106ed9038aea1b47e21d8282a1fd4e6297c6a36b2f3943be2e0",
+      "prior": "check: 1 pages, 0 assets",
+      "correctedSha256": "cd45575be3f32eabcde160cd370e79f2e823661a388d61f3d9bb6be3fd341c72",
+      "cli": [
+        "check",
+        "check --all-links",
+        "build"
+      ],
+      "http": [
+        "GET body",
+        "HEAD status and MIME"
+      ],
+      "native": [
+        "direct navigation",
+        "copied link click"
+      ],
+      "failures": {
+        "generatedOnly": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "rawCounterfeit": "Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)",
+        "duplicate": "Duplicate ID in index.md",
+        "malformed": "Broken or unsafe URL in index.md:7:1: #footnote-label%ZZ (invalid path or fragment encoding)"
+      },
+      "aliasReservation": true,
+      "collision": "#user-content-footnote-label"
+    }
+  ]
+}

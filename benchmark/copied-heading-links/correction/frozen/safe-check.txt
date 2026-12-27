@@ -1,0 +1,1 @@
+Broken or unsafe URL in index.md:7:1: #user-content-footnote-label (heading fragment not found in target page)

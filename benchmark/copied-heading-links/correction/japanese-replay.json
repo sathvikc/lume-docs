@@ -1,0 +1,224 @@
+{
+  "revision": "5092e5395bf32a65b277c3b1cc1a81ba288c7d46",
+  "tree": "46fc158244cbe6af0fe6e98bf1dec1d4f21c7dd8",
+  "pins": {
+    "src/ch15-01-box.md": "06496a37a3d3c15a402f3cdb3f8259caee64c485",
+    "LICENSE-MIT": "26d5dccd989dab1bd0931a298678573bf7ec7643",
+    "LICENSE-APACHE": "3a391344f2f79d997ee0b02a1d671bc5b2bb5064"
+  },
+  "permalink": "#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B",
+  "node": "v24.22.3",
+  "browser": "156.0.8078.79",
+  "results": [
+    {
+      "version": "0.44.3",
+      "base": "/",
+      "original": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        },
+        "ssr": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        },
+        "prerender": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        }
+      },
+      "controlledCopy": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "2 link/image validation errors. Remaining validation stopped.\nBroken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)\nBroken or unsafe URL in box.md:189:1: #user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "build": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "serve": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "prerenderRejected": true
+      },
+      "missing": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "3 link/image validation errors. Remaining validation stopped.\nBroken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)\nBroken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)\nBroken or unsafe URL in box.md:189:1: #user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        }
+      },
+      "watch": {
+        "copyAccepted": false,
+        "failedEditRetained": true,
+        "exactRestoration": true
+      }
+    },
+    {
+      "version": "0.44.3",
+      "base": "/project/",
+      "original": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        },
+        "ssr": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        },
+        "prerender": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        }
+      },
+      "controlledCopy": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "2 link/image validation errors. Remaining validation stopped.\nBroken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)\nBroken or unsafe URL in box.md:189:1: #user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "build": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "serve": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "prerenderRejected": true
+      },
+      "missing": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "3 link/image validation errors. Remaining validation stopped.\nBroken or unsafe URL in index.md:6:1: box.md#user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)\nBroken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)\nBroken or unsafe URL in box.md:189:1: #user-content-%E3%83%9C%E3%83%83%E3%82%AF%E3%82%B9%E3%81%A7%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%9E%8B%E3%82%92%E5%8F%AF%E8%83%BD%E3%81%AB%E3%81%99%E3%82%8B (heading fragment not found in target page)"
+        }
+      },
+      "watch": {
+        "copyAccepted": false,
+        "failedEditRetained": true,
+        "exactRestoration": true
+      }
+    },
+    {
+      "version": "0.44.4",
+      "base": "/",
+      "original": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        }
+      },
+      "controlledCopy": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        },
+        "ssr": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        },
+        "prerender": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        }
+      },
+      "missing": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "1 link/image validation error. Remaining validation stopped.\nBroken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)"
+        }
+      },
+      "watch": {
+        "copyAccepted": true,
+        "failedEditRetained": true,
+        "exactRestoration": true
+      }
+    },
+    {
+      "version": "0.44.4",
+      "base": "/project/",
+      "original": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": false,
+          "crossPageCopyClick": false
+        }
+      },
+      "controlledCopy": {
+        "static": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        },
+        "ssr": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        },
+        "prerender": {
+          "sourceClick": true,
+          "directFragment": true,
+          "samePageCopyClick": true,
+          "crossPageCopyClick": true
+        }
+      },
+      "missing": {
+        "check": {
+          "status": 1,
+          "text": "Broken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)"
+        },
+        "check --all-links": {
+          "status": 1,
+          "text": "1 link/image validation error. Remaining validation stopped.\nBroken or unsafe URL in index.md:9:1: box.md#user-content-missing (heading fragment not found in target page)"
+        }
+      },
+      "watch": {
+        "copyAccepted": true,
+        "failedEditRetained": true,
+        "exactRestoration": true
+      }
+    }
+  ]
+}
