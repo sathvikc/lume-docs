@@ -1,0 +1,365 @@
+{
+  "browser": "156.0.8078.4",
+  "rows": [
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "cap-marker-drop",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "a"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "valid-expanded-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": [
+        "b"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "valid-fold-back-to-128",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": [
+        "c"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "marker-must-remain",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "missing-marker-at-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "literal-129-preserved",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "e"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "over-bound-fold-abstention",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "f"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "new-mixed-script-composition",
+      "rawUnits": 4,
+      "normalizedUnits": 4,
+      "foldedUnits": 3,
+      "routes": [
+        "g"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "previous",
+      "name": "marks-only",
+      "rawUnits": 3,
+      "normalizedUnits": 3,
+      "foldedUnits": 0,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "cap-marker-drop",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "valid-expanded-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": [
+        "b"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "valid-fold-back-to-128",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": [
+        "c"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "marker-must-remain",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "missing-marker-at-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "literal-129-preserved",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "e"
+      ]
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "over-bound-fold-abstention",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "new-mixed-script-composition",
+      "rawUnits": 4,
+      "normalizedUnits": 4,
+      "foldedUnits": 3,
+      "routes": []
+    },
+    {
+      "base": "/",
+      "variant": "corrected",
+      "name": "marks-only",
+      "rawUnits": 3,
+      "normalizedUnits": 3,
+      "foldedUnits": 0,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "cap-marker-drop",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "a"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "valid-expanded-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": [
+        "b"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "valid-fold-back-to-128",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": [
+        "c"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "marker-must-remain",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "missing-marker-at-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "literal-129-preserved",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "e"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "over-bound-fold-abstention",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "f"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "new-mixed-script-composition",
+      "rawUnits": 4,
+      "normalizedUnits": 4,
+      "foldedUnits": 3,
+      "routes": [
+        "g"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "previous",
+      "name": "marks-only",
+      "rawUnits": 3,
+      "normalizedUnits": 3,
+      "foldedUnits": 0,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "cap-marker-drop",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "valid-expanded-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": [
+        "b"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "valid-fold-back-to-128",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": [
+        "c"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "marker-must-remain",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "missing-marker-at-128",
+      "rawUnits": 127,
+      "normalizedUnits": 128,
+      "foldedUnits": 128,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "literal-129-preserved",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": [
+        "e"
+      ]
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "over-bound-fold-abstention",
+      "rawUnits": 128,
+      "normalizedUnits": 129,
+      "foldedUnits": 129,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "new-mixed-script-composition",
+      "rawUnits": 4,
+      "normalizedUnits": 4,
+      "foldedUnits": 3,
+      "routes": []
+    },
+    {
+      "base": "/project/",
+      "variant": "corrected",
+      "name": "marks-only",
+      "rawUnits": 3,
+      "normalizedUnits": 3,
+      "foldedUnits": 0,
+      "routes": []
+    }
+  ]
+}

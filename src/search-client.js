@@ -57,6 +57,10 @@ export function rankArabicSearch(literal,entries,value,body,segmentTerms){
     if(result.count||!/[\u0621-\u064A]/.test(query))return result;
     const fold=s=>s.replace(/[\u064B-\u0652\u0670]/g,'');
     const folded=fold(query);
+    // NFKC can expand a bounded raw query. The literal ranker would slice
+    // this intermediate again, potentially dropping significant punctuation.
+    // Removing a mark can also expose a new Unicode composition.
+    if(folded.length>128||normalizeSearch(folded)!==folded)return result;
     return literal(entries.map(e=>({...e,text:fold(e.text),direct:fold(e.direct),blocks:e.blocks.map(fold)})),folded,body);
 }
 export function searchStatus(count,body,messages){

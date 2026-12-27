@@ -1,0 +1,2772 @@
+{
+  "browser": "156.0.8078.4",
+  "node": "v24.24.0",
+  "queryRows": 328,
+  "frozenRankOrderExact": true,
+  "rankOrderSha256": "44cd649ab6c81f8f31bc8118acda1ab530e25d254a07c5227483a2789336ce59",
+  "packageFiles": 117,
+  "packageChanged": [
+    {
+      "name": "docs/reference/search.md",
+      "sha": "13c3547ae005c6c6beaf2a5ff1dc95b2b0e60a72c9799149494044d14cd8c3ea",
+      "raw": 6544,
+      "gzip": 3005,
+      "brotli": 2367
+    },
+    {
+      "name": "src/search-client.js",
+      "sha": "e79eeac22d9e945ef1070302628c64d9a77f83736df639b11f4caaa803237b74",
+      "raw": 6517,
+      "gzip": 2590,
+      "brotli": 2230
+    }
+  ],
+  "tarballs": [
+    {
+      "sha": "daa2e7a331117500c175d71bcee39186551096a958ceb1b48b02687b52890575",
+      "bytes": 291180
+    },
+    {
+      "sha": "8325f5d6d74a535830c52b532dcd79c1bc294278aa93b531129e3f5054b4556c",
+      "bytes": 291362
+    }
+  ],
+  "output": [
+    {
+      "base": "/",
+      "files": 68,
+      "changed": [
+        {
+          "name": "_lume/search-body-words-ar-localized.js",
+          "sha": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+          "raw": 9234,
+          "gzip": 3475,
+          "brotli": 2998
+        }
+      ],
+      "previous": {
+        "name": "_lume/search-body-words-ar-localized.js",
+        "sha": "ed71027baa92e2e98d8f3290953309fde359be06c2730b97f902cf7f28f809db",
+        "raw": 8941,
+        "gzip": 3340,
+        "brotli": 2892
+      },
+      "beforeBuildMs": 543.712158,
+      "afterBuildMs": 547.1418349999985
+    },
+    {
+      "base": "/project/",
+      "files": 68,
+      "changed": [
+        {
+          "name": "_lume/search-body-words-ar-localized.js",
+          "sha": "47c2bdcd96585b4cd450fc227deb4f8a861c61dc0fb09d81ebccd0d5c9d44ff9",
+          "raw": 9234,
+          "gzip": 3475,
+          "brotli": 2998
+        }
+      ],
+      "previous": {
+        "name": "_lume/search-body-words-ar-localized.js",
+        "sha": "ed71027baa92e2e98d8f3290953309fde359be06c2730b97f902cf7f28f809db",
+        "raw": 8941,
+        "gzip": 3340,
+        "brotli": 2892
+      },
+      "beforeBuildMs": 499.34832299999835,
+      "afterBuildMs": 786.1363850000052
+    }
+  ],
+  "browserChecks": [
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "title",
+      "entries": 42,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.28227
+        },
+        "JSHeapUsedSize": {
+          "before": 2807988,
+          "after": 3841836
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.072834
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "body",
+      "entries": 42,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000022,
+          "after": 0.234254
+        },
+        "JSHeapUsedSize": {
+          "before": 2921900,
+          "after": 4036140
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.050993
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "words",
+      "entries": 42,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000009,
+          "after": 0.224313
+        },
+        "JSHeapUsedSize": {
+          "before": 2940264,
+          "after": 4511068
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.058816
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "title",
+      "entries": 46,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000018,
+          "after": 0.233093
+        },
+        "JSHeapUsedSize": {
+          "before": 2787056,
+          "after": 4249616
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.025377
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "body",
+      "entries": 46,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000015,
+          "after": 0.208386
+        },
+        "JSHeapUsedSize": {
+          "before": 2805988,
+          "after": 4427256
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.032124
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "words",
+      "entries": 46,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000011,
+          "after": 0.216818
+        },
+        "JSHeapUsedSize": {
+          "before": 2795972,
+          "after": 4484612
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.035651
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "title",
+      "entries": 26,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.306346
+        },
+        "JSHeapUsedSize": {
+          "before": 3142136,
+          "after": 3886440
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.057755
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "body",
+      "entries": 26,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000029,
+          "after": 0.278063
+        },
+        "JSHeapUsedSize": {
+          "before": 2859752,
+          "after": 5070320
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.05077
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "words",
+      "entries": 26,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-words-ar-localized.js",
+          "transferSize": 3640,
+          "encodedBodySize": 3340,
+          "decodedBodySize": 8941
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.345765
+        },
+        "JSHeapUsedSize": {
+          "before": 2875324,
+          "after": 4851972
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.063526
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "words",
+      "noJS": true,
+      "entries": 42
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "words",
+      "noJS": true,
+      "entries": 46
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "words",
+      "noJS": true,
+      "entries": 26
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ja",
+      "mode": "words",
+      "entries": 42,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000014,
+          "after": 0.272312
+        },
+        "JSHeapUsedSize": {
+          "before": 2936888,
+          "after": 4510376
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.054462
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "mode": "words",
+      "entries": 46,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000013,
+          "after": 0.220727
+        },
+        "JSHeapUsedSize": {
+          "before": 2816956,
+          "after": 4634916
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.039302
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ar",
+      "mode": "words",
+      "entries": 26,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/_lume/search-body-words-ar-localized.js",
+          "transferSize": 3775,
+          "encodedBodySize": 3475,
+          "decodedBodySize": 9234
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000008,
+          "after": 0.319282
+        },
+        "JSHeapUsedSize": {
+          "before": 2850744,
+          "after": 4944784
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.051998
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ja",
+      "mode": "words",
+      "noJS": true,
+      "entries": 42
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "mode": "words",
+      "noJS": true,
+      "entries": 46
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ar",
+      "mode": "words",
+      "noJS": true,
+      "entries": 26
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "title",
+      "entries": 42,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000014,
+          "after": 0.215814
+        },
+        "JSHeapUsedSize": {
+          "before": 2799624,
+          "after": 3844080
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.052243
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "body",
+      "entries": 42,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000008,
+          "after": 0.246816
+        },
+        "JSHeapUsedSize": {
+          "before": 2928164,
+          "after": 4103248
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.054953
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "words",
+      "entries": 42,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.215354
+        },
+        "JSHeapUsedSize": {
+          "before": 2913448,
+          "after": 4510996
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.040753
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "title",
+      "entries": 46,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000011,
+          "after": 0.163499
+        },
+        "JSHeapUsedSize": {
+          "before": 2804224,
+          "after": 4215500
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.023881
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "body",
+      "entries": 46,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000017,
+          "after": 0.199251
+        },
+        "JSHeapUsedSize": {
+          "before": 2774108,
+          "after": 4436148
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.029268
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "words",
+      "entries": 46,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.219387
+        },
+        "JSHeapUsedSize": {
+          "before": 2806280,
+          "after": 4451664
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.025794
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "title",
+      "entries": 26,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/search-localized.js",
+          "transferSize": 3463,
+          "encodedBodySize": 3163,
+          "decodedBodySize": 8384
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000019,
+          "after": 0.31274
+        },
+        "JSHeapUsedSize": {
+          "before": 3142096,
+          "after": 3886104
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.070463
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "body",
+      "entries": 26,
+      "history": false,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/search-body-localized.js",
+          "transferSize": 3464,
+          "encodedBodySize": 3164,
+          "decodedBodySize": 8383
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000014,
+          "after": 0.300847
+        },
+        "JSHeapUsedSize": {
+          "before": 2846152,
+          "after": 5068480
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.050743
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "words",
+      "entries": 26,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/search-body-words-ar-localized.js",
+          "transferSize": 3640,
+          "encodedBodySize": 3340,
+          "decodedBodySize": 8941
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000019,
+          "after": 0.379832
+        },
+        "JSHeapUsedSize": {
+          "before": 2861720,
+          "after": 4818812
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.07611
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "mode": "words",
+      "noJS": true,
+      "entries": 42
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "mode": "words",
+      "noJS": true,
+      "entries": 46
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "mode": "words",
+      "noJS": true,
+      "entries": 26
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ja",
+      "mode": "words",
+      "entries": 42,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.00001,
+          "after": 0.29094
+        },
+        "JSHeapUsedSize": {
+          "before": 2929096,
+          "after": 4370584
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.057541
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "mode": "words",
+      "entries": 46,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-words-localized.js",
+          "transferSize": 3462,
+          "encodedBodySize": 3162,
+          "decodedBodySize": 8382
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000011,
+          "after": 0.299
+        },
+        "JSHeapUsedSize": {
+          "before": 2809956,
+          "after": 4635712
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.038532
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ar",
+      "mode": "words",
+      "entries": 26,
+      "history": true,
+      "queryRequests": 0,
+      "resources": [
+        {
+          "path": "/project/_lume/site.css",
+          "transferSize": 2729,
+          "encodedBodySize": 2429,
+          "decodedBodySize": 7326
+        },
+        {
+          "path": "/project/_lume/lume.global.js",
+          "transferSize": 5589,
+          "encodedBodySize": 5289,
+          "decodedBodySize": 12820
+        },
+        {
+          "path": "/project/_lume/search-body-words-ar-localized.js",
+          "transferSize": 3775,
+          "encodedBodySize": 3475,
+          "decodedBodySize": 9234
+        }
+      ],
+      "metrics": {
+        "TaskDuration": {
+          "before": 0.000015,
+          "after": 0.307738
+        },
+        "JSHeapUsedSize": {
+          "before": 2854468,
+          "after": 4951288
+        },
+        "LayoutDuration": {
+          "before": 0,
+          "after": 0.044896
+        }
+      },
+      "keyboard": true
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ja",
+      "mode": "words",
+      "noJS": true,
+      "entries": 42
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "mode": "words",
+      "noJS": true,
+      "entries": 46
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ar",
+      "mode": "words",
+      "noJS": true,
+      "entries": 26
+    }
+  ],
+  "transfer": [
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 23669,
+            "encodedBodySize": 23369,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 23669,
+            "encodedBodySize": 23369,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 6758,
+            "encodedBodySize": 6458,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 6758,
+            "encodedBodySize": 6458,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 18198,
+            "encodedBodySize": 17898,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3640,
+            "encodedBodySize": 3340,
+            "decodedBodySize": 8941
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 18198,
+            "encodedBodySize": 17898,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3340,
+            "decodedBodySize": 8941
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ja",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 20340,
+            "encodedBodySize": 20040,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 20340,
+            "encodedBodySize": 20040,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 5353,
+            "encodedBodySize": 5053,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 5353,
+            "encodedBodySize": 5053,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "baseline",
+      "lang": "ar",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3192,
+            "encodedBodySize": 2892,
+            "decodedBodySize": 8941
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2892,
+            "decodedBodySize": 8941
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ja",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 23669,
+            "encodedBodySize": 23369,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 23669,
+            "encodedBodySize": 23369,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 6758,
+            "encodedBodySize": 6458,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 6758,
+            "encodedBodySize": 6458,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ar",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 18198,
+            "encodedBodySize": 17898,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3775,
+            "encodedBodySize": 3475,
+            "decodedBodySize": 9234
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 18198,
+            "encodedBodySize": 17898,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3475,
+            "decodedBodySize": 9234
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ja",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 20340,
+            "encodedBodySize": 20040,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 20340,
+            "encodedBodySize": 20040,
+            "decodedBodySize": 86490
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 5353,
+            "encodedBodySize": 5053,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 5353,
+            "encodedBodySize": 5053,
+            "decodedBodySize": 22091
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/",
+      "variant": "candidate",
+      "lang": "ar",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3298,
+            "encodedBodySize": 2998,
+            "decodedBodySize": 9234
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 66955
+          }
+        ],
+        "resources": [
+          {
+            "path": "/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2998,
+            "decodedBodySize": 9234
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 23683,
+            "encodedBodySize": 23383,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 23683,
+            "encodedBodySize": 23383,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 6768,
+            "encodedBodySize": 6468,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 6768,
+            "encodedBodySize": 6468,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 18208,
+            "encodedBodySize": 17908,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3640,
+            "encodedBodySize": 3340,
+            "decodedBodySize": 8941
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 18208,
+            "encodedBodySize": 17908,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3340,
+            "decodedBodySize": 8941
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ja",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 20328,
+            "encodedBodySize": 20028,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 20328,
+            "encodedBodySize": 20028,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "zh-CN",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 5361,
+            "encodedBodySize": 5061,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 5361,
+            "encodedBodySize": 5061,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "baseline",
+      "lang": "ar",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3192,
+            "encodedBodySize": 2892,
+            "decodedBodySize": 8941
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2892,
+            "decodedBodySize": 8941
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ja",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 23683,
+            "encodedBodySize": 23383,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 23683,
+            "encodedBodySize": 23383,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 6768,
+            "encodedBodySize": 6468,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3462,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 6768,
+            "encodedBodySize": 6468,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3162,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ar",
+      "encoding": "gzip",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 18208,
+            "encodedBodySize": 17908,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2729,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5589,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3775,
+            "encodedBodySize": 3475,
+            "decodedBodySize": 9234
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 18208,
+            "encodedBodySize": 17908,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2429,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 5289,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 3475,
+            "decodedBodySize": 9234
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ja",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 20328,
+            "encodedBodySize": 20028,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 20328,
+            "encodedBodySize": 20028,
+            "decodedBodySize": 86858
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "zh-CN",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 5361,
+            "encodedBodySize": 5061,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 3037,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 5361,
+            "encodedBodySize": 5061,
+            "decodedBodySize": 22491
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2737,
+            "decodedBodySize": 8382
+          }
+        ]
+      }
+    },
+    {
+      "base": "/project/",
+      "variant": "candidate",
+      "lang": "ar",
+      "encoding": "br",
+      "cold": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 2362,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 5098,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 3298,
+            "encodedBodySize": 2998,
+            "decodedBodySize": 9234
+          }
+        ]
+      },
+      "warm": {
+        "html": [
+          {
+            "transferSize": 15459,
+            "encodedBodySize": 15159,
+            "decodedBodySize": 67195
+          }
+        ],
+        "resources": [
+          {
+            "path": "/project/_lume/site.css",
+            "transferSize": 0,
+            "encodedBodySize": 2062,
+            "decodedBodySize": 7326
+          },
+          {
+            "path": "/project/_lume/lume.global.js",
+            "transferSize": 0,
+            "encodedBodySize": 4798,
+            "decodedBodySize": 12820
+          },
+          {
+            "path": "/project/_lume/search-body-words-ar-localized.js",
+            "transferSize": 0,
+            "encodedBodySize": 2998,
+            "decodedBodySize": 9234
+          }
+        ]
+      }
+    }
+  ]
+}

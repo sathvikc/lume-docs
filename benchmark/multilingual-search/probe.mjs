@@ -79,7 +79,13 @@ try{
    }
   }
   const [old,next]=snapshots;
-  if(product){
+  if(process.env.LUME_MULTILINGUAL_CORRECTION==='1'){
+   assert.deepEqual([...old.keys()],[...next.keys()]);
+   for(const [file,bytes] of old){
+    if(file==='_lume/search-body-words-ar-localized.js')assert.notDeepEqual(next.get(file),bytes,file);
+    else assert.deepEqual(next.get(file),bytes,file);
+   }
+  }else if(product){
    assert.deepEqual([...next.keys()].filter(k=>!old.has(k)),['_lume/search-body-words-ar-localized.js']);
    for(const [file,bytes] of old){
     if(file==='ar-words/_search/index.html'||file==='ar-archive/_search/index.html'){

@@ -1,0 +1,9 @@
+✔ cached shared content still gets fresh metadata, collection routes, heading aliases, RTL and theme callbacks (237.886873ms)
+ℹ tests 133
+ℹ suites 0
+ℹ pass 133
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17745.740007

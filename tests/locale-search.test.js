@@ -88,6 +88,41 @@ test('Arabic word fallback retries only empty matches and keeps letter/punctuati
     assert.deepEqual(hits(''),[0,1,2,3,4,5,6]);
 });
 
+test('Arabic fallback cannot truncate punctuation after NFKC expansion',()=>{
+    const strings=[
+        'a'.repeat(126)+'لا',
+        'b'.repeat(126)+'لَا',
+        'c'.repeat(125)+'لُا@',
+        'd'.repeat(125)+'لا',
+        'e'.repeat(126)+'لا@',
+        'f'.repeat(126)+'لَا@',
+        'ا가'
+    ];
+    const entries=searchEntries(strings.map(text=>({text,label:text,blocks:[]})),true);
+    const hits=q=>rankArabicSearch(rankSearch,entries,q,true).ordered.filter(r=>!r.hidden).map(r=>r.id);
+    const bad='a'.repeat(126)+'ﻻ@';
+    assert.equal(bad.length,128);assert.equal(bad.normalize('NFKC').length,129);
+    assert.equal(rankSearch(entries,bad,true).count,0);
+    assert.deepEqual(hits(bad),[]); // never lose the final @
+    assert.deepEqual(hits('b'.repeat(126)+'ﻻ'),[1]); // normalized length exactly 128
+    const folded='c'.repeat(125)+'ﻻَ@';
+    assert.equal(folded.length,128);assert.equal(folded.normalize('NFKC').length,129);
+    assert.deepEqual(hits(folded),[2]); // removing a mark returns to the bound
+    assert.deepEqual(hits('c'.repeat(125)+'ﻻَ#'),[]); // significant marker still required
+    assert.deepEqual(hits('d'.repeat(125)+'ﻻ@'),[]);
+    const literal='e'.repeat(126)+'ﻻ@';
+    assert.deepEqual(rankArabicSearch(rankSearch,entries,literal,true),rankSearch(entries,literal,true));
+    assert.deepEqual(hits(literal),[4]); // a literal hit can use the full normalized text
+    assert.deepEqual(hits('f'.repeat(126)+'ﻻ@'),[]); // conservatively abstain on an over-bound retry
+    // Removing a mark between Hangul jamo can create a new NFKC
+    // composition during the retry. Do not conflate mixed-script identifiers.
+    const mixed='اᄀَᅡ';
+    const stripped=mixed.normalize('NFKC').replace(/[\u064B-\u0652\u0670]/g,'');
+    assert.notEqual(stripped.normalize('NFKC'),stripped);
+    assert.equal(rankSearch(entries,mixed,true).count,0);
+    assert.deepEqual(hits(mixed),[]);
+});
+
 test('only Arabic body-words emits the separate fallback asset, including regional tags',async t=>{
     const root=await mkdtemp(join(tmpdir(),'lume-ar-word-search-'));
     t.after(()=>rm(root,{recursive:true,force:true}));
