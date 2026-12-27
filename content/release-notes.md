@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.2 (development)
+
+- Table body cells can wrap long words on narrow screens, reducing clipped links when you tab through a table. Wide tables still scroll within the page. No configuration change is needed.
+
 ## 0.44.1 (development)
 
 - Source inspection now flags omitted conventional uppercase relative legal-file links such as `LICENSE` and `NOTICE`, including when they have no extension.

@@ -56,6 +56,8 @@ Your CSS loads after the built-in CSS. Use public tokens instead of rebuilding t
 
 Test contrast, keyboard focus and small screens in both color schemes. CSS is trusted author code, not bundled; avoid remote imports.
 
+Table body cells can wrap long words on narrow screens. When a table or code block still needs more room, tab to it and use the arrow keys to scroll it sideways.
+
 This site uses those same tokens and semantic classes. See the [actual theme source](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/site/theme.css).
 
 ## Optional copy buttons
