@@ -1,0 +1,10 @@
+✔ payload limits skip oversized trees and watch session scope is explicit (0.331729ms)
+✔ cached shared content still gets fresh metadata, collection routes, heading aliases, RTL and theme callbacks (188.972416ms)
+ℹ tests 144
+ℹ suites 0
+ℹ pass 144
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14837.503938

@@ -1,0 +1,48 @@
+{
+  "packs": [
+    {
+      "filename": "lume-docs-0.44.7.tgz",
+      "sha256": "c9902ad25eafc256ce92fd3a18823ceccc358b1878009e23a2d81e3d03dbeb7b",
+      "compressed": 295223,
+      "unpacked": 933881,
+      "members": 119
+    },
+    {
+      "filename": "lume-docs-0.44.8.tgz",
+      "sha256": "57f224a8c20eb6af74888db9a2f392759519ecebcef059876380110fda91eae3",
+      "compressed": 295820,
+      "unpacked": 935971,
+      "members": 119
+    }
+  ],
+  "changed": {
+    "package/content/release-notes.md": {
+      "old": "98024c620f9e844082432cd11b1fd8cd24afaadae2997b99ef6bb1ca428c2b5b",
+      "new": "7a8b645836a8a14b5244fa238d777aa7a68ccc343bc62dbe8ee6ec49ae99b7c8"
+    },
+    "package/docs/design/DECISIONS.md": {
+      "old": "01881a1d01419761250423f43de4b0cb5dcae44039f2b6f68173fc8e7844ac5a",
+      "new": "c201307a6118faef8a8f5e647efdfcbded2d5ce42aa685a758605ac27d14d9fc"
+    },
+    "package/docs/reference/search.md": {
+      "old": "13c3547ae005c6c6beaf2a5ff1dc95b2b0e60a72c9799149494044d14cd8c3ea",
+      "new": "d31aa7d7797ff20ba3e41c1081312c51a378855b27482a1d3ed4693c6e0e6659"
+    },
+    "package/package.json": {
+      "old": "b6dfb38201d879ea8012f0030b22a8116ca2b3da5de2f260695b0a5ee5dfb0e7",
+      "new": "498a78f6e11cef6b9f039506b1eb1f2eb7b1ac885482205b70eb68fe0eb31a6e"
+    },
+    "package/vendor/ssr/provenance.json": {
+      "old": "74555c2c8322d6b40864cd438068d4613595a46f06e620b46f295f46a51a0ebe",
+      "new": "16aa99e70be4a30da5747c4ea09a386261adc3f10e993f357f4a1c4dfc72b739"
+    },
+    "package/vendor/ssr/src/core/async.js": {
+      "old": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
+      "new": "cd11e5b2cd3d8483bb0f74f12aa84ad7a8ba4ea807c3a5a7febe219f3f147bdc"
+    },
+    "package/vendor/ssr/src/core/render.js": {
+      "old": "58c917c2cb547a23bf5e4fa119a60e584b6cf31c1b578f8276a3a970457ec862",
+      "new": "14cc76f7e16b63cc9fb2a68770a9d76acda481a6e90df1c96555bd992be83c6e"
+    }
+  }
+}

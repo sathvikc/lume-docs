@@ -1,0 +1,38 @@
+[
+  {
+    "base": "/",
+    "search": false,
+    "files": 459,
+    "sha256": "d3e265052ed95c6ceb13739c085de750ec253f09c8ad1ec19e09a869eb88fe41"
+  },
+  {
+    "base": "/",
+    "search": true,
+    "files": 472,
+    "sha256": "7067f467f52ad08f2248e3d029b4503336b8d898fe7eb2f764555f1dd19b215f"
+  },
+  {
+    "base": "/",
+    "search": "body",
+    "files": 472,
+    "sha256": "2f08a339897a8b6cd8f5f56367ce5ce5d172ecf099328fab1d3e0a4ab204074c"
+  },
+  {
+    "base": "/lume-js/",
+    "search": false,
+    "files": 459,
+    "sha256": "ccfc07e1f44fa1ee3e0a92bb94e888a43bf867f10bdde3045141f6f34c15c7c4"
+  },
+  {
+    "base": "/lume-js/",
+    "search": true,
+    "files": 472,
+    "sha256": "74afd8659972baaf5d7351747d5fcfcd096c3ff713b64f74e110c05b32e05543"
+  },
+  {
+    "base": "/lume-js/",
+    "search": "body",
+    "files": 472,
+    "sha256": "c44940b6e910a6570ecb1d651ad7990d0c4ac45f2c0d1afdabfb6f46e8990ec9"
+  }
+]

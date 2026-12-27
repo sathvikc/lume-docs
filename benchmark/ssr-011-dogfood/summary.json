@@ -1,0 +1,86 @@
+{
+  "lume-js /": {
+    "files": 459,
+    "bytes": 5427724,
+    "js": {
+      "count": 0,
+      "raw": 0,
+      "gzip": 0,
+      "brotli": 0
+    },
+    "previewPairs": 457,
+    "servePairs": 457,
+    "prerenderPairs": 4,
+    "watched": false
+  },
+  "lume-js /lume-js/": {
+    "files": 459,
+    "bytes": 5643460,
+    "js": {
+      "count": 0,
+      "raw": 0,
+      "gzip": 0,
+      "brotli": 0
+    },
+    "previewPairs": 457,
+    "servePairs": 457,
+    "prerenderPairs": 4,
+    "watched": false
+  },
+  "own /": {
+    "files": 31,
+    "bytes": 348381,
+    "js": {
+      "count": 2,
+      "raw": 21204,
+      "gzip": 8453,
+      "brotli": 7534
+    },
+    "previewPairs": 29,
+    "servePairs": 29,
+    "prerenderPairs": 4,
+    "watched": true
+  },
+  "own /lume-docs/": {
+    "files": 31,
+    "bytes": 355191,
+    "js": {
+      "count": 2,
+      "raw": 21204,
+      "gzip": 8453,
+      "brotli": 7534
+    },
+    "previewPairs": 29,
+    "servePairs": 29,
+    "prerenderPairs": 4,
+    "watched": true
+  },
+  "ssr /": {
+    "files": 36,
+    "bytes": 647489,
+    "js": {
+      "count": 2,
+      "raw": 21204,
+      "gzip": 8453,
+      "brotli": 7534
+    },
+    "previewPairs": 34,
+    "servePairs": 34,
+    "prerenderPairs": 4,
+    "watched": false
+  },
+  "ssr /lume-ssr/": {
+    "files": 36,
+    "bytes": 653078,
+    "js": {
+      "count": 2,
+      "raw": 21204,
+      "gzip": 8453,
+      "brotli": 7534
+    },
+    "previewPairs": 34,
+    "servePairs": 34,
+    "prerenderPairs": 4,
+    "watched": false
+  }
+}
