@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.10 (development)
+
+- Body search now finds the text introducing nested lists as well as their items. A match stays in its authored paragraph or list block. No configuration change is needed.
+
 ## 0.44.9 (development)
 
 - Body search now links to the correct heading when it is inside a Markdown list. Title search and fenced code handling are unchanged. No configuration change is needed.

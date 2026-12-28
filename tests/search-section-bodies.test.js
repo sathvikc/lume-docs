@@ -59,9 +59,20 @@ const samples = {
         '## Mixed code', '',
         '- mixedcodeparentterm.',
         '  ```text', '  mixedexcludedfence', '  ```',
+        '  mixedafterfenceterm.',
         '  - mixedcodechildterm.',
         '- mixedquoteparent.',
         '  > mixedquoteterm.',
+        '- beforethematicterm.',
+        '  ***',
+        '  afterthematicterm.',
+        '  - thematicchildterm.',
+        '- leafbeforefence.',
+        '  ```text', '  leafexcludedfence', '  ```',
+        '  leafafterfence.',
+        '- leafbeforeline.',
+        '  ***',
+        '  leafafterline.',
         '', '## After mixed', '', 'aftermixedterm.',
     ].join('\n'),
     control: [
@@ -111,7 +122,7 @@ test('body search sends words beneath headings in tight, loose and nested lists 
             ...['previoussiblingterm','tightparentterm','parentinline','tightchildterm','tightgrandchildterm','childnextterm','nextsiblingterm'].map(query=>[query,'/mixed/#user-content-mixed-section']),
             ...['looseparentterm','loosechildterm','childparagraphterm','parentparagraphterm','finalmixedterm'].map(query=>[query,'/mixed/#user-content-loose-nested']),
             ['mixedcodeparentterm','/mixed/#user-content-mixed-code'],
-            ['mixedcodechildterm','/mixed/#user-content-mixed-code'],
+            ...['mixedafterfenceterm','mixedcodechildterm','beforethematicterm','afterthematicterm','thematicchildterm','leafbeforefence','leafafterfence','leafbeforeline','leafafterline'].map(query=>[query,'/mixed/#user-content-mixed-code']),
             ['mixedquoteparent','/mixed/#user-content-mixed-code'],
             ['mixedquoteterm','/mixed/#user-content-mixed-code'],
             ['aftermixedterm','/mixed/#user-content-after-mixed'],
@@ -122,7 +133,7 @@ test('body search sends words beneath headings in tight, loose and nested lists 
         ]){
             assert.deepEqual(hits(rows,query),[prefix+route],query+' at '+base);
         }
-        for(const query of ['excludedfence','ordinaryfenceonly','tightsectionterm secondsectionterm','mixedexcludedfence','tightparentterm tightchildterm','tightchildterm tightgrandchildterm','looseparentterm loosechildterm','childparagraphterm parentparagraphterm','previoussiblingterm nextsiblingterm','mixedcodeparentterm mixedcodechildterm','mixedquoteparent mixedquoteterm'])assert.deepEqual(hits(rows,query),[],query);
+        for(const query of ['excludedfence','ordinaryfenceonly','tightsectionterm secondsectionterm','mixedexcludedfence','tightparentterm tightchildterm','tightchildterm tightgrandchildterm','looseparentterm loosechildterm','childparagraphterm parentparagraphterm','previoussiblingterm nextsiblingterm','mixedcodeparentterm mixedcodechildterm','mixedquoteparent mixedquoteterm','mixedcodeparentterm mixedafterfenceterm','beforethematicterm afterthematicterm','leafbeforefence leafafterfence','leafbeforeline leafafterline','leafexcludedfence'])assert.deepEqual(hits(rows,query),[],query);
 
         const scoped=route=>rows.find(row=>row.url===prefix+route).blocks;
         assert.deepEqual(scoped('/mixed/#user-content-mixed-section'),[
@@ -133,7 +144,7 @@ test('body search sends words beneath headings in tight, loose and nested lists 
             'looseparentterm.','loosechildterm.','Another paragraph: childparagraphterm.',
             'Parent continuation: parentparagraphterm.','finalmixedterm.'
         ]);
-        assert.deepEqual(scoped('/mixed/#user-content-mixed-code'),['mixedcodeparentterm.','mixedcodechildterm.','mixedquoteparent.','mixedquoteterm.']);
+        assert.deepEqual(scoped('/mixed/#user-content-mixed-code'),['mixedcodeparentterm.','mixedafterfenceterm.','mixedcodechildterm.','mixedquoteparent.','mixedquoteterm.','beforethematicterm.','afterthematicterm.','thematicchildterm.','leafbeforefence.','leafafterfence.','leafbeforeline.','leafafterline.']);
         assert.ok(scoped('/tight/').includes('Lead-in before first heading.'));
         assert.ok(scoped('/tight/#user-content-second-section').includes('Other list prose.'));
         assert.ok(scoped('/loose/').includes('Lead-in before heading.'));

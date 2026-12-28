@@ -15,14 +15,15 @@ const blockTags=new Set(['p','li','tr','summary','dt','dd']);
 const ignoredTags=new Set(['pre','script','style','template','iframe']);
 const isBlock=n=>blockTags.has(n.tagName);
 const isSection=n=>/^h[1-6]$/.test(n.tagName)&&Boolean(n.properties.id);
-const containsBlock=n=>(n.children??[]).some(c=>isBlock(c)||containsBlock(c));
-const visibleText=n=>ignoredTags.has(n.tagName)?'':n.type==='text'?n.value:(n.children??[]).map(visibleText).join('');
+const isBoundary=n=>ignoredTags.has(n.tagName)||n.tagName==='hr';
+const containsBlock=n=>(n.children??[]).some(c=>isBlock(c)||isBoundary(c)||containsBlock(c));
+// Called only for inline subtrees with no block or ignored-content boundary.
+const visibleText=n=>n.type==='text'?n.value:(n.children??[]).map(visibleText).join('');
 function proseBlocks(page){
     let section='';
     const sections=new Map([[section,[]]]);
     const sectionContainers=new WeakSet();
-    // Only ancestors of actual headings need the mixed-content path below.
-    // Ordinary prose still uses the same block boundaries as title/body search.
+    // Mark heading ancestors separately from ordinary nested block boundaries.
     function markSectionContainers(node){
         if(ignoredTags.has(node.tagName))return false;
         if(isSection(node))return true;
@@ -43,7 +44,7 @@ function proseBlocks(page){
         let inline='';
         function flush(){add(inline);inline='';}
         function split(child){
-            if(ignoredTags.has(child.tagName))return;
+            if(isBoundary(child)){flush();return;}
             if(isSection(child)||isBlock(child)){
                 flush();
                 take(child);
