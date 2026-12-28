@@ -1,0 +1,3860 @@
+{
+  "node": "v24.24.0",
+  "vitepress": {
+    "ref": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+    "source": "docs/ru/guide/markdown.md",
+    "sourceBlob": "8bb7f161d0656d87010f6344d39932700c85411e",
+    "licenseBlob": "93a897153237ffe428d1b9ad5660a22e9e0b9ca9"
+  },
+  "archives": {
+    "before": {
+      "version": "0.44.12",
+      "files": 121,
+      "bytes": 298693,
+      "unpacked": 944452,
+      "sha256": "12c8042af82c6ba244416e2f0c14060d9c3388bf73043e82c46aee55de202658"
+    },
+    "after": {
+      "version": "0.44.13",
+      "files": 122,
+      "bytes": 299390,
+      "unpacked": 946808,
+      "sha256": "3ef2952db1e18fe07c72d9a8eef858ce21fc60b241242009091d80213b5953d3"
+    }
+  },
+  "builds": [
+    {
+      "side": "before",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2229,
+        "gzip": 729,
+        "brotli": 518
+      },
+      "search": {
+        "raw": 1575,
+        "gzip": 795,
+        "brotli": 539
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2125,
+        "gzip": 727,
+        "brotli": 510
+      },
+      "search": {
+        "raw": 1562,
+        "gzip": 788,
+        "brotli": 532
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2317,
+        "gzip": 737,
+        "brotli": 526
+      },
+      "search": {
+        "raw": 1623,
+        "gzip": 804,
+        "brotli": 545
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2213,
+        "gzip": 734,
+        "brotli": 527
+      },
+      "search": {
+        "raw": 1610,
+        "gzip": 797,
+        "brotli": 558
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 1361,
+        "gzip": 593,
+        "brotli": 411
+      },
+      "search": {
+        "raw": 1470,
+        "gzip": 751,
+        "brotli": 504
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 1309,
+        "gzip": 590,
+        "brotli": 407
+      },
+      "search": {
+        "raw": 1457,
+        "gzip": 744,
+        "brotli": 496
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 1409,
+        "gzip": 600,
+        "brotli": 412
+      },
+      "search": {
+        "raw": 1518,
+        "gzip": 757,
+        "brotli": 507
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-a (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 1357,
+        "gzip": 597,
+        "brotli": 408
+      },
+      "search": {
+        "raw": 1505,
+        "gzip": 752,
+        "brotli": 523
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2927,
+        "gzip": 1094,
+        "brotli": 814
+      },
+      "search": {
+        "raw": 2314,
+        "gzip": 1115,
+        "brotli": 764
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2927,
+        "gzip": 1094,
+        "brotli": 814
+      },
+      "search": {
+        "raw": 2314,
+        "gzip": 1115,
+        "brotli": 764
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2823,
+        "gzip": 1085,
+        "brotli": 793
+      },
+      "search": {
+        "raw": 2275,
+        "gzip": 1108,
+        "brotli": 756
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2823,
+        "gzip": 1085,
+        "brotli": 793
+      },
+      "search": {
+        "raw": 2275,
+        "gzip": 1108,
+        "brotli": 756
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2975,
+        "gzip": 1102,
+        "brotli": 818
+      },
+      "search": {
+        "raw": 2378,
+        "gzip": 1123,
+        "brotli": 768
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2975,
+        "gzip": 1102,
+        "brotli": 818
+      },
+      "search": {
+        "raw": 2378,
+        "gzip": 1123,
+        "brotli": 768
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2871,
+        "gzip": 1093,
+        "brotli": 796
+      },
+      "search": {
+        "raw": 2339,
+        "gzip": 1116,
+        "brotli": 762
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2871,
+        "gzip": 1093,
+        "brotli": 796
+      },
+      "search": {
+        "raw": 2339,
+        "gzip": 1116,
+        "brotli": 762
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 3271,
+        "gzip": 1121,
+        "brotli": 828
+      },
+      "search": {
+        "raw": 2319,
+        "gzip": 1118,
+        "brotli": 770
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 3154,
+        "gzip": 1113,
+        "brotli": 819
+      },
+      "search": {
+        "raw": 2280,
+        "gzip": 1111,
+        "brotli": 763
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "safe",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 3335,
+        "gzip": 1128,
+        "brotli": 833
+      },
+      "search": {
+        "raw": 2383,
+        "gzip": 1126,
+        "brotli": 773
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "github",
+      "errors": {
+        "check": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "build": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)",
+        "serve": "Broken or unsafe URL in index.md (generated link; no source position): #user-content-fnref-1 (generated footnote target not found)"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 3218,
+        "gzip": 1121,
+        "brotli": 825
+      },
+      "search": {
+        "raw": 2344,
+        "gzip": 1119,
+        "brotli": 770
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2337,
+        "gzip": 766,
+        "brotli": 551
+      },
+      "search": {
+        "raw": 1687,
+        "gzip": 823,
+        "brotli": 557
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2337,
+        "gzip": 766,
+        "brotli": 551
+      },
+      "search": {
+        "raw": 1687,
+        "gzip": 823,
+        "brotli": 557
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2220,
+        "gzip": 760,
+        "brotli": 540
+      },
+      "search": {
+        "raw": 1661,
+        "gzip": 816,
+        "brotli": 567
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2220,
+        "gzip": 760,
+        "brotli": 540
+      },
+      "search": {
+        "raw": 1661,
+        "gzip": 816,
+        "brotli": 567
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2425,
+        "gzip": 773,
+        "brotli": 566
+      },
+      "search": {
+        "raw": 1743,
+        "gzip": 831,
+        "brotli": 570
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2425,
+        "gzip": 773,
+        "brotli": 566
+      },
+      "search": {
+        "raw": 1743,
+        "gzip": 831,
+        "brotli": 570
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2308,
+        "gzip": 767,
+        "brotli": 558
+      },
+      "search": {
+        "raw": 1717,
+        "gzip": 825,
+        "brotli": 564
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2308,
+        "gzip": 767,
+        "brotli": 558
+      },
+      "search": {
+        "raw": 1717,
+        "gzip": 825,
+        "brotli": 564
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2370,
+        "gzip": 762,
+        "brotli": 551
+      },
+      "search": {
+        "raw": 1720,
+        "gzip": 825,
+        "brotli": 565
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2229,
+        "gzip": 729,
+        "brotli": 518
+      },
+      "search": {
+        "raw": 1575,
+        "gzip": 795,
+        "brotli": 539
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2253,
+        "gzip": 757,
+        "brotli": 539
+      },
+      "search": {
+        "raw": 1694,
+        "gzip": 818,
+        "brotli": 560
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2125,
+        "gzip": 727,
+        "brotli": 510
+      },
+      "search": {
+        "raw": 1562,
+        "gzip": 788,
+        "brotli": 532
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2458,
+        "gzip": 771,
+        "brotli": 559
+      },
+      "search": {
+        "raw": 1776,
+        "gzip": 831,
+        "brotli": 579
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "files": 10,
+      "reading": {
+        "raw": 2317,
+        "gzip": 737,
+        "brotli": 526
+      },
+      "search": {
+        "raw": 1623,
+        "gzip": 804,
+        "brotli": 545
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2341,
+        "gzip": 766,
+        "brotli": 550
+      },
+      "search": {
+        "raw": 1750,
+        "gzip": 826,
+        "brotli": 557
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "files": 10,
+      "reading": {
+        "raw": 2213,
+        "gzip": 734,
+        "brotli": 527
+      },
+      "search": {
+        "raw": 1610,
+        "gzip": 797,
+        "brotli": 558
+      }
+    }
+  ],
+  "controls": [
+    {
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "identicalFiles": 10
+    },
+    {
+      "fixture": "frozen-own-site",
+      "base": "/",
+      "identicalFiles": 31
+    },
+    {
+      "fixture": "frozen-own-site",
+      "base": "/lume-docs/",
+      "identicalFiles": 31
+    }
+  ],
+  "browser": [
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "user-content-old-api",
+      "searchHits": [
+        "/",
+        "/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "user-content-old-api"
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "old-api",
+      "searchHits": [
+        "/",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "old-api"
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "user-content-old-api",
+      "searchHits": [
+        "/project/",
+        "/project/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "user-content-old-api"
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "old-api",
+      "searchHits": [
+        "/project/",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "multiple",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ],
+      "alias": "old-api"
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ],
+      "searchHits": [
+        "/",
+        "/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ],
+      "searchHits": [
+        "/",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ],
+      "searchHits": [
+        "/project/",
+        "/project/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ],
+      "searchHits": [
+        "/project/",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "reference-only",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "index",
+      "h1": "index1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-control",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ],
+      "searchHits": [
+        "/",
+        "/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes",
+        "/#user-content-%D1%8D%D0%BC%D0%BE%D0%B4%D0%B7%D0%B8-tada-emoji",
+        "/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ],
+      "searchHits": [
+        "/",
+        "/#%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes",
+        "/#%D1%8D%D0%BC%D0%BE%D0%B4%D0%B7%D0%B8-tada-emoji",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ],
+      "searchHits": [
+        "/project/",
+        "/project/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes",
+        "/project/#user-content-%D1%8D%D0%BC%D0%BE%D0%B4%D0%B7%D0%B8-tada-emoji",
+        "/project/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ],
+      "searchHits": [
+        "/project/",
+        "/project/#%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes",
+        "/project/#%D1%8D%D0%BC%D0%BE%D0%B4%D0%B7%D0%B8-tada-emoji",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "russian-adapted",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Русское руководство",
+      "h1": "Русское руководство1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-1",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-1-2",
+          "href": "/project/#user-content-user-content-fn-1",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-1",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1"
+        },
+        {
+          "ref": "user-content-user-content-fnref-1-2",
+          "target": "user-content-user-content-fn-1",
+          "back": "user-content-user-content-fnref-1-2"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "different-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "Custom title",
+      "h1": "Custom title",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "safe",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "user-content-footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "user-content-footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API reference and guide",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "same-title",
+      "base": "/project/",
+      "headingIds": "github",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "title": "API reference and guide",
+      "h1": "API1 reference and guide1",
+      "refs": [
+        {
+          "id": "user-content-user-content-fnref-a",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-2",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": true,
+          "described": "footnote-label"
+        },
+        {
+          "id": "user-content-user-content-fnref-a-3",
+          "href": "/project/#user-content-user-content-fn-a",
+          "inTitle": false,
+          "described": "footnote-label"
+        }
+      ],
+      "roundTrips": [
+        {
+          "ref": "user-content-user-content-fnref-a",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-2",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-2"
+        },
+        {
+          "ref": "user-content-user-content-fnref-a-3",
+          "target": "user-content-user-content-fn-a",
+          "back": "user-content-user-content-fnref-a-3"
+        }
+      ]
+    }
+  ],
+  "timings": [
+    {
+      "before": {
+        "wallMs": 131.50097899999673,
+        "cpuMs": 198.464
+      },
+      "after": {
+        "wallMs": 157.5395539999954,
+        "cpuMs": 226.367
+      }
+    },
+    {
+      "after": {
+        "wallMs": 117.6956280000013,
+        "cpuMs": 159.524
+      },
+      "before": {
+        "wallMs": 149.39186699999846,
+        "cpuMs": 195.44
+      }
+    },
+    {
+      "before": {
+        "wallMs": 119.35945199999696,
+        "cpuMs": 177.954
+      },
+      "after": {
+        "wallMs": 162.72674499999994,
+        "cpuMs": 224.971
+      }
+    },
+    {
+      "after": {
+        "wallMs": 154.01525499999843,
+        "cpuMs": 164.919
+      },
+      "before": {
+        "wallMs": 604.572752,
+        "cpuMs": 628.991
+      }
+    },
+    {
+      "before": {
+        "wallMs": 226.86848699999973,
+        "cpuMs": 302.2
+      },
+      "after": {
+        "wallMs": 161.45325800000137,
+        "cpuMs": 222.559
+      }
+    },
+    {
+      "after": {
+        "wallMs": 231.34629999999743,
+        "cpuMs": 311.248
+      },
+      "before": {
+        "wallMs": 300.018759999999,
+        "cpuMs": 419.084
+      }
+    },
+    {
+      "before": {
+        "wallMs": 311.5475729999962,
+        "cpuMs": 338.314
+      },
+      "after": {
+        "wallMs": 346.4655960000018,
+        "cpuMs": 371.556
+      }
+    },
+    {
+      "after": {
+        "wallMs": 237.75007200000255,
+        "cpuMs": 273.754
+      },
+      "before": {
+        "wallMs": 781.0364399999962,
+        "cpuMs": 830.29
+      }
+    },
+    {
+      "before": {
+        "wallMs": 189.30434499999683,
+        "cpuMs": 214.275
+      },
+      "after": {
+        "wallMs": 150.38837000000058,
+        "cpuMs": 186.018
+      }
+    },
+    {
+      "after": {
+        "wallMs": 163.12070599999424,
+        "cpuMs": 181.805
+      },
+      "before": {
+        "wallMs": 179.2826980000027,
+        "cpuMs": 223.348
+      }
+    },
+    {
+      "before": {
+        "wallMs": 129.30033600000024,
+        "cpuMs": 130.811
+      },
+      "after": {
+        "wallMs": 124.30950299999677,
+        "cpuMs": 130.512
+      }
+    },
+    {
+      "after": {
+        "wallMs": 156.5615700000053,
+        "cpuMs": 178.237
+      },
+      "before": {
+        "wallMs": 163.40740100000403,
+        "cpuMs": 179.792
+      }
+    }
+  ],
+  "chromium": "142.0.7444.59"
+}
