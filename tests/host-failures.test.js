@@ -5,9 +5,12 @@ import { syncBuiltinESMExports } from 'node:module';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { build, serve } from '../src/index.js';
+import { build, check, normalizeConfig, serve } from '../src/index.js';
 import { marker, markerText, ownedOutput, replaceOutput } from '../src/output.js';
-import { fingerprintPath } from '../src/watch-preview.js';
+import { fingerprintPath, watchPreview } from '../src/watch-preview.js';
+import { listenDocs } from '../src/serve.js';
+import { once } from 'node:events';
+import { setTimeout as sleep } from 'node:timers/promises';
 
 async function project(t) {
     const base = await mkdtemp(path.join(tmpdir(), 'lume-docs-host-'));
@@ -196,4 +199,161 @@ test('replacement stops if a different output appears after backing up the prior
     });
     assert.deepEqual(await readFile(path.join(backup, 'index.html')), page);
     assert.equal(await readFile(path.join(out, 'keep.txt'), 'utf8'), 'another program owns this folder');
+});
+
+async function withBuiltin(t, namespace, key, replacement, run) {
+    const mock = t.mock.method(namespace, key, replacement(namespace[key]));
+    syncBuiltinESMExports();
+    try { return await run(); }
+    finally { mock.mock.restore(); syncBuiltinESMExports(); }
+}
+
+test('a denied output realpath fails checking configured downloads, rather than assuming an absent output', async t => {
+    const { root, out } = await project(t);
+    await writeFile(path.join(root,'public-example.txt'),'an intentional public download');
+    const failure = Object.assign(new Error('Host denied output path lookup'), { code: 'EACCES' });
+    const config = { downloads: ['public-example.txt'] };
+    await withBuiltin(t,fs,'realpath',real=>(file,...args)=>file===out?Promise.reject(failure):real(file,...args),async()=>{
+        await assert.rejects(check(config,root),error=>error===failure);
+    });
+    assert.equal((await check(config,root)).pages,1);
+});
+
+test('output ownership preserves unexpected filesystem errors rather than treating them as missing output',async t=>{
+    const {out}=await project(t);
+    const error=Object.assign(new Error('Output stat denied'),{code:'EACCES'});
+    await withBuiltin(t,fs,'lstat',stat=>(file,...args)=>file===out?Promise.reject(error):stat(file,...args),async()=>{
+        await assert.rejects(ownedOutput(out),reason=>reason===error);
+    });
+    assert.equal(await ownedOutput(out),null);
+});
+
+test('an ownership change between the checks leaves both old and new directories untouched',async t=>{
+    const {root,out}=await project(t);
+    await build({},root);
+    const prior=await ownedOutput(out), stage=await mkdtemp(path.join(root,'candidate-'));
+    const moved=path.join(root,'previous-owner');
+    await withBuiltin(t,fs,'mkdtemp',make=>async(prefix,...args)=>{
+        const dir=await make(prefix,...args);
+        if(prefix===path.join(root,'.lume-old-')){
+            await rename(out,moved);
+            await mkdir(out);
+            await writeFile(path.join(out,marker),markerText);
+            await writeFile(path.join(out,'index.html'),'new directory');
+        }
+        return dir;
+    },async()=>{
+        await assert.rejects(replaceOutput(root,out,stage,prior),/Output changed during build/);
+    });
+    assert.equal(await readFile(path.join(out,'index.html'),'utf8'),'new directory');
+    assert.match(await readFile(path.join(moved,'index.html'),'utf8'),/Original/);
+});
+
+test('an output server does not render after a host destroys the response',async t=>{
+    let renderAttempts=0;
+    await withBuiltin(t,http,'createServer',create=>(...args)=>{
+        const server=create(...args);
+        server.prependListener('request',(_req,res)=>res.destroy());
+        return server;
+    },async()=>{
+        const files=new Map([['index.html',()=>{renderAttempts++;return Buffer.from('Should not render');}]]);
+        const handle=await listenDocs({base:'/',entry:'/',files,port:0});
+        try {
+            await assert.rejects(fetch(handle.url),/fetch failed/);
+            assert.equal(renderAttempts,0);
+        } finally {
+            await handle.close();
+        }
+    });
+});
+
+test('an output server does not send bytes when the host closes its socket mid-layout',async t=>{
+    let response,renderAttempts=0;
+    await withBuiltin(t,http,'createServer',create=>(...args)=>{
+        const server=create(...args);
+        server.prependListener('request',(_req,res)=>{response=res;});
+        return server;
+    },async()=>{
+        const files=new Map([['index.html',()=>{
+            renderAttempts++;
+            response.destroy();
+            return Buffer.from('Do not send after abort');
+        }]]);
+        const handle=await listenDocs({base:'/',entry:'/',files,port:0});
+        try {
+            await assert.rejects(fetch(handle.url),/fetch failed/);
+            assert.equal(renderAttempts,1);
+        } finally {
+            await handle.close();
+        }
+    });
+});
+
+test('closing an already stopped host clears the retained snapshot and reports the host error',async t=>{
+    let host;
+    await withBuiltin(t,http,'createServer',create=>(...args)=>{host=create(...args);return host;},async()=>{
+        const files=new Map([['index.html',Buffer.from('Snapshot')]]);
+        const handle=await listenDocs({base:'/',entry:'/',files,port:0});
+        assert.equal((await fetch(handle.url)).status,200);
+        await new Promise((resolve,reject)=>{host.close(error=>error?reject(error):resolve());host.closeAllConnections();});
+        await assert.rejects(handle.close(),{code:'ERR_SERVER_NOT_RUNNING'});
+        assert.equal(files.size,0);
+    });
+});
+
+test('a watched path can lose a directory ancestor during a scan',async t=>{
+    const {root}=await project(t);
+    const docs=path.join(root,'docs'), page=path.join(docs,'index.md'), backup=path.join(root,'old-docs');
+    await withBuiltin(t,fs,'lstat',stat=>async (file,...args)=>{
+        if(file===page){
+            await rename(docs,backup);
+            await writeFile(docs,'no longer a directory');
+        }
+        return stat(file,...args);
+    },async()=>{
+        assert.deepEqual(await fingerprintPath(root,page),['missing',page]);
+    });
+    assert.match(await readFile(path.join(backup,'index.md'),'utf8'),/Original/);
+});
+
+test('a failed watch scan keeps the old build and recovers on the next valid edit', {timeout:10000}, async t=>{
+    const {root,out}=await project(t);
+    const docs=path.join(root,'docs'), page=path.join(docs,'index.md');
+    const config={};
+    const normalized=await normalizeConfig(config,root);
+    const host=http.createServer((_request,response)=>response.end());
+    const listening=once(host,'listening');
+    host.listen(0,'127.0.0.1');
+    await listening;
+    let blocked=false;
+    const errors=[];
+    const report=t.mock.method(console,'error',(...args)=>errors.push(args.join(' ')));
+    try {
+        await withBuiltin(t,fs,'lstat',stat=>(file,...args)=>blocked&&file===docs
+            ? Promise.reject(Object.assign(new Error('Host scan denied'),{code:'EACCES'}))
+            : stat(file,...args),async()=>{
+            await watchPreview(config,normalized,async()=>host);
+            blocked=true;
+            const deadline=Date.now()+5000;
+            while(!errors.some(line=>line.includes('Preview could not scan sources: Host scan denied'))&&Date.now()<deadline)await sleep(50);
+            assert.ok(errors.some(line=>line.includes('Preview could not scan sources: Host scan denied')));
+            assert.match(await readFile(path.join(out,'index.html'),'utf8'),/Original/);
+            blocked=false;
+            await writeFile(page,'# Recovered');
+            let html;
+            do {
+                html=await readFile(path.join(out,'index.html'),'utf8').catch(error=>error.code==='ENOENT'?'':Promise.reject(error));
+                if(/Recovered/.test(html))break;
+                await sleep(50);
+            } while(Date.now()<deadline);
+            assert.match(html,/Recovered/);
+        });
+    } finally {
+        report.mock.restore();
+        if(host.listening){
+            const closed=once(host,'close');
+            host.close();
+            await closed;
+        }
+    }
 });

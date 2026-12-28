@@ -106,3 +106,38 @@ test('watch preview confirms a transient miss against the same generation before
         syncBuiltinESMExports();
     }
 });
+
+test('watched preview does not serve a symlink at a requested leaf',async t=>{
+    const {root,output,lock}=await fixture(t);
+    const link=path.join(output,'alias.html');
+    const original=path.join(output,'index.html');
+    await symlink(original,link);
+    const result=await readWatched(output,link,lock,false,previewRevision(),1000);
+    assert.equal(result.status,404);
+    assert.equal(result.data.toString(),'strict missing');
+    assert.equal(result.revision,undefined);
+    await rm(link);
+    await writeFile(path.join(root,'control.txt'),'kept');
+    assert.equal((await readWatched(output,original,lock,false,previewRevision(),1000)).data.toString(),'old');
+});
+
+test('watched preview refuses a marker that stops being a regular file during ownership validation',async t=>{
+    const {root,output,get}=await fixture(t);
+    const markerPath=path.join(output,marker), previous=path.join(root,'previous-marker');
+    const original=fs.lstat;
+    const mock=t.mock.method(fs,'lstat',async(name,options)=>{
+        if(name===markerPath&&options?.bigint){
+            await rename(markerPath,previous);
+            await mkdir(markerPath);
+        }
+        return original(name,options);
+    });
+    syncBuiltinESMExports();
+    try {
+        assert.deepEqual(await get(),{status:404,extension:'.html'});
+        assert.equal((await original(markerPath)).isDirectory(),true);
+    } finally {
+        mock.mock.restore();
+        syncBuiltinESMExports();
+    }
+});

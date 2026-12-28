@@ -1,26 +1,20 @@
 {
   "callouts.js": {
-    "branches": 2
+    "branches": 1
   },
   "cli.js": {
-    "branches": 7
+    "branches": 1
   },
   "downloads.js": {
     "branches": 1
   },
   "index.js": {
-    "branches": 9
+    "branches": 7
   },
   "inspect.js": {
-    "branches": 5
+    "branches": 3
   },
   "legacy-spa.js": {
-    "branches": 2
-  },
-  "output.js": {
-    "branches": 2
-  },
-  "preview-files.js": {
     "branches": 2
   },
   "search-client.js": {
@@ -32,9 +26,6 @@
   "search.js": {
     "branches": 2
   },
-  "serve.js": {
-    "branches": 3
-  },
   "site-options.js": {
     "branches": 2
   },
@@ -43,8 +34,5 @@
   },
   "source-files.js": {
     "branches": 1
-  },
-  "watch-preview.js": {
-    "branches": 3
   }
 }

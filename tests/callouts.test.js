@@ -123,3 +123,18 @@ test('callout marker source handling is strict and collection overrides retain o
     await assert.rejects(check({collections:[{source:'docs',entry:'/',label:'Now'},{source:'legacy',entry:'/old/',label:'Old',callouts:null}]},root),/callouts must be true or false/);
     await assert.rejects(check({callouts:'bad',collections:[{source:'docs',entry:'/',label:'Now',callouts:true},{source:'legacy',entry:'/old/',label:'Old',callouts:false}]},root),/callouts must be true or false/);
 });
+
+test('ordinary quoted lists and Markdown references are not mistaken for alerts', async t => {
+    const {root,read}=await fixture(t,[
+        '# Home', '', '> - Quoted list', '', '> ## Quoted heading', '',
+        '> [!NOTE]', '> Quoted link reference.', '', '[!NOTE]: guide.md#details', '',
+        '> [!TIP]', '> Actual alert.'
+    ].join('\n'));
+    await build({callouts:true},root);
+    const html=await read('index.html');
+    assert.match(html,/<blockquote>\s*<ul>\s*<li>Quoted list<\/li>/);
+    assert.match(html,/<blockquote>\s*<h2[^>]*>Quoted heading<\/h2>/);
+    assert.match(html,/<blockquote>\s*<p><a href="\/guide\/#user-content-details">!NOTE<\/a>/);
+    assert.match(html,/<aside class="lume-callout lume-callout-tip" role="note">/);
+    assert.doesNotMatch(html,/lume-callout-note/);
+});

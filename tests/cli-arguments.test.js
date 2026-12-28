@@ -5,6 +5,7 @@ import {spawn,spawnSync} from 'node:child_process';
 import {createServer} from 'node:net';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
+import {request} from 'node:http';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -12,8 +13,11 @@ const cli=fileURLToPath(new URL('../src/cli.js',import.meta.url));
 const run=(root,...args)=>spawnSync(process.execPath,[cli,...args],{cwd:root,encoding:'utf8',timeout:8000});
 const flushSupport = fileURLToPath(new URL('./support/coverage-flush.mjs', import.meta.url));
 function childCli(t, root, ...args) {
+    const useDefault = args[0] === '--probe-default-port';
+    if (useDefault) args.shift();
     const child = spawn(process.execPath, ['--import', flushSupport, cli, ...args], {
-        cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc']
+        cwd: root, stdio: ['ignore', 'pipe', 'pipe', 'ipc'],
+        env: { ...process.env, LUME_DOCS_TEST_DEFAULT_PORT: useDefault ? '1' : '0' }
     });
     t.after(async () => {
         if (child.exitCode !== null || child.signalCode !== null) return;
@@ -198,6 +202,12 @@ test('static CLI preview returns the generated 404 and omits HEAD bodies', { tim
     const plain = await fallback.text();
     assert.match(plain, /Page not found/);
     assert.doesNotMatch(plain, /href=/);
+    // An editor might create a symlink during local development. Preview
+    // must not serve it as a generated file, even when its target exists.
+    await symlink(path.join(root, 'dist-docs/index.html'), path.join(root, 'dist-docs/temporary.html'));
+    const link = await fetch(origin + '/temporary.html');
+    assert.equal(link.status, 404);
+    assert.doesNotMatch(await link.text(), /My package/);
     await recordChildCoverage(child);
 });
 
@@ -257,4 +267,68 @@ test('watch refresh updates the changed dark logo and second CSS file without ch
     assert.deepEqual(Buffer.from(await (await fetch(url+'_lume/custom-'+hash(afterDark)+'.png')).arrayBuffer()), afterDark);
     assert.equal(await (await fetch(url+'_lume/custom-'+hash(afterCss)+'.css')).text(), afterCss);
     await recordChildCoverage(child);
+});
+
+test('preview and serve choose port 4173 unless an explicit port is provided', { timeout: 12000 }, async t => {
+    const root = await fixture(t);
+    await mkdir(path.join(root, 'docs'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Explicit default');
+    assert.equal(run(root, 'build').status, 0);
+
+    for (const mode of ['preview', 'serve']) {
+        const child = childCli(t, root, '--probe-default-port', mode);
+        const [bound] = await once(child, 'message', { signal: AbortSignal.timeout(8000) });
+        assert.equal(bound.host, '127.0.0.1');
+        assert.equal(bound.requestedPort, 4173);
+
+        const response = await new Promise((resolve, reject) => {
+            const req = request({
+                hostname: bound.host, port: bound.actualPort, path: '/',
+                headers: { Host: bound.host + ':' + (mode === 'preview' ? bound.requestedPort : bound.actualPort) }
+            }, res => {
+                let html = '';
+                res.setEncoding('utf8');
+                res.on('data', chunk => { html += chunk; });
+                res.once('end', () => resolve({ code: res.statusCode, html }));
+                res.once('error', reject);
+            });
+            req.once('error', reject);
+            req.end();
+        });
+        assert.equal(response.code, 200);
+        assert.match(response.html, /Explicit default/);
+        await recordChildCoverage(child);
+        const stopped = once(child, 'close');
+        child.kill();
+        await stopped;
+    }
+});
+
+test('a config access failure is not confused with missing config', async t => {
+    const root = await fixture(t);
+    await mkdir(path.join(root, 'docs'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Ready');
+    await writeFile(path.join(root, 'lume.config.mjs'), 'export default {}');
+    const bad = spawnSync(process.execPath, ['--import', flushSupport, cli, 'check'], {
+        cwd: root, encoding: 'utf8', env: { ...process.env, LUME_DOCS_TEST_HOST_FAULT: 'config-denied' }
+    });
+    refused(bad, /Config denied by host/);
+    assert.equal(run(root, 'check').status, 0);
+    await absent(path.join(root, 'dist-docs'));
+});
+
+test('preview refuses to start if its output resolves elsewhere after validation', async t => {
+    const root = await fixture(t);
+    await mkdir(path.join(root, 'docs'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Ready');
+    assert.equal(run(root, 'build').status, 0);
+    await mkdir(path.join(root, 'alternate-output'));
+    const marker = path.join(root, 'alternate-output', 'control.txt');
+    await writeFile(marker, 'keep this directory');
+    const port = await freePort();
+    const bad = spawnSync(process.execPath, ['--import', flushSupport, cli, 'preview', String(port)], {
+        cwd: root, encoding: 'utf8', env: { ...process.env, LUME_DOCS_TEST_HOST_FAULT: 'preview-output-moved' }
+    });
+    refused(bad, /Invalid build output/);
+    assert.equal(await readFile(marker, 'utf8'), 'keep this directory');
 });

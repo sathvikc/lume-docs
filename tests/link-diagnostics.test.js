@@ -106,3 +106,11 @@ test('long link errors are bounded and collection labels cannot emit astral form
         return true;
     });
 });
+
+test('malformed external destinations produce a useful link diagnostic',async t=>{
+    const {root,put}=await fixture(t);
+    await put('docs/index.md','# Home\n\n[Broken external](https://example.invalid:99999/guide/)');
+    await assert.rejects(check({},root),/invalid external URL/);
+    await put('docs/index.md','# Home\n\n[Valid external](https://example.invalid/guide/)');
+    assert.equal((await check({},root)).pages,2);
+});

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,mkdir,writeFile,readFile,readdir,rm,symlink} from 'node:fs/promises';
+import fs, {mkdtemp,mkdir,writeFile,readFile,readdir,rename,rm,symlink} from 'node:fs/promises';
+import {syncBuiltinESMExports} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -159,4 +160,49 @@ test('inspection stops at the documented inventory cap rather than reading a ver
     const result = await inspectSource('docs', root);
     assert.equal(result.files.length, 20_000);
     assert.equal(result.counts.asset, 20_000);
+});
+
+test('inspection refuses a source that stops being a regular file after inventory',async t=>{
+    const {root,put}=await setup(t);
+    await put('docs/index.md','# Author draft');
+    const file=path.join(root,'docs/index.md'), retained=path.join(root,'retained.md');
+    const original=fs.lstat;
+    const mock=t.mock.method(fs,'lstat',async(name,...args)=>{
+        if(name===file){
+            await rename(file,retained);
+            await mkdir(file);
+        }
+        return original(name,...args);
+    });
+    syncBuiltinESMExports();
+    try {
+        const {inspectSource}=await import('../src/inspect.js');
+        await assert.rejects(inspectSource('docs',root),/Source file changed during inventory: index.md/);
+        assert.equal(await readFile(retained,'utf8'),'# Author draft');
+    } finally {
+        mock.mock.restore();
+        syncBuiltinESMExports();
+    }
+});
+
+test('inspection rechecks bytes when a Markdown file grows between stat and read',async t=>{
+    const {root,put}=await setup(t);
+    await put('docs/index.md','# Small initial document');
+    const file=path.join(root,'docs/index.md');
+    const original=fs.readFile;
+    const grown=Buffer.alloc(2*1024*1024+1,0x61);
+    const mock=t.mock.method(fs,'readFile',async(name,...args)=>{
+        if(name===file)await writeFile(file,grown);
+        return original(name,...args);
+    });
+    syncBuiltinESMExports();
+    try {
+        const {inspectSource}=await import('../src/inspect.js');
+        const result=await inspectSource('docs',root);
+        assert.equal(result.counts['unscanned-markdown'],1);
+        assert.equal(result.files[0].findings[0].code,'size-limit');
+    } finally {
+        mock.mock.restore();
+        syncBuiltinESMExports();
+    }
 });
