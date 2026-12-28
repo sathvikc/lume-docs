@@ -31,6 +31,7 @@ import { normalizeTranslations, linkTranslations, compactLanguageLinks } from '.
 import { normalizeVersionTopics, linkVersionTopics, equivalentVersionPage } from './version-topics.js';
 import { linkDiagnostic,isLinkDiagnostic,checkDiagnostics } from './link-diagnostics.js';
 import { labelTaskItem } from './task-labels.js';
+import { headingTitle } from './page-title.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
@@ -213,7 +214,7 @@ function layout(c,page,pages,collections,legacyScript) {
     return localizedDocument(c,{
         scripts:copyScript,
         head: `${page.trustedDemo?demoPolicy(page.trustedDemo):''}${legacyScript?'<script>'+legacyScript+'</script>':''}<title>${esc(page.title+' | '+c.title+(c.label?' '+c.label:''))}</title>${page.description?'<meta name="description" content="'+esc(page.description)+'" />':''}${faviconLink}<link rel="stylesheet" href="${esc(href(c.base,'/_lume/site.css'))}" />${copyStyle}${theme.css.map(asset=>`<link rel="stylesheet" href="${esc(href(c.base,asset.route))}" />`).join('')}${c.noindex?'<meta name="robots" content="noindex">':''}${c.siteUrl?`<link rel="canonical" href="${esc(canonicalUrl(c.siteUrl,href(c.base,page.route)))}" />`:''}${renderLanguageAlternates(page)}`,
-        body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
+        body: `<a class="skip"${attr('skip')} href="#${esc(skipId)}">${txt('skip')}</a><header><a href="${esc(href(c.base,c.entry))}">${branding}</a>${themeLinks}${languages}${c.search?'<a class="search-link"'+attr('search')+' href="'+esc(href(c.base,searchRoute(c)))+'">'+txt('search')+'</a>':''}${versions}</header>${theme.announcement?`<p class="announcement">${esc(theme.announcement)}</p>`: ''}<div class="layout${page.home?' home-layout':''}${theme.toc?'':' no-toc'}">${page.home?'':`<nav ${docName.name}>${docName.node}<ul>${navigation}</ul></nav>`}<main id="${esc(skipId)}"><article${page.home?' class="home-page"':''}><h1>${page.titleHtml??esc(page.title)}</h1>${html}${page.trustedDemo?demoFrame(page.trustedDemo):''}</article>${c.githubSource&&theme.sourceLink?`<p class="source-link"><a${attr('source')} href="${esc(sourceUrl(c.githubSource,page.file))}">${txt('source')}</a></p>`: ''}${pageLinks}${theme.pager&&!page.home?`<nav ${pagerName.name} class="pager">${pagerName.node}${current>0?link(pages[current-1],messageTemplate(c,'previousPage','{title}',pages[current-1].navTitle??pages[current-1].title)):''}${current<pages.length-1?link(pages[current+1],messageTemplate(c,'nextPage','{title}',pages[current+1].navTitle??pages[current+1].title)):''}</nav>`:''}${page.home?`<nav class="home-navigation" ${homeName.name}>${homeName.node}<details open><summary${attr('browse')}>${txt('browse')}</summary><ul>${navigation}</ul></details></nav>`:''}</main>${theme.toc&&!page.home?`<aside><nav ${outlineName.name}>${outlineName.node}<strong${attr('outline')}>${txt('outline')}</strong><ul>${toc}</ul></nav></aside>`:''}</div>${theme.footer?`<footer class="site-footer">${esc(theme.footer)}</footer>`:''}`
     });
 }
 async function collect(c,reserve,cache) {
@@ -246,7 +247,7 @@ async function collect(c,reserve,cache) {
             },c.inlineSemantics);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
-            let footnoteLabelId;
+            let footnoteLabelId,titleAnchor,titleFragment;
             const safeHeadingTargets=c.headingIds==='safe'?new Set():undefined;
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
@@ -286,8 +287,21 @@ async function collect(c,reserve,cache) {
                         else safeHeadingTargets?.add(id);
                         if(id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets?.set(id,node);
                     }
-                    if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
-                    else{if(node.tagName==='h1'){node.tagName='h2';first=false;}headings.push({id,text:textOf(node)});}
+                    if(node.tagName==='h1'&&first){
+                        const heading=headingTitle(node);
+                        if(!metadata.title||heading.text===metadata.title){
+                            title=heading.text||title;node.tagName='div';node.properties.className=['page-anchor'];first=false;
+                            if(heading.fragment){
+                                titleAnchor=node;titleFragment=heading.fragment;
+                                if(!heading.text)titleFragment.unshift({type:'text',value:title});
+                                // Keep references in the tree until IDs and links are validated.
+                                node.children=[...titleFragment];
+                            }else node.children=[];
+                            return;
+                        }
+                    }
+                    if(node.tagName==='h1'){node.tagName='h2';first=false;}
+                    headings.push({id,text:textOf(node)});
                 }
             });
             if(overrides.size)throw Error('Unused headingOverrides in '+file+': '+[...overrides.keys()].join(', '));
@@ -307,7 +321,7 @@ async function collect(c,reserve,cache) {
             }
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
-            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,footnoteLabelId,safeHeadingTargets,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
+            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,footnoteLabelId,titleAnchor,titleFragment,safeHeadingTargets,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
@@ -451,6 +465,13 @@ async function prepare(config,cwd,diagnostics) {
     if(diagnostics)for(const group of collections)validateLinkPrerequisites(group,allRoutes);
     const unavailableLinks=collections.flatMap(group=>resolveLinks(group,allRoutes,diagnostics));
     diagnostics?.finish();
+    for(const group of collections)for(const page of group.pages)if(page.titleFragment){
+        // Move the validated references exactly once into the rendered title.
+        // The canonical heading anchor and inserted aliases remain in place.
+        const nodes=new Set(page.titleFragment);
+        page.titleAnchor.children=page.titleAnchor.children.filter(node=>!nodes.has(node));
+        page.titleHtml=stringify.stringify({type:'root',children:page.titleFragment});
+    }
     const searches=[];
     for(const group of collections)if(group.c.search){
         const route=searchRoute(group.c);

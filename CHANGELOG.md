@@ -1,8 +1,8 @@
 # Changelog
 
-## Latest milestone: 0.44.12 (development)
+## Latest milestone: 0.44.13 (development)
 
-- Generated Markdown footnote headings and return links can be translated with the existing messages dictionary. English fallbacks are correctly language-marked.
+- Footnote references inside the first Markdown heading now work. The reading title retains them; page names and search use the plain title.
 
 ## Changes by version
 
