@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Latest milestone: 0.44.9 (development)
 
 - Body search links to the right heading when the heading is inside a Markdown list. Title search and fenced code handling are unchanged.
 

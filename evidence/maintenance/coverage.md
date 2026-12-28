@@ -1,4 +1,12 @@
-# Release checks: first pass
+# Release checks
+
+## Current policy (0.44.9)
+
+The maintainer chose 100% statements, functions and lines in each authored JS file and at least 99% branches overall. The verified 99.18% (2,793 of 2,816 branches) remains the minimum baseline, along with each file’s uncovered branch cap. Tighten those limits with real improvements. No ignores, excluded source files, artificial assertions or regressions. The 23 remaining ranges still count as misses. See [release evidence](../releases/0.44.9.md).
+
+The earlier checks below preserve the original measurements and outcomes under the former 100% branch release gate.
+
+## First pass
 
 The docs now follow the Lume.js checkout at [d1cb63c](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd): one maintainer guide, short PR and commit checklists, a separate release checklist, readable public guides, and a test gate that measures all four coverage metrics. This is development work. **Not ready for main or publication.**
 

@@ -40,8 +40,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run validate
-      - name: Require 100% for main
-        if: github.ref == 'refs/heads/main' || github.base_ref == 'main'
+      - name: Enforce release coverage on every branch
         run: npm run coverage:strict
       - name: Upload coverage
         if: always()

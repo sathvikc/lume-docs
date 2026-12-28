@@ -18,7 +18,7 @@ Before designing a change, read:
 npm ci                       # pinned dependencies
 npm test                     # Node tests
 npm run validate             # tests, coverage, browser, docs and packed consumer
-npm run coverage:strict      # 100% release gate, after coverage has run
+npm run coverage:strict      # release coverage gate, after coverage has run
 npm run check                # validate current content without writing output
 npm run build                # build the self-hosted site
 npm run preview              # open the URL printed in the terminal
@@ -66,7 +66,7 @@ Generated output, dependencies and downloaded fixtures stay out of commits.
 
 Install Chromium with `npx playwright install chromium`. Run `npm run validate` before pushing. It runs the test suite, checks both site bases, exercises Chromium and installs the actual archive in a fresh project.
 
-- Main and public release readiness require 100% statements, branches, functions and lines in each authored JavaScript file. The evolution check records and prevents growth of known gaps while they are fixed. Do not use exclusions, ignore comments or fake assertions to reach 100%. See [the coverage evidence](evidence/maintenance/coverage.md).
+- Every branch and release requires 100% statements, functions and lines in every authored JavaScript file, and at least 99% branches overall. Do not regress below the verified branch baseline (2,793 of 2,816, 99.18%) or increase a file’s uncovered branch count. Tighten the recorded limits with real coverage improvements. Do not use artificial exclusions, ignore comments or fake assertions. See [coverage evidence](evidence/maintenance/coverage.md).
 - Changing the API? Update the handwritten declaration and test both valid and invalid callers. The packed-package check compiles JS and TS in NodeNext and Bundler modes.
 - Fixing a bug? Demonstrate the old failure and cover related inputs. Run the pinned adopter checks for importer or routing changes. Browser tests must run in a real browser; report any missing platform or accessibility checks.
 

@@ -1,38 +1,44 @@
 {
-  "callouts.js": {
-    "branches": 1
+  "branchBaseline": {
+    "covered": 2793,
+    "total": 2816
   },
-  "cli.js": {
-    "branches": 1
-  },
-  "downloads.js": {
-    "branches": 1
-  },
-  "index.js": {
-    "branches": 7
-  },
-  "inspect.js": {
-    "branches": 2
-  },
-  "legacy-spa.js": {
-    "branches": 2
-  },
-  "search-client.js": {
-    "branches": 1
-  },
-  "search-navigation.js": {
-    "branches": 1
-  },
-  "search.js": {
-    "branches": 2
-  },
-  "site-options.js": {
-    "branches": 2
-  },
-  "snippets.js": {
-    "branches": 2
-  },
-  "source-files.js": {
-    "branches": 1
+  "files": {
+    "callouts.js": {
+      "branches": 1
+    },
+    "cli.js": {
+      "branches": 1
+    },
+    "downloads.js": {
+      "branches": 1
+    },
+    "index.js": {
+      "branches": 7
+    },
+    "inspect.js": {
+      "branches": 2
+    },
+    "legacy-spa.js": {
+      "branches": 2
+    },
+    "search-client.js": {
+      "branches": 1
+    },
+    "search-navigation.js": {
+      "branches": 1
+    },
+    "search.js": {
+      "branches": 2
+    },
+    "site-options.js": {
+      "branches": 2
+    },
+    "snippets.js": {
+      "branches": 2
+    },
+    "source-files.js": {
+      "branches": 1
+    }
   }
 }

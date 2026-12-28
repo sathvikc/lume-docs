@@ -1,0 +1,83 @@
+{
+  "archives": [
+    {
+      "label": "initial",
+      "compressed": 295820,
+      "unpacked": 935971,
+      "files": 119,
+      "sha256": "57f224a8c20eb6af74888db9a2f392759519ecebcef059876380110fda91eae3"
+    },
+    {
+      "label": "before-fix",
+      "compressed": 296728,
+      "unpacked": 938254,
+      "files": 120,
+      "sha256": "79053059891ebc67bf1e3810d97e852678310a0164f585d1fec014dca3b44a7f"
+    },
+    {
+      "label": "reviewed-fix",
+      "compressed": 297142,
+      "unpacked": 939806,
+      "files": 120,
+      "sha256": "b10fb56d6e69602faf4df705e1e38f6cbfe110ff92b781c91cae5f9a68531e22"
+    },
+    {
+      "label": "final",
+      "compressed": 297199,
+      "unpacked": 940002,
+      "files": 120,
+      "sha256": "874fbd5b36c547ca6179925e6aff203664b7da8137252cda455ec4b99a9c3dd5"
+    }
+  ],
+  "compareToFinal": [
+    {
+      "label": "initial",
+      "added": [
+        "package/docs/README.md"
+      ],
+      "removed": [],
+      "changed": [
+        "package/README.md",
+        "package/content/guide/migration.md",
+        "package/content/guide/preview.md",
+        "package/content/guide/search.md",
+        "package/content/guide/theme.md",
+        "package/content/guide/versions.md",
+        "package/content/guide/writing.md",
+        "package/content/release-notes.md",
+        "package/docs/design/ADOPTERS.md",
+        "package/docs/design/BLUEPRINT.md",
+        "package/docs/design/DECISIONS.md",
+        "package/docs/reference/README.md",
+        "package/docs/reference/serve.md",
+        "package/examples/lume-js-docs/README.md",
+        "package/examples/lume-ssr-docs/README.md",
+        "package/package.json",
+        "package/src/cli.js",
+        "package/src/output.js",
+        "package/src/preview-files.js",
+        "package/src/search.js",
+        "package/src/watch-preview.js"
+      ]
+    },
+    {
+      "label": "before-fix",
+      "added": [],
+      "removed": [],
+      "changed": [
+        "package/content/release-notes.md",
+        "package/package.json",
+        "package/src/search.js"
+      ]
+    },
+    {
+      "label": "reviewed-fix",
+      "added": [],
+      "removed": [],
+      "changed": [
+        "package/content/release-notes.md",
+        "package/package.json"
+      ]
+    }
+  ]
+}
