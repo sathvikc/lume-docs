@@ -73,7 +73,7 @@ export default {
 };
 ```
 
-Set `messages` only for the labels you want to translate. Omitted labels stay English and retain English language/direction metadata. You can load a plain JSON dictionary from your config instead of writing the strings inline:
+Set `messages` only for the labels you want to translate. Omitted labels stay English and retain English language/direction metadata. Translate Markdown footnote labels with `footnotes` and `footnoteBack` (include `{count}` once in the return-link name, such as `العودة إلى المرجع {count}`). You can load a plain JSON dictionary from your config instead of writing the strings inline:
 
 ```js
 import { readFile } from 'node:fs/promises';

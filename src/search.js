@@ -80,10 +80,10 @@ export function renderSearch(c,pages){
         const url=href(c.base,p.route);
         const blocks=body?proseBlocks(p):undefined;
         rows.push([p.title,'',url,blocks?.get('')]);
-        for(const h of p.headings)if(h.id&&p.ids.has(h.id)&&h.text.trim())rows.push([p.title,h.text,url+'#'+encodeURIComponent(h.id),blocks?.get(h.id)]);
+        for(const h of p.headings)if(h.id&&p.ids.has(h.id)&&h.text.trim())rows.push([p.title,h.text,url+'#'+encodeURIComponent(h.id),blocks?.get(h.id),h.id===p.footnoteLabelId]);
     }
     if(rows.length>20000)throw Error('Search index exceeds 20,000 entries; disable search or split the collection');
-    const list=rows.map(([title,heading,url,blocks])=>'<li'+languageAttributes(c,{lang:'en'})+(body?' data-body="'+esc(JSON.stringify(blocks??[]))+'"':'')+'><a href="'+esc(url)+'">'+esc(title)+(heading?' <span>› '+esc(heading)+'</span>':'')+'</a></li>').join('');
+    const list=rows.map(([title,heading,url,blocks,footnote])=>'<li'+languageAttributes(c,{lang:'en'})+(body?' data-body="'+esc(JSON.stringify(blocks??[]))+'"':'')+'><a href="'+esc(url)+'">'+esc(title)+(heading?' <span'+(footnote?messageAttribute(c,'footnotes'):'')+'>› '+esc(heading)+'</span>':'')+'</a></li>').join('');
     if(Buffer.byteLength(list,'utf8')>4*1024*1024)throw Error('Search index exceeds 4 MiB; disable search or split the collection');
     return searchShell(c,list,rows.length,body,words);
 }

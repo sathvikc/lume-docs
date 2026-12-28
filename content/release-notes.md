@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.12 (development)
+
+- Generated footnote headings and return-link names can be translated with `messages.footnotes` and `messages.footnoteBack`. English fallbacks carry English language metadata; footnote links and bookmarks stay the same.
+
 ## 0.44.11 (development)
 
 - Markdown task checkboxes now expose accessible names from the adjacent item text, including meaningful image alternatives. They remain read-only and require no JavaScript or configuration change.

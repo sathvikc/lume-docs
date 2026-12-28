@@ -24,7 +24,7 @@ import { mergeTheme, prepareTheme, checkThemeTargets, preparePageLinks } from '.
 import { createHash } from 'node:crypto';
 import { readFrontmatter } from './frontmatter.js';
 import { searchRoute, renderSearch, searchAsset, searchClient } from './search.js';
-import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageTemplate, entryLocale, message, statusLocale } from './messages.js';
+import { defaultMessages, normalizeMessages, messageText, messageAttribute, messageProperties, messageTemplate, entryLocale, message, statusLocale } from './messages.js';
 export {defaultMessages};
 import { normalizeLanguage, localizedDocument, languageAttributes } from './language.js';
 import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
@@ -184,7 +184,7 @@ function layout(c,page,pages,collections,legacyScript) {
         return `<li><a href="${esc(href(c.base,target))}"${group.c===c?' aria-current="page"':''}${languageAttributes(group.c,c)}>${esc(group.c.label)}${suffix}</a></li>`;
     }).join('')}</ul></details></nav>`:'';
     let skipId='content';while(page.ids.has(skipId))skipId='lume-'+skipId;
-    const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}">${esc(v.text)}</a></li>`).join('');
+    const toc = page.headings.map(v => `<li><a href="#${esc(encodeURIComponent(v.id))}"${v.id===page.footnoteLabelId?messageAttribute(c,'footnotes'):''}>${esc(v.text)}</a></li>`).join('');
     // Markdown is serialized from a sanitized AST. A trusted demo, if
     // present, is a separate escaped srcdoc attribute, not host markup.
     const html = stringify.stringify(page.tree);
@@ -246,6 +246,7 @@ async function collect(c,reserve,cache) {
             },c.inlineSemantics);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
+            let footnoteLabelId;
             const safeHeadingTargets=c.headingIds==='safe'?new Set():undefined;
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
@@ -256,6 +257,19 @@ async function collect(c,reserve,cache) {
                 // Migration mode preserves public heading fragments. Other
                 // sanitized IDs stay prefixed.
                 const heading=/^h[1-6]$/.test(node.tagName);
+                // GFM footnote names come from the parser, not the author.
+                // Localize the sanitized per-page tree, not the shared cache.
+                const generatedFootnoteLabel=heading&&node.properties.id==='user-content-footnote-label'&&index===0&&
+                    parent?.tagName==='section'&&parent.properties.dataFootnotes===true;
+                if(generatedFootnoteLabel){
+                    node.children=[{type:'text',value:message(c,'footnotes')}];
+                    Object.assign(node.properties,messageProperties(c,'footnotes'));
+                }
+                if(Object.hasOwn(node.properties,'dataFootnoteBackref')){
+                    const count=node.properties.ariaLabel.slice('Back to reference '.length);
+                    node.properties.ariaLabel=messageTemplate(c,'footnoteBack','{count}',count);
+                    Object.assign(node.properties,messageProperties(c,'footnoteBack'));
+                }
                 if(heading&&c.headingIds==='github'&&typeof node.properties.id==='string'){
                     node.properties.id=node.properties.id.replace(/^user-content-/,'');
                     const original=node.properties.id;
@@ -268,10 +282,8 @@ async function collect(c,reserve,cache) {
                 if(typeof id==='string'){if(ids.has(id))throw new Error('Duplicate ID in '+file);ids.add(id);}
                 if(heading){
                     if(typeof id==='string'){
-                        // The generated GFM label is the first child of the footnotes section.
-                        const generatedFootnoteLabel=id==='user-content-footnote-label'&&index===0&&
-                            parent?.tagName==='section'&&parent.properties.dataFootnotes===true;
-                        if(!generatedFootnoteLabel)safeHeadingTargets?.add(id);
+                        if(generatedFootnoteLabel)footnoteLabelId=id;
+                        else safeHeadingTargets?.add(id);
                         if(id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets?.set(id,node);
                     }
                     if(node.tagName==='h1'&&first&&(!metadata.title||textOf(node)===metadata.title)){title=textOf(node)||title;node.tagName='div';node.properties.className=['page-anchor'];node.children=[];first=false;}
@@ -295,7 +307,7 @@ async function collect(c,reserve,cache) {
             }
             title=metadata.title??title;
             tree.children.unshift(...homeNodes(metadata.home));
-            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,safeHeadingTargets,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
+            const page={file,route,title,sourceLineOffset,description:metadata.description,home:!!metadata.home,tree,ids,headings,footnoteLabelId,safeHeadingTargets,headingIds:c.headingIds,navTitle:option?.title,rank:option?.rank,trustedDemo:option?.trustedDemo};
             pages.push(page);sourceMap.set('/'+file,page);routes.set(route,page);
         } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);

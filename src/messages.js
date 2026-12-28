@@ -7,6 +7,7 @@ export const defaultMessages=Object.freeze({
     skip:'Skip to content',search:'Search',source:'View source on GitHub',browse:'Browse documentation',outline:'On this page',
     documentation:'Documentation',versions:'Documentation versions',languages:'Languages',siteLinks:'Site links',pageLinks:'Page links',pager:'Page navigation',previousPage:'← {title}',nextPage:'{title} →',introduction:'(introduction)',
     copyCode:'Copy code',codeCopied:'Copied',copyFailed:'Could not copy. Select the code manually.',
+    footnotes:'Footnotes',footnoteBack:'Back to reference {count}',
     calloutNote:'Note',calloutTip:'Tip',calloutImportant:'Important',calloutWarning:'Warning',calloutCaution:'Caution',
     searchBack:'← Back to documentation',searchTitle:'Search | {title}',searchHeading:'Search {title}',
     searchHelp:'Find page titles and section headings in this documentation. Browse the full list below; filtering is available when JavaScript is enabled.',
@@ -17,7 +18,7 @@ export const defaultMessages=Object.freeze({
     searchCount:'{count} entries',searchEmpty:'No matching titles or headings',searchBodyEmpty:'No matching titles, headings or prose',
     pageNotFound:'Page not found',pageMoved:'Page moved',continue:'Continue to documentation',back:'Back to documentation'
 });
-const tokens={previousPage:'{title}',nextPage:'{title}',searchTitle:'{title}',searchHeading:'{title}',searchCount:'{count}'};
+const tokens={previousPage:'{title}',nextPage:'{title}',searchTitle:'{title}',searchHeading:'{title}',searchCount:'{count}',footnoteBack:'{count}'};
 export function normalizeMessages(input){
     if(input===undefined)return undefined;
     if(!input||typeof input!=='object'||![Object.prototype,null].includes(Object.getPrototypeOf(input)))throw Error('messages must be a plain object');

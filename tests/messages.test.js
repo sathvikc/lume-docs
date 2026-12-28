@@ -151,3 +151,49 @@ test('English search shell marks only the untranslated author label and query di
     await build({source:'ar',title:'العربية',lang:'ar',dir:'rtl',search:true},root);
     assert.match(await read('_search/index.html'),/<h1>Search <span lang="ar" dir="rtl">العربية<\/span><\/h1>/);
 });
+
+test('generated GFM footnote names use collection messages and English fallback without changing anchors or author headings',async t=>{
+    const {root,read}=await fixture(t);
+    const body='# Guide\n\n## Footnotes\n\nFirst[^a], again[^a], next[^9].\n\n[^a]: Alpha.\n\n[^9]: Beta.\n';
+    for(const folder of ['ar','ja','ja2','en'])await writeFile(path.join(root,folder,'index.md'),body);
+    for(const headingIds of ['safe','github']){
+        const config={base:'/project/',entry:'/en/',lang:'en',headingIds,search:'body',collections:[
+            {label:'English',source:'en',entry:'/en/'},
+            {label:'العربية',source:'ar',entry:'/ar/',lang:'ar',dir:'rtl',messages:{footnotes:'الحواشي',footnoteBack:'مرجع {count}'}},
+            {label:'日本語',source:'ja',entry:'/ja/',lang:'ja'},
+            {label:'日本語2',source:'ja2',entry:'/ja2/',lang:'ja',messages:{footnotes:'注記 <x>',footnoteBack:'{count} に戻る " <x>'}}
+        ]};
+        const {enableWatchMarkdown,disableWatchMarkdown}=await import('../src/watch-markdown.js');
+        enableWatchMarkdown(config);t.after(()=>disableWatchMarkdown(config));
+        await build(config,root);
+        await build(config,root); // cache is shared across identical authored Markdown
+        const id=headingIds==='safe'?'user-content-footnote-label':'footnote-label';
+        const authored=headingIds==='safe'?'user-content-footnotes':'footnotes';
+        const manifest=JSON.parse(await read('manifest.json'));
+        for(const [folder,label,back,fallback] of [
+            ['en','Footnotes','Back to reference',false],['ar','الحواشي','مرجع',false],['ja','Footnotes','Back to reference',true],['ja2','注記 <x>','に戻る',false]
+        ]){
+            const html=await read(folder+'/index.html'),search=await read(folder+'/_search/index.html');
+            const h=html.match(new RegExp('<h2[^>]*id="'+id+'"[^>]*>[\\s\\S]*?</h2>'))[0];
+            assert.equal(h.includes('lang="en" dir="ltr"'),fallback);
+            assert.ok(h.includes(label.replace('<','&lt;').replace('>','&gt;'))||h.includes(label.replace('<','&#x3C;')));
+            assert.match(html,new RegExp('<h2 id="'+authored+'">Footnotes</h2>'));
+            assert.match(html,new RegExp('aria-describedby="'+id+'"'));
+            const toc=html.match(new RegExp('<a href="#'+id+'"[^>]*>[^<]+</a>'))[0];
+            assert.equal(toc.includes('lang="en" dir="ltr"'),fallback);
+            const targets=[...html.matchAll(/<a[^>]*data-footnote-backref[^>]*>/g)].map(x=>x[0]);
+            assert.equal(targets.length,3);
+            for(const [index,count] of ['1','1-2','2'].entries()){
+                assert.equal(targets[index].includes('lang="en" dir="ltr"'),fallback);
+                assert.ok(targets[index].includes(back)&&targets[index].includes(count));
+            }
+            assert.match(html,/href="\/project\/(?:en|ar|ja|ja2)\/#user-content-user-content-fnref-a-2"/);
+            assert.ok(search.includes('href="/project/'+folder+'/#'+id+'">Guide <span'+(fallback?' lang="en" dir="ltr"':'')+'>'));
+            assert.deepEqual(manifest.find(x=>x.route==='/'+folder+'/').headings,[{id:authored,text:'Footnotes'},{id,text:label}]);
+            assert.doesNotMatch(h,/<x>/);
+            assert.doesNotMatch(targets.join(' '),/aria-label="[^"]*"[^>]*onerror=/);
+        }
+    }
+    for(const messages of [{footnotes:'{count}'},{footnoteBack:'back'},{footnoteBack:'{count} {count}'},{footnoteBack:'{other}'}])
+        await assert.rejects(check({source:'ar',messages},root),/message/i);
+});

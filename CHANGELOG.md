@@ -1,8 +1,8 @@
 # Changelog
 
-## Latest milestone: 0.44.11 (development)
+## Latest milestone: 0.44.12 (development)
 
-- Markdown task checkboxes receive accessible names from their visible descriptions. They remain read-only; no configuration change is needed.
+- Generated Markdown footnote headings and return links can be translated with the existing messages dictionary. English fallbacks are correctly language-marked.
 
 ## Changes by version
 

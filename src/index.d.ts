@@ -9,6 +9,7 @@ export type MessageKey =
     | 'versions' | 'languages' | 'siteLinks' | 'pageLinks' | 'pager'
     | 'previousPage' | 'nextPage' | 'introduction'
     | 'copyCode' | 'codeCopied' | 'copyFailed'
+    | 'footnotes' | 'footnoteBack'
     | 'calloutNote' | 'calloutTip' | 'calloutImportant' | 'calloutWarning' | 'calloutCaution'
     | 'searchBack' | 'searchTitle' | 'searchHeading' | 'searchHelp' | 'searchVersionHelp'
     | 'searchBodyHelp' | 'searchBodyVersionHelp' | 'searchInput' | 'searchBodyInput'
