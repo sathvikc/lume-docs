@@ -78,7 +78,16 @@ async function readBrowser(browser,side,library,fixture,config,output,prerender)
         await page.goto(handle.url);
         const client=await context.newCDPSession(page);
         const {nodes}=await client.send('Accessibility.getFullAXTree');
-        const boxes=nodes.filter(node=>node.role?.value==='checkbox').map(node=>({
+        // CDP returns AX nodes in tree traversal order, not DOM order when
+        // nested list items are present. Match by backend DOM identity.
+        const {root}=await client.send('DOM.getDocument');
+        const {nodeIds}=await client.send('DOM.querySelectorAll',{nodeId:root.nodeId,selector:'input[type=checkbox]'});
+        const ordered=await Promise.all(nodeIds.map(async nodeId=>{
+            const {node}=await client.send('DOM.describeNode',{nodeId});
+            const ax=nodes.find(candidate=>candidate.backendDOMNodeId===node.backendNodeId&&candidate.role?.value==='checkbox');
+            assert.ok(ax,'Every task checkbox must have an exposed AX node');return ax;
+        }));
+        const boxes=ordered.map(node=>({
             name:node.name?.value,
             checked:node.properties.find(p=>p.name==='checked')?.value?.value,
             disabled:node.properties.find(p=>p.name==='disabled')?.value?.value

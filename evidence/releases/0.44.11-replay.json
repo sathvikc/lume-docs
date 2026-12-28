@@ -1,0 +1,1066 @@
+{
+  "node": "v24.24.0",
+  "vitepress": {
+    "ref": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+    "source": "docs/en/guide/markdown.md",
+    "sourceBlob": "860b98652174231d9e445a2e01deb84f22f6d046",
+    "licenseBlob": "93a897153237ffe428d1b9ad5660a22e9e0b9ca9"
+  },
+  "ownChecklist": {
+    "commit": "575b4cbce772a17467f4a46238a7b6761549d238",
+    "blob": "18b861da5bdf04426bb39ee49aefaa9b89d38b93"
+  },
+  "archives": {
+    "before": {
+      "version": "0.44.10",
+      "files": 120,
+      "bytes": 297313,
+      "unpacked": 940382,
+      "sha256": "6cccd9ca838ffc20e07a50df15be1a58b1b4f3f7491d69024814c4b08882f5ac"
+    },
+    "after": {
+      "version": "0.44.11",
+      "files": 121,
+      "bytes": 298089,
+      "unpacked": 942627,
+      "sha256": "c2af7a17075da0a1534b5c140505a9368374889496fdf029b80a5f8dad2f0769"
+    }
+  },
+  "comparisons": [
+    {
+      "input": "vitepress",
+      "base": "/",
+      "files": 10,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 1367,
+        "gzip": 615,
+        "brotli": 434
+      },
+      "after": {
+        "raw": 1436,
+        "gzip": 625,
+        "brotli": 436
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "vitepress",
+      "base": "/project/",
+      "files": 10,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 1399,
+        "gzip": 623,
+        "brotli": 431
+      },
+      "after": {
+        "raw": 1468,
+        "gzip": 632,
+        "brotli": 444
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "checklist",
+      "base": "/",
+      "files": 10,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 2110,
+        "gzip": 854,
+        "brotli": 601
+      },
+      "after": {
+        "raw": 2651,
+        "gzip": 887,
+        "brotli": 627
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "checklist",
+      "base": "/project/",
+      "files": 10,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 2142,
+        "gzip": 861,
+        "brotli": 605
+      },
+      "after": {
+        "raw": 2683,
+        "gzip": 895,
+        "brotli": 635
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "mixed",
+      "base": "/",
+      "files": 11,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 2093,
+        "gzip": 803,
+        "brotli": 544
+      },
+      "after": {
+        "raw": 2253,
+        "gzip": 838,
+        "brotli": 598
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "mixed",
+      "base": "/project/",
+      "files": 11,
+      "changed": [
+        "index.html"
+      ],
+      "before": {
+        "raw": 2149,
+        "gzip": 810,
+        "brotli": 560
+      },
+      "after": {
+        "raw": 2309,
+        "gzip": 848,
+        "brotli": 603
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "own-site",
+      "base": "/",
+      "files": 31,
+      "changed": [],
+      "before": {
+        "raw": 4681,
+        "gzip": 1699,
+        "brotli": 1298
+      },
+      "after": {
+        "raw": 4681,
+        "gzip": 1699,
+        "brotli": 1298
+      },
+      "onlyCheckboxNames": true
+    },
+    {
+      "input": "own-site",
+      "base": "/lume-docs/",
+      "files": 31,
+      "changed": [],
+      "before": {
+        "raw": 5021,
+        "gzip": 1709,
+        "brotli": 1311
+      },
+      "after": {
+        "raw": 5021,
+        "gzip": 1709,
+        "brotli": 1311
+      },
+      "onlyCheckboxNames": true
+    }
+  ],
+  "browser": [
+    {
+      "side": "before",
+      "input": "vitepress",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "vitepress",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "vitepress",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Write the press release",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Update the website",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "vitepress",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Write the press release",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Update the website",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "vitepress",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "vitepress",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        }
+      ],
+      "visualSha256": "c0d18585c351a01090888981d5ef6ef0c32886219b6e486e45232e91a9531d04"
+    },
+    {
+      "side": "after",
+      "input": "vitepress",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Write the press release",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Update the website",
+          "checked": "true",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "vitepress",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Write the press release",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Update the website",
+          "checked": "true",
+          "disabled": true
+        }
+      ],
+      "visualSha256": "c0d18585c351a01090888981d5ef6ef0c32886219b6e486e45232e91a9531d04"
+    },
+    {
+      "side": "before",
+      "input": "checklist",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "checklist",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "checklist",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Reproduced any bug, added a failing regression and checked similar cases.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "npm run validate passed. The release coverage check also passed (100% statements/functions/lines, at least 99% branches, no regression).",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the API changed, updated the declaration and tested the packed package.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the site changed, checked both bases and linked a before/after screenshot or demo when useful.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If size or speed changed, linked before/after measurements and noted what was not verified.",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "checklist",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Reproduced any bug, added a failing regression and checked similar cases.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "npm run validate passed. The release coverage check also passed (100% statements/functions/lines, at least 99% branches, no regression).",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the API changed, updated the declaration and tested the packed package.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the site changed, checked both bases and linked a before/after screenshot or demo when useful.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If size or speed changed, linked before/after measurements and noted what was not verified.",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "checklist",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "checklist",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "checklist",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Reproduced any bug, added a failing regression and checked similar cases.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "npm run validate passed. The release coverage check also passed (100% statements/functions/lines, at least 99% branches, no regression).",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the API changed, updated the declaration and tested the packed package.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the site changed, checked both bases and linked a before/after screenshot or demo when useful.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If size or speed changed, linked before/after measurements and noted what was not verified.",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "checklist",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "Reproduced any bug, added a failing regression and checked similar cases.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "npm run validate passed. The release coverage check also passed (100% statements/functions/lines, at least 99% branches, no regression).",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the API changed, updated the declaration and tested the packed package.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If the site changed, checked both bases and linked a before/after screenshot or demo when useful.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "If size or speed changed, linked before/after measurements and noted what was not verified.",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "mixed",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "mixed",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "mixed",
+      "base": "/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "أول مهمة مع دليل.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Child code.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "図 二",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "الأول. الثاني.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "\" < & >",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "mixed",
+      "base": "/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "أول مهمة مع دليل.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Child code.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "図 二",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "الأول. الثاني.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "\" < & >",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "mixed",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "before",
+      "input": "mixed",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "mixed",
+      "base": "/project/",
+      "prerender": false,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "أول مهمة مع دليل.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Child code.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "図 二",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "الأول. الثاني.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "\" < & >",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    },
+    {
+      "side": "after",
+      "input": "mixed",
+      "base": "/project/",
+      "prerender": true,
+      "jsEnabled": false,
+      "staticParity": true,
+      "boxes": [
+        {
+          "name": "أول مهمة مع دليل.",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "Child code.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "図 二",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "",
+          "checked": "false",
+          "disabled": true
+        },
+        {
+          "name": "الأول. الثاني.",
+          "checked": "true",
+          "disabled": true
+        },
+        {
+          "name": "\" < & >",
+          "checked": "false",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "before": {
+        "wallMs": 157.54,
+        "cpuMs": 207.66
+      },
+      "after": {
+        "wallMs": 152.85,
+        "cpuMs": 218.41
+      }
+    },
+    {
+      "after": {
+        "wallMs": 159.3,
+        "cpuMs": 236.5
+      },
+      "before": {
+        "wallMs": 303.23,
+        "cpuMs": 361.85
+      }
+    },
+    {
+      "before": {
+        "wallMs": 187.81,
+        "cpuMs": 234.03
+      },
+      "after": {
+        "wallMs": 160.36,
+        "cpuMs": 209.29
+      }
+    },
+    {
+      "after": {
+        "wallMs": 169.63,
+        "cpuMs": 213.02
+      },
+      "before": {
+        "wallMs": 199.63,
+        "cpuMs": 241.33
+      }
+    },
+    {
+      "before": {
+        "wallMs": 221.83,
+        "cpuMs": 246.58
+      },
+      "after": {
+        "wallMs": 183.39,
+        "cpuMs": 202.62
+      }
+    },
+    {
+      "after": {
+        "wallMs": 188.56,
+        "cpuMs": 183.12
+      },
+      "before": {
+        "wallMs": 208.17,
+        "cpuMs": 207.08
+      }
+    },
+    {
+      "before": {
+        "wallMs": 218.98,
+        "cpuMs": 211.84
+      },
+      "after": {
+        "wallMs": 221.81,
+        "cpuMs": 210.39
+      }
+    },
+    {
+      "after": {
+        "wallMs": 192.12,
+        "cpuMs": 200.46
+      },
+      "before": {
+        "wallMs": 209.12,
+        "cpuMs": 228.67
+      }
+    },
+    {
+      "before": {
+        "wallMs": 152.56,
+        "cpuMs": 157.93
+      },
+      "after": {
+        "wallMs": 210.5,
+        "cpuMs": 207.18
+      }
+    },
+    {
+      "after": {
+        "wallMs": 182.8,
+        "cpuMs": 183.94
+      },
+      "before": {
+        "wallMs": 183.03,
+        "cpuMs": 185.95
+      }
+    },
+    {
+      "before": {
+        "wallMs": 201.26,
+        "cpuMs": 199.18
+      },
+      "after": {
+        "wallMs": 143.34,
+        "cpuMs": 145.61
+      }
+    },
+    {
+      "after": {
+        "wallMs": 157.81,
+        "cpuMs": 179.79
+      },
+      "before": {
+        "wallMs": 232.04,
+        "cpuMs": 222.56
+      }
+    }
+  ],
+  "chromium": "142.0.7444.59"
+}
