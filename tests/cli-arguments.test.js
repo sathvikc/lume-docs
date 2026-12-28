@@ -122,6 +122,8 @@ test('watched CLI signals an interrupted output swap and recovers without writin
     const root = await fixture(t);
     await mkdir(path.join(root, 'docs'));
     await writeFile(path.join(root, 'docs/index.md'), '# Original page');
+    // A defined default export can explicitly ask for the defaults.
+    await writeFile(path.join(root, 'lume.config.mjs'), 'export default undefined');
     const port = await freePort();
     const child = childCli(t, root, 'preview', String(port), '--watch');
     await new Promise((resolve, reject) => {

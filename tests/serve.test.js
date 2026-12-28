@@ -26,10 +26,10 @@ async function files(root,rel=''){
     const name=rel+e.name;if(e.isDirectory())result.push(...await files(root,name+'/'));else result.push([name,await readFile(path.join(root,name))]);
  }return result;
 }
-function raw(url,target,{method='GET',headers={},body}={}){
+function raw(url,target,{method='GET',headers={},body,agent}={}){
  const u=new URL(url);
  return new Promise((resolve,reject)=>{
-    const req=request({hostname:u.hostname,port:u.port,path:target,method,headers},res=>{
+    const req=request({hostname:u.hostname,port:u.port,path:target,method,headers,agent},res=>{
         const chunks=[];res.on('data',x=>chunks.push(x));res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:Buffer.concat(chunks)}));res.on('error',reject);
     });req.on('error',reject);req.end(body);
  });
@@ -69,7 +69,8 @@ test('serve shares exact build outputs and retains a validated snapshot without 
  assert.deepEqual(invalid.body,baseline.find(([file])=>file==='404.html')[1]);
  assert.doesNotMatch(invalid.body.toString(),/unknown/);
  await handle.close();await handle.close();
- await assert.rejects(raw(handle.url,'/project/'),{code:'ECONNREFUSED'});
+ // The assertion is about the listener, not a previously used keep-alive socket.
+ await assert.rejects(raw(handle.url,'/project/',{agent:false}),{code:'ECONNREFUSED'});
 });
 
 test('serve admits only known mounted public paths, rejects methods/bodies and isolates request headers',async t=>{

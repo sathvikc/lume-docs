@@ -48,3 +48,11 @@ The biggest remaining groups are CLI and renderer (13 each), source inspection (
 - **Invariants to review, not to fake:** `legacy-spa.js:34` checks for a leading slash even though each producer of that parsed route supplies one before decoding. `index.js:170` has a fallback for an omitted pager label, but both callers always supply a validated string. `downloads.js:6` accepts undefined even though its only production caller skips calling it for undefined. Some name comparators have an equality arm for collections where keys are unique. Retain these guards and review them separately rather than feeding unsupported inputs to a private function just to turn a range green.
 
 The root build is 349,719 B versus 349,103 B: 616 B of extra HTML from the prose changes. Both emitted JavaScript assets are byte-identical, including their compressed sizes. [Site files and hashes](site-size.json). No version bump, tag, deployment or publication.
+
+## Third pass: Node 20 and browser fallbacks
+
+**174 tests. 100% lines, statements and functions; 97.44% branches (2671/2741, 70 missed).** The new checks cover missing clipboard visibility, empty-query navigation, the default server port, host directory order, stylesheet order, and clearer author errors. The later Chromium visit now collects coverage in a separate capture, before navigating away can discard earlier execution counts.
+
+The [first hosted run](https://github.com/sathvikc/lume-docs/actions/runs/52238045608) passed on Node 22 and 24, including the browser and packed consumer checks, but failed a Node 20 shutdown assertion. That assertion had reused an old keep-alive socket, which returned ECONNRESET. It now opens a fresh connection and still requires ECONNREFUSED. Official Node 20.20.2 passed the focused replay three times and the full 174-test suite. The server code did not change.
+
+[Third coverage receipt](coverage-pass-3.json) · [Remaining spans](pass-3-branch-ranges.json). Each span lists start line, start column, end line and end column. The strict gate still blocks main and any release.

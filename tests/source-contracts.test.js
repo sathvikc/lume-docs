@@ -172,3 +172,66 @@ test('a missing heading title falls back to its filename rather than emitting a 
     assert.match(html, /<title>Guide \| Documentation<\/title>/);
     assert.match(html, /<h1>Guide<\/h1>/);
 });
+
+test('an unfinished disclosure stays plain and cannot hide the rest of the page', async t => {
+    const root = await project(t);
+    const { build } = await import('../src/index.js');
+    const { readFile } = await import('node:fs/promises');
+    const file = path.join(root, 'docs/index.md');
+    const read = () => readFile(path.join(root, 'dist-docs/index.html'), 'utf8');
+    const source = '# Home\n\n<details>\n<summary>More</summary>\n\nKeep this paragraph.\n';
+    await writeFile(file, source);
+    await build({}, root);
+    assert.doesNotMatch(await read(), /<details>/);
+    assert.match(await read(), /Keep this paragraph\./);
+    await writeFile(file, source + '\n</details>\n');
+    await build({}, root);
+    assert.match(await read(), /<details>\s*<summary>More<\/summary>/);
+});
+
+test('an invalid snippet name and an ordinary code comment get different treatment', async t => {
+    const root = await project(t);
+    await writeFile(path.join(root, 'example.js'), '// This comment is not a region.\n//#region example\nconst x = 1;\n//#endregion\n');
+    await assert.rejects(check({ snippets: { 'not valid': 'example.js' } }, root), /Invalid snippet name: not valid/);
+    assert.equal((await check({ snippets: { sample: { file: 'example.js', region: 'example' } } }, root)).pages, 1);
+});
+
+test('a collection can add more than one CSS file without a site-wide stylesheet', async t => {
+    const root = await project(t);
+    const { build } = await import('../src/index.js');
+    const { readFile } = await import('node:fs/promises');
+    await mkdir(path.join(root, 'old'));
+    await writeFile(path.join(root, 'old/index.md'), '# Old version');
+    await writeFile(path.join(root, 'one.css'), 'body { color: tomato; }');
+    await writeFile(path.join(root, 'two.css'), 'a { color: teal; }');
+    const collections = [
+        { label: 'Current', source: 'docs', entry: '/' },
+        { label: 'Old', source: 'old', entry: '/old/', theme: { css: ['one.css', 'two.css'] } }
+    ];
+    await build({ collections }, root);
+    const html = await readFile(path.join(root, 'dist-docs/old/index.html'), 'utf8');
+    const sheetPaths = [...html.matchAll(/href="\/(?:_lume\/)custom-([^"]+\.css)"/g)].map(match => match[1]);
+    assert.equal(sheetPaths.length, 2);
+    assert.equal(await readFile(path.join(root, 'dist-docs/_lume/custom-' + sheetPaths[0]), 'utf8'), 'body { color: tomato; }');
+    assert.equal(await readFile(path.join(root, 'dist-docs/_lume/custom-' + sheetPaths[1]), 'utf8'), 'a { color: teal; }');
+    assert.doesNotMatch(await readFile(path.join(root, 'dist-docs/index.html'), 'utf8'), /custom-/);
+});
+
+test('page link callback errors name the page, even when the callback throws a string', async t => {
+    const root = await project(t);
+    await assert.rejects(check({ theme: { pageLinks() { throw 'Author link configuration failed'; } } }, root),
+        /theme.pageLinks failed for index.md \(\/\): Author link configuration failed/);
+    assert.equal((await check({ theme: { pageLinks: () => [] } }, root)).pages, 1);
+});
+
+test('invalid filenames on the exact pinned GitHub ref get a migration error', async t => {
+    const root = await project(t);
+    const commit = 'b'.repeat(40);
+    const githubSource = { repository: 'owner/docs', commit };
+    const page = path.join(root, 'docs/index.md');
+    await writeFile(page, '# Home\n\n[Folder name](https://github.com/owner/docs/blob/' + commit + '/Old%20Guide.md)');
+    await assert.rejects(check({ githubSource }, root), /invalid pinned source path or fragment/);
+    await writeFile(page, '# Home\n\n[Guide](https://github.com/owner/docs/blob/' + commit + '/Guide.md)');
+    await writeFile(path.join(root, 'docs/Guide.md'), '# Guide');
+    assert.equal((await check({ githubSource }, root)).pages, 2);
+});

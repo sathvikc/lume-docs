@@ -6,22 +6,19 @@
     "branches": 13
   },
   "copy-code.js": {
-    "branches": 3
-  },
-  "details.js": {
-    "branches": 3
-  },
-  "downloads.js": {
     "branches": 1
   },
-  "github-source.js": {
+  "details.js": {
+    "branches": 2
+  },
+  "downloads.js": {
     "branches": 1
   },
   "highlight.js": {
     "branches": 1
   },
   "index.js": {
-    "branches": 13
+    "branches": 11
   },
   "inspect.js": {
     "branches": 7
@@ -51,15 +48,12 @@
     "branches": 2
   },
   "snippets.js": {
-    "branches": 4
-  },
-  "source-files.js": {
     "branches": 2
   },
-  "theme.js": {
-    "branches": 3
+  "source-files.js": {
+    "branches": 1
   },
   "watch-preview.js": {
-    "branches": 6
+    "branches": 5
   }
 }

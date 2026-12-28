@@ -157,8 +157,21 @@ async function interactive(url, base) {
         await page.addScriptTag({ url: new URL(searchScript, url).href });
         assert.equal(await page.locator('#search-results li:visible').count(), 3);
         assert.equal(await page.getByRole('searchbox').count(), 1);
-        assert.deepEqual(errors, []);
         await stopSearch();
+
+        // Capture separately; navigating can discard the previous page's V8 counters.
+        const stopEmptySearch = await coverage(page);
+        await page.goto(url + '_search/');
+        // Following a result without a query must not persist an empty query.
+        const emptyQueryResult = page.getByRole('link', { name: /Guide.*Start/ });
+        await emptyQueryResult.focus();
+        await emptyQueryResult.press('Enter');
+        await page.goBack();
+        await input.waitFor();
+        assert.equal(await input.inputValue(), '');
+        assert.equal(await page.evaluate(() => history.state?.lumeDocsSearch), undefined);
+        assert.deepEqual(errors, []);
+        await stopEmptySearch();
     } finally {
         await context.close();
     }
@@ -166,18 +179,26 @@ async function interactive(url, base) {
 
 
 async function fallback(url) {
-    for (const mode of ['missing-Lume', 'missing-clipboard', 'clipboard-denied']) {
+    for (const mode of ['missing-Lume', 'missing-clipboard', 'clipboard-denied', 'visibility-unsupported', 'visibility-fails']) {
         const context = await browser.newContext();
         try {
             const page = await context.newPage();
             if (mode === 'missing-Lume') await page.route('**/_lume/lume.global.js', route => route.abort());
-            else await page.addInitScript(mode === 'missing-clipboard' ? () => {
-                Object.defineProperty(navigator, 'clipboard', { value: undefined });
-            } : () => {
-                Object.defineProperty(navigator, 'clipboard', {
-                    value: { writeText: async () => { throw new DOMException('Permission denied', 'NotAllowedError'); } }
-                });
-            });
+            else await page.addInitScript(choice => {
+                if (choice === 'missing-clipboard') {
+                    Object.defineProperty(navigator, 'clipboard', { value: undefined });
+                } else if (choice === 'clipboard-denied') {
+                    Object.defineProperty(navigator, 'clipboard', {
+                        value: { writeText: async () => { throw new DOMException('Permission denied', 'NotAllowedError'); } }
+                    });
+                } else if (choice === 'visibility-unsupported') {
+                    Object.defineProperty(Element.prototype, 'checkVisibility', { value: undefined });
+                } else {
+                    Object.defineProperty(Element.prototype, 'checkVisibility', {
+                        value() { throw new DOMException('Unavailable', 'NotSupportedError'); }
+                    });
+                }
+            }, mode);
             const stopCopy = await coverage(page);
             await page.goto(url);
             const button = page.getByRole('button', { name: 'Copy code' });

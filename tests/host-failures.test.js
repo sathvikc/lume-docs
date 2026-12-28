@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs, { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { syncBuiltinESMExports } from 'node:module';
+import http from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { build, serve } from '../src/index.js';
@@ -108,6 +109,51 @@ test('an unavailable project lock is not reported as a competing build', async t
         assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Original/);
     } finally {
         makeDir.mock.restore();
+        syncBuiltinESMExports();
+    }
+});
+
+test('serve chooses default loopback port and can deliver legacy entry output', async t => {
+    const { root } = await project(t);
+    const ports = [];
+    const bind = http.Server.prototype.listen;
+    // Assert the requested default without taking 4173 away from another local
+    // preview. Keep the actual Node server and use an available loopback port.
+    const redirectListen = t.mock.method(http.Server.prototype, 'listen', function(port, host, ...rest) {
+        ports.push([port, host]);
+        return bind.call(this, 0, host, ...rest);
+    });
+    try {
+        const handle = await serve({ legacySpa: true }, root);
+        try {
+            assert.deepEqual(ports, [[4173, '127.0.0.1']]);
+            assert.match(await (await fetch(handle.url)).text(), /function legacyDestination/);
+        } finally {
+            await handle.close();
+        }
+    } finally {
+        redirectListen.mock.restore();
+    }
+});
+
+test('source inventory order is stable even when a host returns directory entries backwards', async t => {
+    const { root } = await project(t);
+    const docs = path.join(root, 'docs');
+    await writeFile(path.join(docs, 'A.md'), '# Earlier');
+    await writeFile(path.join(docs, 'Z.md'), '# Later');
+    const original = fs.readdir;
+    const readDirectory = t.mock.method(fs, 'readdir', async (file, config) => {
+        const entries = await original(file, config);
+        return file === docs && config?.withFileTypes
+            ? entries.sort((a, b) => a.name < b.name ? 1 : a.name > b.name ? -1 : 0) : entries;
+    });
+    syncBuiltinESMExports();
+    try {
+        const { inspectSource } = await import('../src/inspect.js');
+        const result = await inspectSource('docs', root);
+        assert.deepEqual(result.files.map(({ path: name }) => name), ['A.md', 'Z.md', 'index.md']);
+    } finally {
+        readDirectory.mock.restore();
         syncBuiltinESMExports();
     }
 });
