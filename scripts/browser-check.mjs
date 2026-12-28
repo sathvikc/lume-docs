@@ -117,6 +117,20 @@ async function interactive(url, base) {
         await copy.click();
         await page.getByText('Copied', { exact: true }).waitFor();
         assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'const sample = "<script>";\n');
+        // A script reinserted by host navigation must leave one control per fence.
+        await page.evaluate(() => new Promise((resolve, reject) => {
+            const original = document.querySelector('script[data-copy-messages]');
+            const duplicate = document.createElement('script');
+            duplicate.src = original.src;
+            duplicate.dataset.copyMessages = original.dataset.copyMessages;
+            duplicate.onload = resolve;
+            duplicate.onerror = reject;
+            document.head.append(duplicate);
+        }));
+        assert.equal(await copy.count(), 1);
+        await page.locator('pre').evaluate(pre => { pre.hidden = true; });
+        await copy.click();
+        await page.getByText('Could not copy. Select the code manually.', { exact: true }).waitFor();
         await stopCopy();
 
         const stopSearch = await coverage(page);
@@ -139,6 +153,10 @@ async function interactive(url, base) {
         assert.equal(await input.inputValue(), '');
         assert.equal(await input.evaluate(el => el === document.activeElement), true);
         assert.equal(await page.locator('#search-results li:visible').count(), 3);
+        const searchScript = await page.locator('script[src*="/_lume/search"]').getAttribute('src');
+        await page.addScriptTag({ url: new URL(searchScript, url).href });
+        assert.equal(await page.locator('#search-results li:visible').count(), 3);
+        assert.equal(await page.getByRole('searchbox').count(), 1);
         assert.deepEqual(errors, []);
         await stopSearch();
     } finally {
@@ -182,6 +200,36 @@ async function fallback(url) {
     }
 }
 
+
+async function localizedSearch() {
+    const local = await serve({
+        search: 'body-words', lang: 'ar', dir: 'rtl',
+        messages: { searchEmpty: 'لا نتائج', searchBodyEmpty: 'لا نتائج' },
+    }, temp, { port: 0 });
+    try {
+        const page = await browser.newPage();
+        try {
+            const stop = await coverage(page);
+            await page.goto(local.url + '_search/');
+            assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
+            const input = page.getByRole('searchbox');
+            await input.fill('غائب');
+            const status = page.getByRole('status');
+            await page.getByText('لا نتائج', { exact: true }).waitFor();
+            assert.equal(await status.getAttribute('lang'), 'ar');
+            assert.equal(await status.getAttribute('dir'), 'rtl');
+            await input.fill('needle');
+            await page.getByRole('link', { name: /Guide.*Start/ }).waitFor();
+            assert.equal(await page.locator('#search-results li:visible').count(), 1);
+            await stop();
+        } finally {
+            await page.close();
+        }
+    } finally {
+        await local.close();
+    }
+}
+
 try {
     await fixture();
     for (const base of ['/', '/project/']) {
@@ -195,6 +243,8 @@ try {
             await local.close();
         }
     }
+    await localizedSearch();
+    console.log('Chromium: localized Arabic word search and status attributes');
     if (screenshotDir) {
         await mkdir(screenshotDir, { recursive: true });
         const config = (await import('../lume.config.mjs')).default;

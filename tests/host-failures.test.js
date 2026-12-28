@@ -1,0 +1,113 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs, { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { syncBuiltinESMExports } from 'node:module';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { build, serve } from '../src/index.js';
+import { marker, markerText, ownedOutput, replaceOutput } from '../src/output.js';
+import { fingerprintPath } from '../src/watch-preview.js';
+
+async function project(t) {
+    const base = await mkdtemp(path.join(tmpdir(), 'lume-docs-host-'));
+    t.after(() => rm(base, { recursive: true, force: true }));
+    const root = path.join(base, 'project');
+    await mkdir(path.join(root, 'docs'), { recursive: true });
+    await writeFile(path.join(root, 'docs/index.md'), '# Original');
+    return { base, root, out: path.join(root, 'dist-docs') };
+}
+
+test('a failed first output rename leaves the published directory and candidate staging intact', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const old = await ownedOutput(out);
+    const page = await readFile(path.join(out, 'index.html'));
+    const stage = await mkdtemp(path.join(root, 'candidate-'));
+    const cause = Object.assign(new Error('Filesystem refused rename'), { code: 'EACCES' });
+    await assert.rejects(replaceOutput(root, out, stage, old, async from => {
+        assert.equal(from, out);
+        throw cause;
+    }), error => error === cause);
+    assert.deepEqual(await readFile(path.join(out, 'index.html')), page);
+    assert.equal((await ownedOutput(out)).ino, old.ino);
+    await writeFile(path.join(stage, 'not-replaced'), 'still present');
+});
+
+test('an outdated output owner cannot replace a newer owned directory', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const old = await ownedOutput(out);
+    await rename(out, path.join(root, 'old'));
+    await mkdir(out);
+    await writeFile(path.join(out, marker), markerText);
+    await writeFile(path.join(out, 'index.html'), 'Newer site');
+    const stage = await mkdtemp(path.join(root, 'candidate-'));
+    await assert.rejects(replaceOutput(root, out, stage, old), /Output changed during build/);
+    assert.equal(await readFile(path.join(out, 'index.html'), 'utf8'), 'Newer site');
+});
+
+test('watch snapshots ignore hidden files and never follow paths outside the project', async t => {
+    const { base, root } = await project(t);
+    const directory = path.join(root, 'docs');
+    await writeFile(path.join(directory, '.cache'), 'private data in a hidden file');
+    const snapshot = await fingerprintPath(root, directory, true);
+    assert.doesNotMatch(JSON.stringify(snapshot), /\.cache|private data/);
+    await assert.rejects(fingerprintPath(root, path.join(base, 'unrelated')), /outside project/);
+    const external = path.join(base, 'unrelated');
+    await writeFile(external, 'leave this file alone');
+    assert.equal(await readFile(external, 'utf8'), 'leave this file alone');
+});
+
+test('serve reports an occupied port before returning a handle and the existing server keeps running', async t => {
+    const { root } = await project(t);
+    const first = await serve({}, root, { port: 0 });
+    t.after(() => first.close());
+    const existing = new URL(first.url);
+    await assert.rejects(serve({}, root, { port: Number(existing.port) }), { code: 'EADDRINUSE' });
+    const response = await fetch(first.url);
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /Original/);
+});
+
+test('build removes a failed stage and its lock without touching the last good HTML', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const page = await readFile(path.join(out, 'index.html'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Candidate');
+    const original = fs.chmod;
+    const denied = Object.assign(new Error('Host could not set stage permissions'), { code: 'EACCES' });
+    const changeMode = t.mock.method(fs, 'chmod', (file, mode) => {
+        if (String(file).startsWith(path.join(root, '.lume-stage-'))) return Promise.reject(denied);
+        return original(file, mode);
+    });
+    syncBuiltinESMExports();
+    try {
+        await assert.rejects(build({}, root), error => error === denied);
+        assert.deepEqual(await readFile(path.join(out, 'index.html')), page);
+        assert.deepEqual((await readdir(root)).sort(), ['dist-docs', 'docs']);
+    } finally {
+        changeMode.mock.restore();
+        syncBuiltinESMExports();
+    }
+    await build({}, root);
+    assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Candidate/);
+});
+
+test('an unavailable project lock is not reported as a competing build', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const original = fs.mkdir;
+    const expected = Object.assign(new Error('Host could not create project lock'), { code: 'EROFS' });
+    const makeDir = t.mock.method(fs, 'mkdir', (file, options) => {
+        if (file === path.join(root, '.lume-build-lock')) return Promise.reject(expected);
+        return original(file, options);
+    });
+    syncBuiltinESMExports();
+    try {
+        await assert.rejects(build({}, root), error => error === expected);
+        assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Original/);
+    } finally {
+        makeDir.mock.restore();
+        syncBuiltinESMExports();
+    }
+});

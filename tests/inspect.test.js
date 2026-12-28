@@ -108,3 +108,36 @@ test('inspect flags omitted conventional package legal files without guessing ro
     ]);
     for(const [i,file] of ['LICENSE','legal/NOTICE','COPYING-MIT','LICENCE','COPYING'].entries())assert.ok(findings[i].message.includes(JSON.stringify(file)));
 });
+
+test('inspect distinguishes valid mail links, malformed references and private-looking source names', async t => {
+    const { put, run } = await setup(t);
+    await put('docs/index.md', [
+        '---', "'short label': example", 'zebra: true', 'alpha: true', '---',
+        '# Home', '',
+        '[Email](mailto:docs@example.invalid)', '',
+        '[Bad port](https://example.invalid:99999/)', '',
+        '[File transfer](ftp://example.invalid/text)', '',
+        '[Query](guide.md?mode=print)', '',
+        '![Fragment on figure](figure.png#part)', '',
+        '[Malformed fragment](guide.md#%ZZ)', '',
+        '[Non-ASCII source](café.md)', '',
+        '[First missing](first.md) [Second missing](second.md) [Same missing](first.md)', '',
+        '```', 'Normal code fence without a language', '```',
+    ].join('\n'));
+    await put('docs/guide.md', '# Guide');
+    await put('docs/figure.png', 'filename should be recognized without decoding the asset');
+    const result = run('inspect', '--json');
+    assert.equal(result.status, 0, result.stderr);
+    const findings = JSON.parse(result.stdout).files.find(file => file.path === 'index.md').findings;
+    assert.equal(findings.filter(finding => finding.code === 'unsafe-reference').length, 5);
+    const missing = findings.filter(finding => finding.code === 'missing-source-reference');
+    assert.equal(missing.length, 3);
+    assert(missing.some(finding => finding.message.includes('"first.md"')));
+    assert(missing.some(finding => finding.message.includes('"second.md"')));
+    assert(missing.every(finding => !finding.message.includes('café')));
+    const human = run('inspect');
+    assert.equal(human.status, 0, human.stderr);
+    assert.match(human.stdout, /\[ignored-metadata\].*\(other key\)/);
+    assert.match(human.stdout, /\[unsafe-reference\]/);
+    assert.doesNotMatch(human.stdout, /mailto:|café/);
+});

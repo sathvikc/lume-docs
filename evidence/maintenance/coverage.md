@@ -32,3 +32,19 @@ The report includes all handwritten `src/**/*.js`, including the CLI, and combin
 ## Next tests
 
 Start with CLI preview/startup and the renderer/build boundaries. Then work through malformed but ordinary content/config inputs and browser cases. Existing tests can inject host failures where a deterministic real filesystem failure is not possible. Some branch ranges are redundant or depend on a path changing between two system calls; prove which those are before treating them as limitations.
+
+## Second pass: full line, statement and function coverage
+
+**167 tests passed. Statements, lines and functions are 100%. Branches are 96.95%.** We still have 83 of 2,723 measured branch ranges to resolve, so the main/release gate stays red.
+
+The new checks exercise real static and watched HTTP GET/HEAD behavior, an interrupted output swap, invalid configuration and old bookmark cases, stage cleanup after a failed filesystem operation, an occupied port, repeated browser scripts, and Arabic right-to-left search. An IPC signal asks the test CLI subprocess to save its actual coverage before shutdown. It doesn't change any source under test.
+
+[Second coverage receipt](coverage-pass-2.json) · [All 83 branch locations](remaining-branch-ranges.json). We tightened the evolution limits to this measured result. No ignores or coverage-only changes to shipped code.
+
+The biggest remaining groups are CLI and renderer (13 each), source inspection (7) and watched preview (6). There are also narrower cases in search, asset handling and the browser.
+
+- **Clearly reachable:** default-port selection on an isolated loopback host, unusual but valid author/content options, and clipboard enhancement skipped when a browser capability is unavailable. Use a real browser or real input.
+- **Requires a controlled host failure:** files changing between two reads, or an error while closing a response or replacing output. Make the failing boundary deterministic and check that the last good site is preserved. Avoid timing a real race.
+- **Invariants to review, not to fake:** `legacy-spa.js:34` checks for a leading slash even though each producer of that parsed route supplies one before decoding. `index.js:170` has a fallback for an omitted pager label, but both callers always supply a validated string. `downloads.js:6` accepts undefined even though its only production caller skips calling it for undefined. Some name comparators have an equality arm for collections where keys are unique. Retain these guards and review them separately rather than feeding unsupported inputs to a private function just to turn a range green.
+
+The root build is 349,719 B versus 349,103 B: 616 B of extra HTML from the prose changes. Both emitted JavaScript assets are byte-identical, including their compressed sizes. [Site files and hashes](site-size.json). No version bump, tag, deployment or publication.

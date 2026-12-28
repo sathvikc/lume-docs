@@ -63,3 +63,112 @@ test('check gives specific guidance for malformed groups while a neighboring con
         [{ headingIds: 'arbitrary' }, /headingIds must be safe or github/]
     ]) await assert.rejects(check(options, root), reason);
 });
+
+test('check explains which site and collection settings belong where', async t => {
+    const root = await project(t);
+    await mkdir(path.join(root, 'old'));
+    await writeFile(path.join(root, 'old/index.md'), '# Old version');
+    const collections = [
+        { label: 'Current', source: 'docs', entry: '/docs/' },
+        { label: 'Old', source: 'old', entry: '/old/' }
+    ];
+    const cases = [
+        [{ base: 'project' }, /Base must be/],
+        [{ title: ' ' }, /Title must be nonempty/],
+        [{ outDir: 'output/site' }, /direct child/],
+        [{ frontmatter: 'yes' }, /frontmatter must be true or false/],
+        [{ entry: '/missing' }, /entry must be a directory-style/],
+        [{ redirects: [] }, /redirects must be an object/],
+        [{ unavailableLinks: {} }, /unavailableLinks must be an explicit array/],
+        [{ theme: ['dark'] }, /theme must be an object/],
+        [{ theme: { brand: '' } }, /brand must be nonempty/],
+        [{ theme: { announcement: 3 } }, /theme.announcement must be text/],
+        [{ siteUrl: 'https://example.com:abc' }, /siteUrl must be an absolute HTTP/],
+        [{ collections, entry: '/missing/' }, /Site entry must be a collection entry/],
+        [{ collections: [collections[0], { ...collections[1], legacySpa: true }] }, /legacySpa belongs in the site config/]
+    ];
+    for (const [config, error] of cases) await assert.rejects(check(config, root), error);
+    assert.equal((await check({ collections, entry: '/old/' }, root)).pages, 2);
+    assert.equal((await check({ siteUrl: 'https://example.com', sitemap: true }, root)).pages, 1);
+});
+
+test('frontmatter and GitHub provenance fail narrowly, without changing plain Markdown', async t => {
+    const root = await project(t);
+    const page = path.join(root, 'docs/index.md');
+    for (const [value, error] of [
+        ['- not a map', /expected a YAML mapping/],
+        ['layout: home\nhero: not-a-map', /hero must be a mapping/],
+        ['layout: home\nhero:\n  tagline: 1', /hero.tagline must be nonempty text/]
+    ]) {
+        await writeFile(page, '---\n' + value + '\n---\n\n# Real title');
+        await assert.rejects(check({ frontmatter: true }, root), error);
+        assert.equal((await check({}, root)).pages, 1);
+    }
+    const { readFrontmatter } = await import('../src/frontmatter.js');
+    const fields = [];
+    assert.equal(readFrontmatter('---\n---\n# No metadata', 'index.md', keys => fields.push(...keys)).body, '# No metadata');
+    assert.deepEqual(fields, []);
+    await writeFile(page, '# Real title\n\n[Old section](missing.md)');
+    const githubSource = { repository: 'owner/docs', commit: 'a'.repeat(40) };
+    const unavailable = { file: 'index.md', href: 'missing.md' };
+    await assert.rejects(check({ githubSource, unavailableLinks: [unavailable, unavailable] }, root), /Duplicate unavailable link/);
+    assert.equal((await check({ githubSource, unavailableLinks: [unavailable] }, root)).unavailableLinks.length, 1);
+});
+
+test('authors are told when the home page or a configured navigation file is missing', async t => {
+    const root = await project(t);
+    const file = path.join(root, 'docs/index.md');
+    await rm(file);
+    await writeFile(path.join(root, 'docs/guide.md'), '# Guide');
+    await assert.rejects(check({}, root), /Add index.md or README.md at the source root/);
+    await writeFile(file, '# Home');
+    await assert.rejects(check({
+        navigation: [{ title: 'Docs', pages: [{ file: 'index.md' }, { file: 'guide.md' }, { file: 'missing.md' }] }]
+    }, root), /Navigation includes unavailable Markdown files/);
+    assert.equal((await check({}, root)).pages, 2);
+});
+
+test('directory labels and invalid old bookmarks are handled without guessing', async t => {
+    const root = await project(t);
+    await mkdir(path.join(root, 'docs/_'));
+    await writeFile(path.join(root, 'docs/_/index.md'), '# Tooling');
+    const navigation = [{ title: 'Docs', directory: '.' }];
+    const { normalizeConfig } = await import('../src/index.js');
+    const normalized = await normalizeConfig({ navigation }, root);
+    assert.ok(JSON.stringify(normalized.navigation).includes('"title":"_"'));
+    await assert.rejects(check({ redirects: { '/old/': '/#%ZZ' } }, root), /Invalid redirect fragment/);
+    assert.equal((await check({ navigation, redirects: { '/old/': '/_/'} }, root)).pages, 2);
+});
+
+test('an enabled search page must remain inside its own collection', async t => {
+    const root = await project(t);
+    await mkdir(path.join(root, 'old'));
+    await writeFile(path.join(root, 'old/index.md'), '# Old version');
+    const docs = { label: 'Current', source: 'docs', entry: '/', search: true };
+    const old = { label: 'Old', source: 'old', entry: '/_search/' };
+    await assert.rejects(check({ collections: [docs, old] }, root), /Search route outside collection/);
+    assert.equal((await check({ collections: [docs, { ...old, entry: '/old/' }] }, root)).pages, 2);
+});
+
+test('safe route resolution does not reload an unchanged legacy bookmark and bounds large route tables', async () => {
+    const { legacyDestination, prepareLegacySpa } = await import('../src/legacy-spa.js');
+    const location = { pathname: '/docs/', search: '', hash: '#run' };
+    assert.equal(legacyDestination(location, '/', [['/docs/', '/docs/']], []), null);
+    assert.equal(legacyDestination({ ...location, search: '?_r=docs' }, '/', [['/docs/', '/docs/']], []), '/docs/#run');
+    const config = { legacySpa: true, base: '/' };
+    const ordinary = new Map([['/', {}], ['/docs/', {}]]);
+    assert.match(prepareLegacySpa(config, ordinary, [], () => {}).script, /"\/docs\//);
+    const oversized = new Map([['/', {}], ...Array.from({ length: 2500 }, (_, i) => ['/guide-' + i + '-section-' + 'x'.repeat(230) + '/', {}])]);
+    assert.throws(() => prepareLegacySpa(config, oversized, [], () => {}), /legacySpa exceeds 1 MiB/);
+});
+
+test('a missing heading title falls back to its filename rather than emitting a blank title', async t => {
+    const root = await project(t);
+    const { build } = await import('../src/index.js');
+    const { readFile } = await import('node:fs/promises');
+    await writeFile(path.join(root, 'docs/Guide.md'), '#\n\nSome text');
+    await build({}, root);
+    const html = await readFile(path.join(root, 'dist-docs/Guide/index.html'), 'utf8');
+    assert.match(html, /<title>Guide \| Documentation<\/title>/);
+    assert.match(html, /<h1>Guide<\/h1>/);
+});

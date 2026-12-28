@@ -61,3 +61,16 @@ test('Unicode scalar boundaries stay intact across colored and plain spans',asyn
         assert.equal(await readFile(file,'utf8'),valid);
     }
 });
+
+test('highlight callbacks explain incomplete tokens and preserve errors thrown as strings', async t => {
+    const root = await mkdtemp(path.join(os.tmpdir(), 'lume-highlight-edge-'));
+    t.after(() => rm(root, { recursive: true, force: true }));
+    await mkdir(path.join(root, 'docs'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Sample\n\n```js\nconst value = 1;\n```\n');
+    for (const [highlightCode, error] of [
+        [({ code }) => [{ text: code.slice(0, 1) }], /Tokens must preserve the exact code text/],
+        [() => { throw 'plugin error without an Error object'; }, /index.md \(js\): plugin error without an Error object/],
+    ]) await assert.rejects(check({ theme: { highlightCode } }, root), error);
+    const built = await check({ theme: { highlightCode: ({ code }) => [{ text: code }] } }, root);
+    assert.equal(built.pages, 1);
+});
