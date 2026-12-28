@@ -36,9 +36,10 @@ function proseBlocks(page){
         const prose=text.replace(/\s+/g,' ').trim();
         if(prose)sections.get(section).push(prose);
     }
-    // Tight lists can contain a heading next to bare inline text rather than
-    // paragraphs. Keep that text, but never combine it across two sections.
-    function takeSectionedBlock(node){
+    // Tight lists can contain bare inline text next to a nested block or
+    // heading rather than paragraphs. Keep each run of text without combining
+    // it with the neighboring block or section.
+    function takeMixedBlock(node){
         let inline='';
         function flush(){add(inline);inline='';}
         function split(child){
@@ -63,8 +64,9 @@ function proseBlocks(page){
             return;
         }
         if(isBlock(node)){
-            if(sectionContainers.has(node)){takeSectionedBlock(node);return;}
-            if(!containsBlock(node)){add(visibleText(node));return;}
+            if(sectionContainers.has(node)||containsBlock(node)){takeMixedBlock(node);return;}
+            add(visibleText(node));
+            return;
         }
         for(const child of node.children??[])take(child);
     }

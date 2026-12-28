@@ -41,6 +41,29 @@ const samples = {
         '## Outside',
         'nestedcontrolterm.',
     ].join('\n'),
+    mixed: [
+        '# Mixed list', '', 'mixedpageterm.', '',
+        '## Mixed section', '',
+        '- previoussiblingterm.',
+        '- tightparentterm with `parentinline`.',
+        '  - tightchildterm.',
+        '    - tightgrandchildterm.',
+        '  - childnextterm.',
+        '- nextsiblingterm.', '',
+        '## Loose nested', '',
+        '- looseparentterm.', '',
+        '  - loosechildterm.', '',
+        '    Another paragraph: childparagraphterm.', '',
+        '  Parent continuation: parentparagraphterm.', '',
+        '- finalmixedterm.', '',
+        '## Mixed code', '',
+        '- mixedcodeparentterm.',
+        '  ```text', '  mixedexcludedfence', '  ```',
+        '  - mixedcodechildterm.',
+        '- mixedquoteparent.',
+        '  > mixedquoteterm.',
+        '', '## After mixed', '', 'aftermixedterm.',
+    ].join('\n'),
     control: [
         '# Normal page', '', 'ordinarypageterm.', '',
         '## Normal section', '', 'ordinarysectionterm and `ordinaryinline`.', '',
@@ -84,6 +107,14 @@ test('body search sends words beneath headings in tight, loose and nested lists 
             ['loosesectionterm','/loose/#user-content-loose-section'],
             ['innersectionterm','/nested/#user-content-inner-section'],
             ['nestedcontrolterm','/nested/#user-content-outside'],
+            ['mixedpageterm','/mixed/'],
+            ...['previoussiblingterm','tightparentterm','parentinline','tightchildterm','tightgrandchildterm','childnextterm','nextsiblingterm'].map(query=>[query,'/mixed/#user-content-mixed-section']),
+            ...['looseparentterm','loosechildterm','childparagraphterm','parentparagraphterm','finalmixedterm'].map(query=>[query,'/mixed/#user-content-loose-nested']),
+            ['mixedcodeparentterm','/mixed/#user-content-mixed-code'],
+            ['mixedcodechildterm','/mixed/#user-content-mixed-code'],
+            ['mixedquoteparent','/mixed/#user-content-mixed-code'],
+            ['mixedquoteterm','/mixed/#user-content-mixed-code'],
+            ['aftermixedterm','/mixed/#user-content-after-mixed'],
             ['ordinarypageterm','/control/'],
             ['ordinarysectionterm','/control/#user-content-normal-section'],
             ['ordinaryinline','/control/#user-content-normal-section'],
@@ -91,9 +122,18 @@ test('body search sends words beneath headings in tight, loose and nested lists 
         ]){
             assert.deepEqual(hits(rows,query),[prefix+route],query+' at '+base);
         }
-        for(const query of ['excludedfence','ordinaryfenceonly','tightsectionterm secondsectionterm'])assert.deepEqual(hits(rows,query),[],query);
+        for(const query of ['excludedfence','ordinaryfenceonly','tightsectionterm secondsectionterm','mixedexcludedfence','tightparentterm tightchildterm','tightchildterm tightgrandchildterm','looseparentterm loosechildterm','childparagraphterm parentparagraphterm','previoussiblingterm nextsiblingterm','mixedcodeparentterm mixedcodechildterm','mixedquoteparent mixedquoteterm'])assert.deepEqual(hits(rows,query),[],query);
 
         const scoped=route=>rows.find(row=>row.url===prefix+route).blocks;
+        assert.deepEqual(scoped('/mixed/#user-content-mixed-section'),[
+            'previoussiblingterm.','tightparentterm with parentinline.','tightchildterm.',
+            'tightgrandchildterm.','childnextterm.','nextsiblingterm.'
+        ]);
+        assert.deepEqual(scoped('/mixed/#user-content-loose-nested'),[
+            'looseparentterm.','loosechildterm.','Another paragraph: childparagraphterm.',
+            'Parent continuation: parentparagraphterm.','finalmixedterm.'
+        ]);
+        assert.deepEqual(scoped('/mixed/#user-content-mixed-code'),['mixedcodeparentterm.','mixedcodechildterm.','mixedquoteparent.','mixedquoteterm.']);
         assert.ok(scoped('/tight/').includes('Lead-in before first heading.'));
         assert.ok(scoped('/tight/#user-content-second-section').includes('Other list prose.'));
         assert.ok(scoped('/loose/').includes('Lead-in before heading.'));
