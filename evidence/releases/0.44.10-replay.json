@@ -1,0 +1,455 @@
+{
+  "node": "v24.24.0",
+  "sourceCommit": "def0bdf8abee441cfcbf793a8dc24a6f3b899573",
+  "source": "doc/api/permissions.md",
+  "sourceBlob": "343a8c332a1298a958c1eac4ebf1b80917f25453",
+  "licenseBlob": "4b18b2e40ac6066e2247a5222ea7539dc569b22d",
+  "adaptedDefinitions": 8,
+  "archives": {
+    "before": {
+      "version": "0.44.9",
+      "files": 120,
+      "bytes": 297199,
+      "unpacked": 940002,
+      "sha256": "874fbd5b36c547ca6179925e6aff203664b7da8137252cda455ec4b99a9c3dd5"
+    },
+    "after": {
+      "version": "0.44.10",
+      "files": 120,
+      "bytes": 297313,
+      "unpacked": 940382,
+      "sha256": "6cccd9ca838ffc20e07a50df15be1a58b1b4f3f7491d69024814c4b08882f5ac"
+    }
+  },
+  "comparisons": [
+    {
+      "input": "node",
+      "base": "/",
+      "search": true,
+      "total": 10,
+      "changed": [],
+      "before": {
+        "sha256": "ce4dab9810a8bcb9bfba143bc8f88e12b46669bb40d86a860d274a7768184be7",
+        "bytes": 2233,
+        "gzip": 890,
+        "brotli": 623
+      },
+      "after": {
+        "sha256": "ce4dab9810a8bcb9bfba143bc8f88e12b46669bb40d86a860d274a7768184be7",
+        "bytes": 2233,
+        "gzip": 890,
+        "brotli": 623
+      }
+    },
+    {
+      "input": "node",
+      "base": "/",
+      "search": "body",
+      "total": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "b7fe489bea49d6dac081e3e277db43576068546d274b18775a433fe878e21843",
+        "bytes": 9178,
+        "gzip": 3199,
+        "brotli": 2418
+      },
+      "after": {
+        "sha256": "a78976a1d7221b5e59f7d7aa23899df314b330c55abd0868e27d3a6230d5161d",
+        "bytes": 9265,
+        "gzip": 3217,
+        "brotli": 2431
+      }
+    },
+    {
+      "input": "node",
+      "base": "/",
+      "search": "body-words",
+      "total": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "163f8f445ef5c19811bc66caed80766bf227647309b8965925f0400b0f507b12",
+        "bytes": 9201,
+        "gzip": 3210,
+        "brotli": 2426
+      },
+      "after": {
+        "sha256": "c6415856d217ce9bbd7863b967a2f0460b5ce4dcc61f84821b173baf5b7cc06d",
+        "bytes": 9288,
+        "gzip": 3227,
+        "brotli": 2437
+      }
+    },
+    {
+      "input": "node",
+      "base": "/project/",
+      "search": true,
+      "total": 10,
+      "changed": [],
+      "before": {
+        "sha256": "0577e9eda9ee770cf01ae65fe64ef3d1483ea70cc603959ae65f9e2a2e88514a",
+        "bytes": 2337,
+        "gzip": 899,
+        "brotli": 633
+      },
+      "after": {
+        "sha256": "0577e9eda9ee770cf01ae65fe64ef3d1483ea70cc603959ae65f9e2a2e88514a",
+        "bytes": 2337,
+        "gzip": 899,
+        "brotli": 633
+      }
+    },
+    {
+      "input": "node",
+      "base": "/project/",
+      "search": "body",
+      "total": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "9d8358de9f7cb47773027b5e1bb5790d4321f79004c1375cd63e75d18f980602",
+        "bytes": 9282,
+        "gzip": 3202,
+        "brotli": 2424
+      },
+      "after": {
+        "sha256": "18a98e35b130f1194f46a963a91f82a08d9ab3b7a40af85d6e81db437f28578c",
+        "bytes": 9369,
+        "gzip": 3220,
+        "brotli": 2438
+      }
+    },
+    {
+      "input": "node",
+      "base": "/project/",
+      "search": "body-words",
+      "total": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "6f5f3c80d933ff5891b8783c36f972c81a20a687951227a51d5082383d25426b",
+        "bytes": 9305,
+        "gzip": 3213,
+        "brotli": 2433
+      },
+      "after": {
+        "sha256": "9eeeaa466731be915aecd48fe1dd92261bcd1e56bfcb96590ebefc351a15c638",
+        "bytes": 9392,
+        "gzip": 3235,
+        "brotli": 2446
+      }
+    },
+    {
+      "input": "own-baseline-content",
+      "base": "/",
+      "search": "body",
+      "total": 31,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "2f468cc29c617ce8c6357b537efd0484131217aecea0c1742253030c04cfd825",
+        "bytes": 96680,
+        "gzip": 28856,
+        "brotli": 23942
+      },
+      "after": {
+        "sha256": "005168c68aba4f27828c367af39fa4a2f5ad29da0ced4a9bdaf8819188febe46",
+        "bytes": 96759,
+        "gzip": 28880,
+        "brotli": 23980
+      }
+    },
+    {
+      "input": "own-baseline-content",
+      "base": "/lume-docs/",
+      "search": "body",
+      "total": 31,
+      "changed": [
+        "_search/index.html"
+      ],
+      "before": {
+        "sha256": "1e4111976c2d92bd5c535800e7eaa0cb7fb76c96a2a9762eaace292eea1d2d20",
+        "bytes": 98370,
+        "gzip": 28913,
+        "brotli": 23975
+      },
+      "after": {
+        "sha256": "91209b6b17b0a2615766a6637f946f20f3d67568be493596cb22b70b382d37e7",
+        "bytes": 98449,
+        "gzip": 28938,
+        "brotli": 23998
+      }
+    }
+  ],
+  "browser": [
+    {
+      "side": "before",
+      "base": "/",
+      "search": true,
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/",
+      "search": true,
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "before",
+      "base": "/",
+      "search": "body",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/",
+      "search": "body",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [
+        "/#user-content-permission-model-constraints"
+      ],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "before",
+      "base": "/",
+      "search": "body-words",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/",
+      "search": "body-words",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [
+        "/#user-content-permission-model-constraints"
+      ],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "before",
+      "base": "/project/",
+      "search": true,
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/project/",
+      "search": true,
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "before",
+      "base": "/project/",
+      "search": "body",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/project/",
+      "search": "body",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [
+        "/project/#user-content-permission-model-constraints"
+      ],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "before",
+      "base": "/project/",
+      "search": "body-words",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    },
+    {
+      "side": "after",
+      "base": "/project/",
+      "search": "body-words",
+      "rootAndSearchEqualStatic": true,
+      "query": "following features will be restricted",
+      "targets": [
+        "/project/#user-content-permission-model-constraints"
+      ],
+      "childIndependent": true,
+      "noCrossBlock": true,
+      "errors": 0
+    }
+  ],
+  "timing": [
+    {
+      "before": {
+        "wallMs": 423.38,
+        "cpuMs": 534.54
+      },
+      "after": {
+        "wallMs": 316.32,
+        "cpuMs": 440.85
+      }
+    },
+    {
+      "after": {
+        "wallMs": 267.43,
+        "cpuMs": 327.82
+      },
+      "before": {
+        "wallMs": 248.67,
+        "cpuMs": 314.79
+      }
+    },
+    {
+      "before": {
+        "wallMs": 480.05,
+        "cpuMs": 462.74
+      },
+      "after": {
+        "wallMs": 196.95,
+        "cpuMs": 212.03
+      }
+    },
+    {
+      "after": {
+        "wallMs": 185.54,
+        "cpuMs": 226.57
+      },
+      "before": {
+        "wallMs": 201.38,
+        "cpuMs": 225.85
+      }
+    },
+    {
+      "before": {
+        "wallMs": 291.95,
+        "cpuMs": 296.29
+      },
+      "after": {
+        "wallMs": 231.33,
+        "cpuMs": 275.03
+      }
+    },
+    {
+      "after": {
+        "wallMs": 299.62,
+        "cpuMs": 346.29
+      },
+      "before": {
+        "wallMs": 232.04,
+        "cpuMs": 230.59
+      }
+    },
+    {
+      "before": {
+        "wallMs": 188.19,
+        "cpuMs": 248.61
+      },
+      "after": {
+        "wallMs": 245.83,
+        "cpuMs": 306.72
+      }
+    },
+    {
+      "after": {
+        "wallMs": 479.25,
+        "cpuMs": 549.37
+      },
+      "before": {
+        "wallMs": 293.63,
+        "cpuMs": 259.01
+      }
+    },
+    {
+      "before": {
+        "wallMs": 155.09,
+        "cpuMs": 166.8
+      },
+      "after": {
+        "wallMs": 213.99,
+        "cpuMs": 223.88
+      }
+    },
+    {
+      "after": {
+        "wallMs": 224.68,
+        "cpuMs": 221.66
+      },
+      "before": {
+        "wallMs": 178.26,
+        "cpuMs": 198.99
+      }
+    },
+    {
+      "before": {
+        "wallMs": 246.46,
+        "cpuMs": 264.8
+      },
+      "after": {
+        "wallMs": 232.51,
+        "cpuMs": 207.13
+      }
+    },
+    {
+      "after": {
+        "wallMs": 189.43,
+        "cpuMs": 233.32
+      },
+      "before": {
+        "wallMs": 465.16,
+        "cpuMs": 445.13
+      }
+    }
+  ],
+  "chromium": "142.0.7444.59"
+}

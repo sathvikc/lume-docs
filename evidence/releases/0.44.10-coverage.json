@@ -1,0 +1,295 @@
+{
+  "node": "v24.24.0",
+  "chromium": "142.0.7444.59",
+  "tests": 214,
+  "policy": {
+    "branchMinimum": 99,
+    "observedFloor": 99.18,
+    "strictResult": "passed"
+  },
+  "lines": {
+    "total": 2597,
+    "covered": 2597,
+    "skipped": 0,
+    "pct": 100
+  },
+  "statements": {
+    "total": 2597,
+    "covered": 2597,
+    "skipped": 0,
+    "pct": 100
+  },
+  "functions": {
+    "total": 254,
+    "covered": 254,
+    "skipped": 0,
+    "pct": 100
+  },
+  "branches": {
+    "total": 2821,
+    "covered": 2798,
+    "skipped": 0,
+    "pct": 99.18
+  },
+  "branchesTrue": {
+    "total": 0,
+    "covered": 0,
+    "skipped": 0,
+    "pct": "Unknown"
+  },
+  "missing": [
+    {
+      "file": "src/callouts.js",
+      "start": {
+        "line": 24,
+        "column": 9
+      },
+      "end": {
+        "line": 24,
+        "column": 23
+      }
+    },
+    {
+      "file": "src/cli.js",
+      "start": {
+        "line": 34,
+        "column": 51
+      },
+      "end": {
+        "line": 34,
+        "column": 83
+      }
+    },
+    {
+      "file": "src/downloads.js",
+      "start": {
+        "line": 6,
+        "column": 25
+      },
+      "end": {
+        "line": 6,
+        "column": 35
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 47,
+        "column": 48
+      },
+      "end": {
+        "line": 47,
+        "column": 51
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 132,
+        "column": 55
+      },
+      "end": {
+        "line": 132,
+        "column": 59
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 170,
+        "column": 82
+      },
+      "end": {
+        "line": 170,
+        "column": 92
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 323,
+        "column": 75
+      },
+      "end": {
+        "line": 323,
+        "column": 115
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 355,
+        "column": 61
+      },
+      "end": {
+        "line": 355,
+        "column": 105
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 368,
+        "column": 65
+      },
+      "end": {
+        "line": 368,
+        "column": 98
+      }
+    },
+    {
+      "file": "src/index.js",
+      "start": {
+        "line": 369,
+        "column": 37
+      },
+      "end": {
+        "line": 369,
+        "column": 66
+      }
+    },
+    {
+      "file": "src/inspect.js",
+      "start": {
+        "line": 42,
+        "column": 47
+      },
+      "end": {
+        "line": 42,
+        "column": 50
+      }
+    },
+    {
+      "file": "src/inspect.js",
+      "start": {
+        "line": 64,
+        "column": 35
+      },
+      "end": {
+        "line": 64,
+        "column": 42
+      }
+    },
+    {
+      "file": "src/legacy-spa.js",
+      "start": {
+        "line": 34,
+        "column": 34
+      },
+      "end": {
+        "line": 34,
+        "column": 46
+      }
+    },
+    {
+      "file": "src/legacy-spa.js",
+      "start": {
+        "line": 57,
+        "column": 61
+      },
+      "end": {
+        "line": 57,
+        "column": 63
+      }
+    },
+    {
+      "file": "src/search-client.js",
+      "start": {
+        "line": 83,
+        "column": 64
+      },
+      "end": {
+        "line": 83,
+        "column": 70
+      }
+    },
+    {
+      "file": "src/search-navigation.js",
+      "start": {
+        "line": 7,
+        "column": 22
+      },
+      "end": {
+        "line": 7,
+        "column": 29
+      }
+    },
+    {
+      "file": "src/search.js",
+      "start": {
+        "line": 21,
+        "column": 56
+      },
+      "end": {
+        "line": 21,
+        "column": 60
+      }
+    },
+    {
+      "file": "src/search.js",
+      "start": {
+        "line": 86,
+        "column": 140
+      },
+      "end": {
+        "line": 86,
+        "column": 144
+      }
+    },
+    {
+      "file": "src/site-options.js",
+      "start": {
+        "line": 43,
+        "column": 24
+      },
+      "end": {
+        "line": 43,
+        "column": 27
+      }
+    },
+    {
+      "file": "src/site-options.js",
+      "start": {
+        "line": 43,
+        "column": 33
+      },
+      "end": {
+        "line": 43,
+        "column": 35
+      }
+    },
+    {
+      "file": "src/snippets.js",
+      "start": {
+        "line": 55,
+        "column": 25
+      },
+      "end": {
+        "line": 55,
+        "column": 42
+      }
+    },
+    {
+      "file": "src/snippets.js",
+      "start": {
+        "line": 98,
+        "column": 97
+      },
+      "end": {
+        "line": 98,
+        "column": 102
+      }
+    },
+    {
+      "file": "src/source-files.js",
+      "start": {
+        "line": 3,
+        "column": 48
+      },
+      "end": {
+        "line": 3,
+        "column": 51
+      }
+    }
+  ]
+}

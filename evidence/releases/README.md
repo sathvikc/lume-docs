@@ -6,6 +6,7 @@ Find a version below for its decision, tests and proof. This folder is not part 
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.44.10 | Include parent text around nested lists | [0.44.10.md](0.44.10.md) |
 | 0.44.9 | Correct body search section links and enforce release checks | [0.44.9.md](0.44.9.md) |
 | 0.44.8 | Align vendored SSR renderer | [0.44.8.md](0.44.8.md) |
 | 0.44.7 | Index output collision checks | [0.44.7.md](0.44.7.md) |
