@@ -56,18 +56,32 @@ try{
    const url=new URL(base+file,handle.url),r=await fetch(url),h=await fetch(url,{method:'HEAD'});assert.equal(r.status,status,file);assert.equal(h.status,status,file);assert.equal((await h.arrayBuffer()).byteLength,0);const body=await r.text();assert.ok(!body.includes(token)&&!body.includes(asset));
   }}finally{await handle.close();}
   // Separate source is the policy; watched invalid edit retains last-good bytes.
+  let watchRecovery;
   const p=await freePort(),child=spawn(process.execPath,[cli,'preview',String(p),'--watch'],{cwd:root,stdio:['ignore','pipe','pipe']});let log='';child.stdout.on('data',b=>log+=b);child.stderr.on('data',b=>log+=b);
   try{
    await wait(()=>log.includes('Preview:'));
+   const initialSuccesses=log.split('Preview rebuilt:').length-1;
+   assert.ok(initialSuccesses>=1);
+   const failureCursor=log.length;
    const url='http://127.0.0.1:'+p+base+'public/';
    await put('docs/public.md','---\ndraft: true\n---\n\n# '+token);
-   await wait(()=>log.includes('Preview rebuild failed:'));
+   await wait(()=>log.slice(failureCursor).includes('Preview rebuild failed:'));
    assert.deepEqual(await inventory(output),baseFiles);
    const r=await fetch(url);assert.equal(r.status,200);assert.match(await r.text(),/Visible body/);
-   await put('docs/public.md','# Published\n\nVisible body.');await wait(()=>log.includes('Preview rebuilt:'));
+   const recoveryCursor=log.length;
+   await put('docs/public.md','# Published\n\nRecovered visible body.');
+   await wait(()=>log.slice(recoveryCursor).includes('Preview rebuilt:'));
+   const recovered=await fetch(url);assert.equal(recovered.status,200);assert.match(await recovered.text(),/Recovered visible body/);
+   const recoveredFiles=await inventory(output);assert.notEqual(recoveredFiles['public/index.html'],baseFiles['public/index.html']);
+   const restoreCursor=log.length;
+   await put('docs/public.md','# Published\n\nVisible body.');
+   await wait(()=>log.slice(restoreCursor).includes('Preview rebuilt:'));
    assert.deepEqual(await inventory(output),baseFiles);
+   const restored=await fetch(url);assert.equal(restored.status,200);const body=await restored.text();assert.match(body,/Visible body/);assert.doesNotMatch(body,/Recovered visible body/);
+   watchRecovery={initialSuccesses,failedEditConfirmed:true,recoveredFileSha256:recoveredFiles['public/index.html'],recoveredHttp:true,restoredHttp:true,newSuccesses:log.split('Preview rebuilt:').length-1-initialSuccesses};
+   assert.equal(watchRecovery.newSuccesses,2);
   }finally{child.kill();await new Promise(r=>child.once('exit',r));}
-  rows.push({base,baselineCheck,files:baseFiles,unlinkedAssetPublished:leakedAssetFiles['draft-asset.txt'],draftRefusal:errors,frontmatterOffPublishes:true,restoredOutputExact:true,excludedHttpGetHeadPairs:7,watchRefusedAndLastGoodStillServed:true,watchRecoveryExact:true});
+  rows.push({base,baselineCheck,files:baseFiles,unlinkedAssetPublished:leakedAssetFiles['draft-asset.txt'],draftRefusal:errors,frontmatterOffPublishes:true,restoredOutputExact:true,excludedHttpGetHeadPairs:7,watchRefusedAndLastGoodStillServed:true,watchRecoveryExact:true,watchRecovery});
  }
  console.log(JSON.stringify({node:process.version,package:JSON.parse(await readFile(join(dirname(cli),'../package.json'),'utf8')).version,rows},null,2));
 }finally{await rm(parent,{recursive:true,force:true});}
