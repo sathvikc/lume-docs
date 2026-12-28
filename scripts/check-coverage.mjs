@@ -16,6 +16,8 @@ assert(files.length > 0);
 const missing = [];
 for (const file of [...files].sort()) {
     const relative = path.relative(source, file).split(path.sep).join('/');
+    const text = await readFile(file, 'utf8');
+    assert(!/(?:\/\*|\/\/)\s*(?:v8|c8|istanbul)\s+ignore\b/i.test(text), relative + ' cannot ignore coverage ranges');
     for (const metric of metrics) {
         const value = summary[file][metric];
         assert.equal(value.skipped, 0, relative + ' cannot skip ' + metric);

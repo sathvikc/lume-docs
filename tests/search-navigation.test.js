@@ -153,4 +153,11 @@ test('native search history may be absent, preserve other entries, and refuse al
     click({ target: { closest: () => null } });
     shown({ persisted: false });
     assert.equal(store.query, 'term');
+
+    history.state = { retained: 'another feature', lumeDocsSearch: { path, query: 'term' } };
+    input.value = '   ';
+    click();
+    assert.deepEqual(history.state, { retained: 'another feature' });
+    Object.defineProperty(history, 'state', { get() { throw new Error('History is restricted'); } });
+    assert.doesNotThrow(() => { controller.clear(); typed(); shown({ persisted: false }); });
 });

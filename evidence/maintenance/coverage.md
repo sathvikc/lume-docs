@@ -58,3 +58,5 @@ The [first hosted run](https://github.com/sathvikc/lume-docs/actions/runs/522380
 [Third coverage receipt](coverage-pass-3.json) · [Remaining spans](pass-3-branch-ranges.json). Each span lists start line, start column, end line and end column. The strict gate still blocks main and any release.
 
 See [the guard and boundary follow-up](guard-coverage.md) for the next verified branch pass.
+
+See [the search and watch follow-up](search-and-watch-coverage.md) for the 98% branch checkpoint.

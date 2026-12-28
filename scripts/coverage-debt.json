@@ -3,7 +3,7 @@
     "branches": 2
   },
   "cli.js": {
-    "branches": 12
+    "branches": 10
   },
   "copy-code.js": {
     "branches": 1
@@ -21,7 +21,7 @@
     "branches": 11
   },
   "inspect.js": {
-    "branches": 6
+    "branches": 5
   },
   "legacy-spa.js": {
     "branches": 2
@@ -33,13 +33,13 @@
     "branches": 2
   },
   "search-client.js": {
-    "branches": 2
+    "branches": 1
   },
   "search-navigation.js": {
-    "branches": 4
+    "branches": 1
   },
   "search.js": {
-    "branches": 4
+    "branches": 2
   },
   "serve.js": {
     "branches": 3
@@ -54,6 +54,6 @@
     "branches": 1
   },
   "watch-preview.js": {
-    "branches": 5
+    "branches": 3
   }
 }

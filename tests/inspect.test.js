@@ -117,6 +117,7 @@ test('inspect distinguishes valid mail links, malformed references and private-l
         '[Email](mailto:docs@example.invalid)', '',
         '[Bad port](https://example.invalid:99999/)', '',
         '[File transfer](ftp://example.invalid/text)', '',
+        '[Protocol-relative link](//example.invalid/guide)', '',
         '[Query](guide.md?mode=print)', '',
         '![Fragment on figure](figure.png#part)', '',
         '[Malformed fragment](guide.md#%ZZ)', '',
@@ -129,7 +130,7 @@ test('inspect distinguishes valid mail links, malformed references and private-l
     const result = run('inspect', '--json');
     assert.equal(result.status, 0, result.stderr);
     const findings = JSON.parse(result.stdout).files.find(file => file.path === 'index.md').findings;
-    assert.equal(findings.filter(finding => finding.code === 'unsafe-reference').length, 5);
+    assert.equal(findings.filter(finding => finding.code === 'unsafe-reference').length, 6);
     const missing = findings.filter(finding => finding.code === 'missing-source-reference');
     assert.equal(missing.length, 3);
     assert(missing.some(finding => finding.message.includes('"first.md"')));

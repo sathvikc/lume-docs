@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,readdir,lstat,rm,symlink,rename} from '
 import {spawn,spawnSync} from 'node:child_process';
 import {createServer} from 'node:net';
 import {once} from 'node:events';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
@@ -21,6 +22,23 @@ function childCli(t, root, ...args) {
         await stopped;
     });
     return child;
+}
+function childOutput(child, marker) {
+    return new Promise((resolve, reject) => {
+        let stdout = '';
+        const onData = chunk => {
+            stdout += chunk;
+            if (!stdout.includes(marker)) return;
+            child.stdout.off('data', onData);
+            child.off('error', reject);
+            child.off('exit', exited);
+            resolve(stdout);
+        };
+        const exited = code => reject(new Error('CLI exited with ' + code + ' before ' + marker));
+        child.stdout.on('data', onData);
+        child.once('error', reject);
+        child.once('exit', exited);
+    });
 }
 async function recordChildCoverage(child) {
     if (!process.env.NODE_V8_COVERAGE) return;
@@ -126,12 +144,7 @@ test('watched CLI signals an interrupted output swap and recovers without writin
     await writeFile(path.join(root, 'lume.config.mjs'), 'export default undefined');
     const port = await freePort();
     const child = childCli(t, root, 'preview', String(port), '--watch');
-    await new Promise((resolve, reject) => {
-        let stdout = '';
-        child.stdout.on('data', chunk => { stdout += chunk; if (stdout.includes('Preview:')) resolve(); });
-        child.once('error', reject);
-        child.once('exit', code => reject(new Error('preview exited with ' + code)));
-    });
+    await childOutput(child, 'Preview:');
     const url = 'http://127.0.0.1:' + port + '/';
     assert.match(await (await fetch(url)).text(), /Original page/);
     const output = path.join(root, 'dist-docs'), saved = path.join(root, 'saved-output');
@@ -160,12 +173,7 @@ test('static CLI preview returns the generated 404 and omits HEAD bodies', { tim
     assert.equal(run(root, 'build').status, 0);
     const port = await freePort();
     const child = childCli(t, root, 'preview', String(port));
-    await new Promise((resolve, reject) => {
-        let stdout = '';
-        child.stdout.on('data', chunk => { stdout += chunk; if (stdout.includes('Preview:')) resolve(); });
-        child.once('error', reject);
-        child.once('exit', code => reject(new Error('preview exited with ' + code)));
-    });
+    await childOutput(child, 'Preview:');
     const origin = 'http://127.0.0.1:' + port;
     const rootHead = await fetch(origin + '/', { method: 'HEAD' });
     assert.equal(rootHead.status, 200);
@@ -177,5 +185,63 @@ test('static CLI preview returns the generated 404 and omits HEAD bodies', { tim
     const headerOnly = await fetch(origin + '/no-such-guide/', { method: 'HEAD' });
     assert.equal(headerOnly.status, 404);
     assert.equal(await headerOnly.text(), '');
+    await recordChildCoverage(child);
+});
+
+test('historical omissions identify the affected collection in check and live serve', { timeout: 12000 }, async t => {
+    const root = await fixture(t);
+    for (const directory of ['docs', 'archive']) await mkdir(path.join(root, directory));
+    await writeFile(path.join(root, 'docs/index.md'), '# Current docs');
+    await writeFile(path.join(root, 'archive/index.md'), '# Archived docs\n\n[Original guide](gone.md)');
+    const commit = 'c'.repeat(40);
+    const collections = [
+        { label: 'Current', source: 'docs', entry: '/' },
+        {
+            label: 'Archive', source: 'archive', entry: '/old/',
+            githubSource: { repository: 'owner/docs', commit }, unavailableLinks: [{ file: 'index.md', href: 'gone.md' }]
+        }
+    ];
+    await writeFile(path.join(root, 'lume.config.mjs'), 'export default ' + JSON.stringify({ collections }));
+    const checked = run(root, 'check');
+    assert.equal(checked.status, 0, checked.stderr);
+    assert.equal(checked.stderr.trim(), `Unavailable source link: Archive index.md → gone.md (${commit})`);
+
+    const child = childCli(t, root, 'serve', '0');
+    const stderr = once(child.stderr, 'data');
+    const started = await childOutput(child, 'Serve: ');
+    const url = /http:\/\/127\.0\.0\.1:\d+\//.exec(started)[0];
+    assert.match(String((await stderr)[0]), /Archive index\.md → gone\.md/);
+    assert.doesNotMatch(await (await fetch(url)).text(), /not available in this version/);
+    assert.match(await (await fetch(url + 'old/')).text(), /not available in this version/);
+    await recordChildCoverage(child);
+});
+
+test('watch refresh updates the changed dark logo and second CSS file without changing the other theme assets', { timeout: 16000 }, async t => {
+    const root = await fixture(t);
+    await mkdir(path.join(root, 'docs'));
+    await writeFile(path.join(root, 'docs/index.md'), '# Logo and styles');
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZ8AAAAASUVORK5CYII=', 'base64');
+    const beforeDark = Buffer.concat([png, Buffer.from('dark-original')]);
+    const afterDark = Buffer.concat([png, Buffer.from('dark-updated')]);
+    const first = 'body { color: teal; }';
+    const beforeCss = 'a { color: blue; }', afterCss = 'a { color: tomato; }';
+    const write = (file, bytes) => writeFile(path.join(root, file), bytes);
+    const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+    await Promise.all([write('light.png', png), write('dark.png', beforeDark), write('first.css', first), write('second.css', beforeCss)]);
+    await write('lume.config.mjs', "export default {theme:{logo:{light:'light.png',dark:'dark.png'},css:['first.css','second.css']}}");
+    const port = await freePort();
+    const url = 'http://127.0.0.1:' + port + '/';
+    const child = childCli(t, root, 'preview', String(port), '--watch');
+    await childOutput(child, 'Preview:');
+    const initial = await (await fetch(url)).text();
+    for (const item of [png,beforeDark,first,beforeCss]) assert.ok(initial.includes(hash(item)));
+    const rebuilt = childOutput(child, 'Preview rebuilt:');
+    await Promise.all([write('dark.png', afterDark), write('second.css', afterCss)]);
+    await rebuilt;
+    const latest = await (await fetch(url)).text();
+    for (const item of [png,afterDark,first,afterCss]) assert.ok(latest.includes(hash(item)));
+    for (const item of [beforeDark,beforeCss]) assert.equal(latest.includes(hash(item)), false);
+    assert.deepEqual(Buffer.from(await (await fetch(url+'_lume/custom-'+hash(afterDark)+'.png')).arrayBuffer()), afterDark);
+    assert.equal(await (await fetch(url+'_lume/custom-'+hash(afterCss)+'.css')).text(), afterCss);
     await recordChildCoverage(child);
 });

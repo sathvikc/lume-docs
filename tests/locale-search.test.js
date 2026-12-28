@@ -144,3 +144,50 @@ Text.`);}
         }
     }
 });
+
+test('an unavailable native segmenter keeps queries readable and exact', () => {
+    class RestrictedSegmenter {
+        static supportedLocalesOf() { throw new RangeError('Locale data unavailable on this host'); }
+    }
+    const fallback = searchSegments('ja', { Segmenter: RestrictedSegmenter });
+    assert.deepEqual(fallback(['検索', 'token']), ['検索', 'token']);
+    const entries = searchEntries([{ text: '検索', label: '検索', blocks: [] }], false);
+    assert.equal(rankSearch(entries, '検索', false, fallback).count, 1);
+});
+
+test('body search excludes actual fenced blocks in lists and quotes, but keeps inline code and prose',async t=>{
+    const root=await mkdtemp(join(tmpdir(),'lume-search-containers-'));
+    t.after(()=>rm(root,{recursive:true,force:true}));
+    await mkdir(join(root,'docs'));
+    const samples = {
+        tight: ['- Tight prose', '  ```text', '  FENCE_TIGHT', '  ```'],
+        loose: ['- Loose prose', '', '  ```text', '  FENCE_LOOSE', '  ```'],
+        quote: ['> Quote prose', '>', '> ```text', '> FENCE_QUOTE', '> ```'],
+        nested: ['- Outer prose', '  - Inner prose', '    ```text', '    FENCE_NESTED', '    ```'],
+    };
+    for (const [name, source] of Object.entries(samples)) {
+        await writeFile(join(root,'docs',name+'.md'), ['# '+name, '', ...source, ''].join('\n'));
+    }
+    await writeFile(join(root,'docs/index.md'),
+        ['# Intro', '', 'Use `INLINE_CODE` here.', '', 'Keep this plain prose: UNINDENTED_PROSE.', ''].join('\n'));
+    for (const [base, searchMode] of [['/', 'body'], ['/project/', 'body-words']]) {
+        await build({base,search:searchMode},root);
+        const search=await readFile(join(root,'dist-docs/_search/index.html'),'utf8');
+        for (const [name, source] of Object.entries(samples)) {
+            const page=await readFile(join(root,'dist-docs',name,'index.html'),'utf8');
+            const sentinel=source.find(line=>line.includes('FENCE_')).match(/FENCE_[A-Z]+/)[0];
+            assert.match(page,new RegExp('<pre[^>]*><code[^>]*>'+sentinel), name+' renders an actual code block');
+            assert.doesNotMatch(search,new RegExp(sentinel),name+' contributes no code to the index');
+        }
+        for (const visible of ['Tight prose', 'Loose prose', 'Quote prose', 'Inner prose', 'INLINE_CODE', 'UNINDENTED_PROSE'])
+            assert.ok(search.includes(visible),visible+' remains searchable');
+    }
+});
+
+test('the search renderer accepts exactly 20,000 short entries and tells authors how to reduce a larger index',async()=>{
+    const {renderSearch}=await import('../src/search.js');
+    const config={base:'/',entry:'/',title:'Manual',lang:'en',search:true,theme:{css:[]}};
+    const pages=Array.from({length:20_000},(_,i)=>({title:'Guide '+i,route:'/guide-'+i+'/',headings:[]}));
+    assert.equal((renderSearch(config,pages).match(/<li(?:\s|>)/g)??[]).length,20_000);
+    assert.throws(()=>renderSearch(config,[...pages,{title:'Extra',route:'/extra/',headings:[]}]),/Search index exceeds 20,000 entries; disable search or split the collection/);
+});
