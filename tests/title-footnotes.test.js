@@ -63,3 +63,26 @@ test('title-only reference, matching and differing frontmatter, ordinary heading
     await put('index.md','# API[^a]\n\n## user-content-fnref-a\n\n[^a]: Note.\n');
     await assert.rejects(check({},root),/Duplicate ID/);
 });
+
+test('first-title references preserve the sanitized plain-title contract for nearby Markdown forms',async t=>{
+    const {root,put,read}=await fixture(t);
+    const cases=[
+        ['Title <!--hidden-->[^a]','Title ',{},/Title <sup><a /],
+        ['H <sup>2</sup> <kbd>Key</kbd>[^a]','H 2 Key',{inlineSemantics:true},/H 2 Key<sup><a /],
+        ['Title <span onclick="alert(1)">safe</span>[^a]','Title safe',{},/Title safe<sup><a /]
+    ];
+    for(const [heading,title,options,visible] of cases){
+        await put('index.md','# '+heading+'\n\n[^a]: Note.\n');
+        await build(options,root);
+        const html=await read('index.html'),actual=html.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+        assert.match(actual,visible);assert.doesNotMatch(actual,/hidden|<kbd>|<sup>2|onclick=|<span/);
+        assert.equal(JSON.parse(await read('manifest.json'))[0].title,title);
+        assert.match(html,/data-footnote-backref="" aria-label="Back to reference 1"/);
+    }
+    await put('index.md','Before.\n\n> # Heading[^a]\n\nAfter.\n\n[^a]: Note.\n');
+    await build({},root);
+    const html=await read('index.html');
+    assert.match(html,/<h1>Heading<sup><a /);
+    assert.match(html,/<p>Before\.<\/p>\n<blockquote>\n<div id="user-content-heading1" class="page-anchor"><\/div>\n<\/blockquote>/);
+    assert.equal(html.split('id="user-content-user-content-fnref-a"').length,2);
+});

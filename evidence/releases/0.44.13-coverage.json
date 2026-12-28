@@ -1,7 +1,7 @@
 {
   "node": "v24.24.0",
   "chromium": "142.0.7444.59",
-  "tests": 219,
+  "tests": 220,
   "policy": {
     "branchMinimum": 99,
     "observedFloor": 99.18,
@@ -26,8 +26,8 @@
     "pct": 100
   },
   "branches": {
-    "total": 2895,
-    "covered": 2872,
+    "total": 2894,
+    "covered": 2871,
     "skipped": 0,
     "pct": 99.2
   },
