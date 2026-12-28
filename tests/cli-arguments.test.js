@@ -175,6 +175,9 @@ test('static CLI preview returns the generated 404 and omits HEAD bodies', { tim
     const child = childCli(t, root, 'preview', String(port));
     await childOutput(child, 'Preview:');
     const origin = 'http://127.0.0.1:' + port;
+    const visible = await fetch(origin + '/');
+    assert.equal(visible.status, 200);
+    assert.match(await visible.text(), /My package/);
     const rootHead = await fetch(origin + '/', { method: 'HEAD' });
     assert.equal(rootHead.status, 200);
     assert.equal(await rootHead.text(), '');
@@ -185,6 +188,16 @@ test('static CLI preview returns the generated 404 and omits HEAD bodies', { tim
     const headerOnly = await fetch(origin + '/no-such-guide/', { method: 'HEAD' });
     assert.equal(headerOnly.status, 404);
     assert.equal(await headerOnly.text(), '');
+    const invalid = await fetch(origin + '//no-such-guide/');
+    assert.equal(invalid.status, 404);
+    assert.doesNotMatch(await invalid.text(), /href=/);
+
+    await rm(path.join(root, 'dist-docs/404.html'));
+    const fallback = await fetch(origin + '/no-such-guide/');
+    assert.equal(fallback.status, 404);
+    const plain = await fallback.text();
+    assert.match(plain, /Page not found/);
+    assert.doesNotMatch(plain, /href=/);
     await recordChildCoverage(child);
 });
 

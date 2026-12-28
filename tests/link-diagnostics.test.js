@@ -88,3 +88,21 @@ test('collection labels identify the actual version, and controls cannot inject 
     const cfg={entry:'/current/',collections:[{label:'Current',entry:'/current/',source:'docs'},{label:'Archived\n\u001b[31m',entry:'/old/',source:'history'}]};
     await rejectMessage(check(cfg,root),'Broken or unsafe URL in Archived\\u000a\\u001b[31m index.md:3:1: #past (heading fragment not found in target page)');
 });
+
+test('long link errors are bounded and collection labels cannot emit astral format controls', async t => {
+    const { root, put } = await fixture(t);
+    const special = String.fromCodePoint(0xe0001);
+    await mkdir(path.join(root,'old'));
+    await put('old/index.md','# Old guide\n\n[Broken](' + 'a'.repeat(250) + '.md)');
+    const collections = [
+        { label: 'Current', source: 'docs', entry: '/' },
+        { label: 'Archive' + special, source: 'old', entry: '/old/' }
+    ];
+    await assert.rejects(check({ collections }, root), error => {
+        assert.match(error.message, /Archive\\u\{e0001\} index\.md/);
+        assert.equal(error.message.includes(special), false);
+        assert.ok(error.message.includes('a'.repeat(240) + '…'));
+        assert.equal(error.message.includes('a'.repeat(241)), false);
+        return true;
+    });
+});

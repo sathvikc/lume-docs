@@ -175,3 +175,25 @@ test('a real directory passes ownership checks, but a directory symlink remains 
     assert.equal(JSON.stringify(signature).includes('index.html'), false);
     assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Original/);
 });
+
+test('replacement stops if a different output appears after backing up the prior site', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const page = await readFile(path.join(out, 'index.html'));
+    const old = await ownedOutput(out);
+    const stage = await mkdtemp(path.join(root, 'candidate-'));
+    let backup;
+    await assert.rejects(replaceOutput(root, out, stage, old, async (from, to) => {
+        assert.equal(from, out);
+        backup = to;
+        await rename(from, to);
+        await mkdir(out);
+        await writeFile(path.join(out, 'keep.txt'), 'another program owns this folder');
+    }), error => {
+        assert.match(error.message, /previous site preserved/);
+        assert.match(error.cause?.message ?? '', /Output appeared during build/);
+        return true;
+    });
+    assert.deepEqual(await readFile(path.join(backup, 'index.html')), page);
+    assert.equal(await readFile(path.join(out, 'keep.txt'), 'utf8'), 'another program owns this folder');
+});

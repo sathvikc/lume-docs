@@ -74,3 +74,11 @@ test('highlight callbacks explain incomplete tokens and preserve errors thrown a
     const built = await check({ theme: { highlightCode: ({ code }) => [{ text: code }] } }, root);
     assert.equal(built.pages, 1);
 });
+
+test('an empty fenced block does not call the author highlighter', async t => {
+    const root = await fixture(t), calls = [];
+    await writeFile(path.join(root, 'docs/index.md'), '# Guide\n\n```js\n```\n\n```js\nconst sample = 1;\n```\n');
+    await build({ theme: { highlightCode({ code }) { calls.push(code); } } }, root);
+    assert.deepEqual(calls, ['const sample = 1;\n']);
+    assert.match(await readFile(path.join(root,'dist-docs/index.html'),'utf8'), /<code class="language-js"><\/code>/);
+});

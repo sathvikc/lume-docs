@@ -3,22 +3,13 @@
     "branches": 2
   },
   "cli.js": {
-    "branches": 10
-  },
-  "copy-code.js": {
-    "branches": 1
-  },
-  "details.js": {
-    "branches": 2
+    "branches": 7
   },
   "downloads.js": {
     "branches": 1
   },
-  "highlight.js": {
-    "branches": 1
-  },
   "index.js": {
-    "branches": 11
+    "branches": 9
   },
   "inspect.js": {
     "branches": 5
@@ -27,7 +18,7 @@
     "branches": 2
   },
   "output.js": {
-    "branches": 3
+    "branches": 2
   },
   "preview-files.js": {
     "branches": 2

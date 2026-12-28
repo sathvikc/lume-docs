@@ -235,3 +235,20 @@ test('invalid filenames on the exact pinned GitHub ref get a migration error', a
     await writeFile(path.join(root, 'docs/Guide.md'), '# Guide');
     assert.equal((await check({ githubSource }, root)).pages, 2);
 });
+
+test('nested disclosures preserve all prose without nesting unsupported raw tags', async t => {
+    const root = await project(t);
+    const { build } = await import('../src/index.js');
+    const { readFile } = await import('node:fs/promises');
+    const source = [
+        '# Home', '', '<details>', '<summary>Outer disclosure</summary>', '', 'Outer prose.',
+        '', '<details>', '<summary>Inner disclosure</summary>', '', 'Inner prose.',
+        '', '</details>', '', '</details>', '', 'Trailing prose.'
+    ].join('\n');
+    await writeFile(path.join(root, 'docs/index.md'), source);
+    await build({}, root);
+    const html = await readFile(path.join(root, 'dist-docs/index.html'), 'utf8');
+    assert.equal((html.match(/<details>/g) ?? []).length, 1);
+    assert.match(html, /<summary>Inner disclosure<\/summary>/);
+    for (const prose of ['Outer prose.', 'Inner prose.', 'Trailing prose.']) assert.ok(html.includes(prose), prose);
+});

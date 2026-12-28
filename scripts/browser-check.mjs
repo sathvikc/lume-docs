@@ -131,6 +131,18 @@ async function interactive(url, base) {
         await page.locator('pre').evaluate(pre => { pre.hidden = true; });
         await copy.click();
         await page.getByText('Could not copy. Select the code manually.', { exact: true }).waitFor();
+
+        // If an actual pointer tap hides its own button before the bubbling
+        // handler runs, do not copy the code from the now-unavailable control.
+        await page.locator('pre').evaluate(pre => { pre.hidden = false; });
+        await page.evaluate(async () => {
+            await navigator.clipboard.writeText('keep this clipboard text');
+            document.addEventListener('click', event => {
+                event.target.closest('button').hidden = true;
+            }, { capture: true, once: true });
+        });
+        await copy.click();
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), 'keep this clipboard text');
         await stopCopy();
 
         const stopSearch = await coverage(page);

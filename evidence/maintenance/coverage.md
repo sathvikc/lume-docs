@@ -60,3 +60,5 @@ The [first hosted run](https://github.com/sathvikc/lume-docs/actions/runs/522380
 See [the guard and boundary follow-up](guard-coverage.md) for the next verified branch pass.
 
 See [the search and watch follow-up](search-and-watch-coverage.md) for the 98% branch checkpoint.
+
+See [the remaining branch checklist](remaining-branches.md) for the 98.36% checkpoint and the remaining 45 ranges.
