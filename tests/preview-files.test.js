@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp,mkdir,writeFile,rm,rename,symlink } from 'node:fs/promises';
+import fs, { mkdtemp,mkdir,writeFile,rm,rename,symlink } from 'node:fs/promises';
+import {syncBuiltinESMExports} from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { ownedOutput,marker,markerText,replaceOutput } from '../src/output.js';
@@ -74,4 +75,34 @@ test('genuine deletion, bounded outage and unowned output retain strict error se
     assert.deepEqual(await get(),{status:404,extension:'.html'});
     await rm(output,{recursive:true});await symlink(path.join(root,'saved'),output,'dir');
     assert.deepEqual(await get(),{status:404,extension:'.html'});
+});
+
+test('an absent fallback or symlinked build lock does not block a watched 404',async t=>{
+    const {root,output,lock}=await fixture(t);
+    await rm(path.join(output,'404.html'));
+    const notLock=path.join(root,'ordinary-directory');
+    await mkdir(notLock);
+    await symlink(notLock,lock,'dir');
+    const miss=await readWatched(output,path.join(output,'missing'),lock,false,previewRevision(),1000);
+    assert.deepEqual(miss,{status:404,extension:'.html',data:undefined,revision:undefined});
+});
+
+test('watch preview confirms a transient miss against the same generation before returning a 404',async t=>{
+    const {output,get}=await fixture(t);
+    const file=path.join(output,'index.html'),original=fs.lstat;
+    let attempts=0;
+    const stat=t.mock.method(fs,'lstat',(name,opts)=>{
+        if(name===file&&++attempts<=2)return Promise.reject(Object.assign(new Error('Transient file visibility'),{code:'ENOENT'}));
+        return original(name,opts);
+    });
+    syncBuiltinESMExports();
+    try {
+        const response=await get();
+        assert.equal(response.status,200);
+        assert.equal(response.data.toString(),'old');
+        assert.ok(attempts>=3);
+    } finally {
+        stat.mock.restore();
+        syncBuiltinESMExports();
+    }
 });

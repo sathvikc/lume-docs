@@ -141,3 +141,21 @@ test('inspect distinguishes valid mail links, malformed references and private-l
     assert.match(human.stdout, /\[unsafe-reference\]/);
     assert.doesNotMatch(human.stdout, /mailto:|café/);
 });
+
+test('inspection stops at the documented inventory cap rather than reading a very large tree', async t => {
+    const { root, put } = await setup(t);
+    await put('docs/base.txt', '');
+    const directory = path.join(root, 'docs');
+    // Directory entries, not file sizes, are the cap. Keep the files empty.
+    for (let start = 0; start < 20_000; start += 256) {
+        const end = Math.min(start + 256, 20_000);
+        await Promise.all(Array.from({ length: end - start }, (_, index) =>
+            writeFile(path.join(directory, 'note-' + (start + index) + '.txt'), '')));
+    }
+    const { inspectSource } = await import('../src/inspect.js');
+    await assert.rejects(inspectSource('docs', root), /Source inventory exceeds 20,000 nonhidden entries/);
+    await rm(path.join(directory, 'base.txt'));
+    const result = await inspectSource('docs', root);
+    assert.equal(result.files.length, 20_000);
+    assert.equal(result.counts.asset, 20_000);
+});

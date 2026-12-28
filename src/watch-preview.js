@@ -20,12 +20,12 @@ export async function fingerprintPath(root,file,tree=false){
     if(path.isAbsolute(relative)||relative==='..'||relative.startsWith('..'+path.sep))throw Error('Watch path outside project');
     let current=root,stat=await statPath(current);
     for(const part of relative.split(path.sep).filter(Boolean)){
-        if(!stat?.isDirectory()||stat.isSymbolicLink())return signature(current,stat);
+        if(!stat?.isDirectory())return signature(current,stat);
         current=path.join(current,part);stat=await statPath(current);
     }
     async function walk(name,info){
         const status=signature(name,info);
-        if(tree&&info?.isDirectory()&&!info.isSymbolicLink()){
+        if(tree&&info?.isDirectory()){
             for(const child of (await readdir(name)).sort()){
                 if(child.startsWith('.'))continue;
                 const next=path.join(name,child);

@@ -56,3 +56,5 @@ The root build is 349,719 B versus 349,103 B: 616 B of extra HTML from the prose
 The [first hosted run](https://github.com/sathvikc/lume-docs/actions/runs/52238045608) passed on Node 22 and 24, including the browser and packed consumer checks, but failed a Node 20 shutdown assertion. That assertion had reused an old keep-alive socket, which returned ECONNRESET. It now opens a fresh connection and still requires ECONNREFUSED. Official Node 20.20.2 passed the focused replay three times and the full 174-test suite. The server code did not change.
 
 [Third coverage receipt](coverage-pass-3.json) · [Remaining spans](pass-3-branch-ranges.json). Each span lists start line, start column, end line and end column. The strict gate still blocks main and any release.
+
+See [the guard and boundary follow-up](guard-coverage.md) for the next verified branch pass.

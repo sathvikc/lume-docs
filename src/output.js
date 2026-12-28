@@ -8,10 +8,11 @@ export const markerText = 'lume-docs\n';
 // Ownership protects ordinary project mistakes, not hostile concurrent
 // modifications to the local filesystem.
 export async function ownedOutput(outDir) {
+    // exists() uses lstat, so a symlink is never an owned directory.
     const info = await exists(outDir);
     if (!info) return null;
     const markerPath = path.join(outDir, marker);
-    if (!info.isDirectory() || info.isSymbolicLink() ||
+    if (!info.isDirectory() ||
         !(await exists(markerPath))?.isFile() ||
         await readFile(markerPath, 'utf8') !== markerText) {
         throw new Error('Refusing to replace a directory not created by Lume Docs: '+outDir);

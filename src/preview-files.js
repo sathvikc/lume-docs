@@ -15,7 +15,7 @@ const owner=async root=>{
         return {dir,mark};
     }catch{return null;}
 };
-const locked=async lock=>{try{const stat=await lstat(lock);return stat.isDirectory()&&!stat.isSymbolicLink();}catch{return false;}};
+const locked=async lock=>{try{const stat=await lstat(lock);return stat.isDirectory();}catch{return false;}};
 
 // Stage directories and their ownership marker are newly created; rollback
 // restores the same directory and unchanged marker mtime/inode. The marker

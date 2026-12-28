@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs, { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import fs, { mkdir, mkdtemp, lstat, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { syncBuiltinESMExports } from 'node:module';
 import http from 'node:http';
 import { tmpdir } from 'node:os';
@@ -156,4 +156,22 @@ test('source inventory order is stable even when a host returns directory entrie
         readDirectory.mock.restore();
         syncBuiltinESMExports();
     }
+});
+
+test('a real directory passes ownership checks, but a directory symlink remains excluded', async t => {
+    const { root, out } = await project(t);
+    await build({}, root);
+    const directory = await lstat(out);
+    assert.equal(directory.isDirectory(), true);
+    assert.equal(directory.isSymbolicLink(), false);
+    const alias = path.join(root, 'output-alias');
+    await symlink(out, alias, 'dir');
+    const link = await lstat(alias);
+    assert.equal(link.isDirectory(), false);
+    assert.equal(link.isSymbolicLink(), true);
+    await assert.rejects(ownedOutput(alias), /Refusing to replace/);
+    const signature = await fingerprintPath(root, alias, true);
+    assert.equal(signature[0], alias);
+    assert.equal(JSON.stringify(signature).includes('index.html'), false);
+    assert.match(await readFile(path.join(out, 'index.html'), 'utf8'), /Original/);
 });
