@@ -1,0 +1,70 @@
+{
+  "node": "v24.24.0",
+  "package": "0.44.8",
+  "rows": [
+    {
+      "base": "/",
+      "baselineCheck": "check: 2 pages, 0 assets",
+      "files": {
+        "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+        "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+        "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+        "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "_search/index.html": "092f9e0c68d85ec17cda63abb9c1f49fe471ba73b0805b58e296d41f5d679998",
+        ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+        ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "404.html": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+        "index.html": "838b2b38a629ce38c485794e3c91a75883f13b63e2907079961107cd7bd49590",
+        "manifest.json": "4f4bd8b6ec05becb50c035e9a556d2fe523971b3e4a994a1f62db3901d58cd29",
+        "old/index.html": "e14c728b7cf5ee74ae4caf4799891b0e502d7a953b3a4585d6d4fce6479f8d4d",
+        "public/index.html": "7d8c54774a8231cf5dc4d73e0f437d4375b7851e24ff56815f6d4191159b5a3a",
+        "redirects.json": "45f88950eafe948f0987cdb5c81430e0e16a5a6ac73f45a6e28b9a94ed188e44",
+        "sitemap.xml": "8332d72c6e882b49c7585ceebcc1fe3ed9a0af29bf95523d7feefe2c36b8ebb7"
+      },
+      "unlinkedAssetPublished": "92900e19023a80f4a07ce66ce445d74366e17da4127294904665df9c82036386",
+      "draftRefusal": [
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source"
+      ],
+      "frontmatterOffPublishes": true,
+      "restoredOutputExact": true,
+      "excludedHttpGetHeadPairs": 7,
+      "watchRefusedAndLastGoodStillServed": true,
+      "watchRecoveryExact": true
+    },
+    {
+      "base": "/pkg/",
+      "baselineCheck": "check: 2 pages, 0 assets",
+      "files": {
+        "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+        "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+        "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+        "_lume/site.css": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+        "_search/index.html": "6b0ae3743919a67a7f2261ebc1b5478118ed8021387378f2b8d84bfd694949f5",
+        ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+        ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "404.html": "9b6ea6d4f2e51b205793ed99d394bd35c35f9c696e615ed2178b86ac2f79395f",
+        "index.html": "9e4a0b52b97b98e17bbd47bfbf6bb2c35960c0410a1d545a8de339eec93d18d6",
+        "manifest.json": "4f4bd8b6ec05becb50c035e9a556d2fe523971b3e4a994a1f62db3901d58cd29",
+        "old/index.html": "e60d1100e26406dd33679d99e3f6451486f7ead9a83996b94f3afd3a9008dbff",
+        "public/index.html": "7bf3bb4c5823a5797680b882698f16b2fa38d223df2f06d870dd748adf03e431",
+        "redirects.json": "6b4e1bef6459755fe8c462d85ba2a052f605cb2854f895537edae7c791ae2c6f",
+        "sitemap.xml": "3c28eb81a6c902a42ebe91cc58c8cde9caee89e48563c8662283cce741b9d93a"
+      },
+      "unlinkedAssetPublished": "92900e19023a80f4a07ce66ce445d74366e17da4127294904665df9c82036386",
+      "draftRefusal": [
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source",
+        "Invalid frontmatter in draft.md: draft content is not supported; keep drafts outside the publishing source"
+      ],
+      "frontmatterOffPublishes": true,
+      "restoredOutputExact": true,
+      "excludedHttpGetHeadPairs": 7,
+      "watchRefusedAndLastGoodStillServed": true,
+      "watchRecoveryExact": true
+    }
+  ]
+}
