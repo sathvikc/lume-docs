@@ -95,6 +95,8 @@ The history below comes from the first actual `package.json` checkpoint for each
 
 These are later decisions or evidence at an existing version, not separate product releases.
 
+- [SSR 0.13.0 closure compatibility](../maintenance/ssr-013-closure/README.md): exact four runtime modules and license match the existing 0.11.2 pin; no version or source change.
+
 - [Bookmark report prototype and corrected omission/HTML-keyword controls](https://github.com/sathvikc/lume-docs/tree/867e21ce717c97b3d647229bf2cd57bc1541f6d1/benchmark/bookmark-report): read-only author tool; no generator change.
 - [mdBook nested navigation](https://github.com/sathvikc/lume-docs/tree/0827c49e64c196a0e0d015a2a600b627206f390a/benchmark/mdbook-navigation): existing explicit navigation suffices for tested subtree.
 - [Latin accent search](https://github.com/sathvikc/lume-docs/tree/bdae4b1ae66ee43a57dc29a72ebd644d585ba4ac/benchmark/latin-accent-search): declined unsafe broad folding after false-positive controls.

@@ -1,0 +1,1041 @@
+{
+  "node": "v24.24.0",
+  "docsCommit": "546b8f3ebd8810803b3abc895215b5a1cfd00afc",
+  "ssrCommit": "47b0a704dc20189ae0a6d22998c48fc2864fff6a",
+  "archives": {
+    "docs": {
+      "version": "0.44.14",
+      "bytes": 299590,
+      "unpacked": 947496,
+      "files": 122,
+      "sha256": "5e5870b082861c0880bb5719b3f24f6e5519793f9935603a60d3f609139b12d6"
+    },
+    "ssr": {
+      "version": "0.13.0",
+      "bytes": 82951,
+      "unpacked": 264635,
+      "files": 55,
+      "sha256": "7ddaaf3fb79bf883b2b3735f51b668e70aa6324fe3c42643265ba9677bc8ac09"
+    }
+  },
+  "closure": {
+    "LICENSE": {
+      "sha256": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+      "bytes": 1071
+    },
+    "src/core/async.js": {
+      "sha256": "cd11e5b2cd3d8483bb0f74f12aa84ad7a8ba4ea807c3a5a7febe219f3f147bdc",
+      "bytes": 3134
+    },
+    "src/core/registration.js": {
+      "sha256": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+      "bytes": 418
+    },
+    "src/core/render.js": {
+      "sha256": "14cc76f7e16b63cc9fb2a68770a9d76acda481a6e90df1c96555bd992be83c6e",
+      "bytes": 5471
+    },
+    "src/core/utils.js": {
+      "sha256": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782",
+      "bytes": 7912
+    }
+  },
+  "fixtures": [
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "files": 31,
+      "totalBytes": 355853,
+      "inventorySha256": "568789a459001fc5ff4a7e3da63f997f97edbd285fd5bc17ff0b051e92aea114",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "files": 31,
+      "totalBytes": 355853,
+      "inventorySha256": "568789a459001fc5ff4a7e3da63f997f97edbd285fd5bc17ff0b051e92aea114",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "files": 31,
+      "totalBytes": 362763,
+      "inventorySha256": "161bb790ef62647ee9b0abeac4dcdf3a3f5fa8a5bd9347c1b778d2086a9a8ce7",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "files": 31,
+      "totalBytes": 362763,
+      "inventorySha256": "161bb790ef62647ee9b0abeac4dcdf3a3f5fa8a5bd9347c1b778d2086a9a8ce7",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "files": 36,
+      "totalBytes": 664032,
+      "inventorySha256": "e4b0e9b85db82bb946923155fe54aeb07ee4f01f233b7d93943173441bfcfa61",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "files": 36,
+      "totalBytes": 664032,
+      "inventorySha256": "e4b0e9b85db82bb946923155fe54aeb07ee4f01f233b7d93943173441bfcfa61",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "files": 36,
+      "totalBytes": 669711,
+      "inventorySha256": "35065280b0dd1ee922bef869bb9b6896f315003ee9936428bbeb774c233e87bb",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "files": 36,
+      "totalBytes": 669711,
+      "inventorySha256": "35065280b0dd1ee922bef869bb9b6896f315003ee9936428bbeb774c233e87bb",
+      "browserAssets": {
+        "_lume/lume.global.js": {
+          "raw": 12820,
+          "gzip": 5289,
+          "brotli": 4798,
+          "sha256": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "_lume/search-body.js": {
+          "raw": 8384,
+          "gzip": 3164,
+          "brotli": 2736,
+          "sha256": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635"
+        }
+      }
+    }
+  ],
+  "browser": [
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "preview",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "serve",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "prerender",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "preview",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "serve",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "prerender",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "preview",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "serve",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "prerender",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "preview",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "serve",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "prerender",
+      "title": "Writing pages",
+      "screenshot": "9a61ce91447f3c21428e67c32d5d969d0c4854d59d8959a2a1fe249fb2a71455",
+      "hits": [
+        [
+          "Writing pages \u203a Markdown files",
+          "/lume-docs/guide/writing/#user-content-markdown-files"
+        ],
+        [
+          "Release notes \u203a 0.44.14 (development)",
+          "/lume-docs/release-notes/#user-content-04414-development"
+        ],
+        [
+          "Release notes \u203a 0.44.12 (development)",
+          "/lume-docs/release-notes/#user-content-04412-development"
+        ],
+        [
+          "Writing pages \u203a Write useful titles and headings",
+          "/lume-docs/guide/writing/#user-content-write-useful-titles-and-headings"
+        ],
+        [
+          "Configuration reference \u203a Docs in another language",
+          "/lume-docs/reference/#user-content-docs-in-another-language"
+        ]
+      ],
+      "activated": "/lume-docs/guide/writing/#user-content-markdown-files"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "preview",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "serve",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "prerender",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "preview",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "serve",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "prerender",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "preview",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "serve",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "prerender",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "preview",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "serve",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "prerender",
+      "title": "Elements and JSX",
+      "screenshot": "a8f3c37197933502595f96ee2b3deead2a4b2614902deb6cae1054f17221a67e",
+      "hits": [
+        [
+          "Changelog \u203a 0.13.0 \u00b7 2026-12-28 \u00b7 unpublished",
+          "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+        ],
+        [
+          "Elements and JSX \u203a h(type, props, ...children)",
+          "/lume-ssr/docs/api-elements/#user-content-htype-props-children"
+        ]
+      ],
+      "activated": "/lume-ssr/CHANGELOG/#user-content-0130--2026-12-28--unpublished"
+    }
+  ],
+  "http": [
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "preview",
+      "pairs": 29,
+      "types": "67b30fabe702e8f617436604faae9452ebcc5cad86775b5bed79c823a67c826c"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "serve",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/",
+      "mode": "prerender",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "preview",
+      "pairs": 29,
+      "types": "67b30fabe702e8f617436604faae9452ebcc5cad86775b5bed79c823a67c826c"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "serve",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/",
+      "mode": "prerender",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "preview",
+      "pairs": 29,
+      "types": "67b30fabe702e8f617436604faae9452ebcc5cad86775b5bed79c823a67c826c"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "serve",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "current",
+      "base": "/lume-docs/",
+      "mode": "prerender",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "preview",
+      "pairs": 29,
+      "types": "67b30fabe702e8f617436604faae9452ebcc5cad86775b5bed79c823a67c826c"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "serve",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "own",
+      "side": "mirror",
+      "base": "/lume-docs/",
+      "mode": "prerender",
+      "pairs": 29,
+      "types": "55ef1246584356b8d9f8b81c19bbab2f65a16d5e49df199d3b9284775592e7af"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "preview",
+      "pairs": 34,
+      "types": "001a59762ead3c57a4ad00a61963508705ebe7371b44fddd86a5b5817120583e"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "serve",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/",
+      "mode": "prerender",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "preview",
+      "pairs": 34,
+      "types": "001a59762ead3c57a4ad00a61963508705ebe7371b44fddd86a5b5817120583e"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "serve",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/",
+      "mode": "prerender",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "preview",
+      "pairs": 34,
+      "types": "001a59762ead3c57a4ad00a61963508705ebe7371b44fddd86a5b5817120583e"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "serve",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "current",
+      "base": "/lume-ssr/",
+      "mode": "prerender",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "preview",
+      "pairs": 34,
+      "types": "001a59762ead3c57a4ad00a61963508705ebe7371b44fddd86a5b5817120583e"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "serve",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    },
+    {
+      "fixture": "ssr-site",
+      "side": "mirror",
+      "base": "/lume-ssr/",
+      "mode": "prerender",
+      "pairs": 34,
+      "types": "18bc91f553606e3ae49fcbb14bd67c2141c621ce41705a428b49a1275cc3e393"
+    }
+  ],
+  "currentProvenance": {
+    "repository": "https://github.com/sathvikc/lume-ssr",
+    "version": "0.11.2",
+    "commit": "02c0cdad13310d28bd1839f35b629c7554a4e038",
+    "tarballSha256": "58fb08248603b0a6a7d0d0057711ad7f5648f0481a5e9f7ce330be90f59120c0",
+    "exports": {
+      "./render": "src/core/render.js",
+      "./utils": "src/core/utils.js"
+    },
+    "sha256": {
+      "LICENSE": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+      "src/core/async.js": "cd11e5b2cd3d8483bb0f74f12aa84ad7a8ba4ea807c3a5a7febe219f3f147bdc",
+      "src/core/registration.js": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+      "src/core/render.js": "14cc76f7e16b63cc9fb2a68770a9d76acda481a6e90df1c96555bd992be83c6e",
+      "src/core/utils.js": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782"
+    }
+  },
+  "installedPackage": {
+    "files": 122,
+    "inventorySha256": "d4d2f015f3d3bb4272c2011c078c645f10e110d96499865429d91f344ccbf0a5",
+    "byteIdentical": true
+  },
+  "chromium": "142.0.7444.59",
+  "docsCheckout": "546b8f3ebd8810803b3abc895215b5a1cfd00afc"
+}
