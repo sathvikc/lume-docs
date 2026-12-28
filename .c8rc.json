@@ -1,0 +1,6 @@
+{
+  "all": true,
+  "include": ["src/**/*.js"],
+  "reporter": ["text", "json", "json-summary", "html"],
+  "reports-dir": "coverage"
+}

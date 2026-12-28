@@ -4,11 +4,24 @@ Use `npx lume-docs serve [port]` or the public `serve(config, cwd, { port })` AP
 
 ## One validated generation
 
-The server prepares source Markdown, links, navigation, locale/version correspondence, theme hooks, shared assets, search and redirects before listening. Unselected reading layouts are rendered from the same sanitized graph on each request, using the existing Lume SSR renderer. Shared generated files are retained in memory. No request path can choose a source file, execute author code or trigger a rebuild. No output directory is written or read for serving. Restart after edits; there is deliberately no watcher, live data or regeneration policy in this mode.
+Starting the server validates the site and keeps the content and shared files in memory. Lume SSR renders ordinary reading pages when you open them. The server does not write or read a built site. It never runs your config again or reads a source file in response to a request.
+
+Restart after editing; this mode does not watch files. For live local editing, use [watched preview](../../content/guide/preview.md#edit-with-watched-preview).
 
 ## Optional selected startup prerender
 
-`serve(config, cwd, { port: 0, prerender: ['/docs/', '/docs/2.7/'] })` renders only these exact reading routes before binding and retains their HTML bytes. Routes are base-free; use generated directory spellings including the trailing slash. Duplicate, unknown, alias, search and wildcard entries fail before binding. The default empty list and CLI behavior remain on-demand. There is no output artifact or automatic caching: other pages still use the same request-time layout. This can reduce repeated layout work at a memory/startup cost; restart to refresh all routes.
+To render selected reading pages before the server starts:
+
+```js
+const site = await serve(config, cwd, {
+  port: 0,
+  prerender: ['/docs/', '/docs/2.7/'],
+});
+```
+
+Use the generated routes without your deployment base, including the final slash. Unknown routes, duplicates, redirects, search pages and wildcards are errors. Other pages still render on request.
+
+Prerendering can avoid repeated layout work for these pages. It uses extra memory and startup time and does not write files. Restart to refresh the content. With no list (including the CLI default), all pages render on request.
 
 Static build/preview remain independent. Their output bytes, ownership and watch behavior are unchanged. Reading markup and optional Lume.js UI are the same; this mode adds no client script.
 

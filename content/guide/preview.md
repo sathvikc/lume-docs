@@ -9,9 +9,13 @@ description: Edit locally, validate a build, and publish the generated files.
 npx lume-docs preview --watch
 ```
 
-Watch builds and serves the site locally, then rebuilds when Markdown, configured assets or linked code example files change. Open reading pages automatically reload after a successful rebuild. This is a normal full-page reload, not hot module replacement. Search, trusted demos, redirects and error pages keep their stricter security policies; refresh those manually. Without JavaScript, refresh any page manually. The reload helper is served only by watched preview and is never written to the static files.
+Edit a Markdown page and save. Watch rebuilds the site and reloads open reading pages. It also watches configured assets and linked code files.
 
-Watch reuses parsed plain Markdown when its text has not changed, within a small in-memory cache. It still checks every page and link before replacing the site. If a file is invalid, the last good build stays available. Fix the error shown in the terminal. Preview briefly waits rather than showing a false missing page while a completed build replaces its output. If it reports that preview is temporarily unavailable, refresh after the build finishes. Restart preview after changing config or its imports.
+Refresh search, trusted demos, redirects and error pages yourself. With JavaScript off, refresh every page yourself. The reload script never ships with the static site.
+
+If an edit breaks a page or link, watch keeps serving the last good build. Fix the error shown in the terminal. If preview says it is temporarily unavailable, refresh after the build finishes.
+
+Restart watch if you change your config or one of its imports. Watch caches unchanged Markdown but checks all pages and links before replacing the site.
 
 To use a different port:
 
@@ -25,9 +29,9 @@ npx lume-docs preview 4180 --watch
 npx lume-docs serve
 ```
 
-This local Node server validates and loads your project once, then renders reading pages when requested. It does not build or write `dist-docs/`. The HTML and optional search and copy controls are the same as in a static build. Restart the server after changing sources or config; use watched preview for editing.
+Use `serve` to try rendering on request. It loads and checks the project at startup, then renders reading pages as you open them. It gives you the same HTML, search and copy controls as a static build without writing `dist-docs/`. To see edits, restart it or use watched preview instead.
 
-The server binds to loopback only. It is useful for trying request-time rendering, not a public production host, live data or authentication service. Use `build` for ordinary publishing; static files avoid the server's startup, memory and per-request work.
+Only this computer can connect. To publish a public site, run `build` and upload the static files. The local server is not a production host and does not fetch live data or handle logins.
 
 Use `npx lume-docs serve 4180` for another local port, or port 0 to choose a free one. For repeated requests to selected pages, the [Node API](../reference/api.md#serveconfig-cwd-options) can also prerender exact routes at startup without changing the static build.
 
@@ -88,6 +92,6 @@ Use the same base for build and preview. This checkout config also accepts `LUME
 
 ## Help readers recover from a missing page
 
-Lume Docs writes a `404.html` page. It has a link to the configured documentation entry, a search link if enabled there, and links to the explicit collection entries when you have multiple versions or languages. It does not guess a replacement URL. Local preview returns this page with HTTP 404 for valid missing paths, including deep URLs and project subpaths.
+When a reader opens a missing page, local preview returns the generated `404.html` with HTTP 404. It links to the docs home, any configured collection homes and search if it is enabled there. It does not guess which page the reader meant.
 
-Configure your production host to use the generated file for failed page requests while preserving HTTP 404. [GitHub Pages supports a custom 404 page](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site); other hosts differ. The single fallback uses the entry collection's messages and links, not the missing URL's presumed language. Explicit [redirects](navigation.md) remain the way to preserve known old routes; the separate legacy SPA compatibility mode keeps its existing behavior.
+Tell your host to use this page for missing URLs and keep HTTP 404. [GitHub Pages supports this](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site); other hosts differ. The fallback uses the entry collection’s language and links. Use [redirects](navigation.md) for known old URLs. Legacy SPA fallback is separate.

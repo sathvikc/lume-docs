@@ -5,6 +5,8 @@ description: Customize the look and navigation without replacing the renderer.
 
 The default theme works without configuration. Set only what you need.
 
+The default theme works without any settings. Start with a name and logo if you need branding; add CSS only when the built-in colors or layout don’t fit.
+
 ## Branding and page regions
 
 ```js

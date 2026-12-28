@@ -48,3 +48,15 @@ test('invalid CLI arguments never import config or change last-good output; docu
     assert.equal(run(root,'build').status,0);assert.match((await readFile(output,'utf8')),/<h1>New page<\/h1>/);
     assert.equal(await readFile(canary,'utf8'),'loaded\nloaded\nloaded\n');
 });
+
+test('bare help succeeds and an unknown command fails without loading config', async t => {
+    const root = await fixture(t);
+    await writeFile(path.join(root, 'lume.config.mjs'), 'throw new Error("Config must not load");');
+    for (const [args, status] of [[[], 0], [['--help'], 0], [['deploy'], 1]]) {
+        const result = run(root, ...args);
+        assert.equal(result.status, status, result.stderr);
+        assert.match(result.stdout, /^Usage: lume-docs init/);
+        assert.equal(result.stderr, '');
+    }
+    assert.deepEqual(await readdir(root), ['lume.config.mjs']);
+});

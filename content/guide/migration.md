@@ -3,6 +3,8 @@ title: Migrate existing documentation
 description: Inspect sources, adapt unsupported formats and preserve links.
 ---
 
+Migrate one small section first. Keep the original files, record the URLs readers already use, and compare the new output before moving more pages.
+
 ## Inventory the source first
 
 From the project root:

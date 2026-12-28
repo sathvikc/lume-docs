@@ -1,0 +1,75 @@
+{
+  "callouts.js": {
+    "branches": 2
+  },
+  "cli.js": {
+    "statements": 9,
+    "branches": 19,
+    "lines": 9
+  },
+  "copy-code.js": {
+    "branches": 5
+  },
+  "details.js": {
+    "branches": 3
+  },
+  "discovery.js": {
+    "branches": 2
+  },
+  "downloads.js": {
+    "branches": 1
+  },
+  "frontmatter.js": {
+    "branches": 4
+  },
+  "github-source.js": {
+    "branches": 1
+  },
+  "highlight.js": {
+    "branches": 3
+  },
+  "index.js": {
+    "statements": 2,
+    "branches": 27,
+    "lines": 2
+  },
+  "inspect.js": {
+    "branches": 20
+  },
+  "legacy-spa.js": {
+    "branches": 4
+  },
+  "output.js": {
+    "branches": 5
+  },
+  "preview-files.js": {
+    "branches": 4
+  },
+  "search-client.js": {
+    "branches": 6
+  },
+  "search-navigation.js": {
+    "branches": 6
+  },
+  "search.js": {
+    "branches": 4
+  },
+  "serve.js": {
+    "branches": 3
+  },
+  "site-options.js": {
+    "branches": 8
+  },
+  "snippets.js": {
+    "branches": 4
+  },
+  "source-files.js": {
+    "branches": 2
+  },
+  "theme.js": {
+    "branches": 6
+  },
+  "watch-preview.js": {
+    "branches": 8
+  }
+}

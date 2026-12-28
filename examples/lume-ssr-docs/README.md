@@ -1,9 +1,6 @@
 # Build the Lume-SSR documentation
 
-This is a real six-page documentation site built with Lume Docs. It imports the
-public README, changelog and four guides from Lume-SSR 0.1.1 at commit
-[db2be5d](https://github.com/sathvikc/lume-ssr/tree/db2be5d732a924c6349e543c14c42c86828df419).
-No source files are edited, and the SSR checkout is not modified.
+This example builds six pages from [Lume SSR 0.1.1](https://github.com/sathvikc/lume-ssr/tree/db2be5d732a924c6349e543c14c42c86828df419): the README, changelog and four guides. It uses that historical snapshot so the output can be checked again. The original files and SSR checkout stay unchanged.
 
 From the Lume Docs checkout:
 

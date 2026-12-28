@@ -1,12 +1,8 @@
 # Real documentation source checks
 
-Checked 24 December 2026. Unlike the earlier synthetic compatibility samples,
-these checks fetch actual upstream source at immutable commits and verify the
-Git blob SHA before use. No upstream prose or assets are committed here. The
-complete authenticated-free reproducible command is
-`node examples/external-docs/verify.mjs` from the repository checkout after
-`npm ci`; it requires curl and GitHub raw download access. The temporary
-source and generated output are removed on exit.
+This is a history of small tests against real documentation sites, not a compatibility list. The first test below was run on December 24, 2026. The log keeps the original inputs, limits and results.
+
+To replay the current external-site check, run `npm ci` and `node examples/external-docs/verify.mjs`. It uses curl to fetch only the listed source files and licenses by commit, checks their Git blob hashes, and deletes the copies and generated site when it exits. The repository does not include those copies.
 
 | Actual source | What ran | Result at / and /test/ |
 | --- | --- | --- |

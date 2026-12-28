@@ -1,5 +1,7 @@
 # Try the pinned Lume.js documentation
 
+Start with [the v2.8.0 release check](#separate-released-site-smoke-test-v280) if you only want to build a released site. The first fixture below is the older baseline for comparing changes. Neither example changes the Lume.js checkout.
+
 The combined fixture imports the original Lume.js site's 403 documentation
 pages across ten pinned source versions. It preserves the latest
 `/docs/`, unreleased `/docs/next/` and eight older major/minor paths, along

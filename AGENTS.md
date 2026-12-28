@@ -16,7 +16,9 @@ Before designing a change, read:
 
 ```sh
 npm ci                       # pinned dependencies
-npm test                     # generator and self-site tests
+npm test                     # Node tests
+npm run validate             # tests, coverage, browser, docs and packed consumer
+npm run coverage:strict      # 100% release gate, after coverage has run
 npm run check                # validate current content without writing output
 npm run build                # build the self-hosted site
 npm run preview              # open the URL printed in the terminal
@@ -62,10 +64,14 @@ Generated output, dependencies and downloaded fixtures stay out of commits.
 
 ## Quality gates
 
-Run `npm test`, `npm run check` and both site bases. For package or CLI changes, install the packed artifact in a separate project and test the public entry points. When changing config options or API exports, update the declaration and run the [configuration type checks](examples/config-types/README.md) against the packed install. For importer or routing changes, run the relevant pinned adopter checks against unchanged sources. Use real browser and accessibility tests when available; distinguish their absence from a pass.
+Install Chromium with `npx playwright install chromium`. Run `npm run validate` before pushing. It runs the test suite, checks both site bases, exercises Chromium and installs the actual archive in a fresh project.
+
+- Main and public release readiness require 100% statements, branches, functions and lines in each authored JavaScript file. The evolution check records and prevents growth of known gaps while they are fixed. Do not use exclusions, ignore comments or fake assertions to reach 100%. See [the coverage evidence](evidence/maintenance/coverage.md).
+- Changing the API? Update the handwritten declaration and test both valid and invalid callers. The packed-package check compiles JS and TS in NodeNext and Bundler modes.
+- Fixing a bug? Demonstrate the old failure and cover related inputs. Run the pinned adopter checks for importer or routing changes. Browser tests must run in a real browser; report any missing platform or accessibility checks.
 
 ## Commits and releases
 
 Use Conventional Commits (for example, `docs: simplify getting started`). Make one logical change per commit. Describe user impact and the reason; keep tool/model signatures out of commits and code. Record consequential decisions with decision, reasoning, alternatives and tradeoff.
 
-Work only on the authorized development branch. Increment meaningful 0.x milestones according to the maintainer's standing direction; no automatic 1.0.0 and no version bump for routine documentation edits. Do not push to main, open PRs, merge, tag, publish or deploy.
+Work only on the authorized development branch. Increment meaningful 0.x milestones according to the maintainer's standing direction; no automatic 1.0.0 and no version bump for routine documentation edits. Do not push to main, open PRs, merge, publish or deploy without explicit approval. Development tags are maintainer-controlled and never trigger a release. See the [release checklist](.github/RELEASE_CHECKLIST.md).

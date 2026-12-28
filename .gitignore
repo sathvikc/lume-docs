@@ -4,3 +4,5 @@ dist-docs/
 .lume-build-lock/
 .lume-stage-*/
 .lume-old-*/
+
+coverage/

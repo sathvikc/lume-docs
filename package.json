@@ -31,7 +31,15 @@
     "build": "node src/cli.js build",
     "check": "node src/cli.js check",
     "preview": "node src/cli.js preview",
-    "serve": "node src/cli.js serve"
+    "serve": "node src/cli.js serve",
+    "test:browser": "node scripts/browser-check.mjs",
+    "test:package": "node scripts/verify-package.mjs",
+    "coverage": "c8 node scripts/run-coverage.mjs",
+    "coverage:release": "npm run coverage && npm run coverage:strict",
+    "validate": "npm run coverage && npm run coverage:check && npm run docs:check && npm run test:package",
+    "coverage:strict": "node scripts/check-coverage.mjs --strict",
+    "docs:check": "node scripts/check-docs.mjs",
+    "coverage:check": "node scripts/check-coverage.mjs"
   },
   "dependencies": {
     "rehype-sanitize": "6.0.0",
@@ -43,5 +51,16 @@
     "unified": "11.0.5",
     "unist-util-visit": "5.2.0",
     "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "c8": "12.0.0",
+    "playwright": "1.64.1",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "test-exclude": {
+      "glob": "14.0.9",
+      "minimatch": "11.0.28"
+    }
   }
 }

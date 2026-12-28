@@ -1,6 +1,6 @@
 # Lume Docs — implementation blueprint
 
-**Status:** Proposed product and engineering design, based on repository inspection and competitive research on December 23, 2026. Not an implemented or deployed product.
+**Status:** The original proposal, written December 23, 2026. It includes ideas we did not build. See the [current user guides](../../content/reference.md) for what works today and the [decision history](DECISIONS.md) for what changed.
 
 ## 1. Mission and positioning
 

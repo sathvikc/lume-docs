@@ -82,3 +82,75 @@ test('unrecognized state and restricted history leave ordinary search usable',()
     `,null,'navigate',true);
     assert.deepEqual(r,{filtered:['شيء',''],focused:true,writes:0});
 });
+
+test('native search history may be absent, preserve other entries, and refuse alternate targets', t => {
+    let clicked, typed, shown, writes = 0;
+    const anchor = {
+        target: '',
+        hasAttribute(name) { return name === 'download' && this.download; },
+        closest(selector) { return selector === 'a' ? this : row; },
+        getAttribute() { return '/docs/page/'; },
+        focus() { document.activeElement = this; }
+    };
+    const row = { hidden: false, querySelector: () => anchor };
+    const list = {
+        children: [row], contains: item => item === anchor,
+        addEventListener: (event, fn) => { assert.equal(event, 'click'); clicked = fn; }
+    };
+    const input = { value: 'term', addEventListener: (event, fn) => { assert.equal(event, 'input'); typed = fn; } };
+    const history = { state: null, replaceState(next) { this.state = next; writes++; } };
+    const host = {
+        history, location: { pathname: path }, performance: {},
+        document: { body: {}, activeElement: {} },
+        addEventListener(event, fn) { assert.equal(event, 'pageshow'); shown = fn; }
+    };
+    for (const [key, value] of Object.entries(host)) {
+        const original = Object.getOwnPropertyDescriptor(globalThis, key);
+        Object.defineProperty(globalThis, key, { value, writable: true, configurable: true });
+        t.after(() => original ? Object.defineProperty(globalThis, key, original) : delete globalThis[key]);
+    }
+    const store = { query: '' };
+    globalThis.history = undefined;
+    const fallback = searchNavigation(input, list, store);
+    typed();
+    fallback.clear();
+    assert.equal(clicked, undefined);
+    assert.equal(shown, undefined);
+    assert.equal(writes, 0);
+    globalThis.history = history;
+
+    const controller = searchNavigation(input, list, store);
+    assert.equal(store.query, 'term');
+    const click = options => clicked({ button: 0, detail: 1, target: anchor, ...options });
+    for (const opts of [{ defaultPrevented: true }, { button: 1 }, { metaKey: true }, { ctrlKey: true },
+        { shiftKey: true }, { altKey: true }, { target: {} }, { target: { closest: () => ({}) } }]) click(opts);
+    row.hidden = true;
+    click();
+    row.hidden = false;
+    anchor.download = true;
+    click();
+    anchor.download = false;
+    anchor.target = '_blank';
+    click();
+    assert.equal(writes, 0);
+
+    anchor.target = '_self';
+    history.state = ['history owned by the host'];
+    click();
+    assert.equal(writes, 0);
+    history.state = null;
+    click({ detail: 0 });
+    assert.deepEqual(history.state, { lumeDocsSearch: { path, query: 'term', link: '/docs/page/' } });
+    input.value = '';
+    shown({ persisted: true });
+    assert.equal(input.value, 'term');
+    assert.notEqual(document.activeElement, anchor, 'do not steal focus outside the document body');
+    document.activeElement = document.body;
+    shown({ persisted: true });
+    assert.equal(document.activeElement, anchor);
+    controller.clear();
+    assert.equal(history.state, null);
+    click({ target: { closest: () => null } });
+    shown({ persisted: false });
+    assert.equal(store.query, 'term');
+});

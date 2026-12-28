@@ -14,6 +14,8 @@ Search is optional. Choose the smallest mode that meets your docs' needs:
 
 This site opts into body search, so you can try the real feature from the Search link in the header.
 
+If readers need help finding a page, turn on title and heading search. Enable body search only when readers need to find words inside the pages.
+
 ## Title and heading search
 
 The search page lists all indexed links, even without JavaScript. Type words to filter them.

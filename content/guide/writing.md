@@ -3,6 +3,12 @@ title: Writing pages
 description: Author portable Markdown, add metadata, and link pages and assets.
 ---
 
+Write a Markdown file, link to it, and run `npx lume-docs check`. Start with normal Markdown before picking an option below.
+
+- [Link to a page or section](#link-to-a-page-or-section)
+- [Keep code examples in sync](#keep-code-examples-in-sync)
+- [Images and downloadable assets](#images-and-downloadable-assets)
+
 ## Markdown files
 
 Each `.md` file becomes a page. Use `index.md` or `README.md` as a directory index, not both.

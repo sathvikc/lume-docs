@@ -3,6 +3,8 @@ title: Documentation versions
 description: Keep stable release docs and the next version separate.
 ---
 
+Keep a single set of docs until readers need instructions for more than one release. Then make one collection per release. Give each a URL that can stay the same after the next release.
+
 ## Add collections
 
 Build multiple source snapshots into one static site using `collections`. Each collection has its own directory, route prefix and label. Source directories must be separate.

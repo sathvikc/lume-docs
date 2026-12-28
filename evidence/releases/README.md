@@ -1,6 +1,6 @@
 # Release evidence
 
-Internal, removable records of actual development version increments on `evolution/lume-docs`. These are not release tags, publication claims or public documentation. Each recent record links the original immutable proof. No historical tests were rerun for this backfill.
+Find a version below for its decision, tests and proof. This folder is not part of the site or npm package. Older entries link to the original results; those tests were not run again for this list. A development tag does not mean that npm has that version.
 
 ## Recent versions
 

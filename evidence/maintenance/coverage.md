@@ -1,0 +1,34 @@
+# Release checks: first pass
+
+The docs now follow the Lume.js checkout at [d1cb63c](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd): one maintainer guide, short PR and commit checklists, a separate release checklist, readable public guides, and a test gate that measures all four coverage metrics. This is development work. **Not ready for main or publication.**
+
+## What changed
+
+- Added read-only CI for Node 20, 22 and 24 plus Chromium, a clean docs build at two bases, and an installed archive check. Unlike Lume.js, Lume Docs does not have a publish or deploy workflow. Pushing a branch or a tag cannot publish a package.
+- Made `AGENTS.md` the maintainer contract and kept the existing `CLAUDE.md` import. Shortened the public guides and added a starting point for the older decisions and benchmarks. Original fixture inputs, results, and research receipts are unchanged.
+- Kept all authored source, shipped declarations, Lume SSR 0.11.2 and Lume.js 2.8.0 byte-for-byte. No page rendering, client asset, published API or production dependency changed. The package is still 0.44.8 and has no new tag.
+
+## What ran
+
+- **149 tests.** Added real failures/controls for config groups, invalid download inputs, filesystem entries, CLI help and different history states.
+- **Chromium 156, two mounts.** Checked script-free reading, heading links, 404, keyboard skip navigation, 320px reflow, exact clipboard contents, no action on synthetic click, denied clipboard, missing client assets, search, back navigation and clear. This does not test a physical device, WebKit, Firefox or every assistive technology. [Desktop](desktop.png) · [Mobile](mobile.png).
+- **Installed tarball.** Verified CLI init/check/build, package version, root API, route bytes and GET/HEAD at `/` and `/project/`. Strict TypeScript and JavaScript fixture checks passed in NodeNext and Bundler. There is no exported package subpath to test.
+- **Real content.** Our site checked and built 17 pages and five assets at `/` and `/lume-docs/`. The installed package also checked pinned Starlight (two pages) and VitePress (four pages) at `/` and `/test/`, with browser widths 320px and 1280px and JavaScript off. [Exact external receipt](external-corpus.txt). Historical upstream inputs stay in their own reports.
+- **Size.** The archive is 296,739 B compressed versus 295,820 B before (+919 B); unpacked is 938,215 B versus 935,971 B (+2,244 B). This is Markdown and package metadata, not downloaded browser assets. No performance improvement is claimed. [Archive hashes](package-size.json).
+
+## What coverage says
+
+| Run | Statements | Branches | Functions | Lines |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline, Node tests only, all source files | 93.78% | 94.43% | 98.72% | 93.78% |
+| First pass, Node and actual Chromium | 99.56% | 94.47% | 100% | 99.56% |
+
+The second run measures more branches because browser-only code ran. Compare the actual counts, not just the percentages: 2,546 of 2,557 statements and lines, 2,512 of 2,659 branches, and every one of 247 functions. [Per-file receipt](intermediate-coverage.json).
+
+The report includes all handwritten `src/**/*.js`, including the CLI, and combines Node and Chromium V8 coverage. When the generator embeds a function in a search script, the browser check only maps the coverage of exact authored function bytes back to that source. CSS, declaration files and pinned dependencies do not have authored JavaScript coverage; output checks, type fixtures and provenance tests cover those separately.
+
+`npm run validate` fails if the number of uncovered branches or lines grows in any file. New source files must start at 100%. `npm run coverage:strict` rejects any misses at all, and it is still red: 11 statements/lines and 147 branch ranges. CI requires the strict check for main. Nothing is excluded to make the report look better.
+
+## Next tests
+
+Start with CLI preview/startup and the renderer/build boundaries. Then work through malformed but ordinary content/config inputs and browser cases. Existing tests can inject host failures where a deterministic real filesystem failure is not possible. Some branch ranges are redundant or depend on a path changing between two system calls; prove which those are before treating them as limitations.

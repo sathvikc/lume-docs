@@ -1,0 +1,14 @@
+{
+  "base": {
+    "size": 295820,
+    "unpackedSize": 935971,
+    "entryCount": 119,
+    "sha256": "57f224a8c20eb6af74888db9a2f392759519ecebcef059876380110fda91eae3"
+  },
+  "candidate": {
+    "size": 296739,
+    "unpackedSize": 938215,
+    "entryCount": 120,
+    "sha256": "e91c2685560acfc69762e52eb67b569737eaa9e7a7556575ac5e79912f4b4c15"
+  }
+}

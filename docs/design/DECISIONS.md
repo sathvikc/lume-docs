@@ -1,6 +1,15 @@
-# Decisions for 0.1.0
+# Decision history
 
-- Original Lume-SSR 0.1.1 pin (historical; see [current pin](#0382--use-current-lume-ssr-to-render-the-static-shell)): use only the unmodified renderDocument dependency closure (render.js, utils.js, async.js, registration.js), plus license from branch commit db2be5d732a924c6349e543c14c42c86828df419. The original npm tarball SHA256 is e8a6396ec9182a16ff65a89efce345292b08d294ae81093a7b19d4c71907a48b. No modifications. Once an appropriate version is on npm, replace this vendored dependency with the exact registry package. Historical registry 1.0.0 is not this API. No browser copy.
+Start with the newest decision for a feature. Earlier entries explain why it first worked the way it did; they do not describe the current version.
+
+- [Current Lume SSR pin](#0448--align-the-vendored-renderer-with-lume-ssr-0112)
+- [Optional request-time delivery](#0400-opt-in-node-request-time-delivery)
+- [Lume.js for browser features](#0390--use-lumejs-for-optional-authored-ui)
+- [User-facing release notes](../../content/release-notes.md)
+
+## Decisions for 0.1.0
+
+- Original Lume-SSR 0.1.1 pin (historical; see [current pin](#0448--align-the-vendored-renderer-with-lume-ssr-0112)): use only the unmodified renderDocument dependency closure (render.js, utils.js, async.js, registration.js), plus license from branch commit db2be5d732a924c6349e543c14c42c86828df419. The original npm tarball SHA256 is e8a6396ec9182a16ff65a89efce345292b08d294ae81093a7b19d4c71907a48b. No modifications. Once an appropriate version is on npm, replace this vendored dependency with the exact registry package. Historical registry 1.0.0 is not this API. No browser copy.
 - Use the proven unified/remark/rehype pipeline from the static docs SSR recipe, with GFM and sanitized ASTs. Disable raw HTML and external images. Fail closed on broken/unsafe links. The only trusted raw HTML boundary is sanitized serialization. This is not a sandbox for config or other author code.
 - Start with route-derived navigation and first H1 title, path-safe lowercase-insensitive collision checks; stage output before replacing only generator-owned directory. Index names collide rather than silently selecting one. Do not invent a feature ranking or claim compatibility with every existing site.
 - Keep source and output separate. Build and check share one validation pipeline. Preview is local loopback only. No deploy automation.
