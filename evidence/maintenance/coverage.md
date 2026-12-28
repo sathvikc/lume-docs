@@ -66,3 +66,5 @@ See [the remaining branch checklist](remaining-branches.md) for the 98.36% check
 See [the final ordinary/host pass and remaining defenses](release-gate-ranges.md) for the 99.13% branch checkpoint.
 
 See [controlled parser recovery](parser-recovery.md) for the next coverage-only check (99.17% branches).
+
+See [nested section search](search-sections/README.md) for the 206-test checkpoint (99.18% branches).

@@ -14,22 +14,57 @@ export const searchAsset=(mode,localized=false,lang='en')=>(mode==='body-words'?
 const blockTags=new Set(['p','li','tr','summary','dt','dd']);
 const ignoredTags=new Set(['pre','script','style','template','iframe']);
 const isBlock=n=>blockTags.has(n.tagName);
+const isSection=n=>/^h[1-6]$/.test(n.tagName)&&Boolean(n.properties.id);
 const containsBlock=n=>(n.children??[]).some(c=>isBlock(c)||containsBlock(c));
 const visibleText=n=>ignoredTags.has(n.tagName)?'':n.type==='text'?n.value:(n.children??[]).map(visibleText).join('');
 function proseBlocks(page){
     let section='';
     const sections=new Map([[section,[]]]);
+    const sectionContainers=new WeakSet();
+    // Only ancestors of actual headings need the mixed-content path below.
+    // Ordinary prose still uses the same block boundaries as title/body search.
+    function markSectionContainers(node){
+        if(ignoredTags.has(node.tagName))return false;
+        if(isSection(node))return true;
+        let containsSection=false;
+        for(const child of node.children??[])if(markSectionContainers(child))containsSection=true;
+        if(containsSection)sectionContainers.add(node);
+        return containsSection;
+    }
+    if(page.headings.length)markSectionContainers(page.tree);
+    function add(text){
+        const prose=text.replace(/\s+/g,' ').trim();
+        if(prose)sections.get(section).push(prose);
+    }
+    // Tight lists can contain a heading next to bare inline text rather than
+    // paragraphs. Keep that text, but never combine it across two sections.
+    function takeSectionedBlock(node){
+        let inline='';
+        function flush(){add(inline);inline='';}
+        function split(child){
+            if(ignoredTags.has(child.tagName))return;
+            if(isSection(child)||isBlock(child)){
+                flush();
+                take(child);
+                return;
+            }
+            if(sectionContainers.has(child)||containsBlock(child)){
+                for(const descendant of child.children)split(descendant);
+            }else inline+=visibleText(child);
+        }
+        for(const child of node.children)split(child);
+        flush();
+    }
     function take(node){
         if(ignoredTags.has(node.tagName))return;
-        if(/^h[1-6]$/.test(node.tagName)&&node.properties.id){
+        if(isSection(node)){
             section=node.properties.id;
             if(!sections.has(section))sections.set(section,[]);
             return;
         }
-        if(isBlock(node)&&!containsBlock(node)){
-            const text=visibleText(node).replace(/\s+/g,' ').trim();
-            if(text)sections.get(section).push(text);
-            return;
+        if(isBlock(node)){
+            if(sectionContainers.has(node)){takeSectionedBlock(node);return;}
+            if(!containsBlock(node)){add(visibleText(node));return;}
         }
         for(const child of node.children??[])take(child);
     }

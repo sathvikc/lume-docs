@@ -2,7 +2,7 @@
 // No third-party text is committed, and only the explicitly pinned paths are read.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -13,6 +13,26 @@ import remarkParse from 'remark-parse';
 import { visit } from 'unist-util-visit';
 import { pathToFileURL } from 'node:url';
 const {build}=await import(process.env.LUME_INSTALLED_ENTRY?pathToFileURL(process.env.LUME_INSTALLED_ENTRY):new URL('../../src/index.js',import.meta.url));
+const referenceEntry=process.env.LUME_REFERENCE_ENTRY;
+const buildReference=referenceEntry?(await import(pathToFileURL(referenceEntry))).build:null;
+async function compareBodyOutput(config,root,repo){
+    await buildReference({...config,outDir:'reference-docs'},root);
+    const actual=path.join(root,'dist-docs'),before=path.join(root,'reference-docs');
+    async function inventory(dir){
+        return (await readdir(dir,{recursive:true,withFileTypes:true}))
+            .filter(file=>file.isFile())
+            .map(file=>path.relative(dir,path.join(file.parentPath,file.name))).sort();
+    }
+    const files=await inventory(actual);
+    assert.deepEqual(files,await inventory(before));
+    const changed=[];
+    for(const file of files){
+        if(!(await readFile(path.join(actual,file))).equals(await readFile(path.join(before,file))))changed.push(file);
+    }
+    assert.ok(changed.every(file=>file==='_search/index.html'),JSON.stringify(changed));
+    console.log(JSON.stringify({repo,base:config.base,search:config.search,files:files.length,changed}));
+}
+
 
 const sources=[
     {repo:'withastro/starlight',ref:'4b250bebc7146f03b176b48d500cef94f449d1e0',prefix:'docs/src/content/docs/',site:'https://starlight.astro.build/',license:'385b09dbf084027aa08be278f255975d5fd27406',section:'Reference',pages:[
@@ -117,7 +137,7 @@ for(const source of sources){
             nav.push({file,route:route(file),title});
         }
         for(const base of ['/','/test/']){
-            const config={search:true,frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:source.repo==='vuejs/vitepress'?[{title:'Guide',pages:nav.slice(0,2)},{title:'Reference',pages:[{title:'Default Theme',pages:nav.slice(2)}]}]:[{title:source.section,pages:nav}]};
+            const config={search:buildReference?'body':true,frontmatter:true,headingIds:'github',title:source.repo,base,entry:nav[0].route,navigation:source.repo==='vuejs/vitepress'?[{title:'Guide',pages:nav.slice(0,2)},{title:'Reference',pages:[{title:'Default Theme',pages:nav.slice(2)}]}]:[{title:source.section,pages:nav}]};
             const result=await build(config,root);
             assert.equal(result.pages,nav.length);
             const manifest=JSON.parse(await readFile(path.join(root,'dist-docs/manifest.json'),'utf8'));
@@ -129,6 +149,7 @@ for(const source of sources){
                 assert.ok(html.includes('href="'+base.slice(0,-1)+nav[0].route+'"'));assert.equal((html.match(/<pre tabindex="0">/g)??[]).length,codeCounts.get(r),r);
                 assert.doesNotMatch(html,/<script>[^<]/);
             }
+            if(buildReference)await compareBodyOutput(config,root,source.repo);
             await browserCheck(root,base,nav);
             console.log(source.repo,base,'pages',result.pages,'adapted links',links,'headings',manifest.reduce((a,p)=>a+p.headings.length,0));
         }

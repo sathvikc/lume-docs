@@ -42,12 +42,14 @@ try {
     // Use the installed command, not the repository's source or a local symlink.
     exec(npm, ['exec', '--offline', '--', 'lume-docs', 'init']);
     await writeFile(path.join(temp, 'docs/index.md'), '# Fresh package\n\n[Guide](guide.md#start)\n');
-    await writeFile(path.join(temp, 'docs/guide.md'), '# Guide\n\n## Start\n\nSome prose to find.\n');
+    await writeFile(path.join(temp, 'docs/guide.md'), '# Guide\n\n## Start\n\nSome prose to find.\n\n- Example list.\n  ## Packed section\n  packedspecificprose.\n');
     for (const base of ['/', '/project/']) {
         const config = { base, search: 'body', theme: { copyCode: true } };
         await writeFile(path.join(temp, 'lume.config.mjs'), 'export default ' + JSON.stringify(config));
         assert.match(exec(process.execPath, [cli, 'check']), /2 pages/);
         assert.match(exec(process.execPath, [cli, 'build']), /2 pages/);
+        const packedSearch = await readFile(path.join(temp, 'dist-docs/_search/index.html'), 'utf8');
+        assert.match(packedSearch, /data-body="\[&quot;packedspecificprose\.&quot;\]"><a href="[^"]*\/guide\/#user-content-packed-section">/);
         const server = await serve(config, temp, { port: 0 });
         try {
             for (const [route, file] of [

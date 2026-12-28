@@ -1,0 +1,23 @@
+{
+  "before": "57aa9aea279d15bef8610176a5c8d775aeea8333",
+  "version": "0.44.8",
+  "archive": [
+    {
+      "side": "before",
+      "size": 296728,
+      "unpackedSize": 938254,
+      "entryCount": 120,
+      "sha256": "79053059891ebc67bf1e3810d97e852678310a0164f585d1fec014dca3b44a7f"
+    },
+    {
+      "side": "after",
+      "size": 297142,
+      "unpackedSize": 939806,
+      "entryCount": 120,
+      "sha256": "b10fb56d6e69602faf4df705e1e38f6cbfe110ff92b781c91cae5f9a68531e22"
+    }
+  ],
+  "changed": [
+    "package/src/search.js"
+  ]
+}

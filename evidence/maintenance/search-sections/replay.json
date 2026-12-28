@@ -1,0 +1,259 @@
+{
+  "node": "v24.24.0",
+  "own": [
+    {
+      "base": "/",
+      "files": 31,
+      "changed": [],
+      "bytesBefore": [],
+      "bytesAfter": []
+    },
+    {
+      "base": "/lume-docs/",
+      "files": 31,
+      "changed": [],
+      "bytesBefore": [],
+      "bytesAfter": []
+    }
+  ],
+  "fixture": [
+    {
+      "base": "/",
+      "search": true,
+      "files": 10,
+      "changed": [],
+      "bytesBefore": [],
+      "bytesAfter": []
+    },
+    {
+      "base": "/",
+      "search": "body",
+      "files": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "bytesBefore": [
+        1727
+      ],
+      "bytesAfter": [
+        1725
+      ]
+    },
+    {
+      "base": "/",
+      "search": "body-words",
+      "files": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "bytesBefore": [
+        1750
+      ],
+      "bytesAfter": [
+        1748
+      ]
+    },
+    {
+      "base": "/project/",
+      "search": true,
+      "files": 10,
+      "changed": [],
+      "bytesBefore": [],
+      "bytesAfter": []
+    },
+    {
+      "base": "/project/",
+      "search": "body",
+      "files": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "bytesBefore": [
+        1783
+      ],
+      "bytesAfter": [
+        1781
+      ]
+    },
+    {
+      "base": "/project/",
+      "search": "body-words",
+      "files": 10,
+      "changed": [
+        "_search/index.html"
+      ],
+      "bytesBefore": [
+        1806
+      ],
+      "bytesAfter": [
+        1804
+      ]
+    }
+  ],
+  "browser": [
+    {
+      "side": "before",
+      "browser": "143.0.7499.4",
+      "query": "uniquenestedbody",
+      "target": "/project/"
+    },
+    {
+      "side": "after",
+      "browser": "143.0.7499.4",
+      "query": "uniquenestedbody",
+      "target": "/project/#user-content-nested-guide"
+    }
+  ],
+  "timing": [
+    {
+      "before": {
+        "wallMs": 133.27,
+        "cpuMs": 155.51
+      },
+      "after": {
+        "wallMs": 119.86,
+        "cpuMs": 169.6
+      }
+    },
+    {
+      "after": {
+        "wallMs": 122.41,
+        "cpuMs": 156.93
+      },
+      "before": {
+        "wallMs": 117.56,
+        "cpuMs": 135.34
+      }
+    },
+    {
+      "before": {
+        "wallMs": 111.37,
+        "cpuMs": 138.29
+      },
+      "after": {
+        "wallMs": 110.71,
+        "cpuMs": 139.3
+      }
+    },
+    {
+      "after": {
+        "wallMs": 95.09,
+        "cpuMs": 115.88
+      },
+      "before": {
+        "wallMs": 102.77,
+        "cpuMs": 112.87
+      }
+    },
+    {
+      "before": {
+        "wallMs": 107.99,
+        "cpuMs": 126.6
+      },
+      "after": {
+        "wallMs": 123.41,
+        "cpuMs": 140.49
+      }
+    },
+    {
+      "after": {
+        "wallMs": 100.23,
+        "cpuMs": 114.01
+      },
+      "before": {
+        "wallMs": 96.26,
+        "cpuMs": 115.48
+      }
+    },
+    {
+      "before": {
+        "wallMs": 102.12,
+        "cpuMs": 110.45
+      },
+      "after": {
+        "wallMs": 133.56,
+        "cpuMs": 143.55
+      }
+    },
+    {
+      "after": {
+        "wallMs": 109.05,
+        "cpuMs": 123.67
+      },
+      "before": {
+        "wallMs": 113.38,
+        "cpuMs": 124.9
+      }
+    },
+    {
+      "before": {
+        "wallMs": 103.22,
+        "cpuMs": 121.07
+      },
+      "after": {
+        "wallMs": 108,
+        "cpuMs": 122.06
+      }
+    },
+    {
+      "after": {
+        "wallMs": 100.32,
+        "cpuMs": 110.46
+      },
+      "before": {
+        "wallMs": 100.62,
+        "cpuMs": 109.05
+      }
+    },
+    {
+      "before": {
+        "wallMs": 125.65,
+        "cpuMs": 145.23
+      },
+      "after": {
+        "wallMs": 146.11,
+        "cpuMs": 164.21
+      }
+    },
+    {
+      "after": {
+        "wallMs": 134.13,
+        "cpuMs": 152.96
+      },
+      "before": {
+        "wallMs": 104.49,
+        "cpuMs": 124.42
+      }
+    },
+    {
+      "before": {
+        "wallMs": 115.47,
+        "cpuMs": 144.8
+      },
+      "after": {
+        "wallMs": 96.08,
+        "cpuMs": 99.12
+      }
+    },
+    {
+      "after": {
+        "wallMs": 119.15,
+        "cpuMs": 126.52
+      },
+      "before": {
+        "wallMs": 109.61,
+        "cpuMs": 127.37
+      }
+    },
+    {
+      "before": {
+        "wallMs": 101.69,
+        "cpuMs": 124.05
+      },
+      "after": {
+        "wallMs": 96.61,
+        "cpuMs": 103.18
+      }
+    }
+  ]
+}
