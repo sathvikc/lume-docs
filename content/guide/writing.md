@@ -17,6 +17,8 @@ Use ASCII letters, digits, underscores, hyphens and periods in file names. A pag
 
 Markdown and GFM work: headings, lists, tables, task lists, fenced code, footnotes and local images. Code displays as text, never executes.
 
+Use `- [ ]` and `- [x]` for read-only checklists. The generated checkbox keeps its Markdown state. Give each item a short visible description or a meaningful image alternative; the checkbox takes its accessible name from that adjacent content. Subsequent paragraphs and child tasks are separate.
+
 ## Optional keyboard keys and subscripts
 
 Set `inlineSemantics: true` to preserve these three bare HTML-style inline tags in otherwise ordinary Markdown:

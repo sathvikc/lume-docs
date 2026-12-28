@@ -1,8 +1,8 @@
 # Changelog
 
-## Latest milestone: 0.44.10 (development)
+## Latest milestone: 0.44.11 (development)
 
-- Body search includes visible text around nested Markdown list items, without combining it with child items. No configuration change is needed.
+- Markdown task checkboxes receive accessible names from their visible descriptions. They remain read-only; no configuration change is needed.
 
 ## Changes by version
 

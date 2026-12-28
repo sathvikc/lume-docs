@@ -30,6 +30,7 @@ import { normalizeLanguage, localizedDocument, languageAttributes } from './lang
 import { normalizeTranslations, linkTranslations, compactLanguageLinks } from './translations.js';
 import { normalizeVersionTopics, linkVersionTopics, equivalentVersionPage } from './version-topics.js';
 import { linkDiagnostic,isLinkDiagnostic,checkDiagnostics } from './link-diagnostics.js';
+import { labelTaskItem } from './task-labels.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
@@ -248,6 +249,7 @@ async function collect(c,reserve,cache) {
             const safeHeadingTargets=c.headingIds==='safe'?new Set():undefined;
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
+                if(node.tagName==='li')labelTaskItem(node);
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
                 if(node.tagName==='pre'&&c.dir==='rtl')node.properties.dir='ltr';
