@@ -46,7 +46,7 @@ Use `NOTE`, `TIP`, `IMPORTANT`, `WARNING` or `CAUTION` on its own marker line at
 
 ## Write useful titles and headings
 
-The first H1 becomes the page title; later headings form the outline. Footnote references in the title remain usable links; navigation and search use the title text without their reference numbers. Metadata can override the title and navigation can set its own label.
+The first H1 outside generated footnotes becomes the page title; later headings form the outline. Footnote references in the title remain usable links; navigation and search use the title text without their reference numbers. Metadata can override the title and navigation can set its own label.
 
 ## Optional page metadata
 

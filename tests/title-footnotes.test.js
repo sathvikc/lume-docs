@@ -86,3 +86,42 @@ test('first-title references preserve the sanitized plain-title contract for nea
     assert.match(html,/<p>Before\.<\/p>\n<blockquote>\n<div id="user-content-heading1" class="page-anchor"><\/div>\n<\/blockquote>/);
     assert.equal(html.split('id="user-content-user-content-fnref-a"').length,2);
 });
+
+test('headings inside generated footnote definitions are sections, not document titles',async t=>{
+    const {root,put,read}=await fixture(t);
+    const markdown='Call[^a][^b].\n\n[^a]: # Note heading\n\n[^b]: > Nested note heading\n    > ===================\n';
+    await put('index.md',markdown+'\n[Old note heading](#old-note)\n');
+    for(const headingIds of ['safe','github'])for(const base of ['/','/pkg/']){
+        const prefix=headingIds==='safe'?'user-content-':'',config={base,headingIds,search:'body',headingAliases:{'index.md':{'old-note':'note-heading'}}};
+        await check(config,root,{allLinks:true});await build(config,root);
+        const html=await read('index.html'),manifest=JSON.parse(await read('manifest.json')),search=await read('_search/index.html');
+        assert.equal(manifest[0].title,'index');
+        assert.match(html,/<h1>index<\/h1>/);
+        assert.ok(html.includes('<h2 id="'+prefix+'note-heading"><span id="'+prefix+'old-note" aria-hidden="true"></span>Note heading</h2>'));
+        assert.ok(html.includes('<blockquote>\n<h2 id="'+prefix+'nested-note-heading">Nested note heading</h2>'));
+        assert.ok(html.includes('href="'+base+'#'+prefix+'old-note"'));
+        assert.ok(html.includes('<a href="#'+prefix+'note-heading">Note heading</a>'));
+        assert.ok(search.includes('href="'+base+'#'+prefix+'note-heading">index <span>› Note heading</span>'));
+        assert.ok(search.includes('href="'+base+'#'+prefix+'nested-note-heading">index <span>› Nested note heading</span>'));
+        assert.deepEqual(manifest[0].headings.map(h=>h.text),['Footnotes','Note heading','Nested note heading']);
+        for(const label of ['a','b']){
+            assert.ok(html.includes('id="user-content-user-content-fnref-'+label+'"'));
+            assert.ok(html.includes('href="'+base+'#user-content-user-content-fnref-'+label+'" data-footnote-backref'));
+        }
+        const live=await serve(config,root,{port:0,prerender:['/']});
+        try{assert.equal(await (await fetch(live.url)).text(),html);assert.equal(await (await fetch(live.url+'_search/')).text(),search);}
+        finally{await live.close();}
+    }
+    await put('index.md','---\ntitle: Note heading\n---\n\n'+markdown);
+    await build({frontmatter:true,lang:'ar',dir:'rtl',messages:{footnotes:'الحواشي'}},root);
+    let html=await read('index.html');
+    assert.match(html,/<h1>Note heading<\/h1>/);
+    assert.match(html,/<h2 id="user-content-note-heading">Note heading<\/h2>/);
+    assert.match(html,/<h2[^>]*>الحواشي<\/h2>/);
+    await put('index.md','<section data-footnotes>\n\n# Author title\n\n</section>\n\n'+markdown);
+    await build({},root);
+    html=await read('index.html');
+    assert.match(html,/<h1>Author title<\/h1>/);
+    assert.match(html,/<h2 id="user-content-note-heading">Note heading<\/h2>/);
+    assert.equal((await read('manifest.json')).includes('"title": "Author title"'),true);
+});

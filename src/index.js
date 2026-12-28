@@ -247,10 +247,15 @@ async function collect(c,reserve,cache) {
             },c.inlineSemantics);
             let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
+            const noteHeadings=new WeakSet();
             let footnoteLabelId,titleAnchor,titleFragment;
             const safeHeadingTargets=c.headingIds==='safe'?new Set():undefined;
             const aliases=c.headingAliases.get(file), aliasTargets=aliases?new Map():undefined;
             visit(tree,'element',(node,index,parent)=>{
+                // A generated note definition can contain headings. None is
+                // a document title, even when the page has no authored H1.
+                if(first&&node.tagName==='section'&&node.properties.dataFootnotes===true)
+                    visit(node,'element',child=>{if(child.tagName==='h1')noteHeadings.add(child);});
                 if(node.tagName==='li')labelTaskItem(node);
                 // Scrollable code blocks and tables must be reachable by keyboard.
                 if(node.tagName==='pre'||node.tagName==='table')node.properties.tabIndex=0;
@@ -287,7 +292,7 @@ async function collect(c,reserve,cache) {
                         else safeHeadingTargets?.add(id);
                         if(id!=='footnote-label'&&id!=='user-content-footnote-label')aliasTargets?.set(id,node);
                     }
-                    if(node.tagName==='h1'&&first){
+                    if(node.tagName==='h1'&&first&&!noteHeadings.has(node)){
                         const heading=headingTitle(node);
                         if(!metadata.title||heading.text===metadata.title){
                             title=heading.text||title;node.tagName='div';node.properties.className=['page-anchor'];first=false;
@@ -300,7 +305,7 @@ async function collect(c,reserve,cache) {
                             return;
                         }
                     }
-                    if(node.tagName==='h1'){node.tagName='h2';first=false;}
+                    if(node.tagName==='h1'){node.tagName='h2';if(!noteHeadings.has(node))first=false;}
                     headings.push({id,text:textOf(node)});
                 }
             });

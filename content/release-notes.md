@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.44.14 (development)
+
+- Headings inside generated footnotes stay in their notes instead of becoming the document title. Navigation, outlines and search now lead to the correct heading.
+
 ## 0.44.13 (development)
 
 - A footnote referenced in the first Markdown heading no longer breaks the build. Its native reference and return link work, while page names and search use the plain title without the footnote number.

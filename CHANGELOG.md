@@ -1,8 +1,8 @@
 # Changelog
 
-## Latest milestone: 0.44.13 (development)
+## Latest milestone: 0.44.14 (development)
 
-- Footnote references inside the first Markdown heading now work. The reading title retains them; page names and search use the plain title.
+- A heading inside a footnote no longer replaces the page title. It remains in the note and is searchable at its own heading link.
 
 ## Changes by version
 
