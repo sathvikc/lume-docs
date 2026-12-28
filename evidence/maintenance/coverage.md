@@ -11,7 +11,7 @@ The docs now follow the Lume.js checkout at [d1cb63c](https://github.com/sathvik
 ## What ran
 
 - **149 tests.** Added real failures/controls for config groups, invalid download inputs, filesystem entries, CLI help and different history states.
-- **Chromium 156, two mounts.** Checked script-free reading, heading links, 404, keyboard skip navigation, 320px reflow, exact clipboard contents, no action on synthetic click, denied clipboard, missing client assets, search, back navigation and clear. This does not test a physical device, WebKit, Firefox or every assistive technology. [Desktop](desktop.png) · [Mobile](mobile.png).
+- **Local Chromium 143, two mounts.** Checked script-free reading, heading links, 404, keyboard skip navigation, 320px reflow, exact clipboard contents, no action on synthetic click, denied clipboard, missing client assets, search, back navigation and clear. This does not test a physical device, WebKit, Firefox or every assistive technology. [Desktop](desktop.png) · [Mobile](mobile.png).
 - **Installed tarball.** Verified CLI init/check/build, package version, root API, route bytes and GET/HEAD at `/` and `/project/`. Strict TypeScript and JavaScript fixture checks passed in NodeNext and Bundler. There is no exported package subpath to test.
 - **Real content.** Our site checked and built 17 pages and five assets at `/` and `/lume-docs/`. The installed package also checked pinned Starlight (two pages) and VitePress (four pages) at `/` and `/test/`, with browser widths 320px and 1280px and JavaScript off. [Exact external receipt](external-corpus.txt). Historical upstream inputs stay in their own reports.
 - **Size.** The archive is 296,739 B compressed versus 295,820 B before (+919 B); unpacked is 938,215 B versus 935,971 B (+2,244 B). This is Markdown and package metadata, not downloaded browser assets. No performance improvement is claimed. [Archive hashes](package-size.json).
@@ -64,3 +64,5 @@ See [the search and watch follow-up](search-and-watch-coverage.md) for the 98% b
 See [the remaining branch checklist](remaining-branches.md) for the 98.36% checkpoint and the remaining 45 ranges.
 
 See [the final ordinary/host pass and remaining defenses](release-gate-ranges.md) for the 99.13% branch checkpoint.
+
+See [controlled parser recovery](parser-recovery.md) for the next coverage-only check (99.17% branches).

@@ -206,3 +206,27 @@ test('inspection rechecks bytes when a Markdown file grows between stat and read
         syncBuiltinESMExports();
     }
 });
+
+test('inspection reports a bounded host parser failure and still processes sibling Markdown',async t=>{
+    const {root,put,run}=await setup(t);
+    await put('docs/index.md','# Sibling guide');
+    await put('docs/deep.md','> '.repeat(1200)+'A nested quote.\n');
+
+    const normal=run('inspect','--json');
+    assert.equal(normal.status,0,normal.stderr);
+    assert.deepEqual(JSON.parse(normal.stdout).files.map(({path,kind})=>[path,kind]),[
+        ['deep.md','markdown'],['index.md','markdown'],
+    ]);
+
+    // The same valid local input runs under the default stack. Constrain the
+    // child only so the real parser's error can be handled predictably.
+    const constrained=spawnSync(process.execPath,['--stack-size=256',cli,'inspect','--json'],{
+        cwd:root,encoding:'utf8',timeout:8000,
+    });
+    assert.equal(constrained.status,0,constrained.stderr);
+    const [nested,sibling]=JSON.parse(constrained.stdout).files;
+    assert.equal(nested.path,'deep.md');
+    assert.equal(nested.kind,'unscanned-markdown');
+    assert.deepEqual(nested.findings.map(({code,line})=>[code,line]),[['parse-failure',1]]);
+    assert.deepEqual(sibling,{path:'index.md',kind:'markdown',findings:[]});
+});
