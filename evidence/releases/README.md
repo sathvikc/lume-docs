@@ -6,6 +6,7 @@ Find a version below for its decision, tests and proof. This folder is not part 
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.44.14 | Keep footnote headings in their notes | [0.44.14.md](0.44.14.md) |
 | 0.44.13 | Preserve native footnotes in page titles | [0.44.13.md](0.44.13.md) |
 | 0.44.12 | Localize generated footnote names | [0.44.12.md](0.44.12.md) |
 | 0.44.11 | Name read-only Markdown task checkboxes | [0.44.11.md](0.44.11.md) |
