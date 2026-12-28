@@ -1,0 +1,2316 @@
+{
+  "node": "v24.24.0",
+  "vitepress": {
+    "ref": "82705dd4c47e349ca05fab497283b5fa618f43b7",
+    "source": "docs/ru/guide/markdown.md",
+    "sourceBlob": "8bb7f161d0656d87010f6344d39932700c85411e",
+    "licenseBlob": "93a897153237ffe428d1b9ad5660a22e9e0b9ca9"
+  },
+  "archives": {
+    "before": {
+      "version": "0.44.11",
+      "files": 121,
+      "bytes": 298089,
+      "unpacked": 942627,
+      "sha256": "c2af7a17075da0a1534b5c140505a9368374889496fdf029b80a5f8dad2f0769"
+    },
+    "after": {
+      "version": "0.44.12",
+      "files": 121,
+      "bytes": 298693,
+      "unpacked": 944452,
+      "sha256": "12c8042af82c6ba244416e2f0c14060d9c3388bf73043e82c46aee55de202658"
+    }
+  },
+  "comparisons": [
+    {
+      "fixture": "vitepress",
+      "base": "/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2867,
+          "gzip": 1089,
+          "brotli": 797
+        },
+        "after": {
+          "raw": 2927,
+          "gzip": 1094,
+          "brotli": 814
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 2294,
+          "gzip": 1107,
+          "brotli": 757
+        },
+        "after": {
+          "raw": 2314,
+          "gzip": 1115,
+          "brotli": 764
+        }
+      }
+    },
+    {
+      "fixture": "vitepress",
+      "base": "/project/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2915,
+          "gzip": 1098,
+          "brotli": 806
+        },
+        "after": {
+          "raw": 2975,
+          "gzip": 1102,
+          "brotli": 818
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 2358,
+          "gzip": 1116,
+          "brotli": 762
+        },
+        "after": {
+          "raw": 2378,
+          "gzip": 1123,
+          "brotli": 768
+        }
+      }
+    },
+    {
+      "fixture": "rtl",
+      "base": "/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2419,
+          "gzip": 754,
+          "brotli": 555
+        },
+        "after": {
+          "raw": 2519,
+          "gzip": 759,
+          "brotli": 563
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 1705,
+          "gzip": 808,
+          "brotli": 556
+        },
+        "after": {
+          "raw": 1725,
+          "gzip": 817,
+          "brotli": 578
+        }
+      }
+    },
+    {
+      "fixture": "rtl",
+      "base": "/project/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2499,
+          "gzip": 762,
+          "brotli": 565
+        },
+        "after": {
+          "raw": 2599,
+          "gzip": 766,
+          "brotli": 570
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 1761,
+          "gzip": 815,
+          "brotli": 569
+        },
+        "after": {
+          "raw": 1781,
+          "gzip": 825,
+          "brotli": 576
+        }
+      }
+    },
+    {
+      "fixture": "translated",
+      "base": "/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html",
+        "manifest.json"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2419,
+          "gzip": 754,
+          "brotli": 555
+        },
+        "after": {
+          "raw": 2474,
+          "gzip": 799,
+          "brotli": 579
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 2033,
+          "gzip": 900,
+          "brotli": 641
+        },
+        "after": {
+          "raw": 2038,
+          "gzip": 926,
+          "brotli": 647
+        }
+      }
+    },
+    {
+      "fixture": "translated",
+      "base": "/project/",
+      "files": 10,
+      "changed": [
+        "_search/index.html",
+        "index.html",
+        "manifest.json"
+      ],
+      "reading": {
+        "before": {
+          "raw": 2499,
+          "gzip": 762,
+          "brotli": 565
+        },
+        "after": {
+          "raw": 2554,
+          "gzip": 806,
+          "brotli": 592
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 2089,
+          "gzip": 908,
+          "brotli": 640
+        },
+        "after": {
+          "raw": 2094,
+          "gzip": 934,
+          "brotli": 645
+        }
+      }
+    },
+    {
+      "fixture": "english",
+      "base": "/",
+      "files": 10,
+      "changed": [],
+      "reading": {
+        "before": {
+          "raw": 2184,
+          "gzip": 693,
+          "brotli": 497
+        },
+        "after": {
+          "raw": 2184,
+          "gzip": 693,
+          "brotli": 497
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 1627,
+          "gzip": 790,
+          "brotli": 535
+        },
+        "after": {
+          "raw": 1627,
+          "gzip": 790,
+          "brotli": 535
+        }
+      }
+    },
+    {
+      "fixture": "english",
+      "base": "/project/",
+      "files": 10,
+      "changed": [],
+      "reading": {
+        "before": {
+          "raw": 2264,
+          "gzip": 700,
+          "brotli": 503
+        },
+        "after": {
+          "raw": 2264,
+          "gzip": 700,
+          "brotli": 503
+        }
+      },
+      "search": {
+        "before": {
+          "raw": 1683,
+          "gzip": 797,
+          "brotli": 548
+        },
+        "after": {
+          "raw": 1683,
+          "gzip": 797,
+          "brotli": 548
+        }
+      }
+    }
+  ],
+  "browser": [
+    {
+      "side": "before",
+      "fixture": "vitepress",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ru",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ru",
+        "dir": null
+      },
+      "searchHits": [
+        "/#user-content-footnote-label",
+        "/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "vitepress",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ru",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ru",
+        "dir": null
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "vitepress",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "searchHits": [
+        "/#user-content-footnote-label",
+        "/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "vitepress",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "vitepress",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ru",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ru",
+        "dir": null
+      },
+      "searchHits": [
+        "/project/#user-content-footnote-label",
+        "/project/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "vitepress",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ru",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ru",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "screenshotSha256": "ba419726f7be662f89080798ea034824e902bc9c7d53985f570dc1046a96534f",
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ru",
+        "dir": null
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "vitepress",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "searchHits": [
+        "/project/#user-content-footnote-label",
+        "/project/#user-content-%D1%81%D0%BD%D0%BE%D1%81%D0%BA%D0%B8-footnotes"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "vitepress",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-1"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "screenshotSha256": "ba419726f7be662f89080798ea034824e902bc9c7d53985f570dc1046a96534f",
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "rtl",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/#footnotes",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "rtl",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "rtl",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "searchHits": [
+        "/#footnotes",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "rtl",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "rtl",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/project/#footnotes",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "rtl",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "rtl",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      },
+      "searchHits": [
+        "/project/#footnotes",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "rtl",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": "ltr",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": "ltr",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": "ltr"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "translated",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/#footnotes",
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "translated",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "translated",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "الحواشي",
+        "العودة إلى المرجع 1",
+        "العودة إلى المرجع 1-2",
+        "العودة إلى المرجع 2",
+        "الحواشي"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "العودة إلى المرجع 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› الحواشي",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "translated",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "الحواشي",
+        "العودة إلى المرجع 1",
+        "العودة إلى المرجع 1-2",
+        "العودة إلى المرجع 2",
+        "الحواشي"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "العودة إلى المرجع 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› الحواشي",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "translated",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/project/#footnotes",
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "translated",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "translated",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "الحواشي",
+        "العودة إلى المرجع 1",
+        "العودة إلى المرجع 1-2",
+        "العودة إلى المرجع 2",
+        "الحواشي"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "العودة إلى المرجع 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› الحواشي",
+        "lang": "ar",
+        "dir": "rtl"
+      },
+      "searchHits": [
+        "/project/#footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "translated",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "الحواشي",
+        "العودة إلى المرجع 1",
+        "العودة إلى المرجع 1-2",
+        "العودة إلى المرجع 2",
+        "الحواشي"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 1",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "العودة إلى المرجع 1-2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "العودة إلى المرجع 2",
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "الحواشي",
+          "aria": null,
+          "lang": "ar",
+          "dir": "rtl",
+          "href": "#footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› الحواشي",
+        "lang": "ar",
+        "dir": "rtl"
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "english",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      },
+      "searchHits": [
+        "/#user-content-footnotes",
+        "/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "english",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "english",
+      "base": "/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      },
+      "searchHits": [
+        "/#user-content-footnotes",
+        "/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "english",
+      "base": "/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      }
+    },
+    {
+      "side": "before",
+      "fixture": "english",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      },
+      "searchHits": [
+        "/project/#user-content-footnotes",
+        "/project/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "before",
+      "fixture": "english",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      }
+    },
+    {
+      "side": "after",
+      "fixture": "english",
+      "base": "/project/",
+      "prerender": false,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      },
+      "searchHits": [
+        "/project/#user-content-footnotes",
+        "/project/#user-content-footnote-label"
+      ]
+    },
+    {
+      "side": "after",
+      "fixture": "english",
+      "base": "/project/",
+      "prerender": true,
+      "staticParity": true,
+      "jsEnabled": false,
+      "names": [
+        "Footnotes",
+        "Back to reference 1",
+        "Back to reference 1-2",
+        "Back to reference 2",
+        "Footnotes"
+      ],
+      "details": [
+        {
+          "tag": "H2",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": null
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 1",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a"
+        },
+        {
+          "tag": "A",
+          "text": "↩2",
+          "aria": "Back to reference 1-2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-a-2"
+        },
+        {
+          "tag": "A",
+          "text": "↩",
+          "aria": "Back to reference 2",
+          "lang": "en",
+          "dir": null,
+          "href": "/project/#user-content-user-content-fnref-9"
+        },
+        {
+          "tag": "A",
+          "text": "Footnotes",
+          "aria": null,
+          "lang": "en",
+          "dir": null,
+          "href": "#user-content-footnote-label"
+        }
+      ],
+      "search": {
+        "text": "› Footnotes",
+        "lang": "en",
+        "dir": null
+      }
+    }
+  ],
+  "timings": [
+    {
+      "before": {
+        "wallMs": 293.3967999999986,
+        "cpuMs": 448.787
+      },
+      "after": {
+        "wallMs": 278.29005400000096,
+        "cpuMs": 376.184
+      }
+    },
+    {
+      "after": {
+        "wallMs": 270.6767370000016,
+        "cpuMs": 357.88
+      },
+      "before": {
+        "wallMs": 686.2706489999982,
+        "cpuMs": 777.539
+      }
+    },
+    {
+      "before": {
+        "wallMs": 215.08684800000265,
+        "cpuMs": 295.918
+      },
+      "after": {
+        "wallMs": 206.78891600000134,
+        "cpuMs": 280.637
+      }
+    },
+    {
+      "after": {
+        "wallMs": 156.12094799999977,
+        "cpuMs": 178.878
+      },
+      "before": {
+        "wallMs": 189.5954500000007,
+        "cpuMs": 212.685
+      }
+    },
+    {
+      "before": {
+        "wallMs": 181.4947549999997,
+        "cpuMs": 230.472
+      },
+      "after": {
+        "wallMs": 196.27346299999772,
+        "cpuMs": 263.373
+      }
+    },
+    {
+      "after": {
+        "wallMs": 161.69783500000267,
+        "cpuMs": 208.556
+      },
+      "before": {
+        "wallMs": 171.6358700000019,
+        "cpuMs": 209.081
+      }
+    },
+    {
+      "before": {
+        "wallMs": 189.136053000002,
+        "cpuMs": 245.423
+      },
+      "after": {
+        "wallMs": 150.9807890000011,
+        "cpuMs": 197.888
+      }
+    },
+    {
+      "after": {
+        "wallMs": 487.1633809999985,
+        "cpuMs": 494.235
+      },
+      "before": {
+        "wallMs": 140.31625200000053,
+        "cpuMs": 181.132
+      }
+    },
+    {
+      "before": {
+        "wallMs": 139.61730499999976,
+        "cpuMs": 154.119
+      },
+      "after": {
+        "wallMs": 145.30207900000096,
+        "cpuMs": 167.727
+      }
+    },
+    {
+      "after": {
+        "wallMs": 123.54556600000069,
+        "cpuMs": 163.101
+      },
+      "before": {
+        "wallMs": 185.61296199999924,
+        "cpuMs": 247.588
+      }
+    },
+    {
+      "before": {
+        "wallMs": 152.12381900000037,
+        "cpuMs": 159.359
+      },
+      "after": {
+        "wallMs": 143.3276130000013,
+        "cpuMs": 151.802
+      }
+    },
+    {
+      "after": {
+        "wallMs": 136.29124500000034,
+        "cpuMs": 152.229
+      },
+      "before": {
+        "wallMs": 145.20473800000036,
+        "cpuMs": 156.213
+      }
+    }
+  ],
+  "chromium": "142.0.7444.59"
+}

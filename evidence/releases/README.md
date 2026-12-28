@@ -6,6 +6,7 @@ Find a version below for its decision, tests and proof. This folder is not part 
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.44.12 | Localize generated footnote names | [0.44.12.md](0.44.12.md) |
 | 0.44.11 | Name read-only Markdown task checkboxes | [0.44.11.md](0.44.11.md) |
 | 0.44.10 | Include parent text around nested lists | [0.44.10.md](0.44.10.md) |
 | 0.44.9 | Correct body search section links and enforce release checks | [0.44.9.md](0.44.9.md) |
