@@ -1,8 +1,8 @@
 # Changelog
 
-## Latest milestone: 0.44.14 (development)
+## Latest milestone: 0.45.0 (development)
 
-- A heading inside a footnote no longer replaces the page title. It remains in the note and is searchable at its own heading link.
+- Plain `.markdown` files work alongside `.md` with the same parser, routes and checked links. Existing filenames and relative links need no rewrite.
 
 ## Changes by version
 

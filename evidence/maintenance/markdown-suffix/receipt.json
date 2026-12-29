@@ -1,0 +1,1291 @@
+{
+  "browser": "156.0.8078.4",
+  "fixtures": [
+    {
+      "name": "linenoise",
+      "base": "/",
+      "sourceFiles": 1,
+      "sourceHashes": {
+        "README.markdown": "5a55b95310848c206560e2ffda0a1162ea2a10cf83d482360504d636e04c38b7"
+      },
+      "oldCheck": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported content file: README.markdown",
+        "ms": 303
+      },
+      "renameOnly": {
+        "status": 0,
+        "stdout": "check: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 360
+      },
+      "changedReferences": 0,
+      "newCheck": {
+        "status": 0,
+        "stdout": "check: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 395
+      },
+      "newBuild": {
+        "status": 0,
+        "stdout": "build: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 362
+      },
+      "oldBuild": {
+        "status": 0,
+        "stdout": "build: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 316
+      },
+      "oldInspect": {
+        "markdown": 0,
+        "asset": 0,
+        "unsupported-document": 1,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "newInspect": {
+        "markdown": 1,
+        "asset": 0,
+        "unsupported-document": 0,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "generatedFiles": 10,
+      "changedGeneratedFiles": [],
+      "generated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+          "bytes": 481,
+          "gzip": 304,
+          "brotli": 184
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "_search/index.html": {
+          "sha": "e1c3b7397adea4d8f3eb26621131cd876399b1a2f9edea40cfc50292b58cb4e7",
+          "bytes": 2913,
+          "gzip": 1045,
+          "brotli": 767
+        },
+        "index.html": {
+          "sha": "190df2b102a618052031b0a4e412a0fd1257541a60df1537f553d51bee0feacf",
+          "bytes": 21819,
+          "gzip": 7667,
+          "brotli": 6310
+        },
+        "manifest.json": {
+          "sha": "939e57045b6e9988fb50ffc6316e43183ca81bc428c1c1d2c6b194e50df3154a",
+          "bytes": 1717,
+          "gzip": 466,
+          "brotli": 395
+        }
+      },
+      "migrated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+          "bytes": 481,
+          "gzip": 304,
+          "brotli": 184
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "_search/index.html": {
+          "sha": "e1c3b7397adea4d8f3eb26621131cd876399b1a2f9edea40cfc50292b58cb4e7",
+          "bytes": 2913,
+          "gzip": 1045,
+          "brotli": 767
+        },
+        "index.html": {
+          "sha": "190df2b102a618052031b0a4e412a0fd1257541a60df1537f553d51bee0feacf",
+          "bytes": 21819,
+          "gzip": 7667,
+          "brotli": 6310
+        },
+        "manifest.json": {
+          "sha": "939e57045b6e9988fb50ffc6316e43183ca81bc428c1c1d2c6b194e50df3154a",
+          "bytes": 1717,
+          "gzip": 466,
+          "brotli": 395
+        }
+      },
+      "httpPairs": 24,
+      "links": 0,
+      "searchActivations": 3,
+      "timing": [
+        {
+          "old": 296,
+          "new": 315
+        },
+        {
+          "new": 277,
+          "old": 747
+        },
+        {
+          "old": 369,
+          "new": 298
+        },
+        {
+          "new": 275,
+          "old": 291
+        },
+        {
+          "old": 320,
+          "new": 564
+        }
+      ],
+      "screenshots": [
+        {
+          "filename": "linenoise.png",
+          "sha": "f2403d1f94f6676532a70b405a23fcd1d8363dd15ad5b4bdf83d87318e1fa455"
+        }
+      ]
+    },
+    {
+      "name": "linenoise",
+      "base": "/project/",
+      "sourceFiles": 1,
+      "sourceHashes": {
+        "README.markdown": "5a55b95310848c206560e2ffda0a1162ea2a10cf83d482360504d636e04c38b7"
+      },
+      "oldCheck": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported content file: README.markdown",
+        "ms": 240
+      },
+      "renameOnly": {
+        "status": 0,
+        "stdout": "check: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 304
+      },
+      "changedReferences": 0,
+      "newCheck": {
+        "status": 0,
+        "stdout": "check: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 296
+      },
+      "newBuild": {
+        "status": 0,
+        "stdout": "build: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 304
+      },
+      "oldBuild": {
+        "status": 0,
+        "stdout": "build: 1 pages, 0 assets",
+        "stderr": "",
+        "ms": 301
+      },
+      "oldInspect": {
+        "markdown": 0,
+        "asset": 0,
+        "unsupported-document": 1,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "newInspect": {
+        "markdown": 1,
+        "asset": 0,
+        "unsupported-document": 0,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "generatedFiles": 10,
+      "changedGeneratedFiles": [],
+      "generated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "6a880a5967cd8b7c32daa9810b870b87c85e2b95b5f97f68fc11285e7e01ec86",
+          "bytes": 497,
+          "gzip": 310,
+          "brotli": 180
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "_search/index.html": {
+          "sha": "343af08f3ab06dcd03a4831f9e14d153120ea1a71192eefb6ed4cc1aeb12ee61",
+          "bytes": 3081,
+          "gzip": 1053,
+          "brotli": 779
+        },
+        "index.html": {
+          "sha": "4620740e26bb8a9954b6602bf78b14d8e86cfd8a1a70444230231d07262dda36",
+          "bytes": 21851,
+          "gzip": 7671,
+          "brotli": 6311
+        },
+        "manifest.json": {
+          "sha": "939e57045b6e9988fb50ffc6316e43183ca81bc428c1c1d2c6b194e50df3154a",
+          "bytes": 1717,
+          "gzip": 466,
+          "brotli": 395
+        }
+      },
+      "migrated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "6a880a5967cd8b7c32daa9810b870b87c85e2b95b5f97f68fc11285e7e01ec86",
+          "bytes": 497,
+          "gzip": 310,
+          "brotli": 180
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "_search/index.html": {
+          "sha": "343af08f3ab06dcd03a4831f9e14d153120ea1a71192eefb6ed4cc1aeb12ee61",
+          "bytes": 3081,
+          "gzip": 1053,
+          "brotli": 779
+        },
+        "index.html": {
+          "sha": "4620740e26bb8a9954b6602bf78b14d8e86cfd8a1a70444230231d07262dda36",
+          "bytes": 21851,
+          "gzip": 7671,
+          "brotli": 6311
+        },
+        "manifest.json": {
+          "sha": "939e57045b6e9988fb50ffc6316e43183ca81bc428c1c1d2c6b194e50df3154a",
+          "bytes": 1717,
+          "gzip": 466,
+          "brotli": 395
+        }
+      },
+      "httpPairs": 24,
+      "links": 0,
+      "searchActivations": 3,
+      "timing": [
+        {
+          "old": 397,
+          "new": 796
+        },
+        {
+          "new": 371,
+          "old": 334
+        },
+        {
+          "old": 301,
+          "new": 339
+        },
+        {
+          "new": 380,
+          "old": 712
+        },
+        {
+          "old": 343,
+          "new": 358
+        }
+      ],
+      "screenshots": [
+        {
+          "filename": "linenoise-mounted.png",
+          "sha": "f2403d1f94f6676532a70b405a23fcd1d8363dd15ad5b4bdf83d87318e1fa455"
+        }
+      ]
+    },
+    {
+      "name": "jsonschema",
+      "base": "/",
+      "sourceFiles": 18,
+      "sourceHashes": {
+        "bundle.markdown": "bbbbd8b80f09bdd35a1270acc4136acd10882b4529ebf9a78ebe299dd7694f68",
+        "codegen.markdown": "c9ee8525182a6fb21f93c007a3c3a3d059d55c6622034cd8479dd5a141e8d70f",
+        "compile.markdown": "495f23e810f40c781b2cf275d67719cfda4d76225ca446864f86e7d0f15cdccc",
+        "configuration.markdown": "c3e41756c5f2fa5f2346fbfb149e102d7dd424ece9d553bdd99e0ccbd1fba42e",
+        "decode.markdown": "16df8158d385ea6d7f896364d7b59bd82dbab904517cd0d32e2188df0deb374c",
+        "encode.markdown": "c43d3c72454126d41f01ccff127636a3bdcc911be22076de7937af2123d20d78",
+        "format.markdown": "1c18ecd8fb1691ec038a880b406a5bd603fbc2632a6fd5ae94fd930cb1db6b1c",
+        "guides/resolution.markdown": "1bd211eb367bf540d89481e703495378ca2f0fa9b144182efe5ad0de8d4829dd",
+        "inspect.markdown": "996603bb5cd284296055505936d370533f450597f30957e6e51d95c01185c81f",
+        "install.markdown": "1c2336da08fc2f14fbb26714854fb0693d520e5aa730317165c40a28e5e49cab",
+        "lint.markdown": "d07ab232bc1d264dade42a7f8fce267cf35768258f790e32f185fb320c954967",
+        "llm.markdown": "7a4a140471155cb00d4d68431121b92db98104f7ba350629d93aa0074a92aca1",
+        "metaschema.markdown": "35c8908ec1684061ec89676cba3b6a77e9f7ac5cedfb360599035b7b2f808d04",
+        "rdf.markdown": "5b131b1e90d6c94eea4a7ea1715ddefa7a61abcb105af4086cc72e16c1b1ebc5",
+        "test.markdown": "d408a7b83b97df321013990bb23c37403281801b6aaeac7b25e95d1d27ccb631",
+        "upgrade.markdown": "48a7236a77724b595053e5333829e6997794b0536ebe0e733f553b3299f630ae",
+        "validate.markdown": "6e221f7d16bd878f043c3ec472b37f1659e9a578523944814cd2b03510470cd6",
+        "version.markdown": "4e11b35f48a7e57336bb87e024bd52df908e99201e0f9b04704fbe5f1a0e44d7"
+      },
+      "oldCheck": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported content file: bundle.markdown",
+        "ms": 262
+      },
+      "renameOnly": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Broken or unsafe URL in bundle.md:16:7: ./guides/resolution.markdown (page or asset target not found)",
+        "ms": 454
+      },
+      "changedReferences": 32,
+      "newCheck": {
+        "status": 0,
+        "stdout": "check: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 863
+      },
+      "newBuild": {
+        "status": 0,
+        "stdout": "build: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 685
+      },
+      "oldBuild": {
+        "status": 0,
+        "stdout": "build: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 700
+      },
+      "oldInspect": {
+        "markdown": 0,
+        "asset": 0,
+        "unsupported-document": 18,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "newInspect": {
+        "markdown": 18,
+        "asset": 0,
+        "unsupported-document": 0,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "generatedFiles": 27,
+      "changedGeneratedFiles": [],
+      "generated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "c64bd3aac0637fbd7f6c5c14d1808ac270d235cef29e1731687b0101f8572b54",
+          "bytes": 509,
+          "gzip": 313,
+          "brotli": 182
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "bundle/index.html": {
+          "sha": "4069feaf1fb61b2888bc0b27f4f0bc55e0ffb2ccb81ae20665c10d5105244f67",
+          "bytes": 10921,
+          "gzip": 3008,
+          "brotli": 2385
+        },
+        "codegen/index.html": {
+          "sha": "b4ec55cb765f0193b5c822d3105ff5bf2b8bb29389bf70b167ade846dbb9207c",
+          "bytes": 10969,
+          "gzip": 2585,
+          "brotli": 2032
+        },
+        "compile/index.html": {
+          "sha": "c10d005c98ab77de1b19467553f4e9aea300c044c5ae7848ff48613ef15fa129",
+          "bytes": 8093,
+          "gzip": 2492,
+          "brotli": 1971
+        },
+        "configuration/_search/index.html": {
+          "sha": "99a7c93d64b633b36626fab3311532e5d5eda45dffa18e01f502e69a63b43fc4",
+          "bytes": 32084,
+          "gzip": 4778,
+          "brotli": 3902
+        },
+        "configuration/index.html": {
+          "sha": "a49ee1b77e49e42260a16701da16fa05eb3a0747f76c53a2d447942f60237e41",
+          "bytes": 10342,
+          "gzip": 3304,
+          "brotli": 2615
+        },
+        "decode/index.html": {
+          "sha": "23b618e9bda8321c8d8785ca36ee93b0a2a39b512a277875dced8c980754a4bd",
+          "bytes": 3418,
+          "gzip": 1242,
+          "brotli": 972
+        },
+        "encode/index.html": {
+          "sha": "c21f38b74db437dc020f3eba51fd1da7d45dbc04683e20366d0ed2cfad7e8678",
+          "bytes": 3228,
+          "gzip": 1223,
+          "brotli": 947
+        },
+        "format/index.html": {
+          "sha": "1df02490593a850369173a9527717d4263d0945137db9e698dbb9a02ea2f4ddd",
+          "bytes": 8085,
+          "gzip": 2211,
+          "brotli": 1784
+        },
+        "guides/resolution/index.html": {
+          "sha": "bf28015ab1e96a218bec9c81c60b7eb9443b6b21416549173ed9e5221d4f6f46",
+          "bytes": 14747,
+          "gzip": 4703,
+          "brotli": 3786
+        },
+        "inspect/index.html": {
+          "sha": "a65089be978e1b97e8dfb6ae92e4b47e10c67b492cae1c4c58521346baeb1df6",
+          "bytes": 5479,
+          "gzip": 1755,
+          "brotli": 1383
+        },
+        "install/index.html": {
+          "sha": "582d6638a1f9fa5551a0d8783b666e0109d4e463230ecd113cb8b8ec09377274",
+          "bytes": 7656,
+          "gzip": 2447,
+          "brotli": 1915
+        },
+        "lint/index.html": {
+          "sha": "e0e61be551bd61650ac10ca3213173b28645780814db98b49b4e6220414a945b",
+          "bytes": 17812,
+          "gzip": 4577,
+          "brotli": 3771
+        },
+        "llm/index.html": {
+          "sha": "83fe44247893c1af0df309160ea147500db1017560808e8bff75a8b2d6289dfd",
+          "bytes": 12036,
+          "gzip": 3655,
+          "brotli": 2977
+        },
+        "manifest.json": {
+          "sha": "9cb8dfd0c0f83fb7345825c395db5e219a08b82ace1cac11df47cbc5e4f40d7f",
+          "bytes": 29800,
+          "gzip": 3901,
+          "brotli": 3301
+        },
+        "metaschema/index.html": {
+          "sha": "8b646117d48736ba419a9deda76f76cf7724ec616b352d2cba4f1b4b91c00705",
+          "bytes": 11630,
+          "gzip": 3068,
+          "brotli": 2440
+        },
+        "rdf/index.html": {
+          "sha": "98eb68ac66ba871dae7a4c4f77a24814d5d7afec8b1689f489381801afd99d54",
+          "bytes": 26806,
+          "gzip": 6878,
+          "brotli": 5709
+        },
+        "test/index.html": {
+          "sha": "7a03ebbc12baaa76d6516473e63274f9dde855edd64057161901bd116c40bef3",
+          "bytes": 16743,
+          "gzip": 4779,
+          "brotli": 3869
+        },
+        "upgrade/index.html": {
+          "sha": "1af5de6a57270b6837a5043ee1e34b5455d15ae4f434dfe50b8d626e1a9dc943",
+          "bytes": 9467,
+          "gzip": 2994,
+          "brotli": 2414
+        },
+        "validate/index.html": {
+          "sha": "c89cf9653feeba6c23cbc7e564994016ab0f6b7b786b60eeaf6b26f0c29ebdd9",
+          "bytes": 19190,
+          "gzip": 4333,
+          "brotli": 3520
+        },
+        "version/index.html": {
+          "sha": "cd92dae3f3757a893e6479b62265cc4b94451c56c114e74075825afc4fa9395d",
+          "bytes": 2887,
+          "gzip": 921,
+          "brotli": 697
+        }
+      },
+      "migrated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "c64bd3aac0637fbd7f6c5c14d1808ac270d235cef29e1731687b0101f8572b54",
+          "bytes": 509,
+          "gzip": 313,
+          "brotli": 182
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "bundle/index.html": {
+          "sha": "4069feaf1fb61b2888bc0b27f4f0bc55e0ffb2ccb81ae20665c10d5105244f67",
+          "bytes": 10921,
+          "gzip": 3008,
+          "brotli": 2385
+        },
+        "codegen/index.html": {
+          "sha": "b4ec55cb765f0193b5c822d3105ff5bf2b8bb29389bf70b167ade846dbb9207c",
+          "bytes": 10969,
+          "gzip": 2585,
+          "brotli": 2032
+        },
+        "compile/index.html": {
+          "sha": "c10d005c98ab77de1b19467553f4e9aea300c044c5ae7848ff48613ef15fa129",
+          "bytes": 8093,
+          "gzip": 2492,
+          "brotli": 1971
+        },
+        "configuration/_search/index.html": {
+          "sha": "99a7c93d64b633b36626fab3311532e5d5eda45dffa18e01f502e69a63b43fc4",
+          "bytes": 32084,
+          "gzip": 4778,
+          "brotli": 3902
+        },
+        "configuration/index.html": {
+          "sha": "a49ee1b77e49e42260a16701da16fa05eb3a0747f76c53a2d447942f60237e41",
+          "bytes": 10342,
+          "gzip": 3304,
+          "brotli": 2615
+        },
+        "decode/index.html": {
+          "sha": "23b618e9bda8321c8d8785ca36ee93b0a2a39b512a277875dced8c980754a4bd",
+          "bytes": 3418,
+          "gzip": 1242,
+          "brotli": 972
+        },
+        "encode/index.html": {
+          "sha": "c21f38b74db437dc020f3eba51fd1da7d45dbc04683e20366d0ed2cfad7e8678",
+          "bytes": 3228,
+          "gzip": 1223,
+          "brotli": 947
+        },
+        "format/index.html": {
+          "sha": "1df02490593a850369173a9527717d4263d0945137db9e698dbb9a02ea2f4ddd",
+          "bytes": 8085,
+          "gzip": 2211,
+          "brotli": 1784
+        },
+        "guides/resolution/index.html": {
+          "sha": "bf28015ab1e96a218bec9c81c60b7eb9443b6b21416549173ed9e5221d4f6f46",
+          "bytes": 14747,
+          "gzip": 4703,
+          "brotli": 3786
+        },
+        "inspect/index.html": {
+          "sha": "a65089be978e1b97e8dfb6ae92e4b47e10c67b492cae1c4c58521346baeb1df6",
+          "bytes": 5479,
+          "gzip": 1755,
+          "brotli": 1383
+        },
+        "install/index.html": {
+          "sha": "582d6638a1f9fa5551a0d8783b666e0109d4e463230ecd113cb8b8ec09377274",
+          "bytes": 7656,
+          "gzip": 2447,
+          "brotli": 1915
+        },
+        "lint/index.html": {
+          "sha": "e0e61be551bd61650ac10ca3213173b28645780814db98b49b4e6220414a945b",
+          "bytes": 17812,
+          "gzip": 4577,
+          "brotli": 3771
+        },
+        "llm/index.html": {
+          "sha": "83fe44247893c1af0df309160ea147500db1017560808e8bff75a8b2d6289dfd",
+          "bytes": 12036,
+          "gzip": 3655,
+          "brotli": 2977
+        },
+        "manifest.json": {
+          "sha": "9cb8dfd0c0f83fb7345825c395db5e219a08b82ace1cac11df47cbc5e4f40d7f",
+          "bytes": 29800,
+          "gzip": 3901,
+          "brotli": 3301
+        },
+        "metaschema/index.html": {
+          "sha": "8b646117d48736ba419a9deda76f76cf7724ec616b352d2cba4f1b4b91c00705",
+          "bytes": 11630,
+          "gzip": 3068,
+          "brotli": 2440
+        },
+        "rdf/index.html": {
+          "sha": "98eb68ac66ba871dae7a4c4f77a24814d5d7afec8b1689f489381801afd99d54",
+          "bytes": 26806,
+          "gzip": 6878,
+          "brotli": 5709
+        },
+        "test/index.html": {
+          "sha": "7a03ebbc12baaa76d6516473e63274f9dde855edd64057161901bd116c40bef3",
+          "bytes": 16743,
+          "gzip": 4779,
+          "brotli": 3869
+        },
+        "upgrade/index.html": {
+          "sha": "1af5de6a57270b6837a5043ee1e34b5455d15ae4f434dfe50b8d626e1a9dc943",
+          "bytes": 9467,
+          "gzip": 2994,
+          "brotli": 2414
+        },
+        "validate/index.html": {
+          "sha": "c89cf9653feeba6c23cbc7e564994016ab0f6b7b786b60eeaf6b26f0c29ebdd9",
+          "bytes": 19190,
+          "gzip": 4333,
+          "brotli": 3520
+        },
+        "version/index.html": {
+          "sha": "cd92dae3f3757a893e6479b62265cc4b94451c56c114e74075825afc4fa9395d",
+          "bytes": 2887,
+          "gzip": 921,
+          "brotli": 697
+        }
+      },
+      "httpPairs": 75,
+      "links": 6,
+      "searchActivations": 3,
+      "timing": [
+        {
+          "old": 472,
+          "new": 546
+        },
+        {
+          "new": 901,
+          "old": 565
+        },
+        {
+          "old": 696,
+          "new": 575
+        },
+        {
+          "new": 818,
+          "old": 506
+        },
+        {
+          "old": 459,
+          "new": 505
+        }
+      ],
+      "screenshots": [
+        {
+          "filename": "jsonschema.png",
+          "sha": "467cb8a42f3f98819edf900f2b085162dc7567b62df5771de611e3eeaff4bb2e"
+        }
+      ]
+    },
+    {
+      "name": "jsonschema",
+      "base": "/project/",
+      "sourceFiles": 18,
+      "sourceHashes": {
+        "bundle.markdown": "bbbbd8b80f09bdd35a1270acc4136acd10882b4529ebf9a78ebe299dd7694f68",
+        "codegen.markdown": "c9ee8525182a6fb21f93c007a3c3a3d059d55c6622034cd8479dd5a141e8d70f",
+        "compile.markdown": "495f23e810f40c781b2cf275d67719cfda4d76225ca446864f86e7d0f15cdccc",
+        "configuration.markdown": "c3e41756c5f2fa5f2346fbfb149e102d7dd424ece9d553bdd99e0ccbd1fba42e",
+        "decode.markdown": "16df8158d385ea6d7f896364d7b59bd82dbab904517cd0d32e2188df0deb374c",
+        "encode.markdown": "c43d3c72454126d41f01ccff127636a3bdcc911be22076de7937af2123d20d78",
+        "format.markdown": "1c18ecd8fb1691ec038a880b406a5bd603fbc2632a6fd5ae94fd930cb1db6b1c",
+        "guides/resolution.markdown": "1bd211eb367bf540d89481e703495378ca2f0fa9b144182efe5ad0de8d4829dd",
+        "inspect.markdown": "996603bb5cd284296055505936d370533f450597f30957e6e51d95c01185c81f",
+        "install.markdown": "1c2336da08fc2f14fbb26714854fb0693d520e5aa730317165c40a28e5e49cab",
+        "lint.markdown": "d07ab232bc1d264dade42a7f8fce267cf35768258f790e32f185fb320c954967",
+        "llm.markdown": "7a4a140471155cb00d4d68431121b92db98104f7ba350629d93aa0074a92aca1",
+        "metaschema.markdown": "35c8908ec1684061ec89676cba3b6a77e9f7ac5cedfb360599035b7b2f808d04",
+        "rdf.markdown": "5b131b1e90d6c94eea4a7ea1715ddefa7a61abcb105af4086cc72e16c1b1ebc5",
+        "test.markdown": "d408a7b83b97df321013990bb23c37403281801b6aaeac7b25e95d1d27ccb631",
+        "upgrade.markdown": "48a7236a77724b595053e5333829e6997794b0536ebe0e733f553b3299f630ae",
+        "validate.markdown": "6e221f7d16bd878f043c3ec472b37f1659e9a578523944814cd2b03510470cd6",
+        "version.markdown": "4e11b35f48a7e57336bb87e024bd52df908e99201e0f9b04704fbe5f1a0e44d7"
+      },
+      "oldCheck": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Unsupported content file: bundle.markdown",
+        "ms": 247
+      },
+      "renameOnly": {
+        "status": 1,
+        "stdout": "",
+        "stderr": "Broken or unsafe URL in bundle.md:16:7: ./guides/resolution.markdown (page or asset target not found)",
+        "ms": 457
+      },
+      "changedReferences": 32,
+      "newCheck": {
+        "status": 0,
+        "stdout": "check: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 416
+      },
+      "newBuild": {
+        "status": 0,
+        "stdout": "build: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 462
+      },
+      "oldBuild": {
+        "status": 0,
+        "stdout": "build: 18 pages, 0 assets",
+        "stderr": "",
+        "ms": 454
+      },
+      "oldInspect": {
+        "markdown": 0,
+        "asset": 0,
+        "unsupported-document": 18,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "newInspect": {
+        "markdown": 18,
+        "asset": 0,
+        "unsupported-document": 0,
+        "unsupported-file": 0,
+        "unscanned-markdown": 0
+      },
+      "generatedFiles": 27,
+      "changedGeneratedFiles": [],
+      "generated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "7bec0b7b836f22f09fc6ebbd0855ae0484aa729f2cc166b22629a6e119904057",
+          "bytes": 525,
+          "gzip": 319,
+          "brotli": 193
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "bundle/index.html": {
+          "sha": "1f444059688ed1156ea7600f0379cd424e3efa4c30d0a19a4ba53ec39665922d",
+          "bytes": 11113,
+          "gzip": 3020,
+          "brotli": 2399
+        },
+        "codegen/index.html": {
+          "sha": "6536be4b44536a7e5c63eb29344600ce884aa41ea96fd746ad61b8bc418a9c9e",
+          "bytes": 11161,
+          "gzip": 2595,
+          "brotli": 2034
+        },
+        "compile/index.html": {
+          "sha": "895338b2f6b6eaf875166665c60f19a120c10d0e5c8c8d601c4490f372857084",
+          "bytes": 8293,
+          "gzip": 2504,
+          "brotli": 1979
+        },
+        "configuration/_search/index.html": {
+          "sha": "ac3b846bfefdefbf3586da966c7c3622f4f66654814fc411ab8e63c545e61d94",
+          "bytes": 33740,
+          "gzip": 4812,
+          "brotli": 3917
+        },
+        "configuration/index.html": {
+          "sha": "e86180c8003dfdfbf380627308fee2c6d07c6f04fbb647f28887ff75fce9e6ed",
+          "bytes": 10558,
+          "gzip": 3314,
+          "brotli": 2623
+        },
+        "decode/index.html": {
+          "sha": "703f07d392cc65bd5f1578ff9634b49d0560de0227d1c963395a506af392b41d",
+          "bytes": 3602,
+          "gzip": 1253,
+          "brotli": 973
+        },
+        "encode/index.html": {
+          "sha": "b2f29eb693c9455a2805f441575340f50016058d3cef130accb328cf86384ae2",
+          "bytes": 3412,
+          "gzip": 1233,
+          "brotli": 955
+        },
+        "format/index.html": {
+          "sha": "08b1e0e0a7bbb1b44778cb10adfcaf0fa39a22624866573ed9906c27f8b3d4e8",
+          "bytes": 8277,
+          "gzip": 2222,
+          "brotli": 1794
+        },
+        "guides/resolution/index.html": {
+          "sha": "97c1624889343f2647238e8f2c45a243404fa0a00f1d1bc4815e17c164bc2b65",
+          "bytes": 14947,
+          "gzip": 4713,
+          "brotli": 3802
+        },
+        "inspect/index.html": {
+          "sha": "dec380736b7664115cb3927927122ef9c7dd98fc168cbda79b6d50065c278a93",
+          "bytes": 5663,
+          "gzip": 1767,
+          "brotli": 1363
+        },
+        "install/index.html": {
+          "sha": "0b47704d1243b0512b694307481d33fae0b49a96be5fd0bb2615600fc93bfd2a",
+          "bytes": 7848,
+          "gzip": 2458,
+          "brotli": 1924
+        },
+        "lint/index.html": {
+          "sha": "aeb7b01f14ddc6ddbb920479c59c5edef6064ffc43761e285b4188abdfff5370",
+          "bytes": 18028,
+          "gzip": 4588,
+          "brotli": 3772
+        },
+        "llm/index.html": {
+          "sha": "2cbde31308cfbe9293392deef8fcca5bdc7ab9facb7bdfe7e2df209915224ab9",
+          "bytes": 12228,
+          "gzip": 3664,
+          "brotli": 2989
+        },
+        "manifest.json": {
+          "sha": "9cb8dfd0c0f83fb7345825c395db5e219a08b82ace1cac11df47cbc5e4f40d7f",
+          "bytes": 29800,
+          "gzip": 3901,
+          "brotli": 3301
+        },
+        "metaschema/index.html": {
+          "sha": "0e63b59bce89e2ea6ac557773e9fd5072b467d769d2bdfad525a1f524625e637",
+          "bytes": 11830,
+          "gzip": 3077,
+          "brotli": 2450
+        },
+        "rdf/index.html": {
+          "sha": "d3bd32d810f08ba1968f52005d6fe69a84e347c03a6e2e7d3ecf22fbe1107778",
+          "bytes": 27022,
+          "gzip": 6889,
+          "brotli": 5723
+        },
+        "test/index.html": {
+          "sha": "5224a03e7add1e62c416c49b2561c3dbb0aece3f80dad6e9ae35024fa5127083",
+          "bytes": 16959,
+          "gzip": 4789,
+          "brotli": 3865
+        },
+        "upgrade/index.html": {
+          "sha": "254bc385bb77285469eb7a6831d86b2ad3149cf7dd403faedf555fc8c0d98608",
+          "bytes": 9659,
+          "gzip": 3001,
+          "brotli": 2427
+        },
+        "validate/index.html": {
+          "sha": "bc3bdf901e6024e9e72ee7275f0b45299ffef613ee7ff33e239d7739f475a48a",
+          "bytes": 19406,
+          "gzip": 4346,
+          "brotli": 3530
+        },
+        "version/index.html": {
+          "sha": "d6df32f4ca928e5030fa243d7daa0c5ff0d3cd157a33e7f402b23ea320faa5a4",
+          "bytes": 3063,
+          "gzip": 931,
+          "brotli": 703
+        }
+      },
+      "migrated": {
+        ".lume-docs-output": {
+          "sha": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+          "bytes": 10,
+          "gzip": 30,
+          "brotli": 14
+        },
+        ".nojekyll": {
+          "sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "gzip": 20,
+          "brotli": 1
+        },
+        "404.html": {
+          "sha": "7bec0b7b836f22f09fc6ebbd0855ae0484aa729f2cc166b22629a6e119904057",
+          "bytes": 525,
+          "gzip": 319,
+          "brotli": 193
+        },
+        "_lume/lume-license.txt": {
+          "sha": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "bytes": 1065,
+          "gzip": 654,
+          "brotli": 469
+        },
+        "_lume/lume.global.js": {
+          "sha": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+          "bytes": 12820,
+          "gzip": 5289,
+          "brotli": 4798
+        },
+        "_lume/search.js": {
+          "sha": "75a7bdf899f3e7fb2d14f9b055f959f92fefc0ae71ce910ac26e60b1699b24c5",
+          "bytes": 8385,
+          "gzip": 3163,
+          "brotli": 2735
+        },
+        "_lume/site.css": {
+          "sha": "eff41cb9862ed3409d0d69d07cc7e17c18caf62128f37ae09792becadd281821",
+          "bytes": 7426,
+          "gzip": 2471,
+          "brotli": 2094
+        },
+        "bundle/index.html": {
+          "sha": "1f444059688ed1156ea7600f0379cd424e3efa4c30d0a19a4ba53ec39665922d",
+          "bytes": 11113,
+          "gzip": 3020,
+          "brotli": 2399
+        },
+        "codegen/index.html": {
+          "sha": "6536be4b44536a7e5c63eb29344600ce884aa41ea96fd746ad61b8bc418a9c9e",
+          "bytes": 11161,
+          "gzip": 2595,
+          "brotli": 2034
+        },
+        "compile/index.html": {
+          "sha": "895338b2f6b6eaf875166665c60f19a120c10d0e5c8c8d601c4490f372857084",
+          "bytes": 8293,
+          "gzip": 2504,
+          "brotli": 1979
+        },
+        "configuration/_search/index.html": {
+          "sha": "ac3b846bfefdefbf3586da966c7c3622f4f66654814fc411ab8e63c545e61d94",
+          "bytes": 33740,
+          "gzip": 4812,
+          "brotli": 3917
+        },
+        "configuration/index.html": {
+          "sha": "e86180c8003dfdfbf380627308fee2c6d07c6f04fbb647f28887ff75fce9e6ed",
+          "bytes": 10558,
+          "gzip": 3314,
+          "brotli": 2623
+        },
+        "decode/index.html": {
+          "sha": "703f07d392cc65bd5f1578ff9634b49d0560de0227d1c963395a506af392b41d",
+          "bytes": 3602,
+          "gzip": 1253,
+          "brotli": 973
+        },
+        "encode/index.html": {
+          "sha": "b2f29eb693c9455a2805f441575340f50016058d3cef130accb328cf86384ae2",
+          "bytes": 3412,
+          "gzip": 1233,
+          "brotli": 955
+        },
+        "format/index.html": {
+          "sha": "08b1e0e0a7bbb1b44778cb10adfcaf0fa39a22624866573ed9906c27f8b3d4e8",
+          "bytes": 8277,
+          "gzip": 2222,
+          "brotli": 1794
+        },
+        "guides/resolution/index.html": {
+          "sha": "97c1624889343f2647238e8f2c45a243404fa0a00f1d1bc4815e17c164bc2b65",
+          "bytes": 14947,
+          "gzip": 4713,
+          "brotli": 3802
+        },
+        "inspect/index.html": {
+          "sha": "dec380736b7664115cb3927927122ef9c7dd98fc168cbda79b6d50065c278a93",
+          "bytes": 5663,
+          "gzip": 1767,
+          "brotli": 1363
+        },
+        "install/index.html": {
+          "sha": "0b47704d1243b0512b694307481d33fae0b49a96be5fd0bb2615600fc93bfd2a",
+          "bytes": 7848,
+          "gzip": 2458,
+          "brotli": 1924
+        },
+        "lint/index.html": {
+          "sha": "aeb7b01f14ddc6ddbb920479c59c5edef6064ffc43761e285b4188abdfff5370",
+          "bytes": 18028,
+          "gzip": 4588,
+          "brotli": 3772
+        },
+        "llm/index.html": {
+          "sha": "2cbde31308cfbe9293392deef8fcca5bdc7ab9facb7bdfe7e2df209915224ab9",
+          "bytes": 12228,
+          "gzip": 3664,
+          "brotli": 2989
+        },
+        "manifest.json": {
+          "sha": "9cb8dfd0c0f83fb7345825c395db5e219a08b82ace1cac11df47cbc5e4f40d7f",
+          "bytes": 29800,
+          "gzip": 3901,
+          "brotli": 3301
+        },
+        "metaschema/index.html": {
+          "sha": "0e63b59bce89e2ea6ac557773e9fd5072b467d769d2bdfad525a1f524625e637",
+          "bytes": 11830,
+          "gzip": 3077,
+          "brotli": 2450
+        },
+        "rdf/index.html": {
+          "sha": "d3bd32d810f08ba1968f52005d6fe69a84e347c03a6e2e7d3ecf22fbe1107778",
+          "bytes": 27022,
+          "gzip": 6889,
+          "brotli": 5723
+        },
+        "test/index.html": {
+          "sha": "5224a03e7add1e62c416c49b2561c3dbb0aece3f80dad6e9ae35024fa5127083",
+          "bytes": 16959,
+          "gzip": 4789,
+          "brotli": 3865
+        },
+        "upgrade/index.html": {
+          "sha": "254bc385bb77285469eb7a6831d86b2ad3149cf7dd403faedf555fc8c0d98608",
+          "bytes": 9659,
+          "gzip": 3001,
+          "brotli": 2427
+        },
+        "validate/index.html": {
+          "sha": "bc3bdf901e6024e9e72ee7275f0b45299ffef613ee7ff33e239d7739f475a48a",
+          "bytes": 19406,
+          "gzip": 4346,
+          "brotli": 3530
+        },
+        "version/index.html": {
+          "sha": "d6df32f4ca928e5030fa243d7daa0c5ff0d3cd157a33e7f402b23ea320faa5a4",
+          "bytes": 3063,
+          "gzip": 931,
+          "brotli": 703
+        }
+      },
+      "httpPairs": 75,
+      "links": 6,
+      "searchActivations": 3,
+      "timing": [
+        {
+          "old": 509,
+          "new": 864
+        },
+        {
+          "new": 464,
+          "old": 416
+        },
+        {
+          "old": 508,
+          "new": 786
+        },
+        {
+          "new": 465,
+          "old": 555
+        },
+        {
+          "old": 588,
+          "new": 840
+        }
+      ],
+      "screenshots": [
+        {
+          "filename": "jsonschema-mounted.png",
+          "sha": "467cb8a42f3f98819edf900f2b085162dc7567b62df5771de611e3eeaff4bb2e"
+        }
+      ]
+    }
+  ],
+  "pin": {
+    "linenoise": "a473823d74b93eab2ba83480df16ed37617493f2",
+    "jsonschema": "5a5c66f97991f6491d976e35ae7f748ec423ba60"
+  }
+}

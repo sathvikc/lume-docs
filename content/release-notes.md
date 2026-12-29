@@ -5,6 +5,10 @@ description: What has changed on the current development branch.
 
 These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
 
+## 0.45.0 (development)
+
+- Plain `.markdown` files now work alongside `.md`. Keep your original filenames and relative links; both suffixes share the same parser, routes and validation.
+
 ## 0.44.14 (development)
 
 - Headings inside generated footnotes stay in their notes instead of becoming the document title. Navigation, outlines and search now lead to the correct heading.
