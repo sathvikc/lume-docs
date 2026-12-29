@@ -29,7 +29,7 @@ Alternatively, `npx lume-docs serve` renders pages on request locally without wr
 
 ## Install
 
-Requires Node.js 20 or later and npm. The current development package is unpublished. Build a local tarball from this checkout:
+Requires Node.js 20 or later and npm. A development checkout is not an npm release. For an independently published version, verify the version on [GitHub Releases](https://github.com/sathvikc/lume-docs/releases) and the npm registry before installing it. To try this exact checkout, build a local tarball:
 
 ```sh
 npm ci
@@ -64,8 +64,8 @@ Use it for a package manual, an open-source project or versioned documentation. 
 
 ## Status
 
-The project is in 0.x development. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. It is not deployed from this branch. See [release notes](content/release-notes.md) and [adoption evidence](docs/design/ADOPTERS.md) for what has been tested.
+The project is in 0.x development. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. A local build does not deploy the site. See [release notes](content/release-notes.md) and [adoption evidence](docs/design/ADOPTERS.md) for what has been tested.
 
 ## Contributing
 
-See [Contributing](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/CONTRIBUTING.md) for tests and release checks. [MIT license](LICENSE).
+See [Contributing](CONTRIBUTING.md) for tests and [release checks](.github/RELEASE_CHECKLIST.md). [MIT license](LICENSE).

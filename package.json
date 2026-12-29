@@ -2,6 +2,10 @@
   "name": "lume-docs",
   "version": "0.45.0",
   "type": "module",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/sathvikc/lume-docs.git" },
+  "bugs": { "url": "https://github.com/sathvikc/lume-docs/issues" },
+  "homepage": "https://github.com/sathvikc/lume-docs#readme",
   "description": "Build a static documentation site from Markdown.",
   "engines": {
     "node": ">=20"

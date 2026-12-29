@@ -1,0 +1,24 @@
+# Release readiness without publishing
+
+This follow-on prepares the same, still-unreleased 0.45.0 feature checkpoint for maintainer review. The library source and both vendored runtimes are unchanged from [the feature proof](../../releases/0.45.0.md). The package metadata and installation text are release-aware. No release, deployment, remote tag, secret, repository setting or registry ownership was changed.
+
+## Decision
+
+The existing [Lume.js workflows at d1cb63c](https://github.com/sathvikc/lume-js/tree/d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd/.github/workflows) publish npm on a published GitHub release and can deploy Pages on a push, release or manual dispatch. For Lume Docs, npm likewise uses an explicitly **published release**, but Pages is **manual only**. Both check the selected SHA equals current main, and require the latest exact main push CI to have succeeded. The npm tag must equal `v<package-version>` and dereference to that same commit. Only `0.x.y` versions qualify. A normal release publishes to `latest`; an explicitly marked prerelease publishes to `next`.
+
+The publishing job receives only the tarball installed by validation, verifies its checksum and uses `--tag` and `--provenance`. The build/test job has no publishing credentials. The Pages build uses the base URL/path reported by GitHub Pages; its page-source links identify the deployed commit. Neither workflow starts from a tag push or branch push. A GitHub Release publication and a Pages dispatch are distinct maintainer actions.
+
+Relevant official references: [npm publishing from Actions](https://docs.github.com/en/actions/tutorials/publish-packages/publish-nodejs-packages), [workflow run filters](https://docs.github.com/en/rest/actions/workflow-runs), [Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+
+## Checks
+
+- Pinned actionlint 1.7.7 (download checksum verified against its release) accepts all workflow files. The local gate tests accept the correct stable/prerelease release and manual Pages request. They reject wrong tag/version, wrong source ref, draft/missing/invalid release flags, moved main, failed/pending/newer run, mismatched CI SHA/event/branch and missing matching CI. The CLI was exercised in a synthetic local Git repo with an annotated tag; no remote tag was created. The exact archive checksum command accepts the validated archive and rejects an altered copy.
+- Full local `npm run validate` and strict coverage passed with 225 tests. The final exact-CI gate assertions were also run separately after adding the newest-run rejection. Coverage: 2,685/2,685 statements and lines, 258/258 functions, 2,879/2,902 branches (99.21%; 23 uncovered ranges, unchanged file limits). No source exclusions. The prior feature proof measured 2,882/2,905 branches with the same 23 misses; the small denominator difference is V8 range variation, not reduced coverage.
+- The real package-consumer test retained the installed archive; a subsequent pack produced the same bytes. The actual package is 300,231 compressed bytes (+356 from the feature checkpoint), 949,397 unpacked bytes (+999), 122 files. SHA-256 `26172cd824e6834cdae25414a298506c215cda850c75156271002116c97b1ff1`. No `src/` or `vendor/` file changed. See [package inventory](packages.json), [coverage](coverage.json).
+- Actual root and `/lume-docs/` own-site builds had 17 pages, 5 assets and 32 files with canonical and sitemap metadata. Two prerendered and two ordinary request-time routes at each mount returned the exact static file bytes. Chrome 156 searched for Quick start and activated the result, with the new conditional installation advice visible. [Smoke receipt](receipt.json), [root screenshot](install-root.png), [mounted screenshot](install-mounted.png). The example source ref is the verified feature checkpoint; GitHub Actions would use its own exact deployment SHA.
+
+## Remaining steps
+
+The maintainer must merge the exact independently reviewed revision and wait for main CI; check that their npm publishing setup permits the intended name and configure the authorized `NPM_TOKEN`, choose whether to publish a normal or prerelease GitHub Release, and separately enable the Pages Actions source/environment and dispatch the Pages workflow. A public registry read for `lume-docs` returned 404 at review time. That is **not** a guarantee of name availability or ownership. Publishing credentials, registry provenance and hosted deployment were not exercised. Do not advertise a release or public site until both relevant workflows actually succeed and their results are verified.
+
+See the [maintainer release checklist](../../../.github/RELEASE_CHECKLIST.md) for copyable local commands, the exact commit gate, and the separate public actions. `npm pack --dry-run --ignore-scripts` is safe for local inventory; do not confuse it with running a publication workflow.

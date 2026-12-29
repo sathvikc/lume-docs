@@ -10,7 +10,10 @@ const temp = await mkdtemp(path.join(tmpdir(), 'lume-docs-package-'));
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const exec = (command, args, cwd = temp) => execFileSync(command, args, { cwd, encoding: 'utf8' });
 try {
-    const [pack] = JSON.parse(exec(npm, ['pack', '--json', '--ignore-scripts', '--pack-destination', temp], repo));
+    // Release preparation may retain the same archive that this consumer test installs.
+    const archiveDir = process.env.LUME_DOCS_PACK_DESTINATION? path.resolve(process.env.LUME_DOCS_PACK_DESTINATION) : temp;
+    await mkdir(archiveDir, {recursive: true});
+    const [pack] = JSON.parse(exec(npm, ['pack', '--json', '--ignore-scripts', '--pack-destination', archiveDir], repo));
     assert.match(pack.version, /^0\.\d+\.\d+$/);
     const paths = new Set(pack.files.map(file => file.path));
     for (const file of ['src/index.js', 'src/index.d.ts', 'src/cli.js', 'src/copy-code.js', 'README.md', 'LICENSE']) assert(paths.has(file), file);
@@ -18,7 +21,7 @@ try {
         assert(!/^(?:\.github|benchmark|coverage|evidence|scripts|tests|site)\//.test(file), 'Private development file in npm archive: ' + file);
     }
     await writeFile(path.join(temp, 'package.json'), '{"name":"lume-docs-consumer","version":"0.0.0","private":true}\n');
-    exec(npm, ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock', path.join(temp, pack.filename)]);
+    exec(npm, ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock', path.join(archiveDir, pack.filename)]);
     const installed = path.join(temp, 'node_modules', 'lume-docs');
     const { defaultMessages, serve } = await import(pathToFileURL(path.join(installed, 'src/index.js')));
     for (const ext of ['mjs', 'mts']) {

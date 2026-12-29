@@ -5,7 +5,7 @@ description: Diagnose common installation, build, and preview failures.
 
 ## The package won't install from npm
 
-This development version is not published yet. Follow the [local tarball installation](guide/install.md) and use a pinned checkout. Do not assume a registry package called Lume Docs is the current project.
+Use a published version only after checking its GitHub release and registry metadata. For development versions, follow the [local tarball installation](guide/install.md) and use a pinned checkout.
 
 ## The build says a URL is broken or unsafe
 

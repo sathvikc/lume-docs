@@ -5,6 +5,7 @@ import counter from './site/counter.mjs';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const repo = 'https://github.com/sathvikc/lume-docs';
+const sourceRef = process.env.LUME_DOCS_SOURCE_REF ?? 'evolution/lume-docs';
 
 export default defineConfig({
   title: 'Lume Docs',
@@ -29,7 +30,7 @@ export default defineConfig({
     footer: 'Lume Docs · MIT licensed · Generated with Lume Docs',
     pageLinks({ file }) {
       return [
-        { text: 'View this page on GitHub', href: repo + '/blob/evolution/lume-docs/content/' + file },
+        { text: 'View this page on GitHub', href: repo + '/blob/' + sourceRef + '/content/' + file },
         { text: 'Report a documentation issue', href: repo + '/issues/new?title=' + encodeURIComponent('Docs: ' + file) }
       ];
     }

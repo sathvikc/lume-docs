@@ -9,7 +9,11 @@ Start with a new folder and create a documentation site from one Markdown file. 
 
 Node.js 20 or later and npm. Use a writable project folder; no frontend framework or web server is required.
 
-The current development package is not published. Install an exact local tarball.
+A development checkout is not an npm release. If the maintainer has published the version you want, check [GitHub Releases](https://github.com/sathvikc/lume-docs/releases) and the npm registry before installing that exact version. Otherwise, install a local tarball as shown below.
+
+## Install a published version
+
+For example, if the maintainer has published 0.45.0, check `npm view lume-docs@0.45.0 version` and confirm that exact release in the project repository. Then run `npm install -D lume-docs@0.45.0` in your docs project. If the registry returns 404, that version is unavailable; use the checkout instructions below instead.
 
 ## Install from the checkout
 

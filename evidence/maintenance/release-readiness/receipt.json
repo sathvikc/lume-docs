@@ -1,0 +1,26 @@
+[
+  {
+    "base": "/",
+    "siteUrl": "https://example.invalid/",
+    "pages": 17,
+    "assets": 5,
+    "files": 32,
+    "canonicalAndPinnedSourceChecks": 4,
+    "prerenderedRoutes": 2,
+    "ordinaryRoutes": 2,
+    "searchActivation": 1,
+    "sitemap": true
+  },
+  {
+    "base": "/lume-docs/",
+    "siteUrl": "https://sathvikc.github.io/lume-docs/",
+    "pages": 17,
+    "assets": 5,
+    "files": 32,
+    "canonicalAndPinnedSourceChecks": 4,
+    "prerenderedRoutes": 2,
+    "ordinaryRoutes": 2,
+    "searchActivation": 1,
+    "sitemap": true
+  }
+]

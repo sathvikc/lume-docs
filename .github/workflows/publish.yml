@@ -1,0 +1,88 @@
+name: Publish to npm
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      version: ${{ steps.gate.outputs.version }}
+      dist-tag: ${{ steps.gate.outputs.dist_tag }}
+      checksum: ${{ steps.pack.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - name: Check exact release tag and successful main CI
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/release-gate.mjs npm
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" \
+            -f head_sha="$GITHUB_SHA" -f branch=main -f event=push \
+            | node scripts/release-gate.mjs ci
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run validate
+        env:
+          LUME_DOCS_PACK_DESTINATION: ${{ runner.temp }}/lume-docs-release
+      - run: npm run coverage:strict
+      - name: Checksum the archive installed by validation
+        id: pack
+        run: |
+          archive="$RUNNER_TEMP/lume-docs-release/lume-docs-$(node -p 'require("./package.json").version').tgz"
+          test -f "$archive"
+          echo "checksum=$(sha256sum "$archive" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lume-docs-release/*.tgz
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: release-artifact
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Publish only the verified archive
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_VERSION: ${{ needs.prepare.outputs.version }}
+          DIST_TAG: ${{ needs.prepare.outputs.dist-tag }}
+          CHECKSUM: ${{ needs.prepare.outputs.checksum }}
+        run: |
+          test -n "$NODE_AUTH_TOKEN"
+          test "$DIST_TAG" = latest || test "$DIST_TAG" = next
+          archive="release-artifact/lume-docs-$RELEASE_VERSION.tgz"
+          printf '%s  %s\n' "$CHECKSUM" "$archive" | sha256sum --check --strict
+          npm publish "$archive" --ignore-scripts --access public --provenance --tag "$DIST_TAG"

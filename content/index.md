@@ -35,7 +35,7 @@ npx lume-docs preview
 
 `init` creates `docs/index.md` and a config. The build creates `dist-docs/index.html`; preview prints a local URL. Open it and start editing Markdown.
 
-This development package is not published yet. [Quick start](guide/install.md) shows how to install it from this checkout.
+[Quick start](guide/install.md) shows how to install an exact checkout or verify a published version.
 
 ## Who is it for?
 

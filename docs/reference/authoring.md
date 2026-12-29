@@ -4,7 +4,7 @@
 
 ## Try it
 
-This package is not published yet. Run the first two commands in this checkout. Then switch to the project where you want to write docs.
+To try this exact development checkout, run the first two commands here, then switch to the project where you want to write docs. Check GitHub Releases and the npm registry before installing a published version instead.
 
 ```sh
 npm ci
