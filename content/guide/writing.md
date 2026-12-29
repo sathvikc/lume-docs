@@ -11,7 +11,7 @@ Write a Markdown file, link to it, and run `npx lume-docs check`. Start with nor
 
 ## Markdown files
 
-Each `.md` file becomes a page. Use `index.md` or `README.md` as a directory index, not both.
+Each `.md` or `.markdown` file becomes a page. Both suffixes are case-insensitive and use the same Markdown parser. Use one `index` or `README` file per directory; two files with the same resulting route are rejected.
 
 Use ASCII letters, digits, underscores, hyphens and periods in file names. A page named `guide/usage.md` normally builds at `/guide/usage/`. Routes can also be [set explicitly](navigation.md).
 

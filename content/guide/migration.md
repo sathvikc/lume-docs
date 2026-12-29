@@ -28,7 +28,7 @@ Run the inventory before adapting markup. A raw HTML logo can become a normal Ma
 
 | Source | Status |
 | --- | --- |
-| Plain Markdown (`.md`) and GFM | Supported. |
+| Plain Markdown (`.md` and `.markdown`) and GFM | Supported. |
 | Restricted frontmatter | Opt-in title, description and landing metadata; other dialect-specific keys are not interpreted. |
 | Raster and PDF/text assets | Supported suffixes; paths and destinations are checked. |
 | MDX, reStructuredText, AsciiDoc, notebooks | Not parsed. Convert the relevant source deliberately. |

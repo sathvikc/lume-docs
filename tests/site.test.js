@@ -449,7 +449,7 @@ test('cross-site authoring samples reveal supported subset and explicit unsuppor
         const guide=await readFile(path.join(root,'dist-docs/guide/index.html'),'utf8');
         assert.match(home,/<table/);assert.ok(home.includes(base+'guide/#user-content-topic'));
         assert.match(guide,/\[!NOTE\]/);assert.match(guide,/:::tip/); // unconverted framework directives
-        for(const filename of ['component.mdx','page.mdoc','page.adoc','page.rst','page.markdown','page.html','openapi.json']){
+        for(const filename of ['component.mdx','page.mdoc','page.adoc','page.rst','page.html','openapi.json']){
             await put(filename,'fixture');
             await assert.rejects(check(cfg,root),/Unsupported content file/);
             await rm(path.join(source,filename));
@@ -1152,4 +1152,39 @@ test('optional body markup is subject to the existing 4 MiB index limit',async()
     const {renderSearch}=await import('../src/search.js');
     const page={title:'Large',route:'/',headings:[],ids:new Set(),tree:{type:'root',children:[{type:'element',tagName:'p',properties:{},children:[{type:'text',value:'<'.repeat(1100000)}]}]}};
     await assert.throws(()=>renderSearch({search:'body',base:'/',title:'Test',theme:{css:[]},entry:'/'},[page]),/Search index exceeds 4 MiB/);
+});
+
+test('plain Markdown suffixes share navigation, aliases, routes and safety checks',async t=>{
+    const {root,set}=await fixture(t), source=path.join(root,'docs');
+    await rename(path.join(source,'index.md'),path.join(source,'README.markdown'));
+    await rename(path.join(source,'guide/setup.md'),path.join(source,'guide/setup.MARKDOWN'));
+    await set('README.markdown','# Home\n\n[Setup](guide/setup.MARKDOWN#old-run)\n\n<script>bad()</script>');
+    await set('guide/setup.MARKDOWN','# Setup\n\n## Run\n\n[Home](../README.markdown)');
+    await set('guide/index.markdown','# Guide\n\n[Setup](setup.MARKDOWN#run)');
+    await set('guide/extra.md','No title heading');
+    await set('.hidden.markdown','---\ndraft: true\n---');
+    for(const base of ['/','/project/']){
+        const cfg={base,frontmatter:true,search:true,siteUrl:'https://example.invalid'+base,
+            headingAliases:{'guide/setup.MARKDOWN':{'old-run':'run'}},navigation:[{title:'Docs',directory:'.'}]};
+        assert.equal((await build(cfg,root)).pages,4);
+        const read=f=>readFile(path.join(root,'dist-docs',f),'utf8');
+        const home=await read('index.html'), setup=await read('guide/setup/index.html');
+        assert.ok(home.includes(base+'guide/setup/#user-content-old-run'));
+        assert.ok(setup.includes('href="'+base+'"'));
+        assert.match(setup,/id="user-content-old-run"/);
+        assert.match(await read('guide/extra/index.html'),/<h1>extra<\/h1>/);
+        assert.doesNotMatch(home,/bad\(\)/);
+        assert.match(home,/rel="canonical" href="https:\/\/example.invalid/);
+        const explicit={...cfg,navigation:[{title:'Docs',pages:['README.markdown','guide/index.markdown','guide/setup.MARKDOWN','guide/extra.md'].map(file=>({file}))}]};
+        assert.equal((await check(explicit,root)).pages,4);
+        await set('guide/setup.md','# Conflict');
+        await assert.rejects(check(cfg,root),/collision/i);
+        await rm(path.join(source,'guide/setup.md'));
+        await set('index.md','# Conflict');await assert.rejects(check(cfg,root),/collision/i);await rm(path.join(source,'index.md'));
+        await set('guide/setup.MARKDOWN','---\ndraft: true\n---\n# Draft');await assert.rejects(build(cfg,root),/draft content/);
+        assert.equal(await read('index.html'),home);
+        await set('guide/setup.MARKDOWN','# Setup\n\n## Run\n\n[Outside](../../secret.markdown)');await assert.rejects(check(cfg,root),/Broken or unsafe URL/);
+        await set('guide/setup.MARKDOWN','# Setup\n\n## Run\n\n[Home](../README.markdown)');
+        await symlink('setup.MARKDOWN',path.join(source,'guide/unsafe.markdown'));await assert.rejects(check(cfg,root),/Symlink/);await rm(path.join(source,'guide/unsafe.markdown'));
+    }
 });

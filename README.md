@@ -1,6 +1,6 @@
 # Lume Docs
 
-Turn Markdown into a documentation site you can host anywhere that serves static files. Write `.md` files, run a build, and upload the HTML and CSS. Readers do not need JavaScript. [Lume SSR](https://github.com/sathvikc/lume-ssr) renders pages; [Lume.js](https://github.com/sathvikc/lume-js) powers optional features such as search and code copy.
+Turn Markdown into a documentation site you can host anywhere that serves static files. Write `.md` or `.markdown` files, run a build, and upload the HTML and CSS. Readers do not need JavaScript. [Lume SSR](https://github.com/sathvikc/lume-ssr) renders pages; [Lume.js](https://github.com/sathvikc/lume-js) powers optional features such as search and code copy.
 
 ## Example
 

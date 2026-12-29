@@ -110,7 +110,7 @@ In original synthetic fixtures, `.markdown`, `.mdx`, `.mdoc`, `.rst`,
 `.adoc`, `.html` and `.json` are each rejected at root and subpath (14
 negative tests); colon callouts and imports in `.md` remain literal, and a
 raw script is removed. `draft: true` with frontmatter enabled is rejected at
-both mounts. These are explicit current limits, not recommendations to
+both mounts. These were the limits of 0.18.0; later `.markdown` recognition applies only to ordinary Markdown. They are not recommendations to
 rename files to `.md` and silently lose semantics.
 
 The installed 0.18.0 CLI also ran `preview --watch` on the three adapted

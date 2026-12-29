@@ -6,11 +6,10 @@ import remarkGfm from 'remark-gfm';
 import {visit} from 'unist-util-visit';
 import details from './details.js';
 import {readFrontmatter} from './frontmatter.js';
-import {safePath,inventory,assetTypes,imageTypes,climbsAboveSource} from './source-files.js';
+import {safePath,inventory,markdownType,assetTypes,imageTypes,climbsAboveSource} from './source-files.js';
 
 const parser=unified().use(remarkParse).use(remarkGfm).use(details);
-const documentType=/\.(?:mdx|markdown|mdown|mkd|mkdn|rst|rest|adoc|asciidoc|asc|ipynb|markdoc|mdoc|html?|docx?|odt|rtf|tex|wiki|textile)$/i;
-const markdownType=/\.md$/i;
+const documentType=/\.(?:mdx|mdown|mkd|mkdn|rst|rest|adoc|asciidoc|asc|ipynb|markdoc|mdoc|html?|docx?|odt|rtf|tex|wiki|textile)$/i;
 // Conventional package legal files are file-like even without an extension.
 const legalFile=/(?:^|\/)(?:LICENSE|LICENCE|COPYING|NOTICE)(?:[-_.][A-Za-z0-9][A-Za-z0-9_.-]*)?$/;
 const maxFileBytes=2*1024*1024, maxTotalBytes=64*1024*1024, maxEntries=20000;
@@ -96,7 +95,7 @@ export async function inspectSource(source='docs',cwd=process.cwd()){
         else ignored[kind]++;
     });
     const namesSet=new Set(names), files=[];
-    const pageStems=new Set(names.filter(f=>markdownType.test(f)).map(f=>f.slice(0,-3).replace(/(^|\/)(?:index|README)$/i,'')));
+    const pageStems=new Set(names.filter(f=>markdownType.test(f)).map(f=>f.replace(markdownType,'').replace(/(^|\/)(?:index|README)$/i,'')));
     let bytesRead=0;
     for(const file of names){
         const kind=markdownType.test(file)?'markdown':assetTypes(file)?'asset':documentType.test(file)?'unsupported-document':'unsupported-file';

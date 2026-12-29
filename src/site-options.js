@@ -1,3 +1,4 @@
+import {markdownType} from './source-files.js';
 import {normalizeTrustedDemo} from './trusted-demo.js';
 const segment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const filePath = s => typeof s==='string' && s.split('/').every(segment);
@@ -24,7 +25,7 @@ function headingAliases(value){
     if(!mapping(value)||!Object.keys(value).length)throw Error('headingAliases requires a source-file mapping');
     const files=new Map();
     for(const [file,aliases] of Object.entries(value)){
-        if(!filePath(file)||!file.toLowerCase().endsWith('.md')||!mapping(aliases)||!Object.keys(aliases).length)
+        if(!filePath(file)||!markdownType.test(file)||!mapping(aliases)||!Object.keys(aliases).length)
             throw Error('Invalid headingAliases file mapping: '+file);
         const entries=Object.entries(aliases);
         if(entries.some(([old,current])=>!aliasSlug(old)||!aliasSlug(current)||reservedAlias(old)||old===current))
@@ -49,7 +50,7 @@ function directoryPages(directory,files,depth){
     if(directory!=='.'&&!filePath(directory))throw Error('Invalid navigation directory: use a source-relative folder or .');
     const prefix=directory==='.'?'':directory+'/';
     const root={pages:[],folders:new Map()};
-    const matches=files.filter(file=>file.startsWith(prefix)&&file.toLowerCase().endsWith('.md'));
+    const matches=files.filter(file=>file.startsWith(prefix)&&markdownType.test(file));
     if(!matches.length)throw Error('Navigation directory contains no Markdown pages: '+directory);
     for(const file of matches){
         const parts=file.slice(prefix.length).split('/'),name=parts.pop();
@@ -61,7 +62,7 @@ function directoryPages(directory,files,depth){
         }
         current.pages.push({name,file});
     }
-    const index=name=>/^(index|readme)\.md$/i.test(name)?0:1;
+    const index=name=>/^(index|readme)$/i.test(name.replace(markdownType,''))?0:1;
     function children(node){
         const pages=node.pages.sort((a,b)=>index(a.name)-index(b.name)||compare(a.name,b.name)).map(({file})=>({file}));
         const groups=[...node.folders].sort(([a],[b])=>compare(a,b))
@@ -93,7 +94,7 @@ export function normalizeSiteOptions(config,files=[]) {
             const children=Array.from(automatic?directoryPages(section.directory,files,depth):section.pages,page=>{
                 if(page&&(page.pages!==undefined||page.directory!==undefined))return group(page,depth+1);
                 if(page?.headingAliases!==undefined)throw Error('headingAliases belongs in the source configuration');
-                if(!page||!filePath(page.file)||!page.file.toLowerCase().endsWith('.md')||
+                if(!page||!filePath(page.file)||!markdownType.test(page.file)||
                     (page.route!==undefined&&!routePath(page.route))||(page.title!==undefined&&!nonempty(page.title))||pageOptions.has(page.file))throw Error('Invalid or duplicate navigation page');
                 pageOptions.set(page.file,{route:page.route,title:page.title,rank:pageOptions.size,headingOverrides:headingOverrides(page.headingOverrides,headingIds),trustedDemo:normalizeTrustedDemo(page.trustedDemo)});
                 return {file:page.file};

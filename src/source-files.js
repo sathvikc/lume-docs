@@ -3,6 +3,7 @@ import path from 'node:path';
 const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0;
 const safeSegment = s => /^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$/.test(s) && !s.endsWith('.');
 const exists = async p => {try{return await lstat(p);}catch(e){if(e.code==='ENOENT')return null;throw e;}};
+export const markdownType = /\.(?:md|markdown)$/i;
 export const imageTypes = /\.(png|jpe?g|gif|webp|avif|ico)$/i;
 
 export async function safePath(root, name) {

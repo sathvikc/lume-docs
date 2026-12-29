@@ -20,13 +20,13 @@ test('inspect is read-only, deterministic, selected-folder-only and never import
     await put('pages/index.md','# Home\n\n[Setup](guide/setup.MD)\n\n![figure](image.png)\n');
     await put('pages/guide/setup.MD','# Setup');await put('pages/image.png','not decoded');
     await put('pages/other.mdx','throw Error()');await put('pages/reference.rst','.. include:: /etc/passwd');
-    await put('pages/chapter.adoc','include::secret[]');await put('pages/book.ipynb','not parsed');await put('pages/note.markdown','# Not a supported suffix');
+    await put('pages/chapter.adoc','include::secret[]');await put('pages/book.ipynb','not parsed');await put('pages/note.markdown','# Note');
     await put('pages/theme.js','throw Error()');await put('pages/guide/.hidden.md','hidden');
     const r=run('inspect','pages','--json');assert.equal(r.status,0,r.stderr);
     assert.equal(run('inspect','--json','pages').stdout,r.stdout);
     const data=JSON.parse(r.stdout);
     assert.equal(data.source,'pages');assert.equal(data.ignored.hidden,1);
-    assert.deepEqual(data.files.map(f=>[f.path,f.kind]),[['book.ipynb','unsupported-document'],['chapter.adoc','unsupported-document'],['guide/setup.MD','markdown'],['image.png','asset'],['index.md','markdown'],['note.markdown','unsupported-document'],['other.mdx','unsupported-document'],['reference.rst','unsupported-document'],['theme.js','unsupported-file']]);
+    assert.deepEqual(data.files.map(f=>[f.path,f.kind]),[['book.ipynb','unsupported-document'],['chapter.adoc','unsupported-document'],['guide/setup.MD','markdown'],['image.png','asset'],['index.md','markdown'],['note.markdown','markdown'],['other.mdx','unsupported-document'],['reference.rst','unsupported-document'],['theme.js','unsupported-file']]);
     assert.deepEqual(data.files.find(f=>f.path==='index.md').findings,[]);
     assert.deepEqual((await readdir(root)).sort(),['docs','lume.config.mjs','pages']);
     assert.equal(await readFile(path.join(root,'pages/index.md'),'utf8'),'# Home\n\n[Setup](guide/setup.MD)\n\n![figure](image.png)\n');

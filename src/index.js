@@ -35,7 +35,7 @@ import { headingTitle } from './page-title.js';
 import { prepareDownloads } from './downloads.js';
 import { prepareSnippets, includeSnippets } from './snippets.js';
 import { normalizeSiteUrl, canonicalUrl, renderSitemap, renderLanguageAlternates } from './discovery.js';
-import { safePath, inventory, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
+import { safePath, inventory, markdownType, imageTypes, assetTypes, climbsAboveSource } from './source-files.js';
 import { makeOutputReserve } from './output-reserve.js';
 import { prepareLegacySpa, legacyFallback } from './legacy-spa.js';
 
@@ -133,7 +133,7 @@ export async function normalizeConfig(config={},cwd=process.cwd()) {
 }
 const textOf = n => n.type==='text'?n.value:(n.children??[]).map(textOf).join('');
 const routeOf = f => {
-    const noExt=f.slice(0,-3);
+    const noExt=f.replace(markdownType,'');
     const root=noExt.replace(/(^|\/)(?:index|README)$/i,'');
     return '/'+(root?root+'/':'');
 };
@@ -223,7 +223,7 @@ async function collect(c,reserve,cache) {
     const pages=[],assets=new Map(),sourceMap=new Map(),routes=new Map();
     for(const asset of c.downloads){reserve(asset.route.slice(1));assets.set(asset.route,asset);}
     for(const file of files) {
-        if(file.toLowerCase().endsWith('.md')) {
+        if(markdownType.test(file)) {
             const option=c.pageOptions.get(file);
             if(c.pageOptions.size&&!option)throw Error('Markdown file missing from navigation: '+file);
             const route=option?.route??(c.label?c.entry.slice(0,-1)+routeOf(file):routeOf(file));reserve(route.slice(1)+'index.html');
@@ -245,7 +245,7 @@ async function collect(c,reserve,cache) {
                 if(c.inlineSemantics)preserveInlineSemantics(markdown);
                 return markdownParser.run(markdown);
             },c.inlineSemantics);
-            let title=file.split('/').pop().replace(/\.md$/i,''); let first=true;
+            let title=file.split('/').pop().replace(markdownType,''); let first=true;
             const headings=[], ids=new Set(), overrides=new Map(option?.headingOverrides);
             const noteHeadings=new WeakSet();
             let footnoteLabelId,titleAnchor,titleFragment;
@@ -331,7 +331,7 @@ async function collect(c,reserve,cache) {
         } else if(assetTypes(file)) {const route=(c.assetPrefix??'/')+file;reserve(route.slice(1));if(assets.has('/'+file))throw Error('Asset link collision: '+file);assets.set('/'+file,{source:path.join(c.source,file),route});}
         else throw new Error('Unsupported content file: '+file);
     }
-    if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root':'Entry route not found: '+c.entry);
+    if(!routes.has(c.entry))throw new Error(c.entry==='/'?'Add index.md or README.md at the source root (.markdown also accepted)':'Entry route not found: '+c.entry);
     if(c.pageOptions.size!==0&&c.pageOptions.size!==pages.length)throw Error('Navigation includes unavailable Markdown files');
     pages.sort((a,b)=>c.pageOptions.size?a.rank-b.rank:a.route==='/'?-1:b.route==='/'?1:compare(a.route,b.route));
     return {c,pages,assets,sourceMap,routes};
