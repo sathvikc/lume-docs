@@ -18,7 +18,7 @@ try {
     const paths = new Set(pack.files.map(file => file.path));
     for (const file of ['src/index.js', 'src/index.d.ts', 'src/cli.js', 'src/copy-code.js', 'README.md', 'LICENSE']) assert(paths.has(file), file);
     for (const file of paths) {
-        assert(!/^(?:\.github|benchmark|coverage|evidence|scripts|tests|site)\//.test(file), 'Private development file in npm archive: ' + file);
+        assert(!/^(?:\.github|benchmark|coverage|docs\/design|evidence|scripts|tests|site)\//.test(file), 'Private development file in npm archive: ' + file);
     }
     await writeFile(path.join(temp, 'package.json'), '{"name":"lume-docs-consumer","version":"0.0.0","private":true}\n');
     exec(npm, ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--no-package-lock', path.join(archiveDir, pack.filename)]);

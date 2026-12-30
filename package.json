@@ -21,7 +21,6 @@
   "files": [
     "src",
     "vendor",
-    "docs/design",
     "docs/reference",
     "content",
     "examples/lume-ssr-docs",

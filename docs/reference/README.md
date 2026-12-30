@@ -15,4 +15,4 @@ Start with the [quick start](../../content/guide/install.md) and [configuration 
 - [Example publishing details](examples.md)
 - [Optional request-time server](serve.md)
 
-See [real-site checks](../design/ADOPTERS.md) for results from existing docs sites.
+See [real-site checks](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md) for results from existing docs sites.

@@ -30,7 +30,7 @@ Use regular Markdown navigation and headings for your catalog. Link to a separat
 
 For a reviewed example that needs no network, storage or special browser permissions, add a `trustedDemo` to its existing navigation page. The Markdown page remains the host, with a description and source links you write yourself. No Markdown setting can enable this.
 
-The self-site's [counter module](../../site/counter.mjs) is a complete example using the pinned Lume.js runtime. To use it, preserve the relative vendor path and configure:
+The self-site's [counter module](https://github.com/sathvikc/lume-docs/blob/main/site/counter.mjs) is a complete example using the pinned Lume.js runtime. To use it, preserve the relative vendor path and configure:
 
 ```js
 import counter from './site/counter.mjs';

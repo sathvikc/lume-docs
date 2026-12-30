@@ -66,7 +66,7 @@ The function gets a frozen object with the source-relative `file` (such as `guid
 
 Links appear in order after the article and any source link, before the pager. Style the list with `.page-links`. As in the header, labels are escaped, and destinations must be absolute HTTP(S) URLs without credentials or existing page routes such as `/guide/` without a query or fragment. Lume adds the base to local routes. It does not fetch external links.
 
-Use only trusted config modules. The function has Node privileges. Keep it deterministic and free of side effects. After site validation, `check` and `build` each call it once per Markdown page (including home layouts), in collection and reading order, awaiting each result. Watch rebuilds do the same. An error stops the run before output replacement. The function never runs in `inspect` or the browser. [Why this extension is small](../../docs/design/DECISIONS.md#0200--links-at-the-end-of-an-article).
+Use only trusted config modules. The function has Node privileges. Keep it deterministic and free of side effects. After site validation, `check` and `build` each call it once per Markdown page (including home layouts), in collection and reading order, awaiting each result. Watch rebuilds do the same. An error stops the run before output replacement. The function never runs in `inspect` or the browser. [Why this extension is small](https://github.com/sathvikc/lume-docs/blob/main/docs/design/DECISIONS.md#0200--links-at-the-end-of-an-article).
 
 ## Language navigation
 

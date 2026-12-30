@@ -86,4 +86,4 @@ Prefer this option when starting a new reference. It changes page H1 text, so al
 - Keep authored usage guides. Generated signatures are useful reference material, not proof of runtime behavior or a substitute for good examples, release notes, migration guidance or accessibility testing.
 - Generate into a clean dedicated directory before building, so removed or renamed exports cannot leave old pages and search entries behind.
 
-The [adoption evidence](../design/ADOPTERS.md#generate-api-references-with-typedoc) checks actual public declarations from Lume SSR and mitt, re-exports, overloads, root/subpath builds, deterministic output and a controlled declaration addition/removal. The external content is not shipped as part of Lume Docs.
+The [adoption evidence](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md#generate-api-references-with-typedoc) checks actual public declarations from Lume SSR and mitt, re-exports, overloads, root/subpath builds, deterministic output and a controlled declaration addition/removal. The external content is not shipped as part of Lume Docs.

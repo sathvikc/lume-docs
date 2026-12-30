@@ -36,7 +36,7 @@ npm install -D lume-docs
 npx lume-docs init
 ```
 
-`init` creates `lume.config.mjs` and `docs/index.md`. Edit your Markdown and run the example commands above. Use [Quick start](content/guide/install.md) for the complete walkthrough. To try an unreleased change from this repository, see [Contributing](CONTRIBUTING.md#try-an-unreleased-checkout).
+`init` creates `lume.config.mjs` and `docs/index.md`. Edit your Markdown and run the example commands above. Use [Quick start](content/guide/install.md) for the complete walkthrough. To try an unreleased change from this repository, see [Contributing](https://github.com/sathvikc/lume-docs/blob/main/CONTRIBUTING.md#try-an-unreleased-checkout).
 
 ## When it fits
 
@@ -56,8 +56,8 @@ Use it for a package manual, an open-source project or versioned documentation. 
 
 ## Status
 
-Lume Docs is in 0.x, so a minor version can change behavior: read the [release notes](content/release-notes.md) before upgrading. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. A local build does not deploy the site. See [release notes](content/release-notes.md) and [adoption evidence](docs/design/ADOPTERS.md) for what has been tested.
+Lume Docs is in 0.x, so a minor version can change behavior: read the [release notes](content/release-notes.md) before upgrading. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. A local build does not deploy the site. See [release notes](content/release-notes.md) and [adoption evidence](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md) for what has been tested.
 
 ## Contributing
 
-See [Contributing](CONTRIBUTING.md) for tests and [release checks](.github/RELEASE_CHECKLIST.md). [MIT license](LICENSE).
+See [Contributing](https://github.com/sathvikc/lume-docs/blob/main/CONTRIBUTING.md) for tests and [release checks](https://github.com/sathvikc/lume-docs/blob/main/.github/RELEASE_CHECKLIST.md). [MIT license](LICENSE).

@@ -47,4 +47,4 @@ Link from your authored guide to `api/index.md` or a specific generated page and
 - Keep authored tutorials and contract tests. Generated descriptions do not prove what a live API returns. If raw markup or a relative link fails validation, fix the source or adapt it explicitly; do not bypass the Markdown safety checks.
 - For releases, generate separate folders from each pinned contract snapshot and use ordinary collections. A changed operation ID or heading may require a checked redirect or retained bookmark.
 
-The [adoption evidence](../design/ADOPTERS.md#static-http-api-reference-from-openapi) covers five real GitHub REST operations, source truth, installed CLI tests, browser reading and search, and operation removal. No live API requests were made and no third-party API description is shipped.
+The [adoption evidence](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md#static-http-api-reference-from-openapi) covers five real GitHub REST operations, source truth, installed CLI tests, browser reading and search, and operation removal. No live API requests were made and no third-party API description is shipped.

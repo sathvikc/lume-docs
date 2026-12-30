@@ -62,7 +62,7 @@ link targets, redirects and release-specific documentation content. It uses
 the parser already installed at the original Lume.js checkout and requires no
 browser. It does not test browser layout, interactive demos, a new search
 corpus or the full original site's home page. See the
-[release adoption evidence](../../docs/design/ADOPTERS.md#0201--separate-lumejs-28-release-smoke).
+[release adoption evidence](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md#0201--separate-lumejs-28-release-smoke).
 
 ## Preserve preview bookmarks when promoting v2.8.0
 
