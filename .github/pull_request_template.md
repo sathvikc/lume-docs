@@ -12,4 +12,4 @@
 
 ## Upgrade notes
 
-<!-- Link the changelog entry and explain any action users need to take. Write "None" if there isn't any. -->
+<!-- Link the release notes entry and explain any action users need to take. Write "None" if there isn't any. -->

@@ -8,6 +8,7 @@ Run commands in the project directory containing your documentation configuratio
 | Command | What it does |
 | --- | --- |
 | `npx lume-docs --version` | Prints the installed package version. |
+| `npx lume-docs --help` | Prints the command summary. |
 | `npx lume-docs init` | Creates a minimal config and Markdown homepage. Refuses overwrite. |
 | `npx lume-docs check` | Validates the site without writing output files. |
 | `npx lume-docs check --all-links` | Report up to 100 link and image problems in one check. |

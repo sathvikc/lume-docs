@@ -3,8 +3,6 @@ title: Themes and page links
 description: Customize the look and navigation without replacing the renderer.
 ---
 
-The default theme works without configuration. Set only what you need.
-
 The default theme works without any settings. Start with a name and logo if you need branding; add CSS only when the built-in colors or layout don’t fit.
 
 ## Branding and page regions
@@ -23,7 +21,7 @@ theme: {
 }
 ```
 
-Use a local raster logo, labeled by the visible brand. Keep CSS inside the project, outside output. Hide optional regions with `toc: false`, `pager: false` or `sourceLink: false`. Navigation stays available. Header links must be valid routes or HTTP(S) URLs.
+Use a local raster logo, labeled by the visible brand. Keep CSS inside the project, outside output. Hide optional regions with `toc: false`, `pager: false` or `sourceLink: false`; the source link appears only when `githubSource` is configured. Navigation stays available. Header links must be valid routes or HTTP(S) URLs.
 
 If your logo has separate light and dark artwork, use `logo: { light: 'branding/logo-light.png', dark: 'branding/logo-dark.png' }`. The browser selects the image using your system color preference, with no JavaScript.
 
@@ -106,9 +104,6 @@ Site theme values are inherited. A collection can override individual fields; co
 
 Custom renderers, general plugins and visual admin editing are not implemented.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md).
-
-
 ## Print a documentation page
 
 Use your browser's Print or Save as PDF command on a reading page. The default print style uses the paper width for the article, hides navigation controls, keeps text dark on a light background and wraps long code and table cells instead of clipping horizontally. Expand any optional examples you want included before printing.
@@ -128,11 +123,8 @@ Tall diagrams may split across pages. If your `images/` directory is reserved fo
 
 Your trusted custom CSS can override these rules with `@media print`. Review the browser preview, especially for very wide tables, long code, images or trusted demos. Print layout and PDF accessibility depend on the browser; Lume Docs does not create a PDF service or an entire printable book.
 
-
 ## Optional syntax highlighting
 
-Code is plain and readable by default. If you want build-time syntax
-colors without browser JavaScript, use a trusted `theme.highlightCode`
-tokenizer and local CSS. The [optional Shiki recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md#optional-build-time-syntax-highlighting)
-uses an exact installed version and keeps code text and copy behavior
-unchanged. Unsupported languages stay plain.
+Code is plain and readable by default. If you want build-time syntax colors without browser JavaScript, use a trusted `theme.highlightCode` tokenizer and local CSS. The [optional Shiki recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md#optional-build-time-syntax-highlighting) uses an exact installed version and keeps code text and copy behavior unchanged. Unsupported languages stay plain.
+
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md).

@@ -14,7 +14,7 @@ const cwd=process.cwd();
 const command=process.argv[2];
 const args=process.argv.slice(3);
 const isPortArgument=arg=>arg.length>0&&arg.length<=5&&!/\D/.test(arg);
-const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port]';
+const help='Usage: lume-docs init | build | check [--all-links] | inspect [source] [--json] | preview [port] [--watch] | serve [port] | --version | --help';
 async function config(){
     const file=path.join(cwd,'lume.config.mjs');
     try{await lstat(file);}catch(e){if(e.code==='ENOENT')return {};throw e;}

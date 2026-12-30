@@ -71,7 +71,7 @@ See the [tested migration workflow](https://github.com/sathvikc/lume-docs/tree/m
 
 ## Preserve public URLs
 
-Use [navigation and redirects](navigation.md) to keep URLs. Choose `headingIds: 'github'` only to preserve old bookmarks. Keep the default safe mode if adding your own browser scripts. `headingOverrides` preserves one old ID when splitting a document. Use [heading aliases](navigation.md#keep-old-heading-bookmarks) to keep both the old and the new heading bookmark. Keys and targets are checked.
+Use [navigation and redirects](navigation.md) to keep URLs. Choose `headingIds: 'github'` only to preserve old bookmarks. Keep the default safe mode if adding your own browser scripts. `headingOverrides`, set on a navigation page entry together with `headingIds: 'github'`, replaces a generated heading ID with an old one when splitting a document. Use [heading aliases](navigation.md#keep-old-heading-bookmarks) to keep both the old and the new heading bookmark. Keys and targets are checked.
 
 For a previously hash-routed site, opt into `legacySpa` and set up the host's custom 404 file. Unknown routes stay on the fallback. Ordinary Markdown and no-JavaScript browsing remain available.
 

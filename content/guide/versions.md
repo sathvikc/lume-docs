@@ -36,22 +36,13 @@ By default, the version picker links to the equivalent source file in another ve
 
 ## Promote a release without losing bookmarks
 
-Before changing collections, keep the previous generated site outside the new
-output directory. Its `manifest.json` lists documentation routes and section
-headings; `redirects.json`, when present, lists directory redirects. Neither
-file is a complete inventory of rendered IDs (including aliases and title
-anchors), so check the generated HTML for those too.
+Before changing collections, keep the previous generated site outside the new output directory. Its `manifest.json` lists documentation routes and section headings; `redirects.json`, when present, lists directory redirects. Neither file is a complete inventory of rendered IDs (including aliases and title anchors), so check the generated HTML for those too.
 
-For a release that retires its preview at `/docs/next/` (rather than keeping
-it for the next development cycle):
+For a release that retires its preview at `/docs/next/` (rather than keeping it for the next development cycle):
 
-1. Archive the old stable sources at their versioned path. Put the new
-   release at `/docs/`.
-2. Compare the old and new navigation. For each retired preview page,
-   identify its actual counterpart in the released collection. Do not
-   redirect a missing or ambiguous topic to the introduction.
-3. Add explicit redirects for retired routes. For example, after reviewing
-   both pages:
+1. Archive the old stable sources at their versioned path. Put the new release at `/docs/`.
+2. Compare the old and new navigation. For each retired preview page, identify its actual counterpart in the released collection. Do not redirect a missing or ambiguous topic to the introduction.
+3. Add explicit redirects for retired routes. For example, after reviewing both pages:
 
    ```js
    redirects: {
@@ -60,26 +51,14 @@ it for the next development cycle):
    }
    ```
 
-4. Compare the old article IDs with the destination HTML, including existing
-   aliases. Use [heading aliases](navigation.md#keep-old-heading-bookmarks)
-   for deliberate heading renames after confirming their meaning.
-5. Run `check` and `build` at your deployment base. Test actual old URLs,
-   including fragments; keep existing redirects and check they still land
-   correctly. A successful build alone cannot detect a URL removed from the
-   previous site.
+4. Compare the old article IDs with the destination HTML, including existing aliases. Use [heading aliases](navigation.md#keep-old-heading-bookmarks) for deliberate heading renames after confirming their meaning.
+5. Run `check` and `build` at your deployment base. Test actual old URLs, including fragments; keep existing redirects and check they still land correctly. A successful build alone cannot detect a URL removed from the previous site.
 
-The unversioned latest and next paths are moving targets. Use immutable
-version-specific paths for references to a particular release. A redirect
-cannot reserve a route that a future collection uses as a real page.
+The unversioned latest and next paths are moving targets. Use immutable version-specific paths for references to a particular release. A redirect cannot reserve a route that a future collection uses as a real page.
 
-A directory redirect forwards incoming fragments with JavaScript enabled.
-Without it, the redirect page offers a link and a meta refresh to the new
-page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect does not change version-picker matching. To keep readers on a renamed topic across versions, add an explicit correspondence.
+A directory redirect forwards incoming fragments with JavaScript enabled. Without it, the redirect page offers a link and a meta refresh to the new page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect does not change version-picker matching. To keep readers on a renamed topic across versions, add an explicit correspondence.
 
-The [Lume.js release-promotion verifier](https://github.com/sathvikc/lume-docs/blob/main/examples/lume-js-docs/verify-promotion.mjs)
-reproduces an actual v2.7-to-v2.8 transition with 47 retired preview pages.
-It demonstrates an opt-in release workflow with the existing configuration,
-not an automatic release or source rewrite.
+The [Lume.js release-promotion verifier](https://github.com/sathvikc/lume-docs/blob/main/examples/lume-js-docs/verify-promotion.mjs) reproduces an actual v2.7-to-v2.8 transition with 47 retired preview pages. It demonstrates an opt-in release workflow with the existing configuration, not an automatic release or source rewrite.
 
 ## Keep a renamed topic connected
 
