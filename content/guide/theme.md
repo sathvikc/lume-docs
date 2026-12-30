@@ -60,7 +60,7 @@ Test contrast, keyboard focus and small screens in both color schemes. CSS is tr
 
 Table body cells can wrap long words on narrow screens. When a table or code block still needs more room, tab to it and use the arrow keys to scroll it sideways.
 
-This site uses those same tokens and semantic classes. See the [actual theme source](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/site/theme.css).
+This site uses those same tokens and semantic classes. See the [actual theme source](https://github.com/sathvikc/lume-docs/blob/main/site/theme.css).
 
 ## Optional copy buttons
 
@@ -106,7 +106,7 @@ Site theme values are inherited. A collection can override individual fields; co
 
 Custom renderers, general plugins and visual admin editing are not implemented.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/theme.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md).
 
 
 ## Print a documentation page
@@ -133,6 +133,6 @@ Your trusted custom CSS can override these rules with `@media print`. Review the
 
 Code is plain and readable by default. If you want build-time syntax
 colors without browser JavaScript, use a trusted `theme.highlightCode`
-tokenizer and local CSS. The [optional Shiki recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/theme.md#optional-build-time-syntax-highlighting)
+tokenizer and local CSS. The [optional Shiki recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/theme.md#optional-build-time-syntax-highlighting)
 uses an exact installed version and keeps code text and copy behavior
 unchanged. Unsupported languages stay plain.

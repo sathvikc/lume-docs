@@ -61,4 +61,4 @@ The [counter](counter.md) demonstrates a reviewed, local opt-in demo on an ordin
 
 Lume Docs does not install or bundle arbitrary examples, nor run code from Markdown by default.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/examples.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/examples.md).

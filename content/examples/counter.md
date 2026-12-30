@@ -29,4 +29,4 @@ The generated iframe uses an opaque origin and a hashed inline script with restr
 
 Only configure your own reviewed code. Do not put uploads, unreviewed snippets or remote HTML into a trusted demo. The Markdown and source download remain useful even when JavaScript is off. Read [safety and limitations](../reference/security.md) before enabling demos.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/examples.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/examples.md).

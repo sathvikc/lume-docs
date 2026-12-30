@@ -5,7 +5,7 @@ import counter from './site/counter.mjs';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const repo = 'https://github.com/sathvikc/lume-docs';
-const sourceRef = process.env.LUME_DOCS_SOURCE_REF ?? 'evolution/lume-docs';
+const sourceRef = process.env.LUME_DOCS_SOURCE_REF ?? 'main';
 
 export default defineConfig({
   title: 'Lume Docs',

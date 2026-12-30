@@ -95,7 +95,7 @@ Reference its name in an empty code fence (use the language you want displayed):
 
 A named region uses `// #region setup` and `// #endregion setup`, one marker per line. The builder copies the code between them without executing it. Watched preview updates when that source changes.
 
-Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md#linked-code-examples).
+Only explicitly listed public files outside the docs and output can be used. The file is not downloadable unless you also configure a download. The rendered code is public; never list secrets or private files. See the [live sample](../examples/index.md#smallest-configuration) and [detailed rules on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/authoring.md#linked-code-examples).
 
 For optional one-click copying of the exact displayed fence, see [copy buttons](theme.md#optional-copy-buttons). Do not put shell prompt markers in copy-ready commands unless you want readers to receive them.
 
@@ -132,7 +132,7 @@ Readers can expand the alternatives with the keyboard or pointer, without JavaSc
 
 ## Reuse a section across pages
 
-For shared prose, keep an ordinary Markdown part and assemble your pages as a separate build step. The [optional composition recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/markdown-parts.md) takes a short JSON list of pages and their parts. It produces checked Markdown and a local line map for troubleshooting. Keep each release's parts separate; there is no automatic include syntax or template engine in Lume Docs.
+For shared prose, keep an ordinary Markdown part and assemble your pages as a separate build step. The [optional composition recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/markdown-parts.md) takes a short JSON list of pages and their parts. It produces checked Markdown and a local line map for troubleshooting. Keep each release's parts separate; there is no automatic include syntax or template engine in Lume Docs.
 
 ## Generate an API reference
 
@@ -168,11 +168,11 @@ npx lume-docs check
 npx lume-docs build
 ```
 
-Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. For versioned API docs, generate each release from its own pinned declarations into separate collections. For new API references, TypeDoc's `pageTitleTemplates: { member: "{name}" }` can make symbol titles easier to find; changing existing titles may change their heading bookmarks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/typedoc.md).
+Run all three commands again when the public API changes. TypeDoc's warnings are still important, and Markdown links and headings must pass Lume Docs' checks. For versioned API docs, generate each release from its own pinned declarations into separate collections. For new API references, TypeDoc's `pageTitleTemplates: { member: "{name}" }` can make symbol titles easier to find; changing existing titles may change their heading bookmarks. See the [tested setup and limits](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/typedoc.md).
 
 ## Generate an HTTP API reference
 
-If you have an OpenAPI description, use a build-time Markdown generator instead of maintaining a second copy of your HTTP contract. The optional [OpenAPI recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/openapi.md) starts from bundled local JSON, generates one page per operation, and uses the same directory navigation, checked links and search as other Markdown. Run the recipe before `lume-docs check` and `lume-docs build`.
+If you have an OpenAPI description, use a build-time Markdown generator instead of maintaining a second copy of your HTTP contract. The optional [OpenAPI recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/openapi.md) starts from bundled local JSON, generates one page per operation, and uses the same directory navigation, checked links and search as other Markdown. Run the recipe before `lume-docs check` and `lume-docs build`.
 
 The generated reference is static. It does not make API calls, run the example requests, or require an interactive API console.
 
@@ -186,7 +186,7 @@ Already have an SVG diagram or logo? Keep the original outside the docs tree and
 resvg --width 1600 --background white --serif-family "Liberation Serif" --font-family "Liberation Serif" diagrams/flow.svg docs/images/flow.png
 ```
 
-Use the font your diagram needs and adjust the width for its detail. Open the PNG and check that every label and arrow survived; missing fonts can erase labels without stopping conversion. Link to the PNG, not the SVG. Only convert reviewed, trusted source files, not arbitrary uploads. When publishing a converted third-party diagram, retain its applicable license and required attribution. See the [real diagram migration study](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/svg-migration) for reproducible settings and limitations.
+Use the font your diagram needs and adjust the width for its detail. Open the PNG and check that every label and arrow survived; missing fonts can erase labels without stopping conversion. Link to the PNG, not the SVG. Only convert reviewed, trusted source files, not arbitrary uploads. When publishing a converted third-party diagram, retain its applicable license and required attribution. See the [real diagram migration study](https://github.com/sathvikc/lume-docs/tree/main/benchmark/svg-migration) for reproducible settings and limitations.
 
 For source code outside the Markdown tree, use [explicit inert downloads](../examples/index.md#source-downloads). Keep secret or private files outside all publishing inputs.
 
@@ -251,4 +251,4 @@ Images are not semantic math. For equation-heavy documentation, prefer a tool th
 
 The default page has navigation, an outline, previous/next links and keyboard-focusable scrollable tables/code. Reading needs no JavaScript.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/authoring.md).

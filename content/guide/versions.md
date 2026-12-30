@@ -74,9 +74,9 @@ cannot reserve a route that a future collection uses as a real page.
 
 A directory redirect forwards incoming fragments with JavaScript enabled.
 Without it, the redirect page offers a link and a meta refresh to the new
-page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect does not change version-picker matching. To keep readers on a renamed topic across versions, add an explicit correspondence.
+page, but does not guarantee preservation of the incoming fragment. Use the [optional HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/http-redirects.md) on hosts supporting real redirects, or keep the old page at its existing route when no-JavaScript fragment continuity is required. A redirect does not change version-picker matching. To keep readers on a renamed topic across versions, add an explicit correspondence.
 
-The [Lume.js release-promotion verifier](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/examples/lume-js-docs/verify-promotion.mjs)
+The [Lume.js release-promotion verifier](https://github.com/sathvikc/lume-docs/blob/main/examples/lume-js-docs/verify-promotion.mjs)
 reproduces an actual v2.7-to-v2.8 transition with 47 retired preview pages.
 It demonstrates an opt-in release workflow with the existing configuration,
 not an automatic release or source rewrite.
@@ -129,6 +129,6 @@ When importing a repository's existing docs, record the exact commit for each re
 
 A missing link in historical docs still fails by default. For an audited unavailable link, use the explicit pinned exception described in [migration](migration.md). Older versions can set `noindex: true` and remain readable; it is not access control.
 
-The [real Lume.js adoption examples](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/examples/lume-js-docs) build independently pinned versions. The current-release smoke fixture and older reproducible benchmark are intentionally separate.
+The [real Lume.js adoption examples](https://github.com/sathvikc/lume-docs/tree/main/examples/lume-js-docs) build independently pinned versions. The current-release smoke fixture and older reproducible benchmark are intentionally separate.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/navigation.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/navigation.md).

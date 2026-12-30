@@ -50,4 +50,4 @@ Queries are separate from fragments. Our local HTTP test explicitly copies the r
 
 ## Local evidence and limits
 
-The [browser proof](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/benchmark/http-redirects/README.md) uses the actual pinned Lume.js v2.7-to-v2.8 release promotion and installed package. It compares the static fallback with an ordinary local HTTP server returning the emitted rules, with JavaScript disabled. It also exercises renamed heading aliases and an explicitly fixed fragment. This is local browser and header evidence; no Cloudflare, Netlify or GitHub Pages site was deployed or measured.
+The [browser proof](https://github.com/sathvikc/lume-docs/blob/main/benchmark/http-redirects/README.md) uses the actual pinned Lume.js v2.7-to-v2.8 release promotion and installed package. It compares the static fallback with an ordinary local HTTP server returning the emitted rules, with JavaScript disabled. It also exercises renamed heading aliases and an explicitly fixed fragment. This is local browser and header evidence; no Cloudflare, Netlify or GitHub Pages site was deployed or measured.

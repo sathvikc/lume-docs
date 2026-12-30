@@ -87,7 +87,7 @@ LUME_DOCS_BASE=/lume-docs/ npm run preview
 
 Use the same base for build and preview. This checkout config also accepts `LUME_DOCS_SITE_URL` for a real deployment; these are not built-in Lume Docs environment variables.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/configuration.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/configuration.md).
 
 
 ## Help readers recover from a missing page

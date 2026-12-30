@@ -136,7 +136,7 @@ These are development milestones on the evolution branch. They are not a claim t
 ## 0.35.0
 
 - Optional build-time code tokenization with safe text/class spans and a pinned Shiki recipe. Defaults and browser JavaScript remain unchanged.
-- [Optional host HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) preserves incoming bookmarks on real same-origin redirects; use only on hosts with redirect support. Existing static fallback pages stay intact.
+- [Optional host HTTP redirect recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/http-redirects.md) preserves incoming bookmarks on real same-origin redirects; use only on hosts with redirect support. Existing static fallback pages stay intact.
 
 ## 0.34.0
 
@@ -252,4 +252,4 @@ These are development milestones on the evolution branch. They are not a claim t
 - Light/dark theme controls, nested navigation, landing-page layouts and local title search.
 - Watched preview with last-good output recovery, optional canonical URLs and sitemap.
 
-For complete engineering decisions and reproducible evidence, consult the [decision history](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/DECISIONS.md) and [adoption checks](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/design/ADOPTERS.md). These records remain outside the site content and search index.
+For complete engineering decisions and reproducible evidence, consult the [decision history](https://github.com/sathvikc/lume-docs/blob/main/docs/design/DECISIONS.md) and [adoption checks](https://github.com/sathvikc/lume-docs/blob/main/docs/design/ADOPTERS.md). These records remain outside the site content and search index.

@@ -69,7 +69,7 @@ redirects: {
 }
 ```
 
-Targets can include a valid local heading fragment if needed. Redirects cannot override a real page or point offsite. A generated redirect gives readers a script-free destination link. For a host that supports actual HTTP redirects, the [optional host-rule recipe](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/http-redirects.md) preserves incoming route-only bookmarks even without JavaScript.
+Targets can include a valid local heading fragment if needed. Redirects cannot override a real page or point offsite. A generated redirect gives readers a script-free destination link. For a host that supports actual HTTP redirects, the [optional host-rule recipe](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/http-redirects.md) preserves incoming route-only bookmarks even without JavaScript.
 
 ## Keep old heading bookmarks
 
@@ -89,4 +89,4 @@ If the page also moved, use a route redirect. A redirect with a fixed target fra
 
 To migrate an old hash-routed site, `legacySpa: true` resolves known old routes using the root and the generated 404 page. It cannot resolve an unknown hash with JavaScript off; the entry link still works. Serve the generated custom 404 for missing paths on the host. See [migration](migration.md) for more details.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/navigation.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/navigation.md).

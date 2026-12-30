@@ -563,7 +563,7 @@ visual or assistive-technology behavior.
 
 **Decision:** A site or collection can set `search: 'body-words'` and its content language. Only when the previous body lookup finds no result, use the browser's word segmenter to retry script-containing, punctuation-free tokens. The same literal per-block matcher and ranking apply. Unsupported engines or locales use ordinary body lookup.
 
-**Reason:** The [pinned Japanese Rust Book experiment](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/locale-search) showed real compound-query misses. Separately frozen confirmation improved first-five judged destinations from 3 to 10 of 10, without disturbing tested exact or negative queries.
+**Reason:** The [pinned Japanese Rust Book experiment](https://github.com/sathvikc/lume-docs/tree/main/benchmark/locale-search) showed real compound-query misses. Separately frozen confirmation improved first-five judged destinations from 3 to 10 of 10, without disturbing tested exact or negative queries.
 
 **Alternatives:** Do not pre-tokenize the entire index, require a hosted search service, strip technical punctuation, broaden already useful matches, or default to a fuzzy/semantic engine. The small optional client is separate to preserve byte-identical previously verified output; this deliberately repeats the bounded body matcher rather than changing existing shipped scripts.
 
@@ -700,7 +700,7 @@ Two real official Python documentation releases gave 970 reading pages, with ove
 
 ## Separate chunked search remains an experiment
 
-The same 970-page Python projection produced real per-version Pagefind indexes in a disposable static stage. The local browser prototype discovers 10/10 intended pages versus native title search's 4/10 and improves first-visible timing, but first-query response bytes grow 2.55–2.83× and a zero-result native query becomes 35/34 Pagefind matches. Different ranking and tokenization are not a faithful native optimization. Keep native title navigation, the explicit cap and simple defaults; do not add Pagefind, change CSP or write extra files into the managed output. The [chunked search experiment](https://github.com/sathvikc/lume-docs/tree/evolution/lume-docs/benchmark/search-partition) records the source-separated prototype and measurements. No runtime, version or dependency change.
+The same 970-page Python projection produced real per-version Pagefind indexes in a disposable static stage. The local browser prototype discovers 10/10 intended pages versus native title search's 4/10 and improves first-visible timing, but first-query response bytes grow 2.55–2.83× and a zero-result native query becomes 35/34 Pagefind matches. Different ranking and tokenization are not a faithful native optimization. Keep native title navigation, the explicit cap and simple defaults; do not add Pagefind, change CSP or write extra files into the managed output. The [chunked search experiment](https://github.com/sathvikc/lume-docs/tree/main/benchmark/search-partition) records the source-separated prototype and measurements. No runtime, version or dependency change.
 
 ## Release promotion is an explicit compatibility decision
 

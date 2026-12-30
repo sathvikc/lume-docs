@@ -75,4 +75,4 @@ Open the printed URL (normally `http://127.0.0.1:4173/`). You should see “My p
 - Keep editing locally with [watched preview](preview.md).
 - If you already have a documentation site, start with [migration](migration.md) rather than overwriting it with `init`.
 
-[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/evolution/lume-docs/docs/reference/authoring.md).
+[Detailed reference on GitHub](https://github.com/sathvikc/lume-docs/blob/main/docs/reference/authoring.md).

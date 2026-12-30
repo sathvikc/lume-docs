@@ -2,9 +2,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main, evolution/lume-docs]
+    branches: [main]
   push:
-    branches: [main, evolution/lume-docs]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
