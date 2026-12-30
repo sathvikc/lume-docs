@@ -2,6 +2,8 @@
 
 Checked 24 December 2026 against Lume Docs 0.19.0. We want ordinary source files, simple defaults and a site that reads well without a particular frontend framework. Supporting another generator's simplest Markdown is different from reproducing its site, plugins and interactive components.
 
+The rest of this page describes 0.19.0 unless it says otherwise. Later versions added body search (`search: 'body'`), automatic reload of open pages in watched preview, translated interface text through `messages`, snippet includes (`snippets`) and optional code highlighting (`theme.highlightCode`); see the [release notes](../../content/release-notes.md).
+
 Since the original check, `.markdown` is also recognized by the same parser. See the adoption receipt under `evidence/maintenance/markdown-suffix/` for pinned source and compatibility checks. The default `init` output remains `.md`. No other suffix or generator dialect has been added.
 
 ## What other projects use
