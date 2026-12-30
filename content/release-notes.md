@@ -8,6 +8,8 @@ Lume Docs 0.45.0 is the first version published to npm. Every earlier version wa
 ## 0.45.0
 
 - First npm release: install with `npm install -D lume-docs`.
+- The optional HTTP redirect export recipe now works when Lume Docs is installed through a symlink (pnpm or `npm link`); before, it printed nothing and exited without an error.
+- The npm package no longer includes the design history (`docs/design`); it stays in the repository and the shipped reference links to it on GitHub.
 - Plain `.markdown` files now work alongside `.md`. Keep your original filenames and relative links; both suffixes share the same parser, routes and validation.
 
 ## 0.44.14 (development)
