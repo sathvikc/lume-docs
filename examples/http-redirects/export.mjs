@@ -1,5 +1,6 @@
-// Optional post-build recipe for Lume Docs 0.35.0; not a generator API.
+// Optional post-build recipe for Lume Docs 0.35.0 or later; not a generator API.
 // Only emit exact same-origin rules from the checked static output.
+import { realpathSync } from 'node:fs';
 import { readFile, realpath } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -81,7 +82,12 @@ export async function exportRules(outDir, options) {
     return rows.map(row => row.line).join('\n') + '\n';
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+// Node reports this module at its real path. Compare against the real path of
+// the invoked script too, so a symlinked install (pnpm, npm link) still runs;
+// keep the plain path for node --preserve-symlinks-main.
+const invokedPath = file => { try { return realpathSync(file); } catch { return path.resolve(file); } };
+const invoked = process.argv[1] && [invokedPath(process.argv[1]), path.resolve(process.argv[1])].map(file => pathToFileURL(file).href);
+if (invoked && invoked.includes(import.meta.url)) {
     try {
         const [outDir, base, provider, status = '302', ...extra] = process.argv.slice(2);
         if (!outDir || !base || !provider || extra.length)

@@ -28,3 +28,22 @@ test('reject unsupported sources, destinations, base, chains, duplicates and pro
     assert.throws(()=>compile({redirects:{['/'+ 'a'.repeat(1000)+'/']:'/pkg/usage/'}}));
     assert.throws(()=>compile({redirects:Object.fromEntries(Array.from({length:2001},(_,i)=>['/old-'+i+'/','/pkg/usage/']))}));
 });
+test('runs when invoked through a symlinked install path', async () => {
+    const { mkdtemp, symlink, mkdir, rm } = await import('node:fs/promises');
+    const { tmpdir } = await import('node:os');
+    const { spawnSync } = await import('node:child_process');
+    const path = await import('node:path');
+    const { fileURLToPath } = await import('node:url');
+    const dir = await mkdtemp(path.join(tmpdir(), 'lume-redirects-link-'));
+    try {
+        const real = fileURLToPath(new URL('../../examples/http-redirects/', import.meta.url));
+        await mkdir(path.join(dir, 'node_modules/lume-docs/examples'), { recursive: true });
+        await symlink(real, path.join(dir, 'node_modules/lume-docs/examples/http-redirects'), 'junction');
+        const run = spawnSync(process.execPath, [path.join(dir, 'node_modules/lume-docs/examples/http-redirects/export.mjs')], { encoding: 'utf8' });
+        // Without arguments the script must reach its usage check, not exit silently.
+        assert.equal(run.status, 1);
+        assert.match(run.stderr, /Cannot export redirects: Usage:/);
+    } finally {
+        await rm(dir, { recursive: true, force: true });
+    }
+});
