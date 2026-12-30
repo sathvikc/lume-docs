@@ -25,7 +25,7 @@ features:
 
 ## A documentation site in three commands
 
-Once Lume Docs is installed in a new project:
+In a new project, after `npm install -D lume-docs`:
 
 ```sh
 npx lume-docs init
@@ -35,7 +35,7 @@ npx lume-docs preview
 
 `init` creates `docs/index.md` and a config. The build creates `dist-docs/index.html`; preview prints a local URL. Open it and start editing Markdown.
 
-[Quick start](guide/install.md) shows how to install an exact checkout or verify a published version.
+[Quick start](guide/install.md) walks through installation and your first page.
 
 ## Who is it for?
 

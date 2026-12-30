@@ -29,22 +29,14 @@ Alternatively, `npx lume-docs serve` renders pages on request locally without wr
 
 ## Install
 
-Requires Node.js 20 or later and npm. A development checkout is not an npm release. For an independently published version, verify the version on [GitHub Releases](https://github.com/sathvikc/lume-docs/releases) and the npm registry before installing it. To try this exact checkout, build a local tarball:
+Requires Node.js 20 or later and npm. In your project folder:
 
 ```sh
-npm ci
-tarball="$PWD/$(npm pack --silent)"
-```
-
-In a new project folder (do not run this inside the generator checkout):
-
-```sh
-npm init -y
-npm install -D "$tarball"
+npm install -D lume-docs
 npx lume-docs init
 ```
 
-`init` creates `lume.config.mjs` and `docs/index.md`. Edit your Markdown and run the example commands above. Use [Quick start](content/guide/install.md) for the complete walkthrough.
+`init` creates `lume.config.mjs` and `docs/index.md`. Edit your Markdown and run the example commands above. Use [Quick start](content/guide/install.md) for the complete walkthrough. To try an unreleased change from this repository, see [Contributing](CONTRIBUTING.md#try-an-unreleased-checkout).
 
 ## When it fits
 
@@ -64,7 +56,7 @@ Use it for a package manual, an open-source project or versioned documentation. 
 
 ## Status
 
-The project is in 0.x development. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. A local build does not deploy the site. See [release notes](content/release-notes.md) and [adoption evidence](docs/design/ADOPTERS.md) for what has been tested.
+Lume Docs is in 0.x, so a minor version can change behavior: read the [release notes](content/release-notes.md) before upgrading. Its own documentation is built with Lume Docs: `npm ci`, `npm run check`, `npm run build`, then `npm run preview`. A local build does not deploy the site. See [release notes](content/release-notes.md) and [adoption evidence](docs/design/ADOPTERS.md) for what has been tested.
 
 ## Contributing
 

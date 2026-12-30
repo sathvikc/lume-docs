@@ -5,7 +5,7 @@ description: Diagnose common installation, build, and preview failures.
 
 ## The package won't install from npm
 
-Use a published version only after checking its GitHub release and registry metadata. For development versions, follow the [local tarball installation](guide/install.md) and use a pinned checkout.
+Check that you have Node.js 20 or later and that `npm view lume-docs version` prints a version. To test a change that is not on npm yet, install a tarball from a checkout as described in [Quick start](guide/install.md#try-an-unreleased-checkout).
 
 ## The build says a URL is broken or unsafe
 

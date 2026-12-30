@@ -1,4 +1,4 @@
-# Prepare a 0.x development milestone
+# Prepare a 0.x milestone or release
 
 1. Pick a patch for a compatible fix or a minor for a feature. Stay below 1.0. Use `npm version 0.x.y --no-git-tag-version` when the package changed; don't bump for a test or repo-only edit.
 2. Add a short user-facing entry to [release notes](../content/release-notes.md). Put tradeoffs, raw results and rejected options in [release evidence](../evidence/releases/README.md).

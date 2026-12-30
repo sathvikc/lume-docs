@@ -10,7 +10,7 @@ assert.match(packageInfo.version, /^0\.\d+\.\d+$/, 'Stay on a 0.x version');
 assert.equal(lock.version, packageInfo.version);
 assert.equal(lock.packages[''].version, packageInfo.version);
 const notes = await readFile('content/release-notes.md', 'utf8');
-const versions = Array.from(notes.matchAll(/^## (0\.\d+\.\d+) \(development\)$/gm), match => match[1]);
+const versions = Array.from(notes.matchAll(/^## (0\.\d+\.\d+)(?: \(development\))?$/gm), match => match[1]);
 assert.equal(versions[0], packageInfo.version, 'The newest notes must match the package version');
 assert.equal(new Set(versions).size, versions.length, 'Release notes cannot repeat a version');
 const temp = await mkdtemp(path.join(tmpdir(), 'lume-docs-self-check-'));

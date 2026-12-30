@@ -1,12 +1,13 @@
 ---
 title: Release notes
-description: What has changed on the current development branch.
+description: What changed in each version of Lume Docs.
 ---
 
-These are development milestones on the evolution branch. They are not a claim that any version has been published to npm. See [quick start](guide/install.md) for local installation.
+Lume Docs 0.45.0 is the first version published to npm. Every earlier version was a development milestone that was never published; their notes stay here so you can see when each feature arrived.
 
-## 0.45.0 (development)
+## 0.45.0
 
+- First npm release: install with `npm install -D lume-docs`.
 - Plain `.markdown` files now work alongside `.md`. Keep your original filenames and relative links; both suffixes share the same parser, routes and validation.
 
 ## 0.44.14 (development)

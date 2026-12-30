@@ -6,7 +6,7 @@ A static HTML redirect can send readers to a moved page, but its meta refresh ca
 
 ## Export exact host rules after building
 
-For example, configure `redirects: { '/old-usage/': '/usage/' }` or explicitly target a checked heading as described in [navigation](navigation.md). Build your site, then run the optional recipe from an installed Lume Docs development package:
+For example, configure `redirects: { '/old-usage/': '/usage/' }` or explicitly target a checked heading as described in [navigation](navigation.md). Build your site, then run the optional recipe from Lume Docs installed in your project:
 
 ```sh
 npx lume-docs check

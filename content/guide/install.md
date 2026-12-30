@@ -1,6 +1,6 @@
 ---
 title: Quick start
-description: Install the current development package and build your first documentation site.
+description: Install Lume Docs and build your first documentation site.
 ---
 
 Start with a new folder and create a documentation site from one Markdown file. The result is ordinary HTML and CSS.
@@ -9,29 +9,33 @@ Start with a new folder and create a documentation site from one Markdown file. 
 
 Node.js 20 or later and npm. Use a writable project folder; no frontend framework or web server is required.
 
-A development checkout is not an npm release. If the maintainer has published the version you want, check [GitHub Releases](https://github.com/sathvikc/lume-docs/releases) and the npm registry before installing that exact version. Otherwise, install a local tarball as shown below.
+## Install
 
-## Install a published version
+Create a project folder (or use your package's repository) and add Lume Docs as a development dependency:
 
-For example, if the maintainer has published 0.45.0, check `npm view lume-docs@0.45.0 version` and confirm that exact release in the project repository. Then run `npm install -D lume-docs@0.45.0` in your docs project. If the registry returns 404, that version is unavailable; use the checkout instructions below instead.
+```sh
+mkdir -p ~/my-package-docs
+cd ~/my-package-docs
+npm init -y
+npm install -D lume-docs
+npx lume-docs init
+```
 
-## Install from the checkout
+Lume Docs is in 0.x, so a minor version can change behavior. npm records the version you installed in `package.json` and `package-lock.json`; read the [release notes](../release-notes.md) before you upgrade.
 
-In the Lume Docs checkout:
+## Try an unreleased checkout
+
+To test a change that is not on npm yet, build a tarball in the Lume Docs checkout:
 
 ```sh
 npm ci
 tarball="$PWD/$(npm pack --silent)"
 ```
 
-Set up your documentation project (adjust the directory as needed):
+Then, in your documentation project, install it in place of the npm package:
 
 ```sh
-mkdir -p ~/my-package-docs
-cd ~/my-package-docs
-npm init -y
 npm install -D "$tarball"
-npx lume-docs init
 ```
 
 Keep the tarball or pin an exact source revision so collaborators can reproduce the installation.
