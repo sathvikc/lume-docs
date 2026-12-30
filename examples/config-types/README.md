@@ -28,6 +28,8 @@ From the source checkout, run the output comparison (both disposable directories
 node examples/config-types/verify-output.mjs /absolute/path/to/baseline /absolute/path/to/candidate
 ```
 
+This output comparison is a record of the 0.32.0 to 0.32.1 change. Later packages also export `serve`, so run it only against those two versions. `verify.mjs` is the type check to keep current.
+
 ## Measured result
 
 - Both compiler versions in strict mode with exact optional-property checking, ES2022, NodeNext and Bundler: valid JS and TS fixtures pass, 26 TS and five JS expected-error directives are consumed, all 36 actual dictionary keys agree with the declaration. The fixtures cover site/collection conflicts, nested option misspellings, invalid unions, callback context/results, navigation groups, provenance, snippets and aliases.

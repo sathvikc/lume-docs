@@ -231,7 +231,8 @@ try {
     await put(tiny, 'docs/index.md', '# Home\n\n:::note\n\nNote text.\n\n:::\n\nimport Example from "./sample.js";\n\n<script>globalThis.notAllowed = 1;</script>\n');
     for (const base of ['/', '/test/']) {
         await config(tiny, {base});
-        for (const ext of ['markdown', 'mdx', 'mdoc', 'rst', 'adoc', 'html', 'json']) {
+        // .markdown became a supported Markdown suffix in 0.45.0.
+        for (const ext of ['mdx', 'mdoc', 'rst', 'adoc', 'html', 'json']) {
             await put(tiny, `docs/sample.${ext}`, 'synthetic content');
             console.log('format', base, run(tiny, 'check', new RegExp(`Unsupported content file: sample\\.${ext}`)));
             await rm(path.join(tiny, `docs/sample.${ext}`));

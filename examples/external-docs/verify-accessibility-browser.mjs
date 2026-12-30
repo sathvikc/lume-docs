@@ -146,7 +146,7 @@ async function externalFixture(root){
 try{
     console.log(JSON.stringify({browser:browser.version(),axeSHA256:createHash('sha256').update(axe).digest('hex')}));
     if(process.env.LUME_A11Y_OWN_ONLY!=='0'){
-        const own=path.join(temp,'own');await mkdir(own);for(const p of ['content','site','lume.config.mjs'])await cp(path.join(repo,p),path.join(own,p),{recursive:true});
+        const own=path.join(temp,'own');await mkdir(own);for(const p of ['content','site','lume.config.mjs','vendor/lume-js'])await cp(path.join(repo,p),path.join(own,p),{recursive:true});
         await audit(own,'own',['','guide/install/','guide/navigation/','reference/','examples/counter/','_search/']);
     }
     if(process.env.LUME_A11Y_EXTERNAL==='1'){

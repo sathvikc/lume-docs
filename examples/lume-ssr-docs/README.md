@@ -6,7 +6,7 @@ From the Lume Docs checkout:
 
 ```sh
 npm ci
-git clone --branch evolution/standalone-ssr https://github.com/sathvikc/lume-ssr ../lume-ssr
+git clone https://github.com/sathvikc/lume-ssr ../lume-ssr
 node examples/lume-ssr-docs/import.mjs ../lume-ssr ../ssr-site /lume-ssr/
 tarball=$(npm pack --silent)
 cd ../ssr-site
