@@ -33,7 +33,7 @@ for a, b in zip(old_obs, new_obs):
         with fitz.open(path) as pdf:
             assert len(pdf) == 2
             links = [link.get("uri") or "" for page in pdf for link in page.get_links()]
-            assert any("sathvikc/lume-ssr/blob/285c7ec8" in uri for uri in links)
+            assert any("sathvikc/lume-ssr/blob/ac028583" in uri for uri in links)
             assert any("book/blob/0dc9b6" in uri or "book-rust-ar/blob/f01222" in uri for uri in links)
             if fixed:
                 spans = [s for page in pdf for block in page.get_text("dict")["blocks"]

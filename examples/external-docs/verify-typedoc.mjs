@@ -179,7 +179,7 @@ try{
         await writeFile(path.join(root,key+'.typedoc.json'),JSON.stringify({name:name+' API',entryPoints:entries,tsconfig:'tsconfig.json',plugin:['typedoc-plugin-markdown'],out:'content/'+key,json:key+'-reflections.json',readme:'none',entryFileName:'index',hidePageHeader:true,hideBreadcrumbs:true,disableSources:true,cleanOutputDir:true}));
     }
     await writeFile(path.join(root,'tsconfig.json'),JSON.stringify({compilerOptions:{target:'ES2022',module:'NodeNext',moduleResolution:'NodeNext',strict:true,types:[]},include:['input/**/*.d.ts']}));
-    await writeFile(path.join(content,'index.md'),'# API references\n\n[Lume SSR API](ssr/index.md) ([MIT license](ssr/LICENSE.txt)) from [967dc00](https://github.com/sathvikc/lume-ssr/tree/967dc00b0921cdb64264ab79636762c670ed16e7). [mitt API](mitt/index.md) ([MIT license](mitt/LICENSE.txt)) from [b240473](https://github.com/developit/mitt/tree/b240473b5707857ba2c6a8e6d707c28d1e39da49). Generated from the installed packages’ declarations.\n');
+    await writeFile(path.join(content,'index.md'),'# API references\n\n[Lume SSR API](ssr/index.md) ([MIT license](ssr/LICENSE.txt)) from [b643768](https://github.com/sathvikc/lume-ssr/tree/b64376893930b12e2dc31bd5353a1a0e28885759). [mitt API](mitt/index.md) ([MIT license](mitt/LICENSE.txt)) from [b240473](https://github.com/developit/mitt/tree/b240473b5707857ba2c6a8e6d707c28d1e39da49). Generated from the installed packages’ declarations.\n');
     for(const spec of specs){
         const warnings=await generate(spec),exports=await verifyPublicExports(spec);
         console.log(JSON.stringify({package:spec.key,markdown:Object.keys(await snapshot(path.join(content,spec.key))).filter(f=>f.endsWith('.md')).length,warnings: warnings.length,...exports}));

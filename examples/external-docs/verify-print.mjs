@@ -11,7 +11,7 @@ const {chromium}=await import(pathToFileURL(playwright));
 const pins=[
     [rust,'0dc9b6b273e51160f839868c1b8287a4e4221cec','src/ch03-02-data-types.md','b95f01913d25096145df62f13cd67b903fa2d11b','rust-lang/book'],
     [arabic,'f01222ab7c286f478053bd39b762f3c8603e85f3','src/ch03-02-data-types.md','64dbcc773809d12a482e0f3e5f71b731436e6983','Khaled-Ghallab/book-rust-ar'],
-    [ssr,'285c7ec8d28d39566b0c004421ea4bb8f259f07d','docs/api-streams.md','a762f1a61b3979b4dc1cace68c47bb57b0c671e5','sathvikc/lume-ssr']
+    [ssr,'ac028583f51293715fc71945986de6df0c8540f2','docs/api-streams.md','a762f1a61b3979b4dc1cace68c47bb57b0c671e5','sathvikc/lume-ssr']
 ];
 const git=(dir,...args)=>execFileSync('git',['-C',dir,...args],{encoding:'utf8'});
 const source=pins.map(([dir,rev,file,blob])=>{assert.equal(git(dir,'rev-parse',rev+':'+file).trim(),blob);return git(dir,'show',rev+':'+file)});

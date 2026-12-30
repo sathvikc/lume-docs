@@ -7,7 +7,7 @@ The default 0.32.1 stylesheet had no print-specific rules; its sidebar and horiz
 - Rust Book [English data-types page](https://github.com/rust-lang/book/blob/0dc9b6b273e51160f839868c1b8287a4e4221cec/src/ch03-02-data-types.md), blob `b95f01913d25096145df62f13cd67b903fa2d11b`.
 - Actual [community Arabic translation](https://github.com/Khaled-Ghallab/book-rust-ar/blob/f01222ab7c286f478053bd39b762f3c8603e85f3/src/ch03-02-data-types.md), blob `64dbcc773809d12a482e0f3e5f71b731436e6983`. The upstream table labels remain in English.
 - Both Rust repositories offer MIT/Apache-2.0 licenses; the fixture preserves the shared MIT license blob `25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f`.
-- [Lume SSR stream example](https://github.com/sathvikc/lume-ssr/blob/285c7ec8d28d39566b0c004421ea4bb8f259f07d/docs/api-streams.md), blob `a762f1a61b3979b4dc1cace68c47bb57b0c671e5`, MIT license blob `f8e51e5afd2bddaefaf7a6101eacff9d4a20ac98`.
+- [Lume SSR stream example](https://github.com/sathvikc/lume-ssr/blob/ac028583f51293715fc71945986de6df0c8540f2/docs/api-streams.md), blob `a762f1a61b3979b4dc1cace68c47bb57b0c671e5`, MIT license blob `f8e51e5afd2bddaefaf7a6101eacff9d4a20ac98`.
 
 Take the actual first prose paragraph, two complete tables and Rust code fence from each language source. Include the actual SSR JavaScript inventory example unchanged (English source in both fixtures), and add marked callout, closed disclosure and navigation controls to exercise the surrounding theme. No source code executes. Licenses and pinned links appear in the disposable consumer; no external source text is committed. This is an excerpt, not a full book conversion.
 
