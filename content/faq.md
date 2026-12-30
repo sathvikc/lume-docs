@@ -19,7 +19,7 @@ If explicit navigation is enabled, list every Markdown page exactly once. Correc
 
 ## Preview still shows old content
 
-Watch mode serves the last good build when validation fails. Read the terminal, correct the file and refresh after the next successful rebuild. If a configuration module changed, restart preview.
+Watch mode serves the last good build when validation fails. Read the terminal and correct the file; open pages reload after the next successful rebuild. If a configuration module changed, restart preview.
 
 ## The output directory is refused or a build is already running
 

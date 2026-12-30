@@ -37,7 +37,7 @@ export default {
 };
 ```
 
-Link from your authored guide to `api/index.md` or a specific generated page and heading, for example `api/create-user.md#request-body` if that operation and section exist. An ordinary Lume Docs check catches broken links. Run generation before rebuilding after a contract changes; watched preview does not follow your API schema or generate it for you.
+Link from your authored guide to `api/index.md` or a specific generated page and heading, for example `api/createuser.md#request-body` if that operation and section exist. Each file name is the `operationId` in lower case with other characters turned into hyphens, so `createUser` becomes `createuser.md` and `create_user` becomes `create-user.md`. An ordinary Lume Docs check catches broken links. Run generation before rebuilding after a contract changes; watched preview does not follow your API schema or generate it for you.
 
 ## Scope and checks
 

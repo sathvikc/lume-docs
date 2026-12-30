@@ -53,7 +53,7 @@ export async function generate(document, out = 'docs/api') {
     }
     const intro = await renderer.render({ introduction: true });
     pages.set('index.md', intro + '\n## Operations\n\n' + operations.map(({ file, method, path }) =>
-        '- [' + method.toUpperCase() + ' ' + path.replace(/[\\[\]\\\\]/g, '\\\\$&') + '](' + file + ')').join('\n') + '\n');
+        '- [' + method.toUpperCase() + ' ' + path.replace(/[\\[\]]/g, '\\$&') + '](' + file + ')').join('\n') + '\n');
 
     // Never clean or replace a hand-written docs directory. Only replace files
     // listed by our earlier successful generation, with a fixed owned folder.

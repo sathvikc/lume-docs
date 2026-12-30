@@ -82,6 +82,9 @@ The result includes the local entry URL, page and asset counts, any used unavail
 For repeated requests to known pages, optionally render just those pages once at startup:
 
 ```js
+import { serve } from 'lume-docs';
+import config from './lume.config.mjs';
+
 const site = await serve(config, process.cwd(), {
     port: 4180,
     prerender: ['/docs/', '/docs/2.7/']

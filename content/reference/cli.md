@@ -44,7 +44,7 @@ npx lume-docs build
 npx lume-docs preview 4180
 ```
 
-The server uses loopback only and refuses to serve unowned output. Stop it with Ctrl-C. Watch mode builds first, then rebuilds on changes. It neither publishes a site nor replaces browser state automatically; refresh after each successful rebuild.
+The server uses loopback only and refuses to serve unowned output. Stop it with Ctrl-C. Watch mode builds first, then rebuilds on changes. Open reading pages reload by themselves after each successful rebuild. Watch mode never publishes a site.
 
 The output directory has an ownership marker. Build validates and stages the new site before replacing output previously created by Lume Docs. It refuses an unrelated pre-existing output directory. A project-level build lock prevents concurrent replacements. See [troubleshooting](../faq.md) for recovery.
 

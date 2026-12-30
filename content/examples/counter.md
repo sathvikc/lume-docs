@@ -16,10 +16,13 @@ import counter from './site/counter.mjs';
 
 export default {
   navigation: [{ title: 'Examples', pages: [
+    { file: 'index.md' },
     { file: 'counter.md', trustedDemo: counter }
   ] }]
 };
 ```
+
+An explicit `navigation` must list every Markdown page, so keep your other pages in it; the demo cannot be the home page.
 
 The example uses Lume.js state, a text binding and click handlers. Its `trustedDemo` object contains four required strings (title, markup, stylesheet and script), limited to 1 MiB combined. See the detailed reference for the general configuration contract.
 
